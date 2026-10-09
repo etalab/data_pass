@@ -78,9 +78,23 @@ Setting.unset(:insee_password)             # revenir à la chaîne
 Setting.overridden_keys                    # ce que la base surcharge réellement
 ```
 
-Une écriture est visible **immédiatement par tous les process** : `Setting` mémoïse ses valeurs et
-versionne ce cache avec un `Kredis.counter`, sur le motif de `StaticApplicationRecord`. Sans ça, un
-worker Puma garderait la valeur d’avant indéfiniment.
+Une écriture est visible **immédiatement par tous les process, sur toutes les machines** : `Setting`
+mémoïse ses valeurs déchiffrées, et chaque lecture vérifie d’abord la version de la table
+(`COUNT(*)` et `MAX(updated_at)` sur `settings`). Une création, une modification ou une suppression
+change cette version ; le cache n’est relu que dans ce cas.
+
+La version est lue **en base, pas dans Redis**. En production, chaque machine a son Redis local
+(`redis://localhost:6379/…`) : un compteur Kredis incrémenté depuis la console n’atteignait que les
+process de la même machine. Un worker GoodJob sur l’autre hôte gardait ses valeurs indéfiniment —
+c’est ainsi que `insee_skipped_identifiers` et `insee_calls_enabled` ont été ignorés par les jobs en
+octobre 2026. `StaticApplicationRecord` repose encore sur un compteur Kredis et a la même limite.
+
+Les valeurs et leur version sont mémoïsées **ensemble**, en une seule affectation : un thread qui lit
+la table pendant qu’un autre recharge ne peut pas ranger des valeurs périmées sous une version plus
+récente.
+
+`Setting.invalidate_cache!` ne vide plus que le cache du process courant ; il n’est jamais nécessaire
+après une écriture.
 
 ## Ce que ça ne remplace pas
 
