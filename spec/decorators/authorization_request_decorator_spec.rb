@@ -75,6 +75,22 @@ RSpec.describe AuthorizationRequestDecorator, type: :decorator do
     end
   end
 
+  describe '#card_name' do
+    subject { authorization_request.decorate.card_name }
+
+    context 'when the request has a title' do
+      let(:authorization_request) { build(:authorization_request, :api_entreprise, intitule: 'Marchés publics') }
+
+      it { is_expected.to eq('Marchés publics') }
+    end
+
+    context 'when a registry request names its service' do
+      let(:authorization_request) { build(:authorization_request, :registre_wallet, wallet_service_name: 'Portail des aînés') }
+
+      it { is_expected.to eq('Portail des aînés') }
+    end
+  end
+
   describe '#transferred_subject' do
     subject(:decorated) { authorization_request.decorate }
 
