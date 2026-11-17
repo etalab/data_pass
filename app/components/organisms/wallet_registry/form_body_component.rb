@@ -60,11 +60,21 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       https_url: field_format_rule([AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT], 'wallet_website_url.wallet_https_format'),
       email: field_format_rule([AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT], 'wallet_support_email.wallet_email_format'),
       phone: field_format_rule(FrenchPhoneNumberValidator::FRENCH_PHONE_FORMATS, 'wallet_support_phone.invalid_french_phone_format'),
+      max_length: { message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__') },
+      service_identifier: field_format_rule([AuthorizationExtensions::WalletService::SERVICE_IDENTIFIER_FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
+      service_description: service_description_rule,
     }.to_json
   end
 
   def field_format_rule(formats, message_key)
     { pattern: formats.map { |format| javascript_source(format) }.join('|'), message: t("#{FORMAT_MESSAGES_SCOPE}.#{message_key}") }
+  end
+
+  def service_description_rule
+    minimum_length = AuthorizationExtensions::WalletService::SERVICE_DESCRIPTION_MIN_LENGTH
+    letter_or_digit = AuthorizationExtensions::WalletService::LETTER_OR_DIGIT.source
+
+    { pattern: "^(?=[\\s\\S]{#{minimum_length},})[\\s\\S]*#{letter_or_digit}", flags: 'u', message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_description.wallet_service_description_too_short") }
   end
 
   def javascript_source(format)
