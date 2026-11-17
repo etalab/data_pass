@@ -6,7 +6,6 @@ module AuthorizationExtensions::WalletService
   SERVICE_IDENTIFIER_FORMAT = /\A[a-z0-9]+(-[a-z0-9]+)*\z/
   LETTER_OR_DIGIT = /[\p{L}\p{N}]/
   ENTITLEMENT = 'Service_Provider'.freeze
-  STATES_HOLDING_SERVICE_IDENTIFIER = %w[submitted changes_requested validated].freeze
 
   def self.propose_identifier(name)
     I18n.transliterate(name.to_s.downcase)
@@ -54,20 +53,8 @@ module AuthorizationExtensions::WalletService
 
   def wallet_service_identifier_available
     return if wallet_service_identifier.blank?
-    return unless requests_holding_wallet_service_identifier.exists?
+    return unless WalletServiceIdentifierHoldersQuery.new(self).perform.exists?
 
     errors.add(:wallet_service_identifier, :wallet_service_identifier_taken)
-  end
-
-  def requests_holding_wallet_service_identifier
-    self.class
-      .where(state: STATES_HOLDING_SERVICE_IDENTIFIER)
-      .where.not(id:)
-      .where("authorization_requests.data -> 'wallet_service_identifier' = ?", wallet_service_identifier)
-      .where(organization_id: organizations_sharing_wallet_service_identifiers)
-  end
-
-  def organizations_sharing_wallet_service_identifiers
-    organization_id
   end
 end
