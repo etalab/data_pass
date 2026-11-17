@@ -19,9 +19,15 @@ export default class extends Controller {
 
     const rule = this.rulesValue[kind]
     const value = this.normalize(kind, input.value)
-    const valid = value === '' || new RegExp(rule.pattern).test(value)
+    const valid = value === '' || this.respects(kind, input, value, rule)
 
-    this.display(input, valid ? null : rule.message)
+    this.display(input, valid ? null : rule.message.replace('__count__', input.value.length))
+  }
+
+  respects (kind, input, value, rule) {
+    if (kind === 'max_length') return input.value.length <= Number(input.dataset.fieldFormatMaxLength)
+
+    return new RegExp(rule.pattern, rule.flags).test(value)
   }
 
   normalize (kind, value) {
