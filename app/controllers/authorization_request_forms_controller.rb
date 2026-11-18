@@ -71,6 +71,8 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     flash.keep if turbo_request?
 
     @summary_before_submit = @authorization_request.filling?
+
+    render summary_template
   rescue Pundit::NotAuthorizedError
     redirect_on_unauthorized_summary
   end
@@ -285,6 +287,18 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
         format.html { render 'summary', status: :unprocessable_content }
       end
     end
+  end
+
+  def summary_template
+    definition_summary_template? ? definition_summary_template : 'summary'
+  end
+
+  def definition_summary_template?
+    lookup_context.exists?(definition_summary_template)
+  end
+
+  def definition_summary_template
+    "authorization_request_forms/#{@authorization_request.definition.id}/summary"
   end
 
   def final_submit?

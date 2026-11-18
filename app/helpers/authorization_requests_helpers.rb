@@ -44,6 +44,10 @@ module AuthorizationRequestsHelpers
     action_name == 'edit'
   end
 
+  def within_summary_action?
+    action_name == 'summary'
+  end
+
   # rubocop:disable-next Rails/HelperInstanceVariable
   def within_summary?
     @summary_before_submit.present?
