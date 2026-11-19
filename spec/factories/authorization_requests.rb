@@ -1736,6 +1736,7 @@ FactoryBot.define do
           authorization_request.wallet_privacy_policy_url ||= 'https://www.clamart.fr/confidentialite'
           authorization_request.wallet_support_email ||= 'contact@clamart.fr'
           authorization_request.wallet_not_registered_elsewhere = true if authorization_request.data['wallet_not_registered_elsewhere'].nil?
+          authorization_request.identity_public_sector ||= 'true'
           authorization_request.wallet_service_name ||= 'Vélocité Libre-service'
           authorization_request.wallet_service_identifier ||= 'velocite-libre-service'
           authorization_request.wallet_service_description ||= 'Location de vélos en libre-service dans la métropole de Lyon.'
