@@ -65,6 +65,7 @@ fr:
         for_users: Informations pour les usagers
         legal_name: Nom officiel
         siret: Numéro de SIRET
+        siren: Numéro SIREN
         country_code: Code pays
         public_sector: Organisme du secteur public
         address: Adresse d’établissement
@@ -82,6 +83,7 @@ fr:
         loading: En cours de chargement
       organization_identity_component:
         siret: Numéro de SIRET
+        siren: Numéro SIREN
         siret_from_pro_connect: Numéro de SIRET (connexion ProConnect)
         country_code: Code pays
         address: Adresse d’établissement

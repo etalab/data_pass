@@ -190,7 +190,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     end
 
     it 'shows the service name as a title, then its identifier, description and name proof' do
-      expect(response.body).to include('<h3 class="contact-card__full_name">Vélocité Libre-service</h3>')
+      expect(response.body).to include('<h3 class="contact-card__full_name fr-mb-2w">Vélocité Libre-service</h3>')
       expect(response.body).to include('Identifiant', 'Description', 'Justificatif du nom')
       expect(response.parsed_body.text.squish).to include('dummy.pdf (non publié)')
       expect(response.parsed_body.at_css('a[href*="/rails/active_storage/"]').text).to eq('dummy.pdf')

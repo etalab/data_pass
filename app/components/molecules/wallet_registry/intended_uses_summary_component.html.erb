@@ -4,7 +4,7 @@
 
 <% uses.each do |use| %>
   <div class="scopes-group sum-usage fr-mb-2w">
-    <h3 class="scopes-group__title fr-h5"><%= use_title(use) %></h3>
+    <h3 class="scopes-group__title fr-h5 fr-mb-5v"><%= use_title(use) %></h3>
     <div class="fr-grid-row fr-grid-row--gutters">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.purpose'), value: purpose(use), width: :full) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.period'), value: period(use)) %>
