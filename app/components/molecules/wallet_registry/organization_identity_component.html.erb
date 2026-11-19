@@ -24,6 +24,7 @@
 
 <div class="fr-container-fluid wx-facts">
   <dl class="fr-grid-row fr-grid-row--gutters fr-pl-0 fr-my-0">
+    <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.siren'), value: formatted_siren) %>
     <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: siret_label, value: formatted_siret) %>
     <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
     <% if identity_retrieved? %>
