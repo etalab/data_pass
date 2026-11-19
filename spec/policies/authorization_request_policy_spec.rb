@@ -77,7 +77,9 @@ RSpec.describe AuthorizationRequestPolicy do
     let(:authorization_request_class) { authorization_request }
 
     context 'with a wallet registry draft of a company, whose executive must reconnect' do
-      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user).tap { |request| request.update_columns(data: request.data.merge('identity_public_sector' => 'false')) } }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+
+      before { authorization_request.organization.update!(insee_payload: authorization_request.organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => '5710' } })) }
 
       it 'sends the executive through the reconnection instead' do
         expect([instance.submit?, instance.submit_as_executive?]).to eq([false, true])
@@ -85,7 +87,9 @@ RSpec.describe AuthorizationRequestPolicy do
     end
 
     context 'with a wallet registry draft whose public sector is unknown' do
-      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user).tap { |request| request.update_columns(data: request.data.merge('identity_public_sector' => nil)) } }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+
+      before { authorization_request.organization.update!(insee_payload: authorization_request.organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } })) }
 
       it 'offers the classic submission, refused by the validation until the sector is known' do
         expect([instance.submit?, instance.submit_as_executive?]).to eq([true, false])

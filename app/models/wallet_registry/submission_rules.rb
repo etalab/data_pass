@@ -5,8 +5,14 @@ class WalletRegistry::SubmissionRules
 
   def violations
     [
+      (:official_identity_awaited if official_identity_awaited?),
+      (:organization_closed if organization_closed?),
       (:public_sector_unknown if public_sector_unknown?),
     ].compact
+  end
+
+  def official_identity_awaited?
+    !authorization_request.identity_retrieved? || authorization_request.identity_address.blank?
   end
 
   def executive_reconnection_required?
@@ -23,8 +29,12 @@ class WalletRegistry::SubmissionRules
 
   attr_reader :authorization_request
 
+  def organization_closed?
+    !creation_rules.organization_active?
+  end
+
   def public_sector_unknown?
-    !sector_known? && !authorization_request.identity_pending?
+    !sector_known? && !official_identity_awaited?
   end
 
   def sector_known?
@@ -37,5 +47,9 @@ class WalletRegistry::SubmissionRules
 
   def dirigeant_verified_at(user)
     user.organizations_users.find_by(organization: authorization_request.organization)&.dirigeant_verified_at
+  end
+
+  def creation_rules
+    AuthorizationRequestCreationRules.for_request_class(authorization_request.class, organization: authorization_request.organization)
   end
 end

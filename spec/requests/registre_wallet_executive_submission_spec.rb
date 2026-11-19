@@ -102,6 +102,13 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
       expect(authorization_request.reload).to be_submitted
     end
 
+    it 'focuses the refusal on the way back from ProConnect' do
+      dirigeant_payload.extra.acr = 'eidas1-mfa'
+      come_back_from_pro_connect
+
+      expect(page.css('[autofocus]').pluck('id')).to eq(['wallet-submission-refusal'])
+    end
+
     it 'keeps the draft when ProConnect no longer certifies the executive (CA4)' do
       dirigeant_payload.extra.acr = 'eidas1-mfa'
       come_back_from_pro_connect
@@ -147,6 +154,58 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
     it 'says the reconnection was interrupted, not that the applicant no longer runs the company' do
       expect(page.at_css('#wallet-submission-refusal').text).to include('La reconnexion a expiré ou a été interrompue')
       expect(page.at_css('#wallet-submission-refusal').text).not_to include('ne vous identifie plus comme dirigeant')
+    end
+  end
+
+  context 'when the organization is closed' do
+    before do
+      payload = authorization_request.organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      authorization_request.organization.update!(insee_payload: payload)
+      start_submission
+    end
+
+    it 'refuses the submission without going to ProConnect (Q16)' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(page.at_css('form[action="/auth/proconnect_dirigeant"]')).to be_nil
+      expect(page.at_css('#wallet-incomplete-steps').text).to include('Corriger l’étape 1 : l’organisation', 'Votre organisation est fermée dans le répertoire Sirene')
+    end
+  end
+
+  context 'when Sirene does not give the establishment address (RG9)' do
+    before do
+      payload = authorization_request.organization.insee_payload.deep_dup
+      payload['etablissement']['adresseEtablissement'] = {}
+      authorization_request.organization.update!(insee_payload: payload)
+      start_submission
+    end
+
+    it 'refuses the submission without going to ProConnect' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(page.at_css('form[action="/auth/proconnect_dirigeant"]')).to be_nil
+      expect(page.at_css('#wallet-identity-awaited')).to be_present
+    end
+  end
+
+  context 'when Sirene does not answer while the applicant is a certified executive (DPP-464)' do
+    before do
+      user.organizations_users.find_by(organization:).update!(dirigeant_verified_at: 1.day.ago)
+      authorization_request.organization.update!(insee_payload: nil)
+    end
+
+    it 'still offers the reconnection, with its reason' do
+      get summary_path
+
+      expect(page.at_css('#submit_authorization_request').text).to eq('Se reconnecter et soumettre')
+      expect(page.at_css('#wallet-executive-reconnection')).to be_present
+    end
+
+    it 'refuses the submission without going to ProConnect (RG9)' do
+      start_submission
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(page.at_css('form[action="/auth/proconnect_dirigeant"]')).to be_nil
+      expect(page.at_css('#wallet-identity-awaited')).to be_present
     end
   end
 

@@ -14,6 +14,35 @@ RSpec.describe 'Wallet registry, summary and submission' do
     patch submit_path, params: { submit: '', param_key => consents }
   end
 
+  describe 'while the official identity of the organization is not retrieved, Sirene being down (RG9, CA12)' do
+    let(:awaited_message) { 'Les informations officielles de votre organisation n’ont pas encore pu être récupérées. DataPass réessaie automatiquement : vous pourrez soumettre votre demande dès qu’elles seront disponibles. Votre brouillon est conservé.' }
+
+    before { authorization_request.organization.update!(insee_payload: nil, insee_consecutive_failures: 1, last_insee_payload_updated_at: 1.hour.ago) }
+
+    it 'says so at the top of the summary' do
+      get summary_path
+
+      expect(page.at_css('#wallet-identity-awaited').text.squish).to eq(awaited_message)
+    end
+
+    it 'refuses the submission, keeps the message and lists no step to correct' do
+      submit(both_consents)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-identity-awaited[autofocus]').text.squish).to eq(awaited_message)
+      expect(page.at_css('#wallet-incomplete-steps')).to be_nil
+    end
+
+    it 'lets the submission go once DataPass retrieves the identity' do
+      authorization_request.organization.update!(insee_payload: build(:organization, siret: '21920023500014').insee_payload, insee_consecutive_failures: 0, last_insee_payload_updated_at: Time.current)
+
+      submit(both_consents)
+
+      expect(authorization_request.reload).to be_submitted
+    end
+  end
+
   describe 'GET the summary' do
     before { get summary_path }
 
@@ -63,6 +92,14 @@ RSpec.describe 'Wallet registry, summary and submission' do
       expect(page.css('#wallet-incomplete-steps')).to be_empty
     end
 
+    it 'names the group of boxes, ties the message to it and focuses the unchecked box' do
+      consents = page.at_css('fieldset#wallet-consents')
+
+      expect(consents['aria-labelledby']).to eq('wallet-consents-legend wallet-consents-messages')
+      expect(page.at_css('#wallet-consents-legend').text).to eq('Vos engagements')
+      expect(page.css('#wallet-consents input[autofocus]').pluck('name')).to eq(["#{param_key}[wallet_information_certified]"])
+    end
+
     it 'stays a summary, without the first step heading, the generic error summary nor the draft save time' do
       expect(page.at_css('h2').text).to eq('Vérifiez votre demande avant de la soumettre')
       expect(response.body).not_to include('Quelle organisation enregistrez-vous', 'Un point à corriger', 'Brouillon enregistré')
@@ -81,11 +118,15 @@ RSpec.describe 'Wallet registry, summary and submission' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(links).to eq(['Corriger l’étape 2 : le service', 'Corriger l’étape 4 : les contacts'])
     end
+
+    it 'focuses the list of steps rather than the boxes' do
+      expect(page.css('[autofocus]').pluck('id')).to eq(['wallet-incomplete-steps'])
+    end
   end
 
   describe 'submit while the public sector of the organization is still unknown' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_public_sector' => nil))
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }))
       submit(both_consents)
     end
 
@@ -96,17 +137,31 @@ RSpec.describe 'Wallet registry, summary and submission' do
     end
   end
 
-  describe 'submit while the organization identity is still loading' do
+  describe 'submit once the organization is closed' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_source' => 'sirene_pending', 'identity_public_sector' => nil))
+      payload = authorization_request.organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      authorization_request.organization.update!(insee_payload: payload)
       submit(both_consents)
     end
 
-    it 'gives a single reason, the loading one, under the step « L’organisation »' do
-      incomplete_steps = page.at_css('#wallet-incomplete-steps').text
+    it 'keeps the draft and says the organization cannot be registered (Q16)' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-incomplete-steps').text).to include('Corriger l’étape 1 : l’organisation', 'Votre organisation est fermée dans le répertoire Sirene')
+    end
+  end
 
-      expect(incomplete_steps).to include('Corriger l’étape 1 : l’organisation', 'en cours de chargement')
-      expect(incomplete_steps).not_to include('Relancez la récupération')
+  describe 'submit while the organization identity is still loading (RG9)' do
+    before do
+      authorization_request.organization.update!(insee_payload: nil)
+      submit(both_consents)
+    end
+
+    it 'gives a single reason, at the top of the summary, and no step to correct' do
+      expect(page.at_css('#wallet-identity-awaited')).to be_present
+      expect(page.at_css('#wallet-incomplete-steps')).to be_nil
+      expect(response.body).not_to include('Relancez la récupération')
     end
   end
 

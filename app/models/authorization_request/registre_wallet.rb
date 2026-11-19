@@ -10,6 +10,8 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   add_checkbox :wallet_information_certified
 
   SUBMISSION_ERRORS = {
+    official_identity_awaited: %i[base wallet_official_identity_awaited],
+    organization_closed: %i[identity_state wallet_organization_closed],
     public_sector_unknown: %i[identity_public_sector wallet_public_sector_unknown],
   }.freeze
 
@@ -31,10 +33,11 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     WalletRegistry::SubmissionRules.new(self)
   end
 
-  def wallet_incomplete_steps
-    steps_with_errors = errors.attribute_names.excluding(:base).map { |attribute| wallet_step_of(attribute) }
-
-    steps_names & steps_with_errors
+  def incomplete_steps
+    submission_errors = errors.dup
+    steps_names.select { |step_name| step_incomplete?(step_name) }
+  ensure
+    errors.copy!(submission_errors)
   end
 
   def first_incomplete_step_before(step_reached)
@@ -54,15 +57,6 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   def wallet_submission_rules_respected
     wallet_submission_rules.violations.each do |violation|
       errors.add(*SUBMISSION_ERRORS.fetch(violation))
-    end
-  end
-
-  def wallet_step_of(attribute)
-    case attribute.to_s
-    when /\Awallet_service_/ then 'wallet_service'
-    when /\Awallet_intended_use/ then 'wallet_intended_uses'
-    when /\A(#{AuthorizationExtensions::WalletContacts::CONTACT_TYPES.join('|')})_/ then 'wallet_contacts'
-    else 'wallet_organization'
     end
   end
 end

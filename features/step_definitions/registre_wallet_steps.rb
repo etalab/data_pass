@@ -466,3 +466,77 @@ Alors('le champ {string} du contact {string} est signalé en erreur') do |field,
   expect(group[:class]).to include('fr-input-group--error')
   expect(group).to have_css('.fr-message--error')
 end
+
+Quand('j’arrive au récapitulatif du registre wallet') do
+  steps %(
+    Quand je démarre une demande au registre wallet
+    Et je remplis ce que le registre publie
+    Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
+    Et je clique sur "Suivant"
+    Et je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Et je remplis l’étape « Les contacts » du registre wallet
+  )
+end
+
+Quand('je coche les deux engagements du registre wallet') do
+  check 'J’ai pris connaissance de la politique d’enregistrement', allow_label_click: true
+  check 'Je certifie que ces informations sont exactes', allow_label_click: true
+end
+
+Quand('la description du service de mon brouillon du registre wallet est vidée') do
+  authorization_request = AuthorizationRequest::RegistreWallet.last
+  authorization_request.wallet_service_description = ''
+  authorization_request.save!(validate: false)
+end
+
+Quand('les informations de l’organisation de mon brouillon du registre wallet sont en cours de chargement') do
+  authorization_request = AuthorizationRequest::RegistreWallet.last
+  authorization_request.organization.update!(insee_payload: nil)
+end
+
+Quand('Sirene ne renvoie pas les informations de l’organisation de mon brouillon du registre wallet') do
+  organization = AuthorizationRequest::RegistreWallet.last.organization
+  @wallet_insee_payload = organization.insee_payload
+
+  organization.update!(insee_payload: nil, insee_consecutive_failures: 1, last_insee_payload_updated_at: 1.hour.ago)
+end
+
+Quand('je rouvre le récapitulatif de mon brouillon du registre wallet') do
+  visit summary_authorization_request_form_path(form_uid: 'registre-wallet', id: AuthorizationRequest::RegistreWallet.last.id)
+end
+
+Quand('DataPass récupère les informations de l’organisation de mon brouillon du registre wallet') do
+  AuthorizationRequest::RegistreWallet.last.organization.update!(insee_payload: @wallet_insee_payload, insee_consecutive_failures: 0, last_insee_payload_updated_at: Time.current)
+end
+
+Quand('je modifie le bloc « L’organisation » de mon brouillon du registre wallet') do
+  visit edit_authorization_request_block_path(AuthorizationRequest::RegistreWallet.last, 'organisation')
+end
+
+Alors('le bouton {string} est désactivé') do |label|
+  expect(page).to have_button(label, disabled: true)
+end
+
+Alors('la demande du registre wallet est en cours de vérification') do
+  expect(AuthorizationRequest::RegistreWallet.last).to be_submitted
+end
+
+Alors('la demande du registre wallet est toujours un brouillon') do
+  expect(AuthorizationRequest::RegistreWallet.last).to be_draft
+end
+
+Quand('la soumission au registre wallet échoue par une erreur du serveur') do
+  page.execute_script(<<~JS)
+    const originalFetch = window.fetch
+    window.fetch = (resource, options = {}) => (options.method || 'GET').toUpperCase() === 'GET' ? originalFetch(resource, options) : Promise.resolve(new Response('', { status: 500 }))
+  JS
+end
+
+Quand('la soumission au registre wallet échoue par une coupure du réseau') do
+  page.execute_script(<<~JS)
+    const originalFetch = window.fetch
+    window.fetch = (resource, options = {}) => (options.method || 'GET').toUpperCase() === 'GET' ? originalFetch(resource, options) : Promise.reject(new TypeError('Failed to fetch'))
+  JS
+end

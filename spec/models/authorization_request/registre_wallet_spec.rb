@@ -209,10 +209,11 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
 
-      it 'asks to update the identity before submitting' do
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_state)).to eq(['Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -226,6 +227,13 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it 'lets the applicant continue, without asking to type the identity' do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
+      end
+
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -258,10 +266,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors).to be_empty
       end
 
-      it 'refuses the submission, telling to update the address with the INSEE then retry' do
+      it 'refuses the submission until the address is retrieved (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_address)).to eq(['Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
       end
     end
 
@@ -273,6 +281,12 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
 
       it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
+
+      it 'lets the submission go as far as the official identity is concerned (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :wallet_official_identity_awaited)
+      end
     end
 
     context 'when the establishment is diffusible but run by an individual entrepreneur' do
@@ -325,7 +339,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'says « votre organisation » rather than a SIRET when no name is known yet' do
-      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_source: 'sirene_pending', identity_legal_name: nil)
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
       allow(organization).to receive(:denomination).and_return(nil)
 
       expect(authorization_request.wallet_organization_name).to eq('votre organisation')
@@ -759,7 +773,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
   describe 'submission while the public sector of the organization is still unknown' do
     let(:siret) { '13002526500013' }
 
-    before { authorization_request.data['identity_public_sector'] = nil }
+    before { organization.insee_payload = organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }
 
     it 'lets the draft be saved' do
       authorization_request.current_build_step = 'wallet_organization'
@@ -773,15 +787,40 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       authorization_request.valid?(:submit)
 
       expect(authorization_request.errors.details[:identity_public_sector]).to include(error: :wallet_public_sector_unknown)
-      expect(authorization_request.wallet_incomplete_steps).to include('wallet_organization')
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
 
     it 'leaves the only message to the identity still loading, which has the same cause' do
-      authorization_request.identity_source = 'sirene_pending'
+      organization.insee_payload = nil
 
       authorization_request.valid?(:submit)
 
       expect(authorization_request.errors.details[:identity_public_sector]).to be_empty
+    end
+  end
+
+  describe 'submission once the organization is closed' do
+    let(:siret) { '21920023500014' }
+
+    before do
+      payload = organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      organization.insee_payload = payload
+    end
+
+    it 'lets the draft be saved' do
+      authorization_request.current_build_step = 'wallet_organization'
+
+      authorization_request.validate
+
+      expect(authorization_request.errors.details[:identity_state]).to be_empty
+    end
+
+    it 'refuses the submission and points to the step « L’organisation »' do
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_state]).to include(error: :wallet_organization_closed)
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
 end
