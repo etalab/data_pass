@@ -302,7 +302,7 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
     Et je remplis l’étape « Les contacts » du registre wallet
-    Alors la page contient "Le registre vérifie ensuite votre organisation sous 5 jours ouvrés."
+    Alors la page contient "Le registre vérifie ensuite votre organisation dans les meilleurs délais."
     Et la page ne contient pas "équipe d’instruction"
 
   @javascript

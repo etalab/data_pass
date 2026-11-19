@@ -7,14 +7,16 @@ Fonctionnalité: Registre wallet, relire et soumettre sa demande d’enregistrem
     Et que je me connecte
     Quand j’arrive au récapitulatif du registre wallet
     Alors la page contient "Vérifiez votre demande avant de la soumettre"
-    Et la page contient "Le registre vérifie ensuite votre organisation sous 5 jours ouvrés."
+    Et la page contient "Le registre vérifie ensuite votre organisation dans les meilleurs délais."
     Et la page contient "Demandeur"
     Et la page contient "Agent de la commune, connecté par ProConnect avec le compte de son administration"
     Et la page ne contient pas "Se reconnecter et soumettre"
     Quand je coche les deux engagements du registre wallet
     Et je clique sur "Soumettre la demande d’enregistrement"
     Alors la page contient "La demande d’enregistrement de Vélocité Libre-service a été soumise avec succès"
-    Et la page contient "Le registre la vérifie sous 5 jours ouvrés."
+    Et la page contient "Le registre la vérifie dans les meilleurs délais."
+    Et la page ne contient pas "ANTS"
+    Et la page ne contient pas "certificats"
     Et la demande du registre wallet est en cours de vérification
 
   @javascript

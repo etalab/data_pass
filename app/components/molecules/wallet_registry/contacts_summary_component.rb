@@ -19,7 +19,7 @@ class Molecules::WalletRegistry::ContactsSummaryComponent < ApplicationComponent
   end
 
   def applicant_name
-    [applicant.given_name, applicant.family_name].compact_blank.map { |name| name.gsub(/[[:alpha:]]+/) { |word| word.downcase.capitalize } }.join(' ').presence || applicant.email
+    applicant.name_in_reading_order
   end
 
   def applicant_link
