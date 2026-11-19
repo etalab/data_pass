@@ -30,6 +30,14 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
       expect(page).to have_no_css('.fr-badge--warning')
     end
 
+    it 'shows the SIREN, read only, just before the SIRET' do
+      labels = rendered.css('dt').map { |label| label.text.strip }
+
+      expect(labels.each_cons(2)).to include(['Numéro SIREN', a_string_including('SIRET')])
+      expect(rendered).to have_css('dd', text: '219 200 235')
+      expect(rendered).to have_no_field(with: '219 200 235')
+    end
+
     it 'shows no European unique identifier yet' do
       expect(rendered).to have_no_css('dt', text: 'EUID')
     end
@@ -96,6 +104,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
 
     it 'only shows the SIRET from the connection and the country code' do
       expect(rendered).to have_css('dt', text: 'Numéro de SIRET (connexion ProConnect)')
+      expect(rendered).to have_css('dd', text: '219 200 235')
       expect(rendered).to have_no_css('.wx-org__head')
     end
   end

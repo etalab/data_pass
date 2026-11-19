@@ -130,6 +130,26 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
+  describe 'SIREN of the organization' do
+    it 'is read from Sirene' do
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'siren' => '999999999' }))
+
+      expect(authorization_request.wallet_siren).to eq('999999999')
+    end
+
+    it 'is deduced from the SIRET while Sirene has not answered' do
+      organization.update!(insee_payload: nil)
+
+      expect(authorization_request.wallet_siren).to eq('328161245')
+    end
+
+    it 'is kept with the identity of a submitted request' do
+      AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
+
+      expect(authorization_request.data['identity_siren']).to eq('328161245')
+    end
+  end
+
   describe 'identity read from the INSEE data of the organization' do
     context 'with a company (SAS)' do
       it 'is not a public sector body' do
@@ -292,6 +312,23 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
 
       expect(authorization_request.wallet_commitment_label).to eq('Je déclare que votre organisation n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+  end
+
+  describe '#wallet_organization_name' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'prefers the name read in Sirene' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_organization_name).to eq('COMMUNE DE CLAMART')
+    end
+
+    it 'says « votre organisation » rather than a SIRET when no name is known yet' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_source: 'sirene_pending', identity_legal_name: nil)
+      allow(organization).to receive(:denomination).and_return(nil)
+
+      expect(authorization_request.wallet_organization_name).to eq('votre organisation')
     end
   end
 
@@ -686,6 +723,36 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       allow(large_pdf).to receive(:size).and_return(10.megabytes)
 
       expect(described_class.wallet_service_name_proof_acceptable?(large_pdf)).to be(false)
+    end
+  end
+
+  describe 'consents asked at submission' do
+    it 'asks for the registration policy and the certification of the information, nothing else' do
+      expect(authorization_request.required_consents).to eq(%i[wallet_registration_policy_accepted wallet_information_certified])
+    end
+
+    it 'does not ask to have informed the data protection officer' do
+      expect(authorization_request.skip_data_protection_officer_informed_check_box?).to be true
+    end
+
+    context 'when one of the two boxes is not checked' do
+      let(:attributes) { complete_attributes.merge(wallet_information_certified: false) }
+
+      it 'refuses the submission' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :all_terms_not_accepted)
+      end
+    end
+
+    context 'when both boxes are checked' do
+      let(:attributes) { complete_attributes.merge(wallet_registration_policy_accepted: true, wallet_information_certified: true) }
+
+      it 'accepts the consents' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :all_terms_not_accepted)
+      end
     end
   end
 end

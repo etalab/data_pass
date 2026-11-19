@@ -1,5 +1,5 @@
 class IdentitySources::Sirene
-  ATTRIBUTE_NAMES = %i[state siret legal_name legal_form legal_category_code naf public_sector address].freeze
+  ATTRIBUTE_NAMES = %i[state siret siren legal_name legal_form legal_category_code naf public_sector address].freeze
   DIFFUSIBLE = 'sirene'.freeze
   NON_DIFFUSIBLE = 'non_diffusible'.freeze
   PENDING = 'sirene_pending'.freeze
@@ -38,6 +38,7 @@ class IdentitySources::Sirene
   def identity
     {
       siret: organization.siret,
+      siren: organization.insee_payload.dig('etablissement', 'siren'),
       legal_name:,
       legal_form: legal_form,
       legal_category_code: organization.legal_category_code,

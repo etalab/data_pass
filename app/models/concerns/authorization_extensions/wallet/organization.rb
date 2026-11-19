@@ -37,7 +37,17 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_organization_name
-    identity_legal_name.presence || organization.name
+    identity_legal_name.presence ||
+      organization.denomination.presence ||
+      I18n.t('authorization_request_forms.registre_wallet.summary.organization_fallback')
+  end
+
+  def wallet_siret
+    identity_siret.presence || organization.siret
+  end
+
+  def wallet_siren
+    identity_siren.presence || wallet_siret.to_s.first(9)
   end
 
   def wallet_identity_address_missing?

@@ -77,14 +77,13 @@ RSpec.describe Applicant::DemandeAlertsComponent, type: :component do
       end
     end
 
-    context 'when the draft is a wallet registry request' do
-      let(:authorization_request) { create(:authorization_request, :registre_wallet, :draft) }
+    context 'when the page carries its own summary heading' do
+      let(:component) { described_class.new(authorization_request:, current_user: authorization_request.applicant, summary_notice: false) }
 
-      before { render_inline(component) }
+      it 'renders nothing' do
+        render_inline(component)
 
-      it 'tells that the registry verifies the organization, without any instruction' do
-        expect(page).to have_css('.fr-notice__desc', text: 'vous pourrez soumettre votre demande au registre, qui vérifiera votre organisation')
-        expect(page).to have_no_text('instruction')
+        expect(page).to have_no_css('.fr-notice')
       end
     end
 

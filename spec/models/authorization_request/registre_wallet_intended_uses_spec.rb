@@ -260,6 +260,16 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(summary_errors).to eq([%i[wallet_intended_uses.start_date past]])
       end
 
+      it 'refuses at submission a start date recorded earlier, once it has passed' do
+        add_use(start_date: '2026-11-17')
+        authorization_request.save!
+        travel_to(today + 5.days)
+
+        authorization_request.reload.valid?(:submit)
+
+        expect(authorization_request.errors.attribute_names).to include(:'wallet_intended_uses.start_date')
+      end
+
       it 'refuses an end date before or on the start date' do
         add_use(end_date: '2027-01-04')
         validate_step
