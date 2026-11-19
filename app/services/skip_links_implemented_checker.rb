@@ -17,6 +17,9 @@ class SkipLinksImplementedChecker
     authorization_request_forms/build#show
     authorization_request_forms/build#update
     authorization_request_forms/introductions#show
+    wallet_registry/executive_submissions#create
+    wallet_registry/executive_submissions#complete
+    wallet_registry/executive_submissions#reconnect
     authorization_requests/blocks#edit
     authorization_requests/blocks#update
     cancel_authorization_reopenings#new

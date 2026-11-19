@@ -77,7 +77,7 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_executive_check_applies?
-    !identity_public_sector.nil? && !wallet_public_sector? && FeatureFlag.enabled?(:proconnect_dirigeant)
+    wallet_submission_rules.executive_reconnection_required? && FeatureFlag.enabled?(:proconnect_dirigeant)
   end
 
   def wallet_certified_executive?(user)
