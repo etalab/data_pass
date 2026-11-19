@@ -1,0 +1,39 @@
+<div class="fr-container-fluid">
+  <div class="fr-grid-row fr-grid-row--gutters">
+    <div class="fr-col-12 fr-col-lg-6">
+      <div id="<%= dom_id(authorization_request, :wallet_applicant) %>" class="fr-basic-card contact-card">
+        <div class="contact-card__kind"><%= t("#{SCOPE}.applicant.title") %></div>
+        <div class="contact-card__full_name"><%= applicant_name %></div>
+
+        <div class="contact-card__attribute">
+          <div class="contact-card__attribute-label"><%= t("#{SCOPE}.applicant.link") %></div>
+          <div class="contact-card__attribute-value"><%= applicant_link %></div>
+        </div>
+
+        <div class="contact-card__attribute">
+          <div class="contact-card__attribute-label"><%= t("#{SCOPE}.contacts.email") %></div>
+          <div class="contact-card__attribute-value"><%= applicant.email %></div>
+        </div>
+      </div>
+    </div>
+
+    <% authorization_request.contact_types.each do |contact_type| %>
+      <div class="fr-col-12 fr-col-lg-6">
+        <div id="<%= dom_id(authorization_request, contact_type) %>" class="fr-basic-card contact-card">
+          <div class="contact-card__kind"><%= contact_title(contact_type) %></div>
+          <div class="contact-card__full_name"><%= contact_name(contact_type) %></div>
+
+          <div class="contact-card__attribute">
+            <div class="contact-card__attribute-label"><%= t("#{SCOPE}.contacts.email") %></div>
+            <div class="contact-card__attribute-value"><%= contact_value(contact_type, :email) %></div>
+          </div>
+
+          <div class="contact-card__attribute">
+            <div class="contact-card__attribute-label"><%= t("#{SCOPE}.contacts.phone_number") %></div>
+            <div class="contact-card__attribute-value"><%= contact_value(contact_type, :phone_number) %></div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

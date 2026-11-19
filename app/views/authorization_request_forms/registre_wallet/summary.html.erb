@@ -1,7 +1,7 @@
 <% set_title! t('page_titles.authorization_request_summary', definition_name: @authorization_request.definition.name) %>
 <% provide :wallet_registry_summary, 'true' %>
 
-<%= authorization_request_form(@authorization_request) do |f| %>
+<%= authorization_request_form(@authorization_request, form_options: { html: { novalidate: true } }) do |f| %>
   <div id="<%= dom_id(@authorization_request, :summary) %>">
     <% unless displayed_on_a_public_page? %>
       <%= render Applicant::DemandeAlertsComponent.new(
@@ -11,12 +11,20 @@
       ) %>
     <% end %>
 
+    <% if @authorization_request.draft? %>
+      <div class="fr-mb-6w">
+        <h2 class="fr-h3 fr-mb-1w"><%= f.wording_for('summary.title') %></h2>
+        <p class="fr-mb-0 wx-lede"><%= f.wording_for('summary.subtitle') %></p>
+      </div>
+    <% end %>
+
     <% @authorization_request.blocks.each do |block| %>
       <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: @authorization_request.editable_by_applicant? && block[:editable] } %>
     <% end %>
 
     <% if @authorization_request.draft? %>
-      <%= render partial: 'authorization_request_forms/shared/tos_checkboxes', locals: { f: } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/consents', locals: { f:, authorization_request: @authorization_request } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/incomplete_steps', locals: { authorization_request: @authorization_request } %>
     <% else %>
       <%= render_accepted_tos_checkboxes(@authorization_request, f:, editable: false) %>
     <% end %>
@@ -28,7 +36,7 @@
         <div class="fr-col-12">
           <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--icon-left fr-btns-group--right">
             <li>
-              <%= f.button t('authorization_request_forms.form.submit'), type: :submit, name: :submit, id: :submit_authorization_request, class: %w(fr-btn fr-icon-checkbox-line fr-btn--icon-left fr-mb-0) %>
+              <%= f.button f.wording_for('summary.submit'), type: :submit, name: :submit, id: :submit_authorization_request, class: %w(fr-btn fr-icon-checkbox-line fr-btn--icon-left fr-mb-0), data: { turbo_submits_with: f.wording_for('summary.submitting') } %>
             </li>
           </ul>
         </div>
