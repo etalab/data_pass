@@ -104,6 +104,9 @@ Rails.application.routes.draw do
             resources :rulebooks, controller: 'authorization_request_forms/wallet_intended_use_rulebooks', only: %w[index create destroy], path: 'attestations'
           end
         end
+        match 'soumission-dirigeant', to: 'wallet_registry/executive_submissions#create', as: 'wallet_registry_executive_submission', via: %i[post patch], constraints: { form_uid: 'registre-wallet' }
+        get 'soumission-dirigeant/reconnexion', to: 'wallet_registry/executive_submissions#reconnect', as: 'reconnect_wallet_registry_executive_submission', constraints: { form_uid: 'registre-wallet' }
+        get 'soumission-dirigeant/:nonce', to: 'wallet_registry/executive_submissions#complete', as: 'complete_wallet_registry_executive_submission', constraints: { form_uid: 'registre-wallet' }
       end
 
       resources :authorization_request_from_templates, only: %i[index create], path: 'templates'
