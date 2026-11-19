@@ -9,6 +9,12 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   add_checkbox :wallet_registration_policy_accepted
   add_checkbox :wallet_information_certified
 
+  SUBMISSION_ERRORS = {
+    public_sector_unknown: %i[identity_public_sector wallet_public_sector_unknown],
+  }.freeze
+
+  validate :wallet_submission_rules_respected, on: :submit
+
   def name
     wallet_service_name.presence || super
   end
@@ -21,6 +27,10 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     true
   end
 
+  def wallet_submission_rules
+    WalletRegistry::SubmissionRules.new(self)
+  end
+
   def wallet_incomplete_steps
     steps_with_errors = errors.attribute_names.excluding(:base).map { |attribute| wallet_step_of(attribute) }
 
@@ -28,6 +38,12 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   end
 
   private
+
+  def wallet_submission_rules_respected
+    wallet_submission_rules.violations.each do |violation|
+      errors.add(*SUBMISSION_ERRORS.fetch(violation))
+    end
+  end
 
   def wallet_step_of(attribute)
     case attribute.to_s
