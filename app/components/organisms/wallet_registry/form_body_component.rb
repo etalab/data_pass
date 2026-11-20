@@ -59,6 +59,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       https_url: t("#{FORMAT_MESSAGES_SCOPE}.wallet_website_url.wallet_https_format"),
       email: t("#{FORMAT_MESSAGES_SCOPE}.wallet_support_email.wallet_email_format"),
       phone: t("#{FORMAT_MESSAGES_SCOPE}.wallet_support_phone.invalid_french_phone_format"),
+      contact_phone: t("#{FORMAT_MESSAGES_SCOPE}.wallet_technical_contact_phone_number.wallet_contact_phone_format"),
       max_length: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__'),
       service_identifier: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_identifier.wallet_service_identifier_format"),
       service_description: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_description.wallet_service_description_too_short"),
