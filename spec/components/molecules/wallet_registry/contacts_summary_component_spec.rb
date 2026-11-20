@@ -10,8 +10,24 @@ RSpec.describe Molecules::WalletRegistry::ContactsSummaryComponent, type: :compo
     expect(rendered).to have_css('.contact-card__full_name', text: 'Yasmine Marie-Élodie Demandeuse Commune')
   end
 
-  it 'tells the link of the applicant with the organization' do
-    expect(rendered).to have_css('.contact-card__attribute-value', text: 'Agent de la commune, connecté par ProConnect')
+  describe 'link of the applicant with the organization' do
+    def link_for(public_sector)
+      authorization_request.identity_public_sector = public_sector
+
+      render_inline(described_class.new(authorization_request:)).css("##{ActionView::RecordIdentifier.dom_id(authorization_request, :wallet_applicant)} .contact-card__attribute-value").first.text
+    end
+
+    it 'names a public agent of the commune' do
+      expect(link_for('true')).to eq('Agent de la commune, connecté par ProConnect avec le compte de son administration')
+    end
+
+    it 'names a certified executive of a private organization' do
+      expect(link_for('false')).to start_with('Dirigeant de la commune')
+    end
+
+    it 'claims nothing while the public sector of the organization is unknown' do
+      expect(link_for(nil)).to eq('À confirmer, une fois les informations de la commune récupérées')
+    end
   end
 
   it 'shows the phone numbers of the contacts by pairs of digits' do

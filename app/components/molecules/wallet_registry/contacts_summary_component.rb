@@ -20,7 +20,7 @@ class Molecules::WalletRegistry::ContactsSummaryComponent < ApplicationComponent
   end
 
   def applicant_link
-    capacity = authorization_request.wallet_public_sector? ? :public_agent : :executive
+    capacity = { 'true' => :public_agent, nil => :unknown }.fetch(authorization_request.identity_public_sector, :executive)
     organization = t("#{SCOPE}.applicant.organization_kinds.#{authorization_request.identity_legal_category_code}", default: t("#{SCOPE}.applicant.organization_kinds.default"))
 
     t("#{SCOPE}.applicant.capacity.#{capacity}", organization:)
