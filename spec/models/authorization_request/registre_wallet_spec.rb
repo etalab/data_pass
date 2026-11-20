@@ -305,7 +305,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'says « votre organisation » rather than a SIRET when no name is known yet' do
-      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_source: 'sirene_pending', identity_legal_name: nil)
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
       allow(organization).to receive(:denomination).and_return(nil)
 
       expect(authorization_request.wallet_organization_name).to eq('votre organisation')
@@ -720,7 +720,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
   describe 'submission while the public sector of the organization is still unknown' do
     let(:siret) { '13002526500013' }
 
-    before { authorization_request.data['identity_public_sector'] = nil }
+    before { organization.insee_payload = organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }
 
     it 'lets the draft be saved' do
       authorization_request.current_build_step = 'wallet_organization'
@@ -738,7 +738,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'leaves the only message to the identity still loading, which has the same cause' do
-      authorization_request.identity_source = 'sirene_pending'
+      organization.insee_payload = nil
 
       authorization_request.valid?(:submit)
 
