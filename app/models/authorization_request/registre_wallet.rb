@@ -37,6 +37,16 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     steps_names & steps_with_errors
   end
 
+  def wallet_summary_focus(refusal: nil)
+    if wallet_incomplete_steps.any?
+      :incomplete_steps
+    elsif errors.added?(:base, :all_terms_not_accepted)
+      :consents
+    elsif refusal
+      :refusal
+    end
+  end
+
   private
 
   def wallet_submission_rules_respected
