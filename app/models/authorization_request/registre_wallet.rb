@@ -31,6 +31,16 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     errors.attribute_names.excluding(:base).map { |attribute| wallet_step_of(attribute) }.uniq.sort_by { |step| steps_names.index(step) }
   end
 
+  def wallet_summary_focus(refusal: nil)
+    if wallet_incomplete_steps.any?
+      :incomplete_steps
+    elsif errors.added?(:base, :all_terms_not_accepted)
+      :consents
+    elsif refusal
+      :refusal
+    end
+  end
+
   private
 
   def wallet_public_sector_known
