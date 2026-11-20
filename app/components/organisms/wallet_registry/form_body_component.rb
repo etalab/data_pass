@@ -1,5 +1,6 @@
 class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   FORMAT_MESSAGES_SCOPE = 'activerecord.errors.models.authorization_request/registre_wallet.attributes'.freeze
+  INTENDED_USE_FORMAT_MESSAGES_SCOPE = 'activerecord.errors.models.wallet_registry/intended_use.attributes'.freeze
 
   def initialize(authorization_request:, form:, current_step:, wizard_step:)
     @authorization_request = authorization_request
@@ -45,7 +46,12 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def error_field_ids
-    { wallet_support: form.field_id(:wallet_support_url), identity_state: 'wallet-identity-refresh', identity_address: 'wallet-identity-refresh' }
+    {
+      wallet_support: form.field_id(:wallet_support_url),
+      identity_state: 'wallet-identity-refresh',
+      identity_address: 'wallet-identity-refresh',
+      wallet_intended_uses: 'wallet-add-intended-use'
+    }
   end
 
   def field_format_messages
@@ -56,6 +62,16 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       max_length: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__'),
       service_identifier: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_identifier.wallet_service_identifier_format"),
       service_description: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_description.wallet_service_description_too_short"),
+      **intended_use_format_messages,
     }.to_json
+  end
+
+  def intended_use_format_messages
+    {
+      purpose_too_short: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.purpose.too_short"),
+      purpose_too_long: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.purpose.too_long", count: '__count__'),
+      date_not_past: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.start_date.past"),
+      date_after: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.end_date.before_start_date"),
+    }
   end
 end
