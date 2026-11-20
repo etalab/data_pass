@@ -7,6 +7,13 @@ module AuthorizationRequestsFlashes
     message_for_authorization_request(authorization_request, key:, type: :error, include_model_errors:)
   end
 
+  def warn_about_set_aside_values(authorization_request)
+    warning_message(
+      title: t('authorization_request_forms.draft_set_aside.title', count: authorization_request.draft_set_aside_values.size, fields: authorization_request.draft_set_aside_attribute_names.to_sentence),
+      tiny: true
+    )
+  end
+
   private
 
   def message_for_authorization_request(authorization_request, key:, type:, include_model_errors: false, tiny: false)
