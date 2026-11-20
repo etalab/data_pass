@@ -438,6 +438,12 @@ Alors('le(s) champ(s) {string} du contact {string} n’est/ne sont plus signalé
   end
 end
 
+Alors('le champ {string} du contact {string} a pour seul message d’erreur {string}') do |field, title, message|
+  group = wallet_contact_field(title, field).ancestor('.fr-input-group')
+
+  expect(group.all('.fr-message--error').map(&:text)).to eq([message])
+end
+
 Alors('le champ {string} du contact {string} est signalé en erreur') do |field, title|
   group = wallet_contact_field(title, field).ancestor('.fr-input-group')
 
