@@ -295,6 +295,23 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
+  describe '#wallet_organization_name' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'prefers the name read in Sirene' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_organization_name).to eq('COMMUNE DE CLAMART')
+    end
+
+    it 'says « votre organisation » rather than a SIRET when no name is known yet' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_source: 'sirene_pending', identity_legal_name: nil)
+      allow(organization).to receive(:denomination).and_return(nil)
+
+      expect(authorization_request.wallet_organization_name).to eq('votre organisation')
+    end
+  end
+
   describe '#wallet_executive_certified_by' do
     subject(:certified) { authorization_request.wallet_executive_certified_by(user) }
 
