@@ -63,6 +63,14 @@ RSpec.describe 'Wallet registry, summary and submission' do
       expect(page.css('#wallet-incomplete-steps')).to be_empty
     end
 
+    it 'names the group of boxes, ties the message to it and focuses the unchecked box' do
+      consents = page.at_css('fieldset#wallet-consents')
+
+      expect(consents['aria-labelledby']).to eq('wallet-consents-legend wallet-consents-messages')
+      expect(page.at_css('#wallet-consents-legend').text).to eq('Vos engagements')
+      expect(page.css('#wallet-consents input[autofocus]').pluck('name')).to eq(["#{param_key}[wallet_information_certified]"])
+    end
+
     it 'stays a summary, without the first step heading, the generic error summary nor the draft save time' do
       expect(page.at_css('h2').text).to eq('Vérifiez votre demande avant de la soumettre')
       expect(response.body).not_to include('Quelle organisation enregistrez-vous', 'Un point à corriger', 'Brouillon enregistré')
@@ -81,11 +89,15 @@ RSpec.describe 'Wallet registry, summary and submission' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(links).to eq(['Corriger l’étape 2 : le service', 'Corriger l’étape 4 : les contacts'])
     end
+
+    it 'focuses the list of steps rather than the boxes' do
+      expect(page.css('[autofocus]').pluck('id')).to eq(['wallet-incomplete-steps'])
+    end
   end
 
   describe 'submit while the public sector of the organization is still unknown' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_public_sector' => nil))
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }))
       submit(both_consents)
     end
 
@@ -98,7 +110,7 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
   describe 'submit while the organization identity is still loading' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_source' => 'sirene_pending', 'identity_public_sector' => nil))
+      authorization_request.organization.update!(insee_payload: nil)
       submit(both_consents)
     end
 

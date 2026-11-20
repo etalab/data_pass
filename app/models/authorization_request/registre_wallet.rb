@@ -41,6 +41,16 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     steps_names.take_while { |step_name| step_name != step_reached }.find { |step_name| step_incomplete?(step_name) }
   end
 
+  def wallet_summary_focus(refusal: nil)
+    if wallet_incomplete_steps.any?
+      :incomplete_steps
+    elsif errors.added?(:base, :all_terms_not_accepted)
+      :consents
+    elsif refusal
+      :refusal
+    end
+  end
+
   private
 
   def step_incomplete?(step_name)
