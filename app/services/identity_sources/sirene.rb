@@ -27,7 +27,7 @@ class IdentitySources::Sirene
     elsif diffusible?
       identity.merge(state: DIFFUSIBLE, address:)
     else
-      identity.merge(state: NON_DIFFUSIBLE, address: nil)
+      identity.merge(state: NON_DIFFUSIBLE, address:)
     end
   end
 
