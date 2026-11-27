@@ -1,5 +1,4 @@
 class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequestFormsController
-  skip_before_action :guard_wallet_registry_start
   before_action :extract_authorization_request, only: :create
 
   rate_limit to: 5, within: 1.minute, only: :create, with: -> { redirect_back_or_to root_path }
