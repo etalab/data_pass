@@ -1,5 +1,4 @@
 class WalletRegistry::SubmissionsController < AuthorizationRequestFormsController
-  skip_before_action :guard_wallet_registry_start
   before_action :extract_authorization_request
 
   def create
