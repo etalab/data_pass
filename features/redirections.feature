@@ -6,7 +6,7 @@ Fonctionnalité: Démarrage d'habilitation par des internautes
   Scénario:  Un internaute veut remplir une demande d'habilitation API Entreprise via le formulaire "Demande Libre"
     Sachant que je suis un demandeur
     Quand je veux remplir une demande pour "API Entreprise" via le formulaire "Demande libre"
-    Alors le titre principal de la page contient "Vérifiez votre éligibilité"
+    Alors le titre principal de la page contient "Vérifier votre éligibilité"
     Quand je choisis "Une entité publique ou un organisme privé investi d’une mission de service public"
     Et je clique sur "Demander l'accès aux données"
     Alors il y a un titre contenant "Bienvenue sur DataPass !"
@@ -18,7 +18,7 @@ Fonctionnalité: Démarrage d'habilitation par des internautes
   Scénario:  Un internaute veut remplir une demande d'habilitation API Entreprise via le formulaire "Marchés publics"
     Sachant que je suis un demandeur
     Quand je veux remplir une demande pour "API Entreprise" via le formulaire "Marchés publics"
-    Alors le titre principal de la page contient "Vérifiez votre éligibilité"
+    Alors le titre principal de la page contient "Vérifier votre éligibilité"
     Quand je choisis "Une entité publique ou un organisme privé investi d’une mission de service public"
     Et je clique sur "Demander l'accès aux données"
     Alors il y a un titre contenant "Bienvenue sur DataPass !"
@@ -30,7 +30,7 @@ Fonctionnalité: Démarrage d'habilitation par des internautes
   Scénario:  Un internaute veut démarrer une demande d'habilitation API Entreprise via le formulaire "Demande Libre"
     Sachant que je suis un demandeur
     Quand je veux remplir une demande pour "API Entreprise" via le formulaire "Demande libre"
-    Alors le titre principal de la page contient "Vérifiez votre éligibilité"
+    Alors le titre principal de la page contient "Vérifier votre éligibilité"
     Quand je choisis "Une entité publique ou un organisme privé investi d’une mission de service public"
     Et je clique sur "Demander l'accès aux données"
     Alors je clique sur "S’identifier avec ProConnect"
