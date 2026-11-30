@@ -29,3 +29,14 @@ fr:
         empty:
           title: Aucune demande n’attend de vérification.
           description: Les nouvelles demandes arrivent ici, et la boîte du registre reçoit un courriel à chaque soumission.
+    wallet_registry_requests:
+      show:
+        back: Retour aux demandes d’enregistrement
+        skip_to_content: Aller au contenu de la demande
+        organization_and_submission: "%{organization} · Soumise le %{submitted_on}"
+        tabs_label: Rubriques de la demande
+        tabs:
+          request: Demande
+          history: Historique
+        history_title: Historique de la demande
+        empty_history: Aucun événement n’est enregistré pour cette demande.
