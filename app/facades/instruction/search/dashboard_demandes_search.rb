@@ -2,7 +2,7 @@ class Instruction::Search::DashboardDemandesSearch < Instruction::Search::Dashbo
   private
 
   def base_relation
-    base_scope = super
+    base_scope = super.where.not(type: AuthorizationRequest::RegistreWallet.name)
     return base_scope if search_terms_is_a_possible_id?
 
     base_scope = base_scope.not_validated
