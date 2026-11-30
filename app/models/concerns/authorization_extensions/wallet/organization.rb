@@ -5,6 +5,7 @@ module AuthorizationExtensions::Wallet::Organization
   EMAIL_FORMAT = /\A[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}\z/
   SUPPORT_CHANNELS = %i[wallet_support_url wallet_support_email wallet_support_phone].freeze
   NATIONAL_PREFIX_AFTER_COUNTRY_CODE = /(\+\d{1,3})\s*\(\s*0\s*\)/
+  INDIVIDUAL_ENTREPRENEUR_CATEGORY_CODE = '1000'.freeze
 
   included do
     include AuthorizationExtensions::OrganizationIdentity
@@ -54,7 +55,11 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_publishable_address
-    identity_address if wallet_identity_state == :sirene
+    identity_address if wallet_identity_state == :sirene && !wallet_individual_entrepreneur?
+  end
+
+  def wallet_individual_entrepreneur?
+    identity_legal_category_code == INDIVIDUAL_ENTREPRENEUR_CATEGORY_CODE
   end
 
   def wallet_public_sector?
