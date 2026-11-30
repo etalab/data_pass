@@ -111,6 +111,13 @@ api_particulier_demarche_numerique:
       - name: "Statut Service National"
         value: "dsnj_statut_service_national"
         group: "API Service National"
+
+      - name: "Structure d’accueil"
+        value: "gip_mds_service_civique_organisme_accueil"
+        group: "API Service civique"
+      - name: "Dates de contrat"
+        value: "gip_mds_service_civique_dates"
+        group: "API Service civique"
     - &api_particulier_france_connect_accessible_scopes_3
       - name: "Extrait d'immatriculation de véhicule - Identité du particulier"
         value: "ants_extrait_immatriculation_vehicule_identite_particulier"

@@ -1759,6 +1759,8 @@ api-particulier-keolis:
       - men_statut_etablissement
       - allocation_adulte_handicape
       - pole_emploi_paiements
+      - gip_mds_service_civique_organisme_accueil
+      - gip_mds_service_civique_dates
 
   initialize_with:
     intitule: Tarification des transports
@@ -2554,6 +2556,8 @@ api-particulier-tarification-transports:
       - allocation_adulte_handicape
       - revenu_solidarite_active
       - revenu_solidarite_active_majoration
+      - gip_mds_service_civique_organisme_accueil
+      - gip_mds_service_civique_dates
   initialize_with:
     intitule: Tarification des transports
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_transport_complet
@@ -2716,6 +2720,8 @@ api-particulier-inscription-administrative-etudiant:
       - allocation_adulte_handicape
       - cnav_allocation_enfant_handicape
       - dsnj_statut_service_national
+      - gip_mds_service_civique_organisme_accueil
+      - gip_mds_service_civique_dates
   initialize_with:
     intitule: Inscription administrative d’un étudiant dans un établissement d’enseignement supérieur
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
