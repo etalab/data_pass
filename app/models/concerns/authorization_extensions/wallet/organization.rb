@@ -44,7 +44,13 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_identity_retry_needed?
-    wallet_identity_state == :sirene_unavailable || wallet_identity_address_missing?
+    wallet_identity_retry_reason.present?
+  end
+
+  def wallet_identity_retry_reason
+    return :address_missing if wallet_identity_address_missing?
+
+    :sirene_unavailable if wallet_identity_state == :sirene_unavailable
   end
 
   def wallet_publishable_address

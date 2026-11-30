@@ -202,6 +202,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it { expect(authorization_request.wallet_identity_state).to eq(:sirene_unavailable) }
 
+      it { expect(authorization_request.wallet_identity_retry_reason).to eq(:sirene_unavailable) }
+
       it 'lets the applicant continue, without asking to type the identity' do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
@@ -230,6 +232,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     context 'when the establishment is not diffusible and Sirene withholds its address as « [ND] »' do
       let(:siret) { '12345678900015' }
 
+      it { expect(authorization_request.wallet_identity_retry_reason).to eq(:address_missing) }
+
       it 'lets the applicant continue, without asking to type the address' do
         expect(authorization_request.errors).to be_empty
       end
@@ -247,6 +251,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       it 'publishes the address read in Sirene' do
         expect(authorization_request.wallet_publishable_address).to eq('1 place Maurice Gunsbourg, 92140 Clamart')
       end
+
+      it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
     end
   end
 

@@ -1,50 +1,8 @@
-<% source = @authorization_request.wallet_identity_source %>
-<% scope = 'authorization_request_forms.registre_wallet.wallet_organization' %>
-<% retry_reason = @authorization_request.wallet_identity_address_missing? ? 'address_missing' : source %>
-
-<% if @authorization_request.wallet_identity_retry_needed? %>
-  <div class="fr-alert fr-alert--warning fr-mb-3w" id="wallet-identity-retry">
-    <h3 class="fr-alert__title"><%= t("#{scope}.#{retry_reason}.title") %></h3>
-    <p><%= t("#{scope}.#{retry_reason}.description_html") %></p>
-    <% if @authorization_request.persisted? && policy(@authorization_request).refresh_identity? %>
-      <p class="fr-mt-2w fr-mb-0">
-        <%= tag.button t("#{scope}.retry"), type: 'submit', form: 'wallet-identity-refresh-form', id: 'wallet-identity-refresh', class: %w[fr-btn fr-btn--secondary fr-btn--sm fr-btn--icon-left fr-icon-refresh-line] %>
-      </p>
-    <% end %>
-  </div>
+<%= render Molecules::WalletRegistry::IdentityStatusComponent.new(authorization_request: @authorization_request, can_retry: @authorization_request.persisted? && policy(@authorization_request).refresh_identity?) do %>
+  <%= render 'authorization_request_forms/registre_wallet/identity_panel', authorization_request: @authorization_request %>
 <% end %>
 
-<div class="wx-panel">
-  <% if source == :sirene_unavailable %>
-    <div class="wx-panel-title fr-mb-1w">
-      <h3 class="fr-h5 fr-mb-0"><%= t("#{scope}.sirene_unavailable.panel_title") %></h3>
-    </div>
-  <% end %>
-
-  <%= render 'authorization_request_forms/registre_wallet/identity_panel', authorization_request: @authorization_request %>
-  <div id="wallet-identity-status" role="status"></div>
-
-  <% if source == :non_diffusible && !@authorization_request.wallet_identity_address_missing? %>
-    <div class="fr-notice fr-notice--info fr-mb-2w" id="wallet-non-diffusible">
-      <div class="fr-container fr-px-2w">
-        <div class="fr-notice__body">
-          <p class="fr-notice__title"><%= t("#{scope}.non_diffusible") %></p>
-        </div>
-      </div>
-    </div>
-  <% end %>
-
-  <% if %i[sirene non_diffusible].include?(source) %>
-    <p class="fr-text--sm fr-mb-0 wx-muted">
-      <%= t("#{scope}.insee_correction_html") %>
-    </p>
-  <% end %>
-</div>
-
-<div class="wx-panel">
-  <div class="wx-panel-title fr-mb-1w">
-    <h3 class="fr-h5 fr-mb-0"><%= f.wording_for('wallet_organization.published.title') %></h3>
-  </div>
+<%= render Molecules::WalletRegistry::PanelComponent.new(title: f.wording_for('wallet_organization.published.title')) do %>
   <p class="fr-text--sm wx-muted"><%= f.wording_for('wallet_organization.published.description') %></p>
 
   <div class="fr-grid-row">
@@ -87,11 +45,11 @@
       </div>
     </div>
   </fieldset>
-</div>
+<% end %>
 
-<div class="wx-panel">
+<%= render Molecules::WalletRegistry::PanelComponent.new do %>
   <div class="wx-engage">
     <p class="fr-text--bold fr-mb-2w"><%= f.wording_for('wallet_organization.commitment.title') %></p>
     <%= f.dsfr_check_box :wallet_not_registered_elsewhere, required: true, label_text: wallet_registry_commitment_label(@authorization_request), class: 'fr-mb-2w' %>
   </div>
-</div>
+<% end %>
