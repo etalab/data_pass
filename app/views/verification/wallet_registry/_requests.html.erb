@@ -33,7 +33,7 @@
                   <td><%= authorization_request.status_badge(extra_css_class: 'fr-badge--sm') %></td>
                   <td><%= render Molecules::WalletRegistry::DelayComponent.new(deadline: WalletRegistry::VerificationDeadline.new(submitted_at: authorization_request.last_submitted_at)) %></td>
                   <td class="fr-cell--multiline"><%= authorization_request.organization.name %></td>
-                  <td class="fr-cell--multiline"><%= authorization_request.name %></td>
+                  <td class="fr-cell--multiline"><%= link_to authorization_request.name, verification_wallet_registry_request_path(authorization_request), class: 'fr-link fr-text--sm', data: { turbo_frame: '_top' } %></td>
                   <td><%= l(authorization_request.last_submitted_at.to_date) %></td>
                 </tr>
               <% end %>

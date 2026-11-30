@@ -153,6 +153,7 @@ class SkipLinksImplementedChecker
     transfer_authorization_requests#new
     transfer_authorization_requests#create
     verification/wallet_registry#show
+    verification/wallet_registry_requests#show
   ].freeze
 
   def initialize(controller_name:, action_name:, has_skip_links: false)
