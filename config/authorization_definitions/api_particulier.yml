@@ -80,10 +80,10 @@ api_particulier_demarche_numerique:
 
       - name: "Statut RSA"
         value: "revenu_solidarite_active"
-        group: "API Revenue de Solidarité Active"
+        group: "API Revenu de Solidarité Active"
       - name: "Majoration RSA"
         value: "revenu_solidarite_active_majoration"
-        group: "API Revenue de Solidarité Active"
+        group: "API Revenu de Solidarité Active"
 
       - name: "Statut Prime d'activité"
         value: "prime_activite"
