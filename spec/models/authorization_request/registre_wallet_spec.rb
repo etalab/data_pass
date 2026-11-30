@@ -254,6 +254,20 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
     end
+
+    context 'when the establishment is diffusible but run by an individual entrepreneur' do
+      let(:siret) { '21920023500014' }
+      let(:organization) do
+        create(:organization, siret:).tap do |org|
+          org.insee_payload['etablissement']['uniteLegale']['categorieJuridiqueUniteLegale'] = '1000'
+          org.save!
+        end
+      end
+
+      it 'keeps the address, but never as a publishable one' do
+        expect(authorization_request.values_at(:identity_address, :wallet_publishable_address)).to eq(['1 place Maurice Gunsbourg, 92140 Clamart', nil])
+      end
+    end
   end
 
   describe 'saving a draft while Sirene does not answer' do
