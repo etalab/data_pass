@@ -221,9 +221,9 @@ La lecture est défensive partout, rien ne casse, mais trois effets persistent j
 
 1. `legal_category` tombe à `:other` ;
 2. la recherche par nom ne trouve pas l’organisation — le ransacker `:name` interroge le JSON en SQL ;
-3. **HubEE reçoit des champs vides** (`codeCommuneEtablissement`, `codePostalEtablissement`,
-   `sigleUniteLegale`). C’est le plus dur : un abonnement créé dans cet état part incomplet chez un
-   partenaire.
+3. **aucun abonnement HubEE n’est créé** : sans `codeCommuneEtablissement`, les ponts HubEE lèvent
+   `HubEEBaseBridge::MissingINSEEDataError` avant tout appel à HubEE. Le job réessaie et aboutit une
+   fois les données arrivées. L’erreur n’est remontée dans Sentry qu’à la 5ᵉ tentative.
 
 ## Le rattrapage
 
