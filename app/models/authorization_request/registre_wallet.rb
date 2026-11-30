@@ -4,6 +4,7 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   include AuthorizationExtensions::WalletIntendedUses
   include AuthorizationExtensions::WalletContacts
 
+  scope :submitted_at_least_once, -> { where.not(last_submitted_at: nil) }
   scope :awaiting_verification, -> { where(state: 'submitted').order(:last_submitted_at) }
 
   add_checkbox :wallet_registration_policy_accepted
