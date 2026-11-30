@@ -1,4 +1,13 @@
 fr:
+  wallet_registry_verification:
+    delay:
+      remaining:
+        one: "%{count} jour ouvré restant"
+        other: "%{count} jours ouvrés restants"
+      last_day: Dernier jour
+      overdue:
+        one: Dépassé de %{count} jour ouvré
+        other: Dépassé de %{count} jours ouvrés
   verification:
     wallet_registry:
       show:
