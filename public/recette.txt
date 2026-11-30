@@ -3,3 +3,7 @@ Base : develop @ e5a7ce503
 
 2026-11-27 09:41 — construction
              #1886   c9473b917  feature/foyer-rsa-scopes
+
+2026-11-30 08:25 — ajout
+             #1636   0f7a7d0f7  develop
+  DPP-278    #1882   9de2def89  feature/dpp-278-demande-externe-hubee-staging-aucun
