@@ -170,11 +170,15 @@ fr:
             other: "%{count} résultats"
       show:
         title: Liste des demandes et habilitations
+        title_with_registry: Demandes, habilitations et enregistrements
+        registry_only_title: Demandes et enregistrements
         tabs:
           demandes:
-            title: Liste des demandes
+            title: Demandes d’habilitation
           habilitations:
             title: Liste des habilitations
+          demandes-enregistrement:
+            title: Demandes d’enregistrement
     authorization_requests:
       moderation_buttons:
         title: Instruire la demande

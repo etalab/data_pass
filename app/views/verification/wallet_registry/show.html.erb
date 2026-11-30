@@ -1,3 +1,12 @@
 <% set_title! t('page_titles.verification_wallet_registry') %>
 
-<h1 class="fr-h2 fr-my-5w"><%= t('.title') %></h1>
+<% content_for :skip_links do %>
+  <%= skip_link(t('.skip_to_requests'), 'tab-demandes-enregistrement') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<h1 class="fr-h2 fr-mt-5w"><%= instruction_dashboard_title %></h1>
+
+<%= render 'shared/instruction_dashboard_tabs',
+  content: render('requests', authorization_requests: @authorization_requests) %>
