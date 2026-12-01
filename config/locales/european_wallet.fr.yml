@@ -243,3 +243,20 @@ fr:
         confirmation_hint: "Nous vous enverrons un message pour confirmer votre inscription. Chaque message contient un lien de désinscription."
         honeypot_label: "Ne remplissez pas ce champ"
         privacy_link: "Politique de confidentialité"
+        requested:
+          title: "Demande d’inscription enregistrée"
+          text: "Si l’adresse est valide, vous allez recevoir un e-mail pour confirmer votre inscription."
+        confirmed:
+          title: "Inscription confirmée"
+          text: "Vous recevrez désormais la lettre d’information de DataPass."
+        unavailable:
+          text: "L’inscription n’a pas pu aboutir, merci de réessayer plus tard."
+        rate_limited:
+          text: "Trop de demandes d’inscription, merci de réessayer dans une minute."
+  activemodel:
+    errors:
+      models:
+        newsletter_subscription:
+          attributes:
+            email:
+              invalid: "L’adresse électronique n’est pas valide."

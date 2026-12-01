@@ -1,3 +1,6 @@
+<% outcome = @newsletter_outcome %>
+<% subscription = @newsletter_subscription || NewsletterSubscription.new %>
+<% email_invalid = subscription.errors.include?(:email) %>
 <div class="fr-follow" id="etre-prevenu">
   <div class="fr-container">
     <div class="fr-grid-row fr-grid-row--gutters">
@@ -10,8 +13,18 @@
       <div class="fr-col-12 fr-col-md-7">
         <div>
           <%= turbo_frame_tag 'etre-prevenu-formulaire' do %>
-            <%= form_with scope: :newsletter_subscription, url: european_wallet_page_path, method: :post, html: { novalidate: true } do |f| %>
-              <div class="fr-input-group">
+            <% if outcome.in?(%i[requested confirmed unavailable rate_limited]) %>
+              <% success = outcome.in?(%i[requested confirmed]) %>
+              <% title = t(".#{outcome}.title", default: nil) %>
+              <div class="fr-alert fr-alert--<%= success ? 'success' : 'error' %> <%= 'fr-alert--sm' if title.nil? %> fr-mb-3w" role="<%= success ? 'status' : 'alert' %>" tabindex="-1" autofocus id="etre-prevenu-alerte">
+                <% if title %>
+                  <h3 class="fr-alert__title"><%= title %></h3>
+                <% end %>
+                <p><%= t(".#{outcome}.text") %></p>
+              </div>
+            <% end %>
+            <%= form_with scope: :newsletter_subscription, url: newsletter_subscriptions_path, method: :post, html: { novalidate: true } do |f| %>
+              <div class="fr-input-group <%= 'fr-input-group--error' if email_invalid %>">
                 <label class="fr-label" for="etre-prevenu-email">
                   <%= t('.email_label') %>
                   <span class="fr-hint-text"><%= t('.email_hint') %></span>
@@ -19,13 +32,19 @@
                 <div class="fr-input-wrap fr-input-wrap--addon">
                   <%= f.email_field :email,
                     id: 'etre-prevenu-email',
-                    class: 'fr-input',
+                    value: subscription.email,
+                    class: "fr-input #{'fr-input--error' if email_invalid}",
                     autocomplete: 'email',
                     required: true,
-                    aria: { describedby: 'etre-prevenu-email-messages etre-prevenu-aide' } %>
+                    autofocus: email_invalid,
+                    aria: { invalid: email_invalid || nil, describedby: 'etre-prevenu-email-messages etre-prevenu-aide' } %>
                   <%= f.button t('.submit'), type: 'submit', class: 'fr-btn', title: t('.submit_title') %>
                 </div>
-                <div class="fr-messages-group" id="etre-prevenu-email-messages" aria-live="polite"></div>
+                <div class="fr-messages-group" id="etre-prevenu-email-messages" aria-live="polite">
+                  <% subscription.errors.messages_for(:email).each do |message| %>
+                    <p class="fr-message fr-message--error"><%= message %></p>
+                  <% end %>
+                </div>
               </div>
               <div class="lp-newsletter__trap" aria-hidden="true">
                 <label for="etre-prevenu-site"><%= t('.honeypot_label') %></label>
