@@ -36,6 +36,12 @@ class AuthorizationRequestPolicy < ApplicationPolicy
       feature_enabled?(:autosave)
   end
 
+  def refresh_identity?
+    update? &&
+      record.draft? &&
+      record.is_a?(AuthorizationCore::SireneIdentity)
+  end
+
   def submit?
     same_user_and_organization? &&
       record.persisted? &&

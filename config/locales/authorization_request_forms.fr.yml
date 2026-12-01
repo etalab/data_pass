@@ -1336,6 +1336,14 @@ fr:
       responsable_traitement_informed:
         label: Je confirme que le responsable de l’administration de mon organisation est informé de ma demande.
 
+    identity_refreshes:
+      create:
+        success:
+          title: Les informations de votre organisation sont à jour.
+        unavailable:
+          title: Le répertoire Sirene ne répond pas
+          description: Les informations affichées n’ont pas changé. Réessayez dans quelques minutes ; si le problème persiste, écrivez au support à %{support_email}.
+
     resana:
       legal:
         title: Le cadre juridique

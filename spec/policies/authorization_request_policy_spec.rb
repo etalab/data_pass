@@ -196,6 +196,45 @@ RSpec.describe AuthorizationRequestPolicy do
     end
   end
 
+  describe '#refresh_identity?' do
+    subject { instance.refresh_identity? }
+
+    let(:authorization_request_class) { authorization_request }
+
+    context 'with a wallet registry draft whose identity was retrieved' do
+      let(:organization) { create(:organization, siret: '21920023500014') }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:) }
+
+      before { user.add_to_organization(organization, current: true) }
+
+      it { is_expected.to be true }
+    end
+
+    context 'with a submitted wallet registry request' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, applicant: user) }
+
+      it { is_expected.to be false }
+    end
+
+    context 'with a wallet registry draft whose identity could not be retrieved' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_source: 'sirene_unavailable') }
+
+      it { is_expected.to be true }
+    end
+
+    context 'with a wallet registry draft whose identity is still loading' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_source: 'sirene_pending') }
+
+      it { is_expected.to be true }
+    end
+
+    context 'with a definition without identity sources' do
+      let(:authorization_request) { create(:authorization_request, :api_entreprise, applicant: user) }
+
+      it { is_expected.to be false }
+    end
+  end
+
   describe '#reopen?' do
     subject { instance.reopen? }
 
