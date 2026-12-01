@@ -18,6 +18,17 @@ RSpec.describe WalletRegistry::Eligibility do
     end
   end
 
+  context 'when the applicant linked themself to a public organization' do
+    let(:organization) { create(:organization, siret: '21920023500014') }
+
+    before { user.organizations_users.find_by(organization:).update!(manual: true, verified: false) }
+
+    it 'refuses the public agent capacity, the link not coming from the connection' do
+      expect(eligibility.capacity).to be_nil
+      expect(eligibility.violation).to eq(:self_declared_organization_link)
+    end
+  end
+
   context 'when the organization is a private company' do
     let(:organization) { create(:organization, siret: '32816124500027') }
 
@@ -68,6 +79,24 @@ RSpec.describe WalletRegistry::Eligibility do
       it 'lets the applicant start as an executive' do
         expect(eligibility.capacity).to eq(:executive)
       end
+    end
+
+    context 'when the applicant linked themself to the organization' do
+      before { user.organizations_users.find_by(organization:).update!(manual: true, verified: false) }
+
+      it 'refuses to start before the sector is known' do
+        expect(eligibility.violation).to eq(:self_declared_organization_link)
+      end
+    end
+  end
+
+  context 'when the applicant linked themself to a private company' do
+    let(:organization) { create(:organization, siret: '32816124500027') }
+
+    before { user.organizations_users.find_by(organization:).update!(manual: true, verified: false) }
+
+    it 'still asks for the dirigeant certification, which checks the company' do
+      expect(eligibility.violation).to eq(:executive_certification_required)
     end
   end
 end

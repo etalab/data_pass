@@ -410,8 +410,15 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
 
 | Profil | Condition (`WalletRegistry::Eligibility`) | Phrase de l'introduction |
 |---|---|---|
-| agent public | `PublicSectorClassification#public?` | « vous êtes connecté par ProConnect avec son compte » |
+| agent public | `PublicSectorClassification#public_sector?`, rattachement non `manual` | « vous êtes connecté par ProConnect avec son compte » |
 | dirigeant | `dirigeant_verified_at` renseigné sur le rattachement de l'utilisateur à cette organisation | « ProConnect l'a vérifié à votre connexion » |
+
+- **Rattachement déclaratif** : un rattachement que l’utilisateur a créé lui-même
+  (`organizations_users.manual`, via `User::OrganizationsController#create`) ne donne pas la qualité
+  d’agent public, ni le démarrage en attendant le secteur : refus `:self_declared_organization_link`.
+  `verified` ne sert pas de critère : avec la plupart des fournisseurs d’identité d’administration,
+  même le rattachement créé à la connexion est `verified: false`. Une entreprise rattachée à la main
+  garde le refus habituel, la certification dirigeant vérifiant elle-même le SIRET.
 
 - **Certification retenue** : à la réussite, `RecordProConnectDirigeantCertification` (dernière
   étape de `VerifyDirigeantThroughProConnect`) date la certification sur le rattachement
