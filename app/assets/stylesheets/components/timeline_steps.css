@@ -58,10 +58,16 @@
 }
 
 .timeline .step {
+    flex-shrink: 0;
     height: 12px;
     width: 12px;
     border-radius: 15px;
     background-color: var(--text-action-high-blue-france);
+}
+
+.next-steps svg {
+    max-width: 100%;
+    height: auto;
 }
 
 .next-steps .prepare > ul {
