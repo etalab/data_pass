@@ -73,10 +73,10 @@ api-particulier-familea: &api_particulier_familea
     scopes:
       - cnaf_quotient_familial
     <<: &api_particulier_familea_contact_technique
-      contact_technique_email: "<%= Rails.application.credentials.api_particulier_familea_contact_technique_email || 'tech-familea@yopmail.com' %>"
-      contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_familea_contact_technique_given_name || 'Jean' %>"
-      contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_familea_contact_technique_family_name || 'Dupont' %>"
-      contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_familea_contact_technique_phone_number || '0836656565' %>"
+      contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_familea_contact_technique_email, placeholder: 'tech-familea@yopmail.com') %>"
+      contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_familea_contact_technique_given_name, placeholder: 'Jean') %>"
+      contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_familea_contact_technique_family_name, placeholder: 'Dupont') %>"
+      contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_familea_contact_technique_phone_number, placeholder: '0836656565') %>"
       contact_technique_job_title: Support client
     modalities:
       - params
@@ -111,10 +111,10 @@ api-particulier-hoptis:
     scopes:
       - cnaf_quotient_familial
     <<: &api_particulier_hoptis_contact_technique
-      contact_technique_email: "<%= Rails.application.credentials.api_particulier_hoptis_contact_technique_email || 'tech-hoptis@yopmail.com' %>"
-      contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_hoptis_contact_technique_given_name || 'Jean' %>"
-      contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_hoptis_contact_technique_family_name || 'Dupont' %>"
-      contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_hoptis_contact_technique_phone_number || '0836656565' %>"
+      contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_hoptis_contact_technique_email, placeholder: 'tech-hoptis@yopmail.com') %>"
+      contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_hoptis_contact_technique_given_name, placeholder: 'Jean') %>"
+      contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_hoptis_contact_technique_family_name, placeholder: 'Dupont') %>"
+      contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_hoptis_contact_technique_phone_number, placeholder: '0836656565') %>"
       contact_technique_job_title: Support technique
     modalities:
       - params
@@ -172,10 +172,10 @@ api-particulier-periscolia:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_periscolia_contact_technique_email || 'tech-periscolia@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_periscolia_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_periscolia_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_periscolia_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_periscolia_contact_technique_email, placeholder: 'tech-periscolia@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_periscolia_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_periscolia_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_periscolia_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Support client
     modalities:
       - params
@@ -205,10 +205,10 @@ api-particulier-nouvelle-epoque-industries:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_nouvelle_epoque_industries_contact_technique_email || 'tech-nouvelle-epoque@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_nouvelle_epoque_industries_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_nouvelle_epoque_industries_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_nouvelle_epoque_industries_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_nouvelle_epoque_industries_contact_technique_email, placeholder: 'tech-nouvelle-epoque@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_nouvelle_epoque_industries_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_nouvelle_epoque_industries_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_nouvelle_epoque_industries_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Support client
     modalities:
       - params
@@ -376,10 +376,10 @@ api-particulier-amiciel-malice:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_amiciel_contact_technique_email || 'tech-amiciel@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_amiciel_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_amiciel_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_amiciel_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_amiciel_contact_technique_email, placeholder: 'tech-amiciel@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_amiciel_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_amiciel_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_amiciel_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable Malice
     modalities:
       - params
@@ -479,10 +479,10 @@ api-particulier-city-family-mushroom-software:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_mushroom_software_contact_technique_email || 'tech-mushroom_software@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_mushroom_software_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_mushroom_software_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_mushroom_software_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_mushroom_software_contact_technique_email, placeholder: 'tech-mushroom_software@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_mushroom_software_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_mushroom_software_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_mushroom_software_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Directeur technique
     modalities:
       - params
@@ -568,11 +568,11 @@ api-particulier-cosoluce-fluo:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_cosoluce_contact_technique_email || 'tech-cosoluce@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_cosoluce_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_cosoluce_contact_technique_family_name || 'Martin' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_cosoluce_contact_technique_email, placeholder: 'tech-cosoluce@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_cosoluce_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_cosoluce_contact_technique_family_name, placeholder: 'Martin') %>"
     # FIXME Pas le bon numéro dans les credentials
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_cosoluce_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_cosoluce_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Product Owner
     modalities:
       - params
@@ -604,10 +604,10 @@ api-particulier-nfi:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_nfi_contact_technique_email || 'tech-nfi@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_nfi_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_nfi_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_nfi_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_nfi_contact_technique_email, placeholder: 'tech-nfi@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_nfi_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_nfi_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_nfi_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -690,7 +690,7 @@ api-particulier-waigeo-myperischool:
       - cnaf_quotient_familial
     # contact_technique_editable: false
     contact_technique_email: dev@waigeo.fr
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_waigeo_contact_technique_phone_number || '0970805210' %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_waigeo_contact_technique_phone_number, placeholder: '0970805210') %>"
     contact_technique_type: organization
     modalities:
       - params
@@ -728,10 +728,10 @@ api-particulier-3d-ouest:
     scopes:
       - cnaf_quotient_familial
       - cnaf_allocataires
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_3douest_contact_technique_email || 'tech-3douest@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_3douest_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_3douest_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_3douest_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_3douest_contact_technique_email, placeholder: 'tech-3douest@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_3douest_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_3douest_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_3douest_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - formulaire_qf
@@ -766,10 +766,10 @@ api-particulier-agedi-proxima-enf:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_agedi_contact_technique_email || 'tech-agedi@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_agedi_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_agedi_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_agedi_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_agedi_contact_technique_email, placeholder: 'tech-agedi@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_agedi_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_agedi_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_agedi_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Co-directeur technique
     modalities:
       - formulaire_qf
@@ -807,10 +807,10 @@ api-particulier-ecorestauration-loyfeey:
       - cnaf_allocataires
       - cnaf_adresse
     # contact_technique_editable: false
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_ecorestauration_contact_technique_email || 'tech-ecorestauration@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_ecorestauration_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_ecorestauration_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_ecorestauration_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_ecorestauration_contact_technique_email, placeholder: 'tech-ecorestauration@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_ecorestauration_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_ecorestauration_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_ecorestauration_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Lead développeur
     modalities:
       - params
@@ -846,10 +846,10 @@ api-particulier-jcdeveloppement-familyclic:
       - cnaf_allocataires
       - cnaf_adresse
     # contact_technique_editable: false
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_jcdeveloppement_contact_technique_email || 'tech-ecorestauration@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_jcdeveloppement_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_jcdeveloppement_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_jcdeveloppement_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_jcdeveloppement_contact_technique_email, placeholder: 'tech-ecorestauration@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_jcdeveloppement_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_jcdeveloppement_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_jcdeveloppement_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Gérant et développeur
     modalities:
       - params
@@ -896,7 +896,7 @@ api-particulier-aiga:
       - cnaf_quotient_familial
     contact_technique_type: "organization"
     contact_technique_email: "api-particulier@aiga.fr"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_aiga_contact_technique_phone_number || '0472532200' %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_aiga_contact_technique_phone_number, placeholder: '0472532200') %>"
     modalities:
       - params
 
@@ -943,10 +943,10 @@ api-particulier-extenso-partner-extenso-cloud:
       - ants_extrait_immatriculation_vehicule_statut_rattachement
       - ants_extrait_immatriculation_vehicule_donnees_immatriculation_vehicule
       - ants_extrait_immatriculation_vehicule_caracteristiques_techniques_vehicule
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_extenso_partner_contact_technique_email || 'tech-extenso-partner@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_extenso_partner_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_extenso_partner_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_extenso_partner_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_extenso_partner_contact_technique_email, placeholder: 'tech-extenso-partner@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_extenso_partner_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_extenso_partner_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_extenso_partner_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Directeur technique
     modalities:
       - params
@@ -979,10 +979,10 @@ api-particulier-arche-mc2-solis:
     cadre_juridique_nature: &api_particulier_cadre_juridique_nature_aides_facultatives "- Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers.\n- Ces aides sont attribuées sur délibération de la collectivité."
     scopes:
       - cnaf_allocataires
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_arche_mcs_solis_contact_technique_email || 'tech-extenso-partner@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_arche_mc2_solis_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_arche_mc2_solis__contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_arche_mc2_solis_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_arche_mcs_solis_contact_technique_email, placeholder: 'tech-extenso-partner@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_arche_mcs_solis_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_arche_mcs_solis_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_arche_mcs_solis_contact_technique_phone, placeholder: '0836656565') %>"
     contact_technique_job_title: Chef de produit
     modalities:
       - params
@@ -1039,9 +1039,9 @@ api-particulier-capdemat-capdemat-evolution:
     cadre_juridique_nature: &api_particulier_cadre_juridique_nature_cantines "- Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers.\n- Cadre légal spécifique à la restauration scolaire : L’article R531-52 du Code de l’éducation confère aux collectivités territoriales compétentes la responsabilité de fixer les tarifs des services de restauration scolaire."
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_capdemat_contact_technique_email || 'tech-capdemat@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_capdemat_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_capdemat_contact_technique_family_name || 'Dupont' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_capdemat_contact_technique_email, placeholder: 'tech-capdemat@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_capdemat_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_capdemat_contact_technique_family_name, placeholder: 'Dupont') %>"
     contact_technique_job_title: Ingénieur d'étude
     modalities:
       - params
@@ -1142,10 +1142,10 @@ api-particulier-esabora-pourmesdossiers:
       - cnaf_adresse
       - cnaf_enfants
     # contact_technique_editable: false
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_esabora_contact_technique_email || 'tech-esabora@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_esabora_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_esabora_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_esabora_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_esabora_contact_technique_email, placeholder: 'tech-esabora@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_esabora_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_esabora_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_esabora_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Directeur technique
     modalities:
       - params
@@ -1201,16 +1201,16 @@ api-particulier-airweb:
       - complementaire_sante_solidaire
       - allocation_adulte_handicape
     # contact_technique_editable: false
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_airweb_contact_technique_email || 'tech-airweb@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_airweb_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_airweb_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_airweb_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_contact_technique_email, placeholder: 'tech-airweb@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Directeur technique
     # delegue_protection_donnees_editable: true
-    delegue_protection_donnees_email: "<%= Rails.application.credentials.api_particulier_airweb_delegue_protection_donnees_email || 'dpo-airweb@yopmail.com' %>"
-    delegue_protection_donnees_given_name: "<%= Rails.application.credentials.api_particulier_airweb_delegue_protection_donnees_given_name || 'Jean' %>"
-    delegue_protection_donnees_family_name: "<%= Rails.application.credentials.api_particulier_airweb_delegue_protection_donnees_family_name || 'Dupont' %>"
-    delegue_protection_donnees_phone_number: "<%= Rails.application.credentials.api_particulier_airweb_delegue_protection_donnees_phone_number || '0836656565' %>"
+    delegue_protection_donnees_email: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_delegue_protection_donnees_email, placeholder: 'dpo-airweb@yopmail.com') %>"
+    delegue_protection_donnees_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_delegue_protection_donnees_given_name, placeholder: 'Jean') %>"
+    delegue_protection_donnees_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_delegue_protection_donnees_family_name, placeholder: 'Dupont') %>"
+    delegue_protection_donnees_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_airweb_delegue_protection_donnees_phone_number, placeholder: '0836656565') %>"
     delegue_protection_donnees_job_title: Chef de projet
     modalities:
       - params
@@ -1237,10 +1237,10 @@ api-particulier-bl-enfance-berger-levrault:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_berger_levrault_contact_technique_email || 'tech-bergerlevrault@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_berger_levrault_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_berger_levrault_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_berger_levrault_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_berger_levrault_contact_technique_email, placeholder: 'tech-bergerlevrault@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_berger_levrault_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_berger_levrault_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_berger_levrault_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Cheffe de produit
     modalities:
       - params
@@ -1310,10 +1310,10 @@ api-particulier-carte-plus:
       - cnaf_allocataires
       - cnaf_adresse
       - cnaf_enfants
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_carte_plus_contact_technique_email || 'tech-carteplus@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_carte_plus_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_carte_plus_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_carte_plus_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_carte_plus_contact_technique_email, placeholder: 'tech-carteplus@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_carte_plus_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_carte_plus_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_carte_plus_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1394,10 +1394,10 @@ api-particulier-ganesh-education:
       - mesri_admission_etablissement_etudes
     modalities:
       - params
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_ganesh_education_contact_technique_email || 'tech-qiis@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_ganesh_education_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_ganesh_education_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_ganesh_education_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_ganesh_education_contact_technique_email, placeholder: 'tech-qiis@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_ganesh_education_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_ganesh_education_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_ganesh_education_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
 
 api-particulier-jvs-mairistem:
@@ -1431,10 +1431,10 @@ api-particulier-jvs-mairistem:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_jvs_mairistem_contact_technique_email || 'tech-mairistem@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_jvs_mairistem_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_jvs_mairistem_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_jvs_mairistem_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_jvs_mairistem_contact_technique_email, placeholder: 'tech-mairistem@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_jvs_mairistem_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_jvs_mairistem_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_jvs_mairistem_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1472,10 +1472,10 @@ api-particulier-ccas-paxtel:
       - cnaf_allocataires
       - cnaf_enfants
       - revenu_solidarite_active
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_paxtel_contact_technique_email || 'tech-paxtel@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_paxtel_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_paxtel_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_paxtel_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_paxtel_contact_technique_email, placeholder: 'tech-paxtel@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_paxtel_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_paxtel_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_paxtel_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1532,9 +1532,9 @@ api-particulier-ypok-ykidz:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_ypok_contact_technique_email || 'tech-ypok@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_ypok_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_ypok_contact_technique_family_name || 'Martin' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_ypok_contact_technique_email, placeholder: 'tech-ypok@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_ypok_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_ypok_contact_technique_family_name, placeholder: 'Martin') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1563,10 +1563,10 @@ api-particulier-ars-data:
     scopes:
       - cnaf_quotient_familial
       - cnaf_allocataires
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_ars_data_contact_technique_email || 'tech-ars-data@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_ars_data_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_ars_data_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_ars_data_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_ars_data_contact_technique_email, placeholder: 'tech-ars-data@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_ars_data_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_ars_data_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_ars_data_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1593,10 +1593,10 @@ api-particulier-e1os:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_e1os_contact_technique_email || 'tech-e1os@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_e1os_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_e1os_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_e1os_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_e1os_contact_technique_email, placeholder: 'tech-e1os@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_e1os_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_e1os_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_e1os_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1674,10 +1674,10 @@ api-particulier-dialog:
       - cnous_echelon_bourse
       - men_statut_identite
       - men_statut_scolarite
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_dialog_contact_technique_email || 'tech-dialog@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_dialog_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_dialog_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_dialog_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_dialog_contact_technique_email, placeholder: 'tech-dialog@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_dialog_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_dialog_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_dialog_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1716,10 +1716,10 @@ api-particulier-coexya:
       - cnous_echelon_bourse
       - men_statut_scolarite
       - complementaire_sante_solidaire
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_coexya_contact_technique_email || 'tech-coexya@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_coexya_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_coexya_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_coexya_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_coexya_contact_technique_email, placeholder: 'tech-coexya@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_coexya_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_coexya_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_coexya_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
     modalities:
       - params
@@ -1812,10 +1812,10 @@ api-particulier-mgdis-tarification-cantines-lycees:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_cantines
     scopes :
       - cnaf_quotient_familial
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_mgdis_contact_technique_email || 'tech-mgdis@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_mgdis_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_mgdis_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_mgdis_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_mgdis_contact_technique_email, placeholder: 'tech-mgdis@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_mgdis_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_mgdis_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_mgdis_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable produit
     modalities:
       - params
@@ -1845,10 +1845,10 @@ api-particulier-ianord-tarification-cantines-lycees:
     scopes:
       - cnaf_quotient_familial
     <<: &api_particulier_ianord_contact_technique
-      contact_technique_email: "<%= Rails.application.credentials.api_particulier_ianord_contact_technique_email || 'tech-ianord@yopmail.com' %>"
-      contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_ianord_contact_technique_given_name || 'Jean' %>"
-      contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_ianord_contact_technique_family_name || 'Dupont' %>"
-      contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_ianord_contact_technique_phone_number || '0836656565' %>"
+      contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_ianord_contact_technique_email, placeholder: 'tech-ianord@yopmail.com') %>"
+      contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_ianord_contact_technique_given_name, placeholder: 'Jean') %>"
+      contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_ianord_contact_technique_family_name, placeholder: 'Dupont') %>"
+      contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_ianord_contact_technique_phone_number, placeholder: '0836656565') %>"
       contact_technique_job_title: Responsable technique
     modalities:
       - params
@@ -2003,10 +2003,10 @@ api-particulier-odyssee-informatique-pandore:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_odyssee_informatique_contact_technique_email || 'tech-odyssee_informatique@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_odyssee_informatique_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_odyssee_informatique_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_odyssee_informatique_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_odyssee_informatique_contact_technique_email, placeholder: 'tech-odyssee_informatique@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_odyssee_informatique_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_odyssee_informatique_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_odyssee_informatique_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
 
 api-particulier-qiis-eticket:
@@ -2034,10 +2034,10 @@ api-particulier-qiis-eticket:
       - cnaf_allocataires
       - cnaf_enfants
       - cnaf_adresse
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_qiis_contact_technique_email || 'tech-qiis@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_qiis_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_qiis_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_qiis_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_qiis_contact_technique_email, placeholder: 'tech-qiis@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_qiis_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_qiis_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_qiis_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
 
 api-particulier-teamnet-axel:
@@ -2160,10 +2160,10 @@ api-particulier-ccas-melissandre-afi:
       - mesri_identite
       - cnous_statut_boursier
       - cnous_identite
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_afi_contact_technique_email || 'tech-afi@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_afi_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_afi_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_afi_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_afi_contact_technique_email, placeholder: 'tech-afi@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_afi_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_afi_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_afi_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
 
 api-particulier-sigec-maelis:
@@ -2194,10 +2194,10 @@ api-particulier-sigec-maelis:
       - cnaf_quotient_familial
       - cnaf_allocataires
       - cnaf_enfants
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_sigec_contact_technique_email || 'tech-sigec@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_sigec_contact_technique_given_name || 'Jeanne' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_sigec_contact_technique_family_name || 'Martin' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_sigec_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_sigec_contact_technique_email, placeholder: 'tech-sigec@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_sigec_contact_technique_given_name, placeholder: 'Jeanne') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_sigec_contact_technique_family_name, placeholder: 'Martin') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_sigec_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Contact technique
 
 api-particulier-arpege-concerto-petite-enfance:
@@ -2289,7 +2289,7 @@ api-particulier-aiga-petite-enfance:
       - cnav_participation_familiale_eaje_dossier_allocataire
     contact_technique_type: "organization"
     contact_technique_email: "api-particulier@aiga.fr"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_aiga_petite_enfance_contact_technique_phone_number || '0472532200' %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_aiga_petite_enfance_contact_technique_phone_number, placeholder: '0472532200') %>"
     modalities:
       - params
 
@@ -3172,10 +3172,10 @@ api-particulier-opticreche-petite-enfance:
       - cnav_participation_familiale_eaje_adresse
       - cnav_participation_familiale_eaje_parametres_calcul
       - cnav_participation_familiale_eaje_dossier_allocataire
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_opticreche_petite_enfance_contact_technique_email || 'tech-opticreche@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_opticreche_petite_enfance_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_opticreche_petite_enfance_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_opticreche_petite_enfance_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_opticreche_petite_enfance_contact_technique_email, placeholder: 'tech-opticreche@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_opticreche_petite_enfance_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_opticreche_petite_enfance_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_opticreche_petite_enfance_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable technique
     modalities:
       - params
@@ -3213,10 +3213,10 @@ api-particulier-capcreche-petite-enfance:
       - cnav_participation_familiale_eaje_adresse
       - cnav_participation_familiale_eaje_parametres_calcul
       - cnav_participation_familiale_eaje_dossier_allocataire
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_capcreche_petite_enfance_contact_technique_email || 'tech-capcreche@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_capcreche_petite_enfance_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_capcreche_petite_enfance_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_capcreche_petite_enfance_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_capcreche_petite_enfance_contact_technique_email, placeholder: 'tech-capcreche@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_capcreche_petite_enfance_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_capcreche_petite_enfance_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_capcreche_petite_enfance_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable développement
     modalities:
       - params
@@ -3254,10 +3254,10 @@ api-particulier-daycare-app-petite-enfance:
       - cnav_participation_familiale_eaje_adresse
       - cnav_participation_familiale_eaje_parametres_calcul
       - cnav_participation_familiale_eaje_dossier_allocataire
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_daycare_app_petite_enfance_contact_technique_email || 'tech-daycare-app@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_daycare_app_petite_enfance_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_daycare_app_petite_enfance_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_daycare_app_petite_enfance_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_daycare_app_petite_enfance_contact_technique_email, placeholder: 'tech-daycare-app@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_daycare_app_petite_enfance_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_daycare_app_petite_enfance_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_daycare_app_petite_enfance_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Développeur
     modalities:
       - params
@@ -3331,10 +3331,10 @@ api-particulier-studio1247-petite-enfance:
       - cnav_participation_familiale_eaje_adresse
       - cnav_participation_familiale_eaje_parametres_calcul
       - cnav_participation_familiale_eaje_dossier_allocataire
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_studio1247_contact_technique_email || 'tech-gertrude@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_studio1247_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_studio1247_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_studio1247_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_studio1247_contact_technique_email, placeholder: 'tech-gertrude@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_studio1247_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_studio1247_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_studio1247_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Support technique
     modalities:
       - params
@@ -3378,10 +3378,10 @@ api-particulier-polycea:
       - ants_extrait_immatriculation_vehicule_statut_rattachement
       - ants_extrait_immatriculation_vehicule_donnees_immatriculation_vehicule
       - ants_extrait_immatriculation_vehicule_caracteristiques_techniques_vehicule
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_polycea_contact_technique_email || 'tech-polycea@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_polycea_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_polycea_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_polycea_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_polycea_contact_technique_email, placeholder: 'tech-polycea@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_polycea_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_polycea_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_polycea_contact_technique_phone, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable produit
     modalities:
       - params
@@ -3435,10 +3435,10 @@ api-particulier-edhec:
       Logiciel à destination d’utilisateurs habilités en back office (service des bourses) pour mettre à jour les échelons de bourses des étudiants afin de leur offrir des tarifications adaptées à leurs situations (frais de scolarité, cantine…)
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes: *api_particulier_edhec_scopes
-    contact_technique_email: "<%= Rails.application.credentials.api_particulier_edhec_contact_technique_email || 'tech-edhec@yopmail.com' %>"
-    contact_technique_given_name: "<%= Rails.application.credentials.api_particulier_edhec_contact_technique_given_name || 'Jean' %>"
-    contact_technique_family_name: "<%= Rails.application.credentials.api_particulier_edhec_contact_technique_family_name || 'Dupont' %>"
-    contact_technique_phone_number: "<%= Rails.application.credentials.api_particulier_edhec_contact_technique_phone_number || '0836656565' %>"
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_email, placeholder: 'tech-edhec@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_phone_number, placeholder: '0836656565') %>"
     contact_technique_job_title: Responsable produit
     modalities:
       - params
