@@ -109,7 +109,18 @@ class AuthorizationRequestsController < AuthenticatedUserController
   end
 
   def remember_page_for_sign_in
-    save_redirect_path unless requested_form
+    return save_redirect_path unless requested_form
+    return if returning_to_introduction_of?(requested_form)
+
+    session[:return_to_after_sign_in] = introduction_url_of(requested_form)
+  end
+
+  def returning_to_introduction_of?(form)
+    session[:return_to_after_sign_in].to_s.start_with?(introduction_url_of(form))
+  end
+
+  def introduction_url_of(form)
+    authorization_request_form_introduction_url(form_uid: form.uid)
   end
 
   def render_form_choice

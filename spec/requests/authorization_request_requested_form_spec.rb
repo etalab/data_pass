@@ -12,6 +12,20 @@ RSpec.describe 'Definition page for a form asked by a partner link' do
     expect(session[:return_to_after_sign_in]).to end_with('/formulaires/api-particulier/demande/nouveau?intitule=Mon+service')
   end
 
+  it 'brings a visitor who opened the definition page directly back to the introduction of the form after signing in' do
+    get new_authorization_request_path(definition_id: 'api_particulier', eligibility_confirmed: true, formulaire: 'api-particulier')
+    sign_in(create(:user))
+
+    expect(response).to redirect_to(authorization_request_form_introduction_url(form_uid: 'api-particulier'))
+  end
+
+  it 'replaces the page of an earlier visit by the introduction of the form' do
+    get authorization_request_form_introduction_path(form_uid: 'api-entreprise-marches-publics')
+    get new_authorization_request_path(definition_id: 'api_particulier', eligibility_confirmed: true, formulaire: 'api-particulier')
+
+    expect(session[:return_to_after_sign_in]).to end_with('/formulaires/api-particulier/demande/nouveau')
+  end
+
   context 'when the applicant is signed in' do
     before { sign_in(create(:user)) }
 
