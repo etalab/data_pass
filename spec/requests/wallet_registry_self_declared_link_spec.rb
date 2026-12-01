@@ -10,7 +10,7 @@ RSpec.describe 'Wallet registry for an agent who linked themself to a public org
   it 'refuses the registration on the start page' do
     get '/demandes/registre_wallet/nouveau'
 
-    expect(response.parsed_body.at_css('#wallet_registry_refusal').text).to include('D’après ProConnect, vous avez rattaché vous-même votre compte')
+    expect(response.parsed_body.at_css('#wallet_registry_refusal').text).to include('D’après ProConnect, vous avez rattaché vous-même votre compte').and(include('registre.portefeuille@data.gouv.fr'))
   end
 
   it 'does not open the introduction' do

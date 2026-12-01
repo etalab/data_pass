@@ -3,7 +3,7 @@ registre_wallet:
   description: "Enregistrer une organisation comme partie utilisatrice du portefeuille européen d’identité numérique."
   provider: "dinum"
   kind: 'service'
-  support_email: "datapass@api.gouv.fr"
+  support_email: "registre.portefeuille@data.gouv.fr"
   public: false
   startable_by_applicant: true
   unique: false
