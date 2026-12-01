@@ -8,6 +8,7 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
     redirect_to root_path, alert: t('authorization_request_forms.form_not_found')
   end
 
+  before_action :ensure_signed_in_user_not_banned!
   before_action :extract_authorization_request_form
   before_action :ensure_form_enabled
 

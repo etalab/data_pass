@@ -4,6 +4,7 @@ class AuthorizationRequestsController < AuthenticatedUserController
 
   allow_unauthenticated_access only: %i[new show]
 
+  before_action :ensure_signed_in_user_not_banned!, only: %i[new]
   before_action :find_enabled_authorization_definition, only: %i[new]
   before_action :set_facade, only: %i[new]
   before_action :find_eligibility_rule, only: %i[new]
