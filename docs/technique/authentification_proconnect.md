@@ -301,7 +301,7 @@ flowchart TD
     C --> D["GET /auth/proconnect_dirigeant/callback<br/>mêmes contrôles que la connexion<br/>(error=, state, signature, nonce)"]
     D -- échec --> F["/auth/failure?strategy=proconnect_dirigeant<br/>→ /verification-dirigeant avec le motif"]
     D --> E["DirigeantVerificationsController#create<br/>VerifyDirigeantThroughProConnect"]
-    E --> G["acr = certification-dirigeant ?<br/>compte ProConnect = usager connecté ?<br/>SIRET renvoyé ∈ SIREN de l'organisation ?"]
+    E --> G["compte ProConnect = usager connecté ?<br/>SIRET renvoyé ∈ SIREN de l'organisation ?<br/>acr = certification-dirigeant ?"]
     G --> H["Résultat en flash (attributs affichés seulement) → /verification-dirigeant<br/>rien n'est enregistré"]
 ```
 
@@ -420,7 +420,9 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   pour cette organisation. Sa présence suffit pour démarrer, sans durée de validité : la
   certification sera refaite à chaque soumission (DPP-211).
 - **Révocation** : seul un retour négatif de ProConnect (`acr_not_dirigeant`, ou pas d'`acr`) vide
-  la colonne, dans `CheckProConnectDirigeantAcr`. Les autres échecs (interruption ou erreur
+  la colonne, dans `CheckProConnectDirigeantACR`. L'organizer ne lit l'`acr` qu'après avoir vérifié
+  le compte ProConnect et le SIRET : une réponse sur un autre compte ou une autre entreprise ne
+  révoque rien. Les autres échecs (interruption ou erreur
   ProConnect, compte ProConnect différent, SIRET hors SIREN, organisation sans SIREN) ne disent
   rien du statut de dirigeant et la laissent intacte.
 - **Lecture** : `WalletRegistry::Eligibility` lit le rattachement (scope
