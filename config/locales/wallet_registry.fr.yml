@@ -71,7 +71,7 @@ fr:
             description: "Votre organisation n’a pas de SIREN : la certification dirigeant n’est pas possible. Écrivez au support du registre à %{support_email}."
           self_declared_organization_link:
             title: Vous ne pouvez pas enregistrer cette organisation
-            description: "Vous vous êtes rattaché vous-même à %{organization_name} : votre compte ProConnect ne prouve pas que vous en êtes agent. Connectez-vous avec un compte de cette organisation, ou écrivez au support du registre à %{support_email}."
+            description: "D’après ProConnect, vous avez rattaché vous-même votre compte à %{organization_name} : il ne prouve pas que vous en êtes agent. Connectez-vous à ProConnect avec l’adresse professionnelle que vous fournit cette organisation. En cas de difficulté, écrivez au support du registre : registre.portefeuille@data.gouv.fr."
           executive_identity_mismatch:
             title: Le compte ProConnect n’est pas le vôtre
             description: Le compte ProConnect utilisé pour la certification n’est pas celui avec lequel vous êtes connecté à DataPass. Relancez la certification avec votre compte.
