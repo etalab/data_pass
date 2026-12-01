@@ -12,7 +12,6 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
 
   def show
     authorize @authorization_request, :show?
-    copy_loaded_identity
 
     render_wizard
   end
@@ -40,12 +39,6 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
   end
 
   private
-
-  def copy_loaded_identity
-    return unless policy(@authorization_request).refresh_identity?
-
-    @authorization_request.object.copy_loaded_identity!
-  end
 
   def save_only
     return show_set_aside_values if @authorization_request.draft_set_aside_values.any?
