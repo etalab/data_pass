@@ -8,5 +8,5 @@
       <p class="fr-text--sm fr-mb-0"><%= t("#{scope}.description") %></p>
     </div>
   <% end %>
-  <%= render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request:, executive_certified: wallet_executive_certified(authorization_request)) %>
+  <%= render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request:, executive_certified: authorization_request.wallet_executive_certified_by(current_user)) %>
 </div>

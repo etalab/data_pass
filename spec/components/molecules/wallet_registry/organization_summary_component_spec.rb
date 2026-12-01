@@ -98,4 +98,22 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
       expect(rendered).to have_no_text('nom inconnu')
     end
   end
+
+  describe 'support phone' do
+    {
+      '0146629000' => '01 46 62 90 00',
+      '01.46.62.90.00' => '01 46 62 90 00',
+      '+33 1 46 62 90 02' => '01 46 62 90 02',
+      '+33 (0)4 72 00 00 01' => '+33 (0)4 72 00 00 01',
+      '+590 690 12 34 56' => '+590 6 90 12 34 56',
+      '+687 12 34 56' => '+687 12 34 56',
+      '12 ab' => '12 ab',
+    }.each do |entered, displayed|
+      it "shows « #{entered} » as « #{displayed} »" do
+        authorization_request.wallet_support_phone = entered
+
+        expect(rendered).to have_text(displayed)
+      end
+    end
+  end
 end
