@@ -17,26 +17,26 @@
             </div>
           </div>
 
-          <% if page_header.provider_logo? %>
+          <% if displays_provider_logo? %>
             <div class="fr-header__service">
-              <%= provider_logo_image_tag(page_header.definition, class: "header__logo") %>
+              <%= provider_logo_image_tag(displayed_definition, class: "header__logo") %>
             </div>
           <% end %>
 
           <div class="fr-header__service">
-            <a href="/" title="Accueil - <%= page_header.title %>">
+            <a href="/" title="Accueil - <%= header_title %>">
               <p class="fr-header__service-title">
-                <%= page_header.title %>
+                <%= header_title %>
               </p>
               <p class="fr-header__service-tagline">
-                <%= page_header.tagline %>
+                <%= header_tagline %>
               </p>
             </a>
           </div>
 
         </div>
         <div class="fr-header__tools">
-          <%= render partial: page_header.tools_partial if page_header.tools_partial %>
+          <%= render partial: header_tools_partial if header_tools_partial %>
         </div>
       </div>
     </div>
