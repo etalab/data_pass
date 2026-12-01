@@ -89,9 +89,12 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
       response
     end
 
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:, identity_source: 'sirene_pending') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:) }
 
-    before { mock_insee_sirene_api_etablissement_valid(siret: '21920023500014', full: true) }
+    before do
+      organization.update!(insee_payload: nil)
+      mock_insee_sirene_api_etablissement_valid(siret: '21920023500014', full: true)
+    end
 
     it 'copies the identity and reloads the step, whose block changes shape' do
       expect(refresh_identity).to have_http_status(:see_other)
@@ -102,9 +105,10 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
   end
 
   context 'when the identity is still loading and Sirene does not answer' do
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:, identity_source: 'sirene_pending') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:) }
 
     before do
+      organization.update!(insee_payload: nil)
       mock_insee_authentication
       stub_request(:get, %r{^https://api.insee.fr/api-sirene/prive/3.11/siret/}).to_return(status: 503)
     end

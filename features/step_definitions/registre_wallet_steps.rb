@@ -19,7 +19,8 @@ end
 Quand('le répertoire Sirene renseigne mon organisation') do
   organization = current_user!.current_organization
 
-  organization.update!(insee_payload: JSON.parse(Rails.root.join("spec/fixtures/insee/#{organization.siret}.json").read), last_insee_payload_updated_at: Time.zone.now)
+  stub_request(:get, %r{^https://api.insee.fr/api-sirene/prive/3.11/siret/#{organization.siret}}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: Rails.root.join("spec/fixtures/insee/#{organization.siret}.json").read)
+  UpdateOrganizationINSEEPayloadJob.perform_now(organization.id, force: true)
 end
 
 Quand('le répertoire Sirene ne répond plus') do
