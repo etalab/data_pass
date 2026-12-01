@@ -19,7 +19,7 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
 
     user_signed_in? ? render(introduction_template, layout: 'form_introduction') : come_back_here_after_sign_in
   rescue Pundit::NotAuthorizedError
-    explain_unavailable_form
+    explain_unavailable_editor_form if editor_form?
     redirect_to_definition_page
   end
 
@@ -40,9 +40,11 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
     redirect_to new_authorization_request_path(definition_id: definition.id, formulaire:)
   end
 
-  def explain_unavailable_form
-    return unless @authorization_request_form.uid == 'api-entreprise-editeur'
+  def editor_form?
+    @authorization_request_form.uid == 'api-entreprise-editeur'
+  end
 
+  def explain_unavailable_editor_form
     info_message(
       title: t('authorization_request_forms.new.editor_form_unavailable.title'),
       description: t('authorization_request_forms.new.editor_form_unavailable.description'),
