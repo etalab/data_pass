@@ -29,14 +29,6 @@ module ApplicationHelper
     image_tag(authorization_definition.provider.logo, options)
   end
 
-  def displays_provider_logo?
-    displayed_definition.present? && @display_provider_logo_in_header && !wallet_registry_page? # rubocop:disable Rails/HelperInstanceVariable
-  end
-
-  def public_header?
-    !user_signed_in? && !registered_subdomain?
-  end
-
   def european_wallet_registry_open?
     FeatureFlag.enabled?(:european_wallet_registry_open)
   end

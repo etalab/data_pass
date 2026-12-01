@@ -66,29 +66,4 @@ RSpec.describe ApplicationHelper do
       expect(result).to be_html_safe
     end
   end
-
-  describe '#displays_provider_logo?' do
-    let(:displayed_definition) { AuthorizationDefinition.find('api_entreprise') }
-
-    before do
-      without_partial_double_verification { allow(helper).to receive(:displayed_definition).and_return(displayed_definition) }
-      assign(:display_provider_logo_in_header, true)
-    end
-
-    it 'shows the provider logo when the page asks for it' do
-      expect(helper).to be_displays_provider_logo
-    end
-
-    context 'when the page does not ask for it' do
-      before { assign(:display_provider_logo_in_header, nil) }
-
-      it { expect(helper).not_to be_displays_provider_logo }
-    end
-
-    context 'when the page belongs to the wallet registry' do
-      let(:displayed_definition) { AuthorizationDefinition.find('registre_wallet') }
-
-      it { expect(helper).not_to be_displays_provider_logo }
-    end
-  end
 end
