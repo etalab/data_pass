@@ -433,7 +433,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   et « Un agent d'une administration ou d'une collectivité » mènent, par « Commencer
   l'enregistrement », à la page de démarrage avec `parcours=dirigeant` ou `parcours=agent` ; « Une
   association » n'a pas de bouton et renvoie au support. `parcours` (liste blanche
-  `WalletRegistryStart::ANSWERS`) ne sert qu'à l'affichage : l'éligibilité est tranchée après la
+  `Organisms::WalletRegistry::SignInComponent::ANSWERS`) ne sert qu'à l'affichage : l'éligibilité est tranchée après la
   connexion. Connecté, « Changer de réponse » rouvre l'arbre (`changer_de_reponse=true`).
 - **Page de démarrage** : la page habituelle de DataPass
   (`authorization_requests/unauthenticated_start`), servie par la page de la définition, seule porte
@@ -445,7 +445,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   (`registre_wallet/_start`) reprend les textes du prototype (« Votre enregistrement va se dérouler
   en 4 étapes », « 5 jours ouvrés », « Pour enregistrer votre organisation »), puis affiche le
   message du refus, le rappel de la réponse et un seul bouton « S'identifier avec ProConnect »
-  (`WalletRegistryStart`, construit par `WalletRegistryStartHelper#wallet_registry_start`). Pour `parcours=dirigeant`, si
+  (composant `Organisms::WalletRegistry::SignInComponent`). Pour `parcours=dirigeant`, si
   `proconnect_dirigeant` est actif, ce bouton ouvre le parcours dirigeant : déconnecté, il poste
   `parcours=dirigeant` vers `/auth/proconnect` (champ lu par `ProConnectDirigeantJourney` dans
   `omniauth.params`) ; connecté, il poste vers `/auth/proconnect_dirigeant` avec le SIRET. Le

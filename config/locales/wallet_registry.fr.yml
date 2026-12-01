@@ -34,38 +34,41 @@ fr:
             verification: Être vérifié par le registre
             certificates: Recevoir vos certificats
           verification_delay: 5 jours ouvrés
-          sign_in_title: Pour enregistrer votre organisation
-          answers:
-            dirigeant: "Vous avez répondu : le dirigeant d’une entreprise. ProConnect vous demandera ensuite de vous identifier avec FranceConnect pour confirmer que vous dirigez l’entreprise."
-            dirigeant_without_certification: "Vous avez répondu : le dirigeant d’une entreprise."
-            agent: "Vous avez répondu : un agent d’une administration ou d’une collectivité. Connectez-vous avec le compte de votre administration."
-          change_answer: Changer de réponse
-          refusals:
-            default:
-              title: Vous ne pouvez pas enregistrer cette organisation
-              description: ProConnect n’a pas pu confirmer votre identité. Réessayez dans quelques minutes. Si le problème continue, écrivez au support du registre à %{support_email}.
-            executive_certification_required:
-              title: Vous ne pouvez pas enregistrer cette organisation
-              description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public : seul son dirigeant peut l’enregistrer. Si c’est une erreur, écrivez au support du registre à %{support_email}."
-            executive_certification_unavailable:
-              title: Vous ne pouvez pas encore enregistrer cette organisation en ligne
-              description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public. Pour l’instant, seuls les organismes publics peuvent s’enregistrer au registre : les entreprises ne peuvent pas encore s’enregistrer en ligne. Si c’est une erreur, écrivez au support du registre à %{support_email}."
-            organization_check_pending:
-              title: Nous vérifions les informations de votre organisation
-              description: Le répertoire Sirene indiquait que %{organization_name} est fermée, mais cette information date de plus d’un jour. Nous la vérifions à nouveau. Réessayez dans quelques minutes.
-              retry: Réessayer
-            organization_closed:
-              title: Vous ne pouvez pas enregistrer cette organisation
-              description: "%{organization_name} est fermée dans le répertoire Sirene. Seule une organisation active peut s’enregistrer au registre. Si c’est une erreur, demandez sa correction à l’INSEE, puis reconnectez-vous."
-            executive_not_certified:
-              title: Vous ne pouvez pas encore enregistrer cette organisation en ligne
-              description: "ProConnect n’a pas pu certifier que vous dirigez %{organization_name}. Pour l’instant, le registre accepte seulement les dirigeants que ProConnect certifie. Les associations et les entreprises dirigées par une autre société ne peuvent pas encore s’enregistrer en ligne : écrivez au support du registre à %{support_email}."
-            executive_siret_outside_siren:
-              title: L’entreprise certifiée n’est pas celle de votre connexion
-              description: Vous avez choisi chez ProConnect une autre entreprise que %{organization_name}. Relancez la certification et choisissez la même entreprise.
-            executive_organization_without_siren:
-              title: La certification dirigeant n’est pas possible pour cette organisation
-              description: "Votre organisation n’a pas de SIREN : la certification dirigeant n’est pas possible. Écrivez au support du registre à %{support_email}."
-            executive_identity_mismatch:
-              title: Le compte ProConnect n’est pas le vôtre
-              description: Le compte ProConnect utilisé pour la certification n’est pas celui avec lequel vous êtes connecté à DataPass. Relancez la certification avec votre compte.
+  organisms:
+    wallet_registry:
+      sign_in_component:
+        sign_in_title: Pour enregistrer votre organisation
+        answers:
+          dirigeant: "Vous avez répondu : le dirigeant d’une entreprise. ProConnect vous demandera ensuite de vous identifier avec FranceConnect pour confirmer que vous dirigez l’entreprise."
+          dirigeant_without_certification: "Vous avez répondu : le dirigeant d’une entreprise."
+          agent: "Vous avez répondu : un agent d’une administration ou d’une collectivité. Connectez-vous avec le compte de votre administration."
+        change_answer: Changer de réponse
+        refusals:
+          default:
+            title: Vous ne pouvez pas enregistrer cette organisation
+            description: ProConnect n’a pas pu confirmer votre identité. Réessayez dans quelques minutes. Si le problème continue, écrivez au support du registre à %{support_email}.
+          executive_certification_required:
+            title: Vous ne pouvez pas enregistrer cette organisation
+            description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public : seul son dirigeant peut l’enregistrer. Si c’est une erreur, écrivez au support du registre à %{support_email}."
+          executive_certification_unavailable:
+            title: Vous ne pouvez pas encore enregistrer cette organisation en ligne
+            description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public. Pour l’instant, seuls les organismes publics peuvent s’enregistrer au registre : les entreprises ne peuvent pas encore s’enregistrer en ligne. Si c’est une erreur, écrivez au support du registre à %{support_email}."
+          organization_check_pending:
+            title: Nous vérifions les informations de votre organisation
+            description: Le répertoire Sirene indiquait que %{organization_name} est fermée, mais cette information date de plus d’un jour. Nous la vérifions à nouveau. Réessayez dans quelques minutes.
+            retry: Réessayer
+          organization_closed:
+            title: Vous ne pouvez pas enregistrer cette organisation
+            description: "%{organization_name} est fermée dans le répertoire Sirene. Seule une organisation active peut s’enregistrer au registre. Si c’est une erreur, demandez sa correction à l’INSEE, puis reconnectez-vous."
+          executive_not_certified:
+            title: Vous ne pouvez pas encore enregistrer cette organisation en ligne
+            description: "ProConnect n’a pas pu certifier que vous dirigez %{organization_name}. Pour l’instant, le registre accepte seulement les dirigeants que ProConnect certifie. Les associations et les entreprises dirigées par une autre société ne peuvent pas encore s’enregistrer en ligne : écrivez au support du registre à %{support_email}."
+          executive_siret_outside_siren:
+            title: L’entreprise certifiée n’est pas celle de votre connexion
+            description: Vous avez choisi chez ProConnect une autre entreprise que %{organization_name}. Relancez la certification et choisissez la même entreprise.
+          executive_organization_without_siren:
+            title: La certification dirigeant n’est pas possible pour cette organisation
+            description: "Votre organisation n’a pas de SIREN : la certification dirigeant n’est pas possible. Écrivez au support du registre à %{support_email}."
+          executive_identity_mismatch:
+            title: Le compte ProConnect n’est pas le vôtre
+            description: Le compte ProConnect utilisé pour la certification n’est pas celui avec lequel vous êtes connecté à DataPass. Relancez la certification avec votre compte.

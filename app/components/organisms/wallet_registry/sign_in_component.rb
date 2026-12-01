@@ -1,4 +1,4 @@
-class WalletRegistryStart
+class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   ANSWERS = %w[dirigeant agent].freeze
 
   VERIFICATION_FAILURE_REFUSALS = {
@@ -17,22 +17,30 @@ class WalletRegistryStart
     @signed_in = signed_in
   end
 
-  attr_reader :answer
-
-  def answer_key
-    return 'dirigeant_without_certification' if answer == 'dirigeant' && !executive_journey_open?
-
-    answer
+  def before_render
+    @refusal = verification_failure_refusal || (access_refusal if signed_in?)
   end
 
-  def refusal
-    return VERIFICATION_FAILURE_REFUSALS.fetch(verification_failure, :default) if verification_failure
+  private
 
-    access_refusal if signed_in?
+  attr_reader :answer, :violation, :verification, :organization, :refusal
+
+  def answer_text
+    return t('.answers.dirigeant_without_certification') if answer == 'dirigeant' && !executive_journey_open?
+
+    t(".answers.#{answer}")
   end
 
-  def pro_connect_locals(return_to:)
-    locals = { return_to:, title: nil, wrapper_class: nil }
+  def refusal_title
+    t(".refusals.#{refusal}.title", default: t('.refusals.default.title'))
+  end
+
+  def refusal_description
+    t(".refusals.#{refusal}.description", default: t('.refusals.default.description'), organization_name: organization&.name, support_email: definition.support_email)
+  end
+
+  def pro_connect_locals
+    locals = { return_to: return_path, title: nil, wrapper_class: nil }
 
     return locals unless executive_sign_in?
     return locals.merge(hidden_fields: { parcours: 'dirigeant' }) unless signed_in?
@@ -40,16 +48,26 @@ class WalletRegistryStart
     locals.merge(identity_federator: 'proconnect_dirigeant', hidden_fields: { siret_hint: organization&.siret })
   end
 
-  private
+  def return_path
+    new_authorization_request_path(definition_id: definition.id, parcours: answer)
+  end
 
-  attr_reader :violation, :verification, :organization
+  def change_answer_path
+    new_authorization_request_path(definition_id: definition.id, changer_de_reponse: (true if signed_in?))
+  end
+
+  def definition
+    @definition ||= AuthorizationDefinition.find('registre_wallet')
+  end
 
   def signed_in?
     @signed_in
   end
 
-  def verification_failure
-    verification['reason'] if verification&.dig('status') == 'failure'
+  def verification_failure_refusal
+    return unless verification&.dig('status') == 'failure'
+
+    VERIFICATION_FAILURE_REFUSALS.fetch(verification['reason'], :default)
   end
 
   def access_refusal
