@@ -1,4 +1,4 @@
-class WalletRegistryEligibility
+class WalletRegistry::Eligibility
   def initialize(organization:, applicant:)
     @organization = organization
     @applicant = applicant

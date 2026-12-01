@@ -48,7 +48,7 @@ class AuthorizationRequestCreationRules
   def wallet_registry_eligibility
     return unless wallet_registry_eligibility_required?
 
-    WalletRegistryEligibility.new(organization:, applicant:)
+    WalletRegistry::Eligibility.new(organization:, applicant:)
   end
 
   def startable?

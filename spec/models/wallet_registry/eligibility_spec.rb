@@ -1,4 +1,4 @@
-RSpec.describe WalletRegistryEligibility do
+RSpec.describe WalletRegistry::Eligibility do
   subject(:eligibility) { described_class.new(organization:, applicant: user) }
 
   let(:user) { create(:user, skip_organization_creation: true) }

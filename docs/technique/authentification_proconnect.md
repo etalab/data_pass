@@ -408,7 +408,7 @@ Le formulaire `registre-wallet` ne s'ouvre qu'à deux profils. `AuthorizationReq
 reconnaît la définition par `AuthorizationDefinition#wallet_registry?` et applique ses règles au
 démarrage (`new?` et `create?`, donc adresse directe comprise) :
 
-| Profil | Condition (`WalletRegistryEligibility`) | Phrase de l'introduction |
+| Profil | Condition (`WalletRegistry::Eligibility`) | Phrase de l'introduction |
 |---|---|---|
 | agent public | `PublicSectorClassification#public?` | « vous êtes connecté par ProConnect avec son compte » |
 | dirigeant | `dirigeant_verified_at` renseigné sur le rattachement de l'utilisateur à cette organisation | « ProConnect l'a vérifié à votre connexion » |
@@ -423,7 +423,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   la colonne, dans `CheckProConnectDirigeantAcr`. Les autres échecs (interruption ou erreur
   ProConnect, compte ProConnect différent, SIRET hors SIREN, organisation sans SIREN) ne disent
   rien du statut de dirigeant et la laissent intacte.
-- **Lecture** : `WalletRegistryEligibility` lit le rattachement (scope
+- **Lecture** : `WalletRegistry::Eligibility` lit le rattachement (scope
   `OrganizationsUser.certified_dirigeant`) ; toutes les policies qui passent par
   `AuthorizationRequestCreationRules` donnent donc la même réponse.
 - **Arbre d'éligibilité** : déconnecté, `/formulaires/registre-wallet/demande/nouveau` renvoie,
@@ -457,7 +457,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
 - **Ouverture** : flag `registre_wallet`, ouvert hors production, et en production quand le
   `Setting` `european_wallet_registry_open` vaut `true` (le même réglage ouvre les pages publiques
   du wallet ; voir [Paramétrage en base](parametrage_en_base.md)).
-- **Soumission** (DPP-211) : `WalletRegistryEligibility` peut être rappelé pour revérifier que la
+- **Soumission** (DPP-211) : `WalletRegistry::Eligibility` peut être rappelé pour revérifier que la
   personne est toujours dirigeante. Les étapes d'un brouillon déjà commencé ne sont pas bloquées.
 
 ## Validation partagée avec Rails Pulse
@@ -537,7 +537,7 @@ depuis la connexion, sans prolongation par l'activité).
 | Provider legacy (changement d'organisation) | `app/organizers/change_current_organization_through_mon_compte_pro.rb` |
 | Parcours dirigeant (enchaînement, retours) | `app/controllers/concerns/pro_connect_dirigeant_journey.rb` |
 | Certification retenue sur le rattachement | `app/interactors/record_pro_connect_dirigeant_certification.rb` |
-| Entrée du registre wallet | `app/services/wallet_registry_eligibility.rb`, `app/controllers/concerns/wallet_registry_entry.rb` |
+| Entrée du registre wallet | `app/models/wallet_registry/eligibility.rb`, `app/controllers/concerns/wallet_registry_entry.rb` |
 
 ## Glossaire
 
