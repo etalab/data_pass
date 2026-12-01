@@ -9,15 +9,17 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
   end
 
   before_action :extract_authorization_request_form
+  before_action :ensure_form_enabled
 
   def show
-    raise StaticApplicationRecord::EntryNotFound unless definition.feature_flag_enabled?
-
     prefill.capture(request.query_parameters)
 
     authorize @authorization_request_form, :new?
 
-    user_signed_in? ? render(introduction_template, layout: 'form_introduction') : come_back_here_after_sign_in
+    return render(introduction_template, layout: 'form_introduction') if user_signed_in?
+
+    save_redirect_path
+    redirect_to_definition_page(formulaire: @authorization_request_form.id)
   rescue Pundit::NotAuthorizedError
     explain_unavailable_editor_form if editor_form?
     redirect_to_definition_page
@@ -29,11 +31,6 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
     custom_template = "authorization_request_forms/introductions/#{definition.id}"
 
     template_exists?(custom_template) ? custom_template : 'authorization_request_forms/introductions/show'
-  end
-
-  def come_back_here_after_sign_in
-    save_redirect_path
-    redirect_to_definition_page(formulaire: @authorization_request_form.id)
   end
 
   def redirect_to_definition_page(formulaire: nil)
@@ -62,6 +59,10 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
 
   def definition
     @authorization_request_form.authorization_definition
+  end
+
+  def ensure_form_enabled
+    raise StaticApplicationRecord::EntryNotFound unless definition.feature_flag_enabled?
   end
 
   def extract_authorization_request_form
