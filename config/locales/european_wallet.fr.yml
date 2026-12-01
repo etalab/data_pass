@@ -12,6 +12,7 @@ fr:
         opening_date: "Le registre ouvre le 24 décembre 2026."
       actions:
         register: "Enregistrer mon organisation"
+        notify: "Être prévenu de l’ouverture"
       actors:
         title: "Les acteurs du portefeuille européen"
         intro: "Quatre acteurs interviennent quand votre service demande des données à un usager. Les données partagées vont directement du portefeuille à votre service, sans passer par DataPass."
@@ -104,7 +105,8 @@ fr:
           - "Vous êtes intermédiaire si vous demandez des données au portefeuille pour le compte d’une autre organisation, votre client. Par exemple, un éditeur dont le portail périscolaire, utilisé par une mairie, demande l’identité des parents, ou un prestataire de vérification d’identité qui travaille pour une banque."
           - "Le règlement européen vous considère comme une partie utilisatrice : vous vous enregistrez vous aussi. Vous ne gardez aucune donnée sur le contenu des échanges que vous relayez."
           - "Votre client reste celui qui demande les données. Son enregistrement décrit ses usages et indique qu’il passe par vous."
-          - "Les modalités de votre inscription, et la façon d’y rattacher vos clients, sont en cours de définition avec les acteurs du marché."
+          - "Les modalités de votre inscription, et la façon d’y rattacher vos clients, sont en cours de définition avec les acteurs du marché. Abonnez-vous à la lettre d’information de DataPass pour être prévenu."
+        notify_link: "Être prévenu"
         own_service_hint: "Vous demandez des données pour votre propre service ? Lisez l’onglet « Organisations »."
         roles:
           client:
@@ -135,8 +137,9 @@ fr:
         paragraphs:
           - "Vous vous enregistrerez au registre, dans DataPass. Vous y présenterez votre organisation et les attestations que vous délivrez ; selon votre statut, une preuve pourra vous être demandée. Votre enregistrement permet au portefeuille de vous reconnaître comme fournisseur d’attestations."
           - "L’enregistrement ne vous autorise pas à délivrer une attestation : si un texte encadre cette délivrance, il continue de s’appliquer."
-          - "Le formulaire qui vous est destiné est en préparation."
+          - "Le formulaire qui vous est destiné est en préparation. Abonnez-vous à la lettre d’information de DataPass pour être prévenu de son ouverture."
         role_link: "Voir le rôle des fournisseurs d’attestations"
+        notify_link: "Être prévenu"
         phone:
           avatar: "4"
           title: "Mes attestations"
@@ -230,3 +233,13 @@ fr:
             answer: "Une organisation enregistrée figure au registre des parties utilisatrices, que la DINUM tient dans DataPass. Le registre publie, pour chaque organisation, les données qu’elle demande et pourquoi."
           - question: "Une organisation me demande des données qu’elle n’a pas déclarées : que faire ?"
             answer: "Refusez le partage. Depuis votre portefeuille, vous pouvez la signaler à la CNIL."
+      newsletter:
+        title: "Suivre l’actualité de DataPass"
+        text: "Nous vous écrivons quand DataPass évolue : nouveaux formulaires et nouvelles fonctionnalités, dont l’ouverture du registre du portefeuille européen et la mise à disposition des certificats."
+        email_label: "Votre adresse électronique"
+        email_hint: "Format attendu : nom@example.com"
+        submit: "S’abonner"
+        submit_title: "S’abonner à la lettre d’information de DataPass"
+        confirmation_hint: "Nous vous enverrons un message pour confirmer votre inscription. Chaque message contient un lien de désinscription."
+        honeypot_label: "Ne remplissez pas ce champ"
+        privacy_link: "Politique de confidentialité"

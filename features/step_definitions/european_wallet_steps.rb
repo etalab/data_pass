@@ -61,3 +61,7 @@ end
 Alors('l’onglet « {} » est sélectionné') do |label|
   expect(page).to have_css('.fr-tabs__tab[aria-selected="true"]', text: label)
 end
+
+Alors('{int} liens « {} » mènent au bloc de la lettre d’information') do |count, label|
+  expect(page).to have_link(label, exact: true, href: '#etre-prevenu', count:)
+end

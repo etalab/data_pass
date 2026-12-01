@@ -1,0 +1,44 @@
+<div class="fr-follow" id="etre-prevenu">
+  <div class="fr-container">
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-12 fr-col-md-5">
+        <div>
+          <h2 class="fr-h5"><%= t('.title') %></h2>
+          <p class="fr-text--sm fr-mb-0"><%= t('.text') %></p>
+        </div>
+      </div>
+      <div class="fr-col-12 fr-col-md-7">
+        <div>
+          <%= turbo_frame_tag 'etre-prevenu-formulaire' do %>
+            <%= form_with scope: :newsletter_subscription, url: european_wallet_page_path, method: :post, html: { novalidate: true } do |f| %>
+              <div class="fr-input-group">
+                <label class="fr-label" for="etre-prevenu-email">
+                  <%= t('.email_label') %>
+                  <span class="fr-hint-text"><%= t('.email_hint') %></span>
+                </label>
+                <div class="fr-input-wrap fr-input-wrap--addon">
+                  <%= f.email_field :email,
+                    id: 'etre-prevenu-email',
+                    class: 'fr-input',
+                    autocomplete: 'email',
+                    required: true,
+                    aria: { describedby: 'etre-prevenu-email-messages etre-prevenu-aide' } %>
+                  <%= f.button t('.submit'), type: 'submit', class: 'fr-btn', title: t('.submit_title') %>
+                </div>
+                <div class="fr-messages-group" id="etre-prevenu-email-messages" aria-live="polite"></div>
+              </div>
+              <div class="lp-newsletter__trap" aria-hidden="true">
+                <label for="etre-prevenu-site"><%= t('.honeypot_label') %></label>
+                <input type="text" name="website" id="etre-prevenu-site" tabindex="-1" autocomplete="off">
+              </div>
+              <p id="etre-prevenu-aide" class="fr-hint-text fr-mb-1w"><%= t('.confirmation_hint') %></p>
+            <% end %>
+          <% end %>
+          <p class="fr-mb-0">
+            <%= link_to t('.privacy_link'), politique_confidentialite_path, class: 'fr-link fr-link--sm' %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
