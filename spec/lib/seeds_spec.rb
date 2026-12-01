@@ -269,6 +269,114 @@ RSpec.describe Seeds do
       end
     end
 
+    describe 'wallet registry test accounts' do
+      def user(email) = User.find_by!(email:)
+
+      def organization(siret) = Organization.find_by!(legal_entity_id: siret)
+
+      def public_sector?(siret) = PublicSectorClassification.new(organization(siret)).public_sector?
+
+      it 'attaches each account to its verified current organization', :aggregate_failures do
+        sirets_by_email = {
+          'dem-dirigeant@yopmail.com' => '32816124500027',
+          'dem-nd-sans-adresse@yopmail.com' => '99900001000010',
+          'dem-nd-avec-adresse@yopmail.com' => '99900002000019',
+          'dem-epic@yopmail.com' => '99900005000016',
+          'dem-caisse@yopmail.com' => '99900007000014',
+          'dem-clamart-annexe@yopmail.com' => '21920023599990',
+          'dem-secteur-inconnu@yopmail.com' => '99900004000017',
+          'manager-wallet@yopmail.com' => '13002526500013',
+        }
+
+        expect(sirets_by_email.keys.index_with { |email| user(email).current_organization.siret }).to eq(sirets_by_email)
+        expect(sirets_by_email.keys.map { |email| user(email).current_organization_verified? }).to all(be(true))
+      end
+
+      it 'certifies an executive only on MGDIS and on the two non-diffusible entities' do
+        certified_links = OrganizationsUser.certified_dirigeant.includes(:user, :organization).map { |link| [link.user.email, link.organization.siret] }
+
+        expect(certified_links).to contain_exactly(
+          ['dem-dirigeant@yopmail.com', '32816124500027'],
+          ['dem-nd-sans-adresse@yopmail.com', '99900001000010'],
+          ['dem-nd-avec-adresse@yopmail.com', '99900002000019'],
+        )
+      end
+
+      it 'attaches dem-dirigeant to a second private company, verified but not certified', :aggregate_failures do
+        second_company_link = user('dem-dirigeant@yopmail.com').organizations_users.find_by!(organization: organization('99900003000018'))
+
+        expect(second_company_link).to have_attributes(verified: true, current: false, dirigeant_verified_at: nil)
+        expect(organization('99900003000018').name).not_to eq(organization('32816124500027').name)
+        expect(public_sector?('99900003000018')).to be(false)
+      end
+
+      it 'creates two non-diffusible sole proprietorships, one without address and one with', :aggregate_failures do
+        without_address, with_address = %w[99900001000010 99900002000019].map { |siret| organization(siret) }
+
+        expect([without_address, with_address]).to all(be_personne_physique)
+        expect([without_address, with_address].map { |entity| entity.unite_legale['statutDiffusionUniteLegale'] }).to eq(%w[P P])
+        expect(without_address.code_commune_etablissement).to eq('[ND]')
+        expect(with_address.code_commune_etablissement).to match(/\A\d{5}\z/)
+      end
+
+      it 'classifies the EPIC and the social security fund as public sector', :aggregate_failures do
+        expect(%w[99900005000016 99900007000014].map { |siret| organization(siret).unite_legale['categorieJuridiqueUniteLegale'] }).to eq(%w[4110 8110])
+        expect(%w[99900005000016 99900007000014].map { |siret| public_sector?(siret) }).to all(be(true))
+      end
+
+      it 'creates another active establishment of the Clamart legal entity' do
+        annex = organization('21920023599990')
+
+        expect(annex).to have_attributes(denomination: organization('21920023500014').denomination, closed?: false)
+      end
+
+      it 'leaves the organization of unknown sector without INSEE record and out of INSEE calls', :aggregate_failures do
+        sector_unknown = organization('99900004000017')
+
+        expect(sector_unknown.insee_payload).to be_empty
+        expect(sector_unknown).to be_insee_skipped
+        expect(PublicSectorClassification.new(sector_unknown)).not_to be_known
+      end
+
+      it 'gives each account the wallet registry capacity its scenario expects' do
+        capacities = {
+          ['dem-dirigeant@yopmail.com', '32816124500027'] => :executive,
+          ['dem-dirigeant@yopmail.com', '99900003000018'] => nil,
+          ['dem-nd-sans-adresse@yopmail.com', '99900001000010'] => :executive,
+          ['dem-nd-avec-adresse@yopmail.com', '99900002000019'] => :executive,
+          ['dem-epic@yopmail.com', '99900005000016'] => :public_agent,
+          ['dem-caisse@yopmail.com', '99900007000014'] => :public_agent,
+          ['dem-clamart-annexe@yopmail.com', '21920023599990'] => :public_agent,
+          ['dem-secteur-inconnu@yopmail.com', '99900004000017'] => :sector_pending,
+        }
+
+        expect(capacities.keys.index_with { |email, siret| WalletRegistryEligibility.new(organization: organization(siret), applicant: user(email)).capacity }).to eq(capacities)
+      end
+
+      it 'gives every account a deliverable verified email' do
+        emails = Seeds::WalletRegistryTestAccounts::PROFILES.keys
+
+        expect(VerifiedEmail.where(email: emails).pluck(:email, :status).to_h).to eq(emails.index_with('deliverable'))
+      end
+
+      it 'gives manager-wallet the wallet registry manager role only' do
+        expect(user('manager-wallet@yopmail.com').roles).to eq(%w[dinum:registre_wallet:manager])
+      end
+
+      it 'attaches dem-clamart-non-verifie to Clamart without verification' do
+        expect(user('dem-clamart-non-verifie@yopmail.com')).to have_attributes(current_organization: organization('21920023500014'), current_organization_verified?: false)
+      end
+
+      it 'gives every account a full name, a job title and a fictional phone number', :aggregate_failures do
+        accounts = User.where(email: Seeds::WalletRegistryTestAccounts::PROFILES.keys)
+
+        expect(accounts.count).to eq(Seeds::WalletRegistryTestAccounts::PROFILES.size)
+        expect(accounts.map { |account| account.full_name == account.email }).to all(be(false))
+        expect(accounts.map(&:job_title)).to all(be_present)
+        expect(accounts.map(&:phone_number)).to all(start_with('019900'))
+      end
+    end
+
     describe 'test account identities' do
       let(:blank_applicant_email) { 'dem-vierge@yopmail.com' }
       let(:test_accounts) { User.where(email: Seeds::TestAccounts::PROFILES.keys) }
