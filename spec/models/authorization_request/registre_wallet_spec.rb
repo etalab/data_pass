@@ -278,4 +278,49 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       expect(authorization_request.save(context: :save_within_wizard)).to be true
     end
   end
+
+  describe '#wallet_commitment_label' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'names the organization when its legal name is known' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_commitment_label).to eq('Je déclare que COMMUNE DE CLAMART n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+
+    it 'speaks of « votre organisation », without the SIRET, while the legal name is not known' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_source: 'sirene_pending', identity_legal_name: nil)
+
+      expect(authorization_request.wallet_commitment_label).to eq('Je déclare que votre organisation n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+  end
+
+  describe '#wallet_executive_certified_by' do
+    subject(:certified) { authorization_request.wallet_executive_certified_by(user) }
+
+    let(:user) { create(:user) }
+    let(:organization) { create(:organization, siret: '32816124500027') }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
+
+    before { user.add_to_organization(organization).update!(dirigeant_verified_at:) }
+
+    context 'when the applicant is a certified executive of the company' do
+      let(:dirigeant_verified_at) { 1.day.ago }
+
+      it { is_expected.to be true }
+    end
+
+    context 'when the applicant is not a certified executive of the company' do
+      let(:dirigeant_verified_at) { nil }
+
+      it { is_expected.to be false }
+    end
+
+    context 'with a public organization' do
+      let(:organization) { create(:organization, siret: '21920023500014') }
+      let(:dirigeant_verified_at) { nil }
+
+      it { is_expected.to be_nil }
+    end
+  end
 end

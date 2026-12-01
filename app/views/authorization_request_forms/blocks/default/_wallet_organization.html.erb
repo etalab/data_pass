@@ -50,6 +50,6 @@
 <%= render Molecules::WalletRegistry::PanelComponent.new do %>
   <div class="wx-engage">
     <p class="fr-text--bold fr-mb-2w"><%= f.wording_for('wallet_organization.commitment.title') %></p>
-    <%= f.dsfr_check_box :wallet_not_registered_elsewhere, required: true, label_text: wallet_registry_commitment_label(@authorization_request), class: 'fr-mb-2w' %>
+    <%= f.dsfr_check_box :wallet_not_registered_elsewhere, required: true, label_text: @authorization_request.wallet_commitment_label, class: 'fr-mb-2w' %>
   </div>
 <% end %>

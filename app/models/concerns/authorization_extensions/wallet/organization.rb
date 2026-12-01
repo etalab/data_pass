@@ -66,6 +66,20 @@ module AuthorizationExtensions::Wallet::Organization
     identity_public_sector == 'true'
   end
 
+  def wallet_executive_certified_by(user)
+    return if identity_public_sector.nil? || wallet_public_sector? || !FeatureFlag.enabled?(:proconnect_dirigeant)
+
+    user.organizations_users.certified_dirigeant.exists?(organization:)
+  end
+
+  def wallet_commitment_label
+    scope = 'authorization_request_forms.registre_wallet.wallet_not_registered_elsewhere'
+
+    return I18n.t("#{scope}.label_unknown_name") if identity_legal_name.blank?
+
+    I18n.t("#{scope}.label", organization_name: identity_legal_name)
+  end
+
   def applicant_capacity(executive_certified: nil)
     return :public_agent if wallet_public_sector?
     return :unknown if executive_certified.nil?
