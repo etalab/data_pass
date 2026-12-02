@@ -16,6 +16,11 @@ RSpec.describe Molecules::WalletRegistry::ServiceCardComponent, type: :component
     expect(rendered).to have_css('[data-wallet-service-target="sireneMatch"][hidden]', visible: :all)
   end
 
+  it 'labels the proof upload with its hint, inside the label' do
+    expect(rendered).to have_css('.fr-upload-group > label.fr-label .fr-hint-text', text: 'Joignez un document')
+    expect(rendered.at_css('.fr-upload-group > label.fr-label').text).not_to include('</span>')
+  end
+
   context 'when the name is the legal name read in Sirene' do
     let(:service_name) { 'Commune de Clamart' }
 
