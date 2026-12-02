@@ -1,0 +1,48 @@
+<% if authorization_requests.empty? %>
+  <div class="fr-py-6w">
+    <p class="fr-text--lg fr-mb-1w"><%= t('.empty.title') %></p>
+    <p class="fr-text-mention--grey"><%= t('.empty.description') %></p>
+  </div>
+<% else %>
+  <p><%= t('.results_count', count: authorization_requests.size) %></p>
+
+  <div class="fr-table fr-table--bordered fr-table--no-caption">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content">
+          <table>
+            <caption><%= t('.caption') %></caption>
+            <thead>
+              <tr>
+                <th scope="col"><%= t('.header.id') %></th>
+                <th scope="col"><%= t('.header.state') %></th>
+                <th scope="col" aria-sort="ascending">
+                  <%= t('.header.remaining_delay') %>
+                  <span class="fr-icon-arrow-up-line fr-icon--sm" aria-hidden="true"></span>
+                  <span class="fr-sr-only"><%= t('.header.sort_hint') %></span>
+                </th>
+                <th scope="col"><%= t('.header.organization') %></th>
+                <th scope="col"><%= t('.header.service') %></th>
+                <th scope="col"><%= t('.header.submitted_on') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% authorization_requests.each do |authorization_request| %>
+                <tr id="<%= dom_id(authorization_request) %>">
+                  <td><%= authorization_request.formatted_id %></td>
+                  <td><%= authorization_request.status_badge(extra_css_class: 'fr-badge--sm') %></td>
+                  <td><%= render Molecules::WalletRegistry::DelayComponent.new(deadline: WalletRegistry::VerificationDeadline.new(submitted_at: authorization_request.last_submitted_at)) %></td>
+                  <td class="fr-cell--multiline"><%= authorization_request.organization.name %></td>
+                  <td class="fr-cell--multiline"><%= authorization_request.name %></td>
+                  <td><%= l(authorization_request.last_submitted_at.to_date) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="fr-text--xs fr-text-mention--grey"><%= t('.delay_policy') %></p>
+<% end %>
