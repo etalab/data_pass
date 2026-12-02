@@ -1,0 +1,23 @@
+<div class="fr-connect-group">
+  <h2 class="fr-h6"><%= t('.sign_in_title') %></h2>
+
+  <% if refusal.present? %>
+    <div class="fr-alert fr-alert--error fr-mb-3w" role="alert" id="wallet_registry_refusal" tabindex="-1" autofocus>
+      <h3 class="fr-alert__title"><%= refusal_title %></h3>
+      <p><%= refusal_description %></p>
+      <% if refusal == :organization_check_pending %>
+        <p><%= link_to t('.refusals.organization_check_pending.retry'), request.fullpath, class: 'fr-link', id: 'wallet_registry_retry' %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if answer %>
+    <p class="fr-text--md fr-mb-2w" id="wallet_registry_answer"><%= answer_text %></p>
+  <% end %>
+
+  <%= render partial: 'pages/shared/unauthenticated_pages/pro_connect', locals: pro_connect_locals %>
+
+  <p class="fr-mb-0">
+    <%= link_to t('.change_answer'), change_answer_path, class: 'fr-link', id: 'wallet_registry_change_answer' %>
+  </p>
+</div>

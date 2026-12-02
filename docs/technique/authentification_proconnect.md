@@ -299,10 +299,10 @@ flowchart TD
     A["/verification-dirigeant (flag proconnect_dirigeant)"] --> B["POST /auth/proconnect_dirigeant<br/>siret_hint = SIRET de l'organisation courante<br/>claims : acr dirigeant essentiel + amr"]
     B --> C["ProConnect"]
     C --> D["GET /auth/proconnect_dirigeant/callback<br/>mêmes contrôles que la connexion<br/>(error=, state, signature, nonce)"]
-    D -- échec --> F["/auth/failure?strategy=proconnect_dirigeant<br/>→ /verification-dirigeant avec le motif"]
+    D -- échec --> F["/auth/failure?strategy=proconnect_dirigeant<br/>→ page d'origine (return_to) ou /verification-dirigeant, avec le motif"]
     D --> E["DirigeantVerificationsController#create<br/>VerifyDirigeantThroughProConnect"]
-    E --> G["acr = certification-dirigeant ?<br/>compte ProConnect = usager connecté ?<br/>SIRET renvoyé ∈ SIREN de l'organisation ?"]
-    G --> H["Résultat en flash (attributs affichés seulement) → /verification-dirigeant<br/>rien n'est enregistré"]
+    E --> G["compte ProConnect = usager connecté ?<br/>SIRET renvoyé ∈ SIREN de l'organisation ?<br/>acr = certification-dirigeant ?"]
+    G --> H["Réussite : RecordProConnectDirigeantCertification date la certification<br/>Résultat en flash (attributs affichés seulement) → page d'origine (return_to) ou /verification-dirigeant"]
 ```
 
 - **Pas de déconnexion ni de rotation de session** : le callback dédié n'ouvre pas de session.
@@ -317,7 +317,8 @@ flowchart TD
 - **Rapprochement du compte** : les deux parcours passant par la même application, le `sub`
   renvoyé est le même : `CheckProConnectDirigeantIdentity` le compare à `users.external_id`.
 - **Limites connues** : ProConnect ne transmet pas la cause d'un refus (`error=invalid_request`
-  même pour une organisation non couverte). La persistance du statut relève de DPP-201/206.
+  même pour une organisation non couverte). La certification est enregistrée en base, sans durée
+  de validité (voir « Démarrer un enregistrement au registre wallet »).
 
 ### Connexion par le bouton « ProConnect dirigeant »
 
@@ -361,8 +362,7 @@ flowchart TD
   certifiable) y ramène aussi : `OmniAuth::FailureReporter` recopie `return_to` dans
   `omniauth.origin`, que la `FailureEndpoint` transmet à `sessions#failure` (`origin`). Seul un
   chemin local est suivi (pas de `//`, de `\` ni d'hôte, `LocalReturnPath`) ; sinon, la personne
-  arrive sur `/verification-dirigeant`. Le statut n'étant pas conservé, la page d'arrivée devra
-  revérifier à la soumission que la personne est toujours dirigeante (DPP-206).
+  arrive sur `/verification-dirigeant`.
 
 ### Secteur de l'organisation
 
@@ -401,6 +401,74 @@ Le secteur se contrôle au moment de l'action qui l'exige, dans sa policy.
   action qui suppose le statut vérifie elle-même une certification réussie et encore valide
   (DPP-206 pour le registre). DPP-202 n'expose aucune action de ce type, seulement l'affichage du
   résultat.
+
+## Démarrer un enregistrement au registre wallet (DPP-206)
+
+Le formulaire `registre-wallet` ne s'ouvre qu'à deux profils, plus le cas d'attente du secteur. `AuthorizationRequestCreationRules`
+reconnaît la définition par `AuthorizationDefinition#wallet_registry?` et applique ses règles au
+démarrage (`new?` et `create?`, donc adresse directe comprise) :
+
+| Profil | Condition (`WalletRegistry::Eligibility`) | Phrase de l'introduction |
+|---|---|---|
+| agent public | `PublicSectorClassification#public_sector?`, rattachement non `manual` | « vous êtes connecté par ProConnect avec son compte » |
+| dirigeant | `dirigeant_verified_at` renseigné sur le rattachement de l'utilisateur à cette organisation | « ProConnect l'a vérifié à votre connexion » |
+| secteur en attente | catégorie juridique encore inconnue (données INSEE pas encore lues), rattachement non `manual` | « Nous n'avons pas encore pu lire la catégorie juridique de votre organisation… » ; le secteur sera contrôlé à la soumission (DPP-211) |
+
+- **Rattachement déclaratif** : un rattachement que l'utilisateur a créé lui-même
+  (`organizations_users.manual`, via `User::OrganizationsController#create`) ne donne pas la qualité
+  d'agent public, ni le démarrage en attendant le secteur : refus `:self_declared_organization_link`.
+  `verified` ne sert pas de critère : avec la plupart des fournisseurs d'identité d'administration,
+  même le rattachement créé à la connexion est `verified: false`. Une entreprise rattachée à la main
+  garde le refus habituel, la certification dirigeant vérifiant elle-même le SIRET.
+
+- **Certification retenue** : à la réussite, `RecordProConnectDirigeantCertification` (dernière
+  étape de `VerifyDirigeantThroughProConnect`) date la certification sur le rattachement
+  `organizations_users` de l'utilisateur à son organisation courante (`dirigeant_verified_at`).
+  C'est la date de la dernière vérification réussie : elle survit à la déconnexion et ne vaut que
+  pour cette organisation. Sa présence suffit pour démarrer, sans durée de validité : la
+  certification sera refaite à chaque soumission (DPP-211).
+- **Révocation** : seul un retour négatif de ProConnect (`acr_not_dirigeant`, ou pas d'`acr`) vide
+  la colonne, dans `CheckProConnectDirigeantACR`. L'organizer ne lit l'`acr` qu'après avoir vérifié
+  le compte ProConnect et le SIRET : une réponse sur un autre compte ou une autre entreprise ne
+  révoque rien. Les autres échecs (interruption ou erreur
+  ProConnect, compte ProConnect différent, SIRET hors SIREN, organisation sans SIREN) ne disent
+  rien du statut de dirigeant et la laissent intacte.
+- **Lecture** : `WalletRegistry::Eligibility` lit le rattachement (scope
+  `OrganizationsUser.certified_dirigeant`) ; toutes les policies qui passent par
+  `AuthorizationRequestCreationRules` donnent donc la même réponse.
+- **Arbre d'éligibilité** : déconnecté, `/formulaires/registre-wallet/demande/nouveau` renvoie,
+  comme pour tout formulaire, à la page de la définition (`/demandes/registre-wallet/nouveau`), qui
+  montre l'arbre (règle `registre_wallet` de
+  `db/data/eligibility_rules.yml`). Il demande « Êtes-vous : » : « Le dirigeant d'une entreprise »
+  et « Un agent d'une administration ou d'une collectivité » mènent, par « Commencer
+  l'enregistrement », à la page de démarrage avec `parcours=dirigeant` ou `parcours=agent` ; « Une
+  association » n'a pas de bouton et renvoie au support. `parcours` (liste blanche
+  `Organisms::WalletRegistry::SignInComponent::ANSWERS`) ne sert qu'à l'affichage : l'éligibilité est tranchée après la
+  connexion. Connecté, « Changer de réponse » rouvre l'arbre (`changer_de_reponse=true`).
+- **Page de démarrage** : la page habituelle de DataPass
+  (`authorization_requests/unauthenticated_start`), servie par la page de la définition, seule porte
+  d'entrée d'une demande : arbre, connexion, refus, puis introduction. Un refus y passe par
+  `authorization_requests/refusals/registre_wallet`, qui rend la même page avec le message. Sous le titre, tout le bloc de démarrage
+  (sous-titre, frise des étapes, connexion) passe par `render_custom_start_or_default` : un partial
+  `authorization_requests/unauthenticated_start/<id de la définition>/_start` le remplace s'il
+  existe, sinon la page garde `_default_start`, celui de tous les formulaires. Celui du registre
+  (`registre_wallet/_start`) reprend les textes du prototype (« Votre enregistrement va se dérouler
+  en 4 étapes », « 5 jours ouvrés », « Pour enregistrer votre organisation »), puis affiche le
+  message du refus, le rappel de la réponse et un seul bouton « S'identifier avec ProConnect »
+  (composant `Organisms::WalletRegistry::SignInComponent`). Pour `parcours=dirigeant`, si
+  `proconnect_dirigeant` est actif, ce bouton ouvre le parcours dirigeant : déconnecté, il poste
+  `parcours=dirigeant` vers `/auth/proconnect` (champ lu par `ProConnectDirigeantJourney` dans
+  `omniauth.params`) ; connecté, il poste vers `/auth/proconnect_dirigeant` avec le SIRET. Le
+  retour après la connexion ou la certification (`return_to`) vise la page de la définition, avec
+  `parcours` : un échec de la vérification y revient avec son motif dans le flash. Une personne déjà
+  connectée qui ne remplit pas les conditions reste sur la page, avec le refus. L'entrée n'appelle
+  pas l'INSEE : un secteur encore inconnu (`PublicSectorClassification#known?` faux) laisse entrer
+  (`:sector_pending`), le contrôle se fera à la soumission.
+- **Ouverture** : flag `registre_wallet`, ouvert hors production, et en production quand le
+  `Setting` `european_wallet_registry_open` vaut `true` (le même réglage ouvre les pages publiques
+  du wallet ; voir [Paramétrage en base](parametrage_en_base.md)).
+- **Soumission** (DPP-211) : `WalletRegistry::Eligibility` peut être rappelé pour revérifier que la
+  personne est toujours dirigeante. Les étapes d'un brouillon déjà commencé ne sont pas bloquées.
 
 ## Validation partagée avec Rails Pulse
 
@@ -477,6 +545,9 @@ depuis la connexion, sans prolongation par l'activité).
 | Organisation courante | `app/interactors/change_user_current_organization.rb` |
 | Caractéristiques d'un FI | `app/models/identity_provider.rb` + `config/identity_providers.yml` |
 | Provider legacy (changement d'organisation) | `app/organizers/change_current_organization_through_mon_compte_pro.rb` |
+| Parcours dirigeant (enchaînement, retours) | `app/controllers/concerns/pro_connect_dirigeant_journey.rb` |
+| Certification retenue sur le rattachement | `app/interactors/record_pro_connect_dirigeant_certification.rb` |
+| Entrée du registre wallet | `app/models/wallet_registry/eligibility.rb`, `app/components/organisms/wallet_registry/sign_in_component.rb`, `app/views/authorization_requests/unauthenticated_start/registre_wallet/_start.html.erb` |
 
 ## Glossaire
 
