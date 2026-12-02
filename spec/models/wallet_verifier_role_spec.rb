@@ -15,6 +15,16 @@ RSpec.describe 'Wallet registry verifier role' do
         expect(described_class.valid?(role)).to be false
       end
     end
+
+    it 'rejects the instructor role on the registry' do
+      expect(described_class.valid?('dinum:registre_wallet:instructor')).to be false
+    end
+
+    it 'accepts the other roles on the registry, and instructor elsewhere' do
+      %w[dinum:registre_wallet:reporter dinum:registre_wallet:manager dinum:registre_wallet:developer dinum:api_entreprise:instructor dinum:*:instructor].each do |role|
+        expect(described_class.valid?(role)).to be true
+      end
+    end
   end
 
   describe User, '#verifier?' do

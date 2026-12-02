@@ -29,6 +29,15 @@ Fonctionnalité: Admin — Gestion des droits — rôle de vérificateur du regi
     Et que je clique sur "Valider les modifications"
     Alors la page contient "« Vérificateur » n’existe que sur le registre wallet"
 
+  Scénario: Je ne peux pas donner le rôle d’instructeur sur le registre wallet
+    Quand il y a l'utilisateur "verif@gouv.fr" sans rôle
+    Et que je me rends sur la page d'ajout de droits
+    Et que je remplis "Email de l’utilisateur" avec "verif@gouv.fr"
+    Et que je sélectionne "Registre des parties utilisatrices du wallet" pour "Portée des droits"
+    Et que je sélectionne "Instructeur" pour "Rôle"
+    Et que je clique sur "Valider les modifications"
+    Alors la page contient "« Instructeur » n’existe pas sur le registre wallet"
+
   Scénario: Une adresse sans compte ne reçoit aucun rôle
     Quand je me rends sur la page d'ajout de droits
     Et que je remplis "Email de l’utilisateur" avec "inconnu@gouv.fr"

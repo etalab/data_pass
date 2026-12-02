@@ -36,8 +36,9 @@ class Instruction::RightValidator
   end
 
   def pair_error
-    return if rights.all? { |r| ParsedRole.valid?("#{r[:scope]}:#{r[:role_type]}") }
+    invalid_right = rights.find { |r| !ParsedRole.valid?("#{r[:scope]}:#{r[:role_type]}") }
+    return unless invalid_right
 
-    %i[rights role_not_available_on_scope]
+    [:rights, invalid_right[:role_type] == 'instructor' ? :instructor_not_available_on_scope : :role_not_available_on_scope]
   end
 end

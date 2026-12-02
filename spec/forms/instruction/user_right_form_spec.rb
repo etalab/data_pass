@@ -212,6 +212,21 @@ RSpec.describe Instruction::UserRightForm do
       it { is_expected.to be_valid }
     end
 
+    context 'with the reporter role on the registry' do
+      let(:right) { valid_right(scope: 'dinum:registre_wallet', role_type: 'reporter') }
+
+      it { is_expected.to be_valid }
+    end
+
+    context 'with the instructor role on the registry' do
+      let(:right) { valid_right(scope: 'dinum:registre_wallet', role_type: 'instructor') }
+
+      it 'is rejected and points to the reporter role' do
+        expect(form).not_to be_valid
+        expect(form.errors.full_messages.to_sentence).to include('« Instructeur » n’existe pas sur le registre wallet, choisissez « Observateur » pour la consultation')
+      end
+    end
+
     [
       ['dinum:api_entreprise', 'verifier'],
       ['dinum:*', 'verifier'],
