@@ -1,7 +1,7 @@
 CUPRITE_DEFAULT_WINDOW_SIZE = [1024, 768].freeze
 
 Quand('la fenêtre fait {int} pixels de large') do |width|
-  page.driver.resize(width, CUPRITE_DEFAULT_WINDOW_SIZE.last)
+  page.current_window.resize_to(width, CUPRITE_DEFAULT_WINDOW_SIZE.last)
   @window_resized = true
 end
 
@@ -33,5 +33,5 @@ Alors('la réponse {string} est cochée') do |label|
 end
 
 After do
-  page.driver.resize(*CUPRITE_DEFAULT_WINDOW_SIZE) if @window_resized
+  page.current_window.resize_to(*CUPRITE_DEFAULT_WINDOW_SIZE) if @window_resized
 end
