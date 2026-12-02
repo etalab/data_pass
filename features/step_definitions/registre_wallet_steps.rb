@@ -458,7 +458,7 @@ end
 Quand('les informations de l’organisation de mon brouillon du registre wallet sont en cours de chargement') do
   authorization_request = AuthorizationRequest::RegistreWallet.last
   authorization_request.organization.update!(insee_payload: nil)
-  authorization_request.data = authorization_request.data.merge('identity_source' => IdentitySources::Sirene.pending_source)
+  authorization_request.data = authorization_request.data.merge('identity_source' => IdentitySources::Sirene::PENDING)
   authorization_request.save!(validate: false)
 end
 
