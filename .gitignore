@@ -45,7 +45,7 @@ vendor/bundle/
 /config/credentials/sandbox.key
 
 .byebug_history
-sandbox
+/sandbox
 
 coverage/
 
