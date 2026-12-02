@@ -4,10 +4,10 @@
 <% messages_id = "#{f.field_id(attribute)}-messages" %>
 
 <%= tag.div class: ['fr-upload-group', 'fr-mb-3w', ('fr-upload-group--error' if errors.any?)] do %>
-  <%= f.label attribute, class: 'fr-label' do %>
-    <span><%= f.label_value(attribute) %><span class="fr-ml-1w fr-text-error">*</span></span>
-    <span class="fr-hint-text"><%= f.hint_for(attribute) %></span>
-  <% end %>
+  <%= f.label attribute, safe_join([
+    tag.span(safe_join([f.label_value(attribute), tag.span('*', class: 'fr-ml-1w fr-text-error')])),
+    tag.span(f.hint_for(attribute), class: 'fr-hint-text'),
+  ]), class: 'fr-label' %>
   <%= f.file_field attribute,
     name: "#{f.object_name}[#{attribute}][]",
     class: ['fr-upload', ('fr-input--error' if errors.any?)],
