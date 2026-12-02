@@ -21,6 +21,6 @@ class Molecules::WalletRegistry::ContactsSummaryComponentPreview < ApplicationPr
       wallet_technical_contact_family_name: 'Martin',
       wallet_technical_contact_email: 'camille.martin@clamart.fr',
       wallet_technical_contact_phone_number: '0146629000'
-    ).tap(&:copy_identity_from_sources)
+    ).tap(&:copy_identity_from_sirene)
   end
 end
