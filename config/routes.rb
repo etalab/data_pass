@@ -125,6 +125,7 @@ Rails.application.routes.draw do
 
   namespace :verification do
     get 'registre-wallet', to: 'wallet_registry#show', as: :wallet_registry
+    get 'registre-wallet/:id', to: 'wallet_registry_requests#show', as: :wallet_registry_request
   end
 
   namespace :instruction do

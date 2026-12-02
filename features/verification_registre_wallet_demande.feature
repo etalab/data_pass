@@ -1,0 +1,87 @@
+# language: fr
+
+Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
+  Le vérificateur lit tout le dossier et son historique avant de contrôler l’identité.
+
+  Contexte:
+    Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
+
+  Scénario: Le vérificateur ouvre une demande depuis son tableau de bord
+    Sachant que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je me rends sur le chemin "/verification/registre-wallet"
+    Et que je consulte la demande au registre de "LOCAVÉLO" depuis la liste
+    Alors l’en-tête de la demande contient "LOCAVÉLO"
+    Et l’en-tête de la demande contient "En cours de vérification"
+    Et l’en-tête de la demande contient "Soumise le 12/10/2026"
+    Et les onglets de la demande sont "Demande, Historique"
+    Et l’onglet sélectionné est "Demande"
+
+  Scénario: Le vérificateur lit le dossier sans pouvoir le modifier
+    Sachant que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le dossier présente tous les blocs d’une demande au registre
+    Et le dossier ne propose aucune saisie ni modification
+
+  Scénario: Un vérificateur qui est aussi le demandeur reste en lecture seule
+    Sachant que je suis un vérificateur du registre wallet
+    Et que la demande au registre de "LOCAVÉLO" est la mienne et attend mes modifications
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le dossier ne propose aucune saisie ni modification
+
+  Scénario: Aucune messagerie n’est proposée
+    Sachant que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors la page ne contient pas de lien "Messagerie"
+    Et la page ne contient pas "message"
+
+  Scénario: L’historique liste les événements dans l’ordre, avec leur auteur et leur heure
+    Sachant que la demande au registre de "LOCAVÉLO" a connu les événements suivants :
+      | Événement       | Auteur         | Date             |
+      | approve         | Victor Hugo    | 15/10/2026 16:45 |
+      | submit          | Camille Martin | 12/10/2026 10:00 |
+      | request_changes | Victor Hugo    | 13/10/2026 09:30 |
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors l’historique de la demande montre, dans cet ordre :
+      | Auteur         | Date               |
+      | MARTIN Camille | 12/10/2026 à 10:00 |
+      | HUGO Victor    | 13/10/2026 à 09:30 |
+      | HUGO Victor    | 15/10/2026 à 16:45 |
+    Et l’historique de la demande ne propose aucun lien vers une habilitation
+
+  @javascript
+  Scénario: Les flèches du clavier affichent le contenu de l’onglet sélectionné
+    Sachant que la demande au registre de "LOCAVÉLO" a connu les événements suivants :
+      | Événement | Auteur         | Date             |
+      | submit    | Camille Martin | 12/10/2026 10:00 |
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’appuie sur la flèche droite depuis l’onglet "Demande"
+    Alors l’onglet sélectionné est "Historique"
+    Et le panneau affiché contient "a soumis la demande"
+
+  Scénario: Un instructeur sans le rôle de vérificateur n’ouvre pas une demande
+    Sachant que je suis un instructeur "API Entreprise"
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors il y a un message d'erreur contenant "Vous n'avez pas le droit d'accéder à cette page"
+    Et la page ne contient pas "LOCAVÉLO"
+
+  Scénario: Un manager de tous les services DINUM n’ouvre pas une demande
+    Sachant que je suis un manager de tout "dinum"
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors il y a un message d'erreur contenant "Vous n'avez pas le droit d'accéder à cette page"
+    Et la page ne contient pas "LOCAVÉLO"
+
+  Scénario: Un brouillon jamais soumis reste inaccessible
+    Sachant que l’organisation "BROUILLON SAS" a une demande au registre wallet jamais soumise
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Alors la consultation de la demande au registre de "BROUILLON SAS" est introuvable

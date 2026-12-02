@@ -1,0 +1,52 @@
+<% set_title! t('page_titles.verification_wallet_registry_request', authorization_request_name: @authorization_request.name) %>
+
+<% content_for :skip_links do %>
+  <%= skip_link(t('.skip_to_content'), 'wallet-registry-request') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<%= link_to t('.back'), verification_wallet_registry_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left fr-mt-3w' %>
+
+<div class="fr-mt-3w" id="wallet-registry-request-header">
+  <h1 class="fr-h2 fr-mb-1w"><%= @authorization_request.name %></h1>
+  <p class="fr-mb-2w">
+    <%= t('.organization_and_submission', organization: @authorization_request.organization.name, submitted_on: l(@authorization_request.last_submitted_at.to_date)) %>
+  </p>
+
+  <div class="fr-badge-group">
+    <span class="fr-badge fr-badge--no-icon authorization-request-id-badge"><%= t('authorization_request.badge', formatted_id: @authorization_request.formatted_id) %></span>
+    <%= @authorization_request.status_badge %>
+  </div>
+</div>
+
+<div class="fr-tabs fr-mt-3w fr-mb-8w" id="wallet-registry-request">
+  <ul class="fr-tabs__list" role="tablist" aria-label="<%= t('.tabs_label') %>">
+    <li role="presentation">
+      <button type="button" class="fr-tabs__tab" id="tab-request" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-request-panel"><%= t('.tabs.request') %></button>
+    </li>
+    <li role="presentation">
+      <button type="button" class="fr-tabs__tab" id="tab-history" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-history-panel"><%= t('.tabs.history') %></button>
+    </li>
+  </ul>
+
+  <div class="fr-tabs__panel fr-tabs__panel--selected" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
+    <%= fields_for :authorization_request, @authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
+      <% @authorization_request.blocks.each do |block| %>
+        <%= render_custom_block_or_default(@authorization_request, block[:name], f:, editable: false) %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="fr-tabs__panel" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
+    <h2 class="fr-h3"><%= t('.history_title') %></h2>
+
+    <% if @events.empty? %>
+      <p><%= t('.empty_history') %></p>
+    <% else %>
+      <ul class="authorization-request-events">
+        <%= render(Molecules::WalletRegistry::HistoryEventComponent.with_collection(@events)) %>
+      </ul>
+    <% end %>
+  </div>
+</div>
