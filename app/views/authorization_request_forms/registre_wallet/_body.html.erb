@@ -1,5 +1,5 @@
 <%# locals: (f:) -%>
-<%= render Organisms::WalletRegistry::FormBodyComponent.new(authorization_request: @authorization_request, form: f, current_step: current_wizard_step_name, wizard_step: !within_summary?, autosave: policy(@authorization_request).autosave?) do %>
+<%= render Organisms::WalletRegistry::FormBodyComponent.new(authorization_request: @authorization_request, form: f, current_step: current_wizard_step_name, wizard_step: !within_summary_action?, autosave: policy(@authorization_request).autosave?) do %>
   <%= yield %>
 <% end %>
 
