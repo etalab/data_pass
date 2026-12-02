@@ -1427,7 +1427,7 @@ fr:
           identifier: Identifiant
           description: Description
           name_proof: Justificatif du nom
-          name_proof_value: "%{filename} (non publié)"
+          name_proof_not_published: (non publié)
       wallet_service_name:
         label: Nom du service
         hint: "Le nom que l’usager verra dans son wallet à chaque demande de données. Il figure dans tous vos certificats. 50 caractères au plus :"

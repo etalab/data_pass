@@ -26,6 +26,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Et la page contient "Location de vélos en libre-service dans la métropole de Lyon."
     Et la page contient "Justificatif du nom"
     Et la page contient "dummy.pdf (non publié)"
+    Et il y a un lien "dummy.pdf" dans le bloc de résumé "Le service"
     Et la page ne contient pas "Habilitation du service"
 
   Scénario: Un nom de 51 caractères garde le demandeur sur l’étape (CA2)
