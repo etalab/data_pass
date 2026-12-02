@@ -26,6 +26,10 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
     }
   end
 
+  def flash_alerts?
+    !helpers.show_authorization_request_tabs?(authorization_request)
+  end
+
   def flash_kinds
     authorization_request.errors.any? ? %i[info success warning] : %i[error info success warning]
   end
