@@ -37,6 +37,9 @@ export default class extends Controller {
 
   identifierChanged () {
     this.identifierProposed = this.identifierTarget.value.trim() === ''
+  }
+
+  identifierLeft () {
     if (this.identifierProposed) this.identifierTarget.value = proposeIdentifier(this.nameTarget.value)
   }
 
