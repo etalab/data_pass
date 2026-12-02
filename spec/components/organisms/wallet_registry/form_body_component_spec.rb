@@ -36,6 +36,18 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
     end
   end
 
+  it 'shows the flash messages' do
+    expect(rendered).to have_css('#flash-alerts')
+  end
+
+  context 'with a submitted request, whose page already shows the flash messages above its tabs' do
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, organization:) }
+
+    it 'does not show them a second time' do
+      expect(rendered).to have_no_css('#flash-alerts')
+    end
+  end
+
   context 'when on the summary' do
     let(:wizard_step) { false }
 
