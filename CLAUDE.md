@@ -243,9 +243,10 @@ ambiguous. The rules below are the ones you apply yourself:
 - Before moving a ticket to Review PO/UX: the branch is deployed on sandbox by
   a developer, through the shared recette branch (see "Recetter plusieurs
   branches en même temps" in `CONTRIBUTING.md`). Never trigger the deployment
-  yourself. Prepare the test data as a script to run on sandbox, without running
-  it, and list in the Linear comment which record (request number, name)
-  illustrates which case.
+  yourself. Prepare the test data as a script in `db/seeds/sandbox/` (one file
+  per ticket, replayed after the seeds by `Seeds::Sandbox` on every sandbox
+  deployment and on `db:seed:replant`), and list in the Linear comment which
+  record (request number, name) illustrates which case.
 - Never merge a pull request yourself. A developer merges it once the PO has
   approved it at the end of Review PO/UX, even when it is already approved by a
   developer.
