@@ -126,6 +126,12 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+Quand('j’efface au clavier le champ {string} puis tape {string}') do |label, value|
+  wait_for_stimulus_controller('wallet-service')
+  field = find_field(label)
+  field.send_keys(*Array.new(field.value.length, :backspace), value)
+end
+
 Quand('je remplis {string} avec {string}, je quitte le champ et le brouillon s’enregistre') do |label, value|
   wait_for_stimulus_controller('autosave')
   previous_saved_at = find_by_id('wallet-saved-at')['data-saved-at']
