@@ -350,7 +350,7 @@ RSpec.describe Seeds do
           ['dem-secteur-inconnu@yopmail.com', '99900004000017'] => :sector_pending,
         }
 
-        expect(capacities.keys.index_with { |email, siret| WalletRegistryEligibility.new(organization: organization(siret), applicant: user(email)).capacity }).to eq(capacities)
+        expect(capacities.keys.index_with { |email, siret| WalletRegistry::Eligibility.new(organization: organization(siret), applicant: user(email)).capacity }).to eq(capacities)
       end
 
       it 'gives every account a deliverable verified email' do
