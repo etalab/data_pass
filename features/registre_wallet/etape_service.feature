@@ -92,6 +92,14 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Alors le champ "Identifiant du service" contient "velo-ete-lyon"
 
   @javascript
+  Scénario: Le demandeur efface l’identifiant proposé pour taper le sien (CA8)
+    Quand je remplis "Nom du service" avec "Vélo Été"
+    Et j’efface au clavier le champ "Identifiant du service" puis tape "mon-service"
+    Alors le champ "Identifiant du service" contient "mon-service"
+    Quand je quitte le champ "Identifiant du service"
+    Alors le champ "Identifiant du service" contient "mon-service"
+
+  @javascript
   Scénario: Le navigateur propose le même identifiant que le serveur pour les lettres sans accent décomposable (RG3)
     Quand je remplis "Nom du service" avec "Straße Øst"
     Alors le champ "Identifiant du service" contient "strasse-ost"
