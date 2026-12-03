@@ -13,12 +13,12 @@ class Molecules::WalletRegistry::IdentityStatusComponentPreview < ApplicationPre
 
   # @label 2. Sirene n’a pas répondu
   def sirene_unavailable
-    render_status(draft_for('21920023500014').tap { |draft| draft.identity_state = 'sirene_unavailable' })
+    render_status(draft_for('21920023500014').tap { |draft| draft.organization.assign_attributes(insee_payload: nil, insee_consecutive_failures: 1) })
   end
 
   # @label 3. Sirene n’a pas répondu, sans droit de relancer
   def sirene_unavailable_without_retry
-    render_status(draft_for('21920023500014').tap { |draft| draft.identity_state = 'sirene_unavailable' }, can_retry: false)
+    render_status(draft_for('21920023500014').tap { |draft| draft.organization.assign_attributes(insee_payload: nil, insee_consecutive_failures: 1) }, can_retry: false)
   end
 
   private
@@ -30,6 +30,6 @@ class Molecules::WalletRegistry::IdentityStatusComponentPreview < ApplicationPre
   end
 
   def draft_for(siret)
-    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), form_uid: 'registre-wallet').tap(&:copy_identity_from_sirene)
+    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), form_uid: 'registre-wallet')
   end
 end

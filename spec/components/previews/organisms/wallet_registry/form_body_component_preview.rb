@@ -33,7 +33,7 @@ class Organisms::WalletRegistry::FormBodyComponentPreview < ApplicationPreview
     AuthorizationRequest::RegistreWallet.new(
       organization: Organization.find_by!(legal_entity_id: '21920023500014'),
       form_uid: 'registre-wallet'
-    ).tap(&:copy_identity_from_sirene)
+    )
   end
 
   def form_for(authorization_request)

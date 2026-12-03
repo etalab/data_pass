@@ -38,8 +38,8 @@ class AuthorizationRequestPolicy < ApplicationPolicy
 
   def refresh_identity?
     update? &&
-      record.draft? &&
-      record.is_a?(AuthorizationCore::SireneIdentity)
+      record.is_a?(AuthorizationExtensions::OrganizationIdentity) &&
+      record.identity_read_from_organization?
   end
 
   def submit?

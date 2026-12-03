@@ -14,9 +14,7 @@ class Molecules::WalletRegistry::OrganizationSummaryComponentPreview < Applicati
   # @label 2. Sirene n’a pas répondu : identité à récupérer
   def sirene_unavailable
     draft = filled_draft_for('21920023500014')
-    draft.identity_state = 'sirene_unavailable'
-    draft.identity_legal_name = nil
-    draft.identity_address = nil
+    draft.organization.assign_attributes(insee_payload: nil, insee_consecutive_failures: 1)
 
     render Molecules::WalletRegistry::OrganizationSummaryComponent.new(authorization_request: draft)
   end
@@ -31,6 +29,6 @@ class Molecules::WalletRegistry::OrganizationSummaryComponentPreview < Applicati
       wallet_website_url: 'https://www.clamart.fr',
       wallet_support_email: 'contact@clamart.fr',
       wallet_not_registered_elsewhere: true
-    ).tap(&:copy_identity_from_sirene)
+    )
   end
 end

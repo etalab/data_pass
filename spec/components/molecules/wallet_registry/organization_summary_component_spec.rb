@@ -59,7 +59,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
     end
 
     context 'when the classification is not known' do
-      let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:).tap { |request| request.identity_public_sector = nil } }
+      let(:authorization_request) { build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = org.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }) }
 
       it 'says it is not filled, without any reason' do
         expect(public_sector_value).to eq('Non renseigné')
@@ -68,9 +68,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
 
     context 'when the identity is still loading' do
       let(:authorization_request) do
-        build(:authorization_request, :registre_wallet, organization:).tap do |request|
-          request.assign_attributes(identity_state: 'sirene_pending', identity_legal_name: nil, identity_address: nil, identity_public_sector: nil)
-        end
+        build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
       end
 
       it 'says it is loading' do
@@ -80,7 +78,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
   end
 
   context 'when the identity is still loading' do
-    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:, identity_state: 'sirene_pending', identity_legal_name: nil, identity_address: nil) }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil }) }
 
     it 'says the name and the address are loading, instead of the SIRET' do
       expect(rendered).to have_css('.contact-card__attribute-value', text: 'En cours de chargement', count: 3)
@@ -89,7 +87,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
   end
 
   context 'when Sirene did not answer' do
-    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:, identity_state: 'sirene_unavailable', identity_legal_name: nil, identity_address: nil) }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.assign_attributes(insee_payload: nil, insee_consecutive_failures: 1) }) }
 
     it 'says the name and the address are not filled, without the public sector line' do
       expect(rendered).to have_css('.contact-card__attribute', text: /Nom officiel\s*Non renseigné/)

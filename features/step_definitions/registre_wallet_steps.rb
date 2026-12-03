@@ -86,7 +86,8 @@ end
 Sachantque('j’ai un brouillon du registre wallet dont l’identité n’a pas pu être récupérée') do
   user = current_user!
 
-  FactoryBot.create(:authorization_request, :registre_wallet, applicant: user, organization: user.current_organization, identity_state: 'sirene_unavailable')
+  user.current_organization.update!(insee_payload: nil, insee_consecutive_failures: 1)
+  FactoryBot.create(:authorization_request, :registre_wallet, applicant: user, organization: user.current_organization)
 end
 
 Quand('ma certification de dirigeant est retirée') do
