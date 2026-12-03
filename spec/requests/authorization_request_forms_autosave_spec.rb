@@ -26,10 +26,9 @@ RSpec.describe 'Autosave of an authorization request draft' do
     context 'with a badly formatted value' do
       let(:attributes) { { wallet_website_url: 'http://www.clamart.fr', wallet_support_email: 'contact@clamart.fr' } }
 
-      it 'saves the other values, sets the badly formatted one aside and says so' do
+      it 'saves every value as typed, the format being checked when the step is validated' do
         expect(autosave).to have_http_status(:ok)
-        expect(response.body).to include('une valeur non enregistrée, au format invalide')
-        expect([authorization_request.reload.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', nil])
+        expect([authorization_request.reload.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', 'http://www.clamart.fr'])
       end
     end
 

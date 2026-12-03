@@ -41,18 +41,9 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
   private
 
   def save_only
-    return show_set_aside_values if @authorization_request.draft_set_aside_values.any?
-
     success_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.update', tiny: true)
 
     redirect_to wizard_path
-  end
-
-  def show_set_aside_values
-    warn_now_about_set_aside_values(@authorization_request)
-    @authorization_request.reveal_draft_set_aside_values!
-
-    render_wizard(nil, status: :unprocessable_content)
   end
 
   def save_and_continue

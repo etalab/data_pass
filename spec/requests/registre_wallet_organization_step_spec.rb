@@ -104,21 +104,9 @@ RSpec.describe 'Wallet registry, step « L’organisation »' do
       patch step_path, params: { save: '', param_key => { wallet_website_url: 'http://www.clamart.fr', wallet_support_email: 'contact@clamart.fr' } }
     end
 
-    it 'saves the other values and sets the badly formatted one aside' do
-      authorization_request.reload
-
-      expect([authorization_request.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', nil])
-    end
-
-    it 'shows the step again with the typed value and its message, as a form error Turbo renders' do
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include('value="http://www.clamart.fr"', 'Brouillon enregistré, sauf une valeur au format invalide : Site internet de l’organisation', 'Indiquez une adresse qui commence par https://')
-    end
-
-    it 'does not carry the warning over to the next page' do
-      get step_path
-
-      expect(response.body).not_to include('Brouillon enregistré, sauf une valeur au format invalide')
+    it 'saves every value as typed, the format being checked when the step is validated' do
+      expect(response).to redirect_to(step_path)
+      expect([authorization_request.reload.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', 'http://www.clamart.fr'])
     end
   end
 

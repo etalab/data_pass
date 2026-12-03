@@ -207,19 +207,16 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et le champ "Site internet de l’organisation" contient "https://www.clamart.fr"
 
   @javascript
-  Scénario: « Enregistrer » garde les valeurs bien formées et met de côté une valeur mal formée
+  Scénario: « Enregistrer » garde telle quelle une valeur mal formée, contrôlée au passage à l’étape suivante
     Sachant que je suis un demandeur de la commune de Clamart
     Et que je me connecte
     Quand je démarre une demande au registre wallet
-    Et je clique sur "Enregistrer"
-    Et la page contient "Brouillon enregistré à"
     Et je remplis "Adresse électronique" avec "contact@clamart.fr"
     Et je remplis "Site internet de l’organisation" avec "http://www.clamart.fr"
     Et je clique sur "Enregistrer"
-    Alors il y a un message d'attention contenant "Brouillon enregistré, sauf une valeur au format invalide : Site internet de l’organisation"
-    Et la page contient "Indiquez une adresse qui commence par https://"
+    Alors la page ne contient pas "à corriger avant de continuer"
     Et le champ "Site internet de l’organisation" contient "http://www.clamart.fr"
-    Et le brouillon du registre wallet a pour site ""
+    Et le brouillon du registre wallet a pour site "http://www.clamart.fr"
 
   @javascript
   Scénario: Le brouillon s’enregistre quand le demandeur quitte un champ (CA8)
