@@ -38,7 +38,7 @@ class IdentitySources::Sirene
   def identity
     {
       siret: organization.siret,
-      legal_name: organization.name,
+      legal_name:,
       legal_form: legal_form,
       legal_category_code: organization.legal_category_code,
       naf: organization.decorate.code_naf_with_libelle,
@@ -48,6 +48,10 @@ class IdentitySources::Sirene
 
   def diffusible?
     organization.etablissement_diffusible?
+  end
+
+  def legal_name
+    organization.name unless organization.name.include?(Organization::INSEE_WITHHELD_VALUE)
   end
 
   def legal_form
