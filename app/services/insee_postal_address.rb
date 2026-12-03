@@ -12,7 +12,6 @@ class INSEEPostalAddress
   }.freeze
   LOWERCASE_WORDS = %w[à au aux d de des du en et l la le les sous sur].freeze
   REPETITION_INDICES = { 'B' => 'bis', 'T' => 'ter', 'Q' => 'quater', 'C' => 'quinquies' }.freeze
-  WITHHELD_VALUE = '[ND]'.freeze
 
   def initialize(address_payload)
     @address_payload = address_payload || {}
@@ -23,7 +22,7 @@ class INSEEPostalAddress
   end
 
   def known?
-    address_payload.values.exclude?(WITHHELD_VALUE) && town_known?
+    address_payload.values.exclude?(Organization::INSEE_WITHHELD_VALUE) && town_known?
   end
 
   private

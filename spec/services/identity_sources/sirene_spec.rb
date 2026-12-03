@@ -24,6 +24,20 @@ RSpec.describe IdentitySources::Sirene do
       end
     end
 
+    context 'with an individual entrepreneur whose name the INSEE withholds' do
+      let(:siret) { '12345678900015' }
+
+      before do
+        payload = organization.insee_payload.deep_dup
+        payload['etablissement']['uniteLegale'].merge!('categorieJuridiqueUniteLegale' => '1000', 'nomUniteLegale' => '[ND]', 'prenom1UniteLegale' => '[ND]')
+        organization.update!(insee_payload: payload)
+      end
+
+      it 'gives no legal name, rather than « [ND] [ND] »' do
+        expect(attributes[:legal_name]).to be_nil
+      end
+    end
+
     context 'with a non diffusible establishment' do
       let(:siret) { '12345678900015' }
 

@@ -9,6 +9,7 @@ class Organization < ApplicationRecord
   private_constant :LEGAL_CATEGORY_MAP
 
   INSEE_REFRESH_COOLDOWN = 24.hours
+  INSEE_WITHHELD_VALUE = '[ND]'.freeze
 
   validates :legal_entity_id, presence: true, uniqueness: { scope: :legal_entity_registry }
   validates :legal_entity_id, siret: true, if: -> { legal_entity_registry == 'insee_sirene' }
