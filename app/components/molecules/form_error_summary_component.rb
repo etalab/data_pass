@@ -27,11 +27,16 @@ class Molecules::FormErrorSummaryComponent < ApplicationComponent
   def summary_for(error)
     model = record.model_name.element
     attribute = error.base.class.human_attribute_name(error.attribute)
+    key = error_key(error)
 
-    if I18n.exists?("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{error.type}")
-      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{error.type}", attribute:)
+    if I18n.exists?("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}")
+      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}", attribute:)
     else
-      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.type}", attribute:, default: error.full_message)
+      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{key}", attribute:, default: error.full_message)
     end
+  end
+
+  def error_key(error)
+    error.options[:message].is_a?(Symbol) ? error.options[:message] : error.type
   end
 end

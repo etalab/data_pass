@@ -116,7 +116,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'keep the attribute name elsewhere, for default messages' do
-      expect(authorization_request.errors.full_message(:wallet_address_proof, 'a un type de contenu invalide')).to eq('Justificatif a un type de contenu invalide')
+      expect(authorization_request.errors.full_message(:wallet_support, 'est invalide')).to eq('Assistance aux usagers est invalide')
     end
   end
 
