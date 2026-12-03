@@ -1,4 +1,4 @@
-module AuthorizationExtensions::WalletOrganization
+module AuthorizationExtensions::Wallet::Organization
   extend ActiveSupport::Concern
 
   HTTPS_URL_FORMAT = %r{\Ahttps://[^\s/.]+(\.[^\s/.]+)+(/\S*)?\z}
