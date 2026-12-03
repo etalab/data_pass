@@ -35,8 +35,7 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Sachant que je suis un demandeur de la commune de Clamart
     Quand je me rends sur la page de démarrage du registre wallet en répondant "un agent public"
     Et que je clique sur "S’identifier avec ProConnect"
-    Alors la page contient "Vous n’avez pas à prouver que vous pouvez engager votre administration"
-    Et la page contient "Si votre service passe par un intermédiaire, vous ne pouvez pas encore l’enregistrer"
+    Alors la page contient "Si votre service passe par un intermédiaire, vous ne pouvez pas encore l’enregistrer"
     Et la page contient "vous la déposerez après la soumission de la demande, pour obtenir vos certificats"
     Et la page ne contient pas "Le certificat d’accès du service"
     Et la page contient "Une fois votre demande soumise, le registre la vérifie sous 5 jours ouvrés."
@@ -55,9 +54,9 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Sachant que je suis un demandeur de la commune de Clamart
     Quand je me rends sur la page de démarrage du registre wallet en répondant "le dirigeant d’une entreprise"
     Et que je clique sur "S’identifier avec ProConnect"
-    Alors la page contient "Votre organisation relève du secteur public"
-    Quand je me rends sur la page de démarrage du registre wallet
-    Alors la page contient "Vous n’avez pas à prouver que vous pouvez engager votre administration"
+    Alors la page contient "Vous ne pouvez pas enregistrer cette organisation avec ce choix"
+    Et la page contient "Changez de réponse et choisissez « Un agent d’une administration ou d’une collectivité »"
+    Et la page ne contient pas "Débuter ma demande"
 
   Scénario: Un dirigeant utilise le bouton des agents publics
     Sachant que je suis dirigeant d’une entreprise privée
@@ -193,8 +192,7 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Quand je clique sur "Commencer l’enregistrement"
     Alors la page contient "Vous avez répondu : un agent d’une administration ou d’une collectivité"
     Quand je clique sur "S’identifier avec ProConnect"
-    Alors la page contient "Vous n’avez pas à prouver que vous pouvez engager votre administration"
-    Quand je clique sur "Débuter ma demande"
+    Et que je clique sur "Débuter ma demande"
     Alors la page contient "L’organisation"
 
   @javascript
@@ -221,7 +219,8 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Sachant que je suis un demandeur de la commune de Clamart
     Et que je me connecte
     Quand je me rends sur le chemin "/formulaires/registre-wallet/demande/nouveau?parcours=dirigeant"
-    Alors la page contient "Vous n’avez pas à prouver que vous pouvez engager votre administration"
+    Alors la page contient "Débuter ma demande"
+    Et la page ne contient pas "Vous n’avez pas à prouver"
 
   Scénario: Une réponse dirigeant tapée à la main n’ouvre pas l’introduction sans certification
     Sachant que je suis dirigeant d’une entreprise privée

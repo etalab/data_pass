@@ -330,7 +330,7 @@ une page DataPass :
 flowchart TD
     A["POST /auth/proconnect<br/>parcours=dirigeant"] --> B["ProConnect : connexion MFA"]
     B --> C["sessions#create<br/>MFA, ouverture de session"]
-    C -- organisation classée publique --> R["/verification-dirigeant : refus expliqué, personne connectée"]
+    C -- organisation classée publique --> R["return_to (ou /verification-dirigeant) : refus expliqué, personne connectée"]
     C --> D["302 GET /auth/proconnect_dirigeant?siret_hint=…<br/>autorisé une seule fois par le marqueur de session"]
     D --> E["ProConnect : certification dirigeant"]
     E --> F["DirigeantVerificationsController#create"]
@@ -388,9 +388,10 @@ Le secteur se contrôle au moment de l'action qui l'exige, dans sa policy.
 - Une policy ne refuse que sur une information connue et contraire. `OrganizationPolicy#start_dirigeant_verification?`
   refuse la certification dirigeant à une organisation classée publique, et la laisse passer
   quand le secteur est inconnu. La page `/verification-dirigeant` explique alors le refus
-  (`organization_is_public_service`) sans proposer le bouton, la connexion par le parcours
-  dirigeant y ramène la personne, toujours connectée, sans lancer l'aller-retour ProConnect, et le
-  retour de ProConnect est refusé de la même façon. C'est la soumission (DPP-211) qui exigera un
+  (`organization_is_public_service`) sans proposer le bouton. La connexion par le parcours
+  dirigeant ne lance pas l'aller-retour ProConnect : elle ramène la personne, toujours connectée,
+  sur son `return_to` s'il y en a un (la page de démarrage du registre, qui explique le refus),
+  sinon sur `/verification-dirigeant`. Le retour de ProConnect est refusé de la même façon. C'est la soumission (DPP-211) qui exigera un
   secteur connu.
 - À la connexion, les données INSEE ne sont pas attendues : `UpdateOrganizationINSEEPayload`
   met en file leur rafraîchissement quand elles manquent ou datent de plus de 24 heures. Tant
@@ -410,7 +411,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
 
 | Profil | Condition (`WalletRegistry::Eligibility`) | Phrase de l'introduction |
 |---|---|---|
-| agent public | `PublicSectorClassification#public_sector?`, rattachement non `manual` | « vous êtes connecté par ProConnect avec son compte » |
+| agent public | `PublicSectorClassification#public_sector?`, rattachement non `manual` | aucune (rien à prouver, retour de recette d'Eva du 2026-12-03) |
 | dirigeant | `dirigeant_verified_at` renseigné sur le rattachement de l'utilisateur à cette organisation | « ProConnect l'a vérifié à votre connexion » |
 | secteur en attente | catégorie juridique encore inconnue (données INSEE pas encore lues), rattachement non `manual` | « Nous n'avons pas encore pu lire la catégorie juridique de votre organisation… » ; le secteur sera contrôlé à la soumission (DPP-211) |
 
@@ -420,6 +421,17 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   `verified` ne sert pas de critère : avec la plupart des fournisseurs d'identité d'administration,
   même le rattachement créé à la connexion est `verified: false`. Une entreprise rattachée à la main
   garde le refus habituel, la certification dirigeant vérifiant elle-même le SIRET.
+
+- **Dirigeant certifié ailleurs** : une personne certifiée pour une autre organisation que celle de
+  sa connexion reçoit `:executive_certified_for_another_organization`, qui nomme l'entreprise
+  certifiée (`WalletRegistry::Eligibility#certified_organization`) et propose la certification de
+  l'organisation courante, au lieu du refus prévu pour un agent.
+
+- **Réponse contredite (RG10)** : un agent public qui a répondu « Le dirigeant d'une entreprise »
+  (`parcours=dirigeant`) reste sur la page de démarrage avec « … avec ce choix », sans bouton
+  ProConnect, et change de réponse (`WalletRegistry::Eligibility#contradicted_by?`, vérifié par
+  `AuthorizationRequestsController#new`). La réponse n'est pas gardée en session : l'introduction
+  ouverte par son adresse reste accessible à un agent public.
 
 - **Certification retenue** : à la réussite, `RecordProConnectDirigeantCertification` (dernière
   étape de `VerifyDirigeantThroughProConnect`) date la certification sur le rattachement

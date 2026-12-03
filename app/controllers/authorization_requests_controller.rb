@@ -11,11 +11,14 @@ class AuthorizationRequestsController < AuthenticatedUserController
 
   decorates_assigned :eligibility_rule
 
+  helper_method :start_violation
+
   def new
     return render_eligibility_check if eligibility_check_pending?
     return render_sign_in unless user_signed_in?
 
     authorize @authorization_definition, :new?
+    return render_refusal if answer_contradicts_organization?
 
     render_form_choice
   rescue Pundit::NotAuthorizedError
@@ -40,6 +43,16 @@ class AuthorizationRequestsController < AuthenticatedUserController
 
   def definition
     @authorization_definition || @authorization_request&.definition
+  end
+
+  def start_violation
+    return :public_organization_answered_as_executive if answer_contradicts_organization?
+
+    policy(@authorization_definition).access_violation
+  end
+
+  def answer_contradicts_organization?
+    policy(@authorization_definition).wallet_registry_eligibility&.contradicted_by?(params[:parcours])
   end
 
   def render_refusal

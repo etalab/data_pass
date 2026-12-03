@@ -100,12 +100,11 @@ RSpec.describe 'Sign in through the ProConnect dirigeant journey' do
       expect(response).to redirect_to(dirigeant_verification_path)
     end
 
-    it 'links back to the page given as return_to' do
-      post '/auth/proconnect', params: { parcours: 'dirigeant', return_to: '/demandes/registre/nouveau' }
-      follow_redirect!
+    it 'sends the user straight back to the page given as return_to, which explains the refusal' do
+      post '/auth/proconnect', params: { parcours: 'dirigeant', return_to: '/demandes/registre_wallet/nouveau?parcours=dirigeant' }
       follow_redirect!
 
-      expect(response.body).to include('id="back_to_return_to" href="/demandes/registre/nouveau"')
+      expect(response).to redirect_to('/demandes/registre_wallet/nouveau?parcours=dirigeant')
     end
 
     it 'explains that the certification is reserved to private companies' do

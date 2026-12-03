@@ -26,7 +26,10 @@
         <li><%= item %></li>
       <% end %>
     </ul>
-    <p id="wallet_registry_capacity"><%= t(".capacity.#{policy(@authorization_request_form).wallet_registry_eligibility.capacity}") %></p>
+    <% capacity_reminder = t(".capacity.#{policy(@authorization_request_form).wallet_registry_eligibility.capacity}", default: nil) %>
+    <% if capacity_reminder %>
+      <p id="wallet_registry_capacity"><%= capacity_reminder %></p>
+    <% end %>
   </section>
 
   <section id="wallet_registry_form_steps">

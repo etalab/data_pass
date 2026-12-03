@@ -12,7 +12,6 @@ fr:
           - "la demande de certificat d’accès (CSR) de votre service, que votre équipe technique génère : vous la déposerez après la soumission de la demande, pour obtenir vos certificats."
         capacity:
           executive: "Vous n’avez pas à prouver que vous êtes dirigeant : ProConnect l’a vérifié à votre connexion et le vérifiera de nouveau quand vous soumettrez la demande."
-          public_agent: "Vous n’avez pas à prouver que vous pouvez engager votre administration : vous êtes connecté par ProConnect avec son compte."
           sector_pending: "Nous n’avons pas encore pu lire la catégorie juridique de votre organisation dans le répertoire Sirene. Vous pouvez commencer votre demande : nous vérifierons, avant que vous la soumettiez, qu’un agent public ou un dirigeant certifié par ProConnect la porte."
         steps_title: Les étapes de votre formulaire
         steps:
@@ -50,6 +49,12 @@ fr:
           executive_certification_required:
             title: Vous ne pouvez pas enregistrer cette organisation
             description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public : seul son dirigeant peut l’enregistrer. Si c’est une erreur, écrivez au support du registre à %{support_email}."
+          executive_certified_for_another_organization:
+            title: Vous ne pouvez pas enregistrer cette organisation
+            description: "Votre certification de dirigeant porte sur %{certified_organization_name}. Pour enregistrer %{organization_name}, faites-vous certifier comme son dirigeant avec ProConnect. Si c’est une erreur, écrivez au support du registre à %{support_email}."
+          public_organization_answered_as_executive:
+            title: Vous ne pouvez pas enregistrer cette organisation avec ce choix
+            description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} est un organisme public. Changez de réponse et choisissez « Un agent d’une administration ou d’une collectivité »."
           executive_certification_unavailable:
             title: Vous ne pouvez pas encore enregistrer cette organisation en ligne
             description: "D’après sa catégorie juridique dans le répertoire Sirene, %{organization_name} n’est pas un organisme public. Pour l’instant, seuls les organismes publics peuvent s’enregistrer au registre : les entreprises ne peuvent pas encore s’enregistrer en ligne. Si c’est une erreur, écrivez au support du registre à %{support_email}."

@@ -14,13 +14,26 @@ class WalletRegistry::Eligibility
   def violation
     return if capacity.present?
     return :self_declared_organization_link if self_declared_link? && !private_company?
+    return :executive_certified_for_another_organization if certified_organization.present?
 
     :executive_certification_required
   end
 
+  def contradicted_by?(answer)
+    answer == 'dirigeant' && capacity == :public_agent
+  end
+
+  def certified_organization
+    return if applicant.blank?
+
+    applicant.organizations_users.certified_dirigeant.where.not(organization:).first&.organization
+  end
+
+  attr_reader :organization
+
   private
 
-  attr_reader :organization, :applicant
+  attr_reader :applicant
 
   def public_organization?
     organization.present? && sector_classification.public_sector?

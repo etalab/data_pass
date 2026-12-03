@@ -9,11 +9,13 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
     'organization_without_siren' => :executive_organization_without_siren
   }.freeze
 
-  def initialize(answer:, violation:, verification:, organization:, signed_in:)
+  EXECUTIVE_CERTIFICATION_VIOLATIONS = %i[executive_certification_required executive_certified_for_another_organization].freeze
+
+  def initialize(answer:, violation:, verification:, eligibility:, signed_in:)
     @answer = answer.presence_in(ANSWERS)
     @violation = violation
     @verification = verification
-    @organization = organization
+    @eligibility = eligibility
     @signed_in = signed_in
   end
 
@@ -23,7 +25,9 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
 
   private
 
-  attr_reader :answer, :violation, :verification, :organization, :refusal
+  attr_reader :answer, :violation, :verification, :eligibility, :refusal
+
+  delegate :organization, :certified_organization, to: :eligibility, allow_nil: true
 
   def answer_text
     return t('.answers.dirigeant_without_certification') if answer == 'dirigeant' && !executive_journey_open?
@@ -36,7 +40,11 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def refusal_description
-    t(".refusals.#{refusal}.description", default: t('.refusals.default.description'), organization_name: organization&.name, support_email: definition.support_email)
+    t(".refusals.#{refusal}.description", default: t('.refusals.default.description'), organization_name: organization&.name, certified_organization_name: certified_organization&.name, support_email: definition.support_email)
+  end
+
+  def pro_connect_button?
+    refusal != :public_organization_answered_as_executive
   end
 
   def pro_connect_locals
@@ -71,14 +79,18 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def access_refusal
-    return :executive_certification_unavailable if violation == :executive_certification_required && !executive_journey_open?
+    return :executive_certification_unavailable if executive_certification_violation? && !executive_journey_open?
     return :organization_check_pending if violation == :organization_closed && organization.insee_refresh_due?
 
     violation
   end
 
   def executive_sign_in?
-    executive_journey_open? && (answer == 'dirigeant' || violation == :executive_certification_required)
+    executive_journey_open? && (answer == 'dirigeant' || executive_certification_violation?)
+  end
+
+  def executive_certification_violation?
+    EXECUTIVE_CERTIFICATION_VIOLATIONS.include?(violation)
   end
 
   def executive_journey_open?

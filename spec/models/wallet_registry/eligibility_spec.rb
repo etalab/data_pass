@@ -16,6 +16,19 @@ RSpec.describe WalletRegistry::Eligibility do
       expect(eligibility.capacity).to eq(:public_agent)
       expect(eligibility.violation).to be_nil
     end
+
+    it 'contradicts the answer of an executive' do
+      expect(eligibility).to be_contradicted_by('dirigeant')
+      expect(eligibility).not_to be_contradicted_by('agent')
+    end
+
+    context 'when ProConnect certified the applicant as its dirigeant' do
+      before { user.organizations_users.find_by(organization:).update!(dirigeant_verified_at: Time.zone.now) }
+
+      it 'still contradicts the answer of an executive' do
+        expect(eligibility).to be_contradicted_by('dirigeant')
+      end
+    end
   end
 
   context 'when the applicant linked themself to a public organization' do
@@ -46,11 +59,18 @@ RSpec.describe WalletRegistry::Eligibility do
       end
     end
 
-    context 'when the certification was given for another organization' do
-      before { certify_dirigeant_of(create(:organization)) }
+    it 'does not contradict the answer of an executive' do
+      expect(eligibility).not_to be_contradicted_by('dirigeant')
+    end
 
-      it 'still asks for the certification' do
-        expect(eligibility.violation).to eq(:executive_certification_required)
+    context 'when the certification was given for another organization' do
+      let(:certified_organization) { create(:organization) }
+
+      before { certify_dirigeant_of(certified_organization) }
+
+      it 'asks for the certification of this organization, naming the certified one' do
+        expect(eligibility.violation).to eq(:executive_certified_for_another_organization)
+        expect(eligibility.certified_organization).to eq(certified_organization)
       end
     end
 

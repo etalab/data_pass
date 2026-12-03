@@ -39,8 +39,8 @@
 
 <%= render Organisms::WalletRegistry::SignInComponent.new(
   answer: params[:parcours],
-  violation: (policy(@authorization_definition).access_violation if user_signed_in?),
+  violation: (start_violation if user_signed_in?),
   verification: flash[:dirigeant_verification],
-  organization: current_organization,
+  eligibility: (policy(@authorization_definition).wallet_registry_eligibility if user_signed_in?),
   signed_in: user_signed_in?
 ) %>

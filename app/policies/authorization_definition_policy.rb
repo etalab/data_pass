@@ -13,7 +13,7 @@ class AuthorizationDefinitionPolicy < ApplicationPolicy
     access_violation.nil?
   end
 
-  delegate :access_violation, to: :creation_rules
+  delegate :access_violation, :wallet_registry_eligibility, to: :creation_rules
 
   private
 

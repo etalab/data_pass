@@ -61,16 +61,28 @@ RSpec.describe 'Eligibility tree of the wallet registry' do
     end
 
     context 'with a public agent' do
-      let(:organization) { create(:organization) }
+      let(:organization) { create(:organization, siret: '21920023500014') }
 
-      it 'skips the tree and opens the introduction, the answer being for display only' do
-        get "#{tree_path}?eligibility_confirmed=true&parcours=dirigeant"
+      it 'skips the tree and opens the introduction, without anything to prove' do
+        get "#{tree_path}?eligibility_confirmed=true&parcours=agent"
 
         expect(response).to redirect_to(form_path)
 
         follow_redirect!
 
-        expect(response.parsed_body.at_css('#wallet_registry_capacity')).to be_present
+        expect(response.parsed_body.at_css('#wallet_registry_capacity')).to be_nil
+      end
+
+      it 'keeps them on the definition page when they answered dirigeant, to change the answer' do
+        get "#{tree_path}?eligibility_confirmed=true&parcours=dirigeant"
+
+        expect(response.parsed_body.at_css('#wallet_registry_refusal').text).to include('Vous ne pouvez pas enregistrer cette organisation avec ce choix')
+      end
+
+      it 'still opens the introduction from its own address, whatever the answer' do
+        get "#{form_path}?parcours=dirigeant"
+
+        expect(response).to have_http_status(:ok)
       end
 
       it 'shows the tree again to change the answer' do

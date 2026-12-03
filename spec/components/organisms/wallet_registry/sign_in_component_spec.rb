@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
   subject(:rendered) do
-    render_inline(described_class.new(answer:, violation:, verification:, organization:, signed_in:))
+    render_inline(described_class.new(answer:, violation:, verification:, eligibility:, signed_in:))
   end
 
   let(:answer) { nil }
@@ -10,6 +10,8 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
   let(:verification) { nil }
   let(:signed_in) { false }
   let(:organization) { nil }
+  let(:certified_organization) { nil }
+  let(:eligibility) { organization && instance_double(WalletRegistry::Eligibility, organization:, certified_organization:) }
   let(:executive_journey_open) { true }
 
   before do
@@ -93,6 +95,34 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
         expect(pro_connect_form['action']).to eq('/auth/proconnect')
         expect(rendered).to have_css('#wallet_registry_refusal', text: 'les entreprises ne peuvent pas encore s’enregistrer en ligne')
       end
+    end
+  end
+
+  context 'when a signed in executive is certified for another company' do
+    let(:signed_in) { true }
+    let(:answer) { 'dirigeant' }
+    let(:violation) { :executive_certified_for_another_organization }
+    let(:organization) { build(:organization, siret: '32816124500027') }
+    let(:certified_organization) { build(:organization, siret: '80761229600044') }
+
+    it 'names both companies and offers the certification of the organization of the connection' do
+      expect(rendered).to have_css('#wallet_registry_refusal', text: "Votre certification de dirigeant porte sur #{certified_organization.name}. Pour enregistrer #{organization.name}, faites-vous certifier comme son dirigeant avec ProConnect.")
+      expect(pro_connect_form['action']).to eq('/auth/proconnect_dirigeant')
+      expect(hidden_field('siret_hint')).to eq('32816124500027')
+    end
+  end
+
+  context 'when a signed in public agent answered dirigeant' do
+    let(:signed_in) { true }
+    let(:answer) { 'dirigeant' }
+    let(:violation) { :public_organization_answered_as_executive }
+    let(:organization) { build(:organization, siret: '21920023500014') }
+
+    it 'asks to change the answer, without any ProConnect button' do
+      expect(rendered).to have_css('#wallet_registry_refusal', text: 'Vous ne pouvez pas enregistrer cette organisation avec ce choix')
+      expect(rendered).to have_css('#wallet_registry_refusal', text: 'Changez de réponse et choisissez « Un agent d’une administration ou d’une collectivité »')
+      expect(rendered).to have_no_css('form')
+      expect(rendered).to have_link('Changer de réponse')
     end
   end
 
