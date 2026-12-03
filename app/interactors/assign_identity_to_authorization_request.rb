@@ -1,7 +1,7 @@
 class AssignIdentityToAuthorizationRequest < ApplicationInteractor
   def call
-    return unless context.authorization_request.is_a?(AuthorizationCore::SireneIdentity)
+    return unless context.authorization_request.is_a?(AuthorizationExtensions::OrganizationIdentity)
 
-    context.authorization_request.copy_identity_from_sirene
+    AuthorizationRequestIdentity.new(context.authorization_request).copy_from_organization
   end
 end

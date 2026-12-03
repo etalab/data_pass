@@ -11,7 +11,7 @@ RSpec.describe IdentitySources::Sirene do
 
       it 'gives the identity read from the INSEE data' do
         expect(attributes).to include(
-          source: 'sirene',
+          state: 'sirene',
           siret: '21920023500014',
           legal_name: 'COMMUNE DE CLAMART',
           legal_form: 'Commune et commune nouvelle',
@@ -28,7 +28,7 @@ RSpec.describe IdentitySources::Sirene do
       let(:siret) { '12345678900015' }
 
       it 'gives no address' do
-        expect(attributes.values_at(:source, :address)).to eq(['non_diffusible', nil])
+        expect(attributes.values_at(:state, :address)).to eq(['non_diffusible', nil])
       end
     end
 
@@ -38,7 +38,7 @@ RSpec.describe IdentitySources::Sirene do
       before { organization.update!(insee_payload: nil) }
 
       it 'says the identity is loading, with only the SIRET from the connection' do
-        expect(attributes.compact).to eq(source: 'sirene_pending', siret: '21920023500022')
+        expect(attributes.compact).to eq(state: 'sirene_pending', siret: '21920023500022')
       end
     end
 
@@ -48,7 +48,7 @@ RSpec.describe IdentitySources::Sirene do
       before { organization.update!(insee_payload: nil, insee_consecutive_failures: 1) }
 
       it 'says Sirene could not give the identity' do
-        expect(attributes.compact).to eq(source: 'sirene_unavailable', siret: '21920023500022')
+        expect(attributes.compact).to eq(state: 'sirene_unavailable', siret: '21920023500022')
       end
     end
   end

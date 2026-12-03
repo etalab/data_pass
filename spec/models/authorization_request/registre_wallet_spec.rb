@@ -136,7 +136,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :unknown])
       end
 
-      it { expect(authorization_request.wallet_identity_source).to eq(:sirene) }
+      it { expect(authorization_request.wallet_identity_state).to eq(:sirene) }
     end
 
     context 'with a municipality' do
@@ -169,7 +169,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'cannot be changed by the applicant' do
-      expect(described_class.extra_attributes).not_to include(:identity_legal_name, :identity_vat_number, :identity_source)
+      expect(described_class.extra_attributes).not_to include(:identity_legal_name, :identity_vat_number, :identity_state)
     end
   end
 
@@ -183,16 +183,16 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       let(:siret) { '21920023500022' }
       let(:organization) { create(:organization, siret:).tap { |org| org.update!(insee_payload: nil) } }
 
-      it { expect(authorization_request.wallet_identity_source).to eq(:sirene_pending) }
+      it { expect(authorization_request.wallet_identity_state).to eq(:sirene_pending) }
 
       it 'lets the applicant continue, without asking to type the identity' do
-        expect(authorization_request.errors.attribute_names).not_to include(:identity_source, :wallet_postal_address, :wallet_address_proof)
+        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :wallet_postal_address, :wallet_address_proof)
       end
 
       it 'asks to update the identity before submitting' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_source)).to eq(['Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(error_messages_for(:identity_state)).to eq(['Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.'])
       end
     end
 
@@ -200,17 +200,17 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       let(:siret) { '21920023500022' }
       let(:organization) { create(:organization, siret:).tap { |org| org.update!(insee_payload: nil, insee_consecutive_failures: 1) } }
 
-      it { expect(authorization_request.wallet_identity_source).to eq(:sirene_unavailable) }
+      it { expect(authorization_request.wallet_identity_state).to eq(:sirene_unavailable) }
 
       it 'lets the applicant continue, without asking to type the identity' do
-        expect(authorization_request.errors.attribute_names).not_to include(:identity_source, :wallet_postal_address, :wallet_address_proof)
+        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :wallet_postal_address, :wallet_address_proof)
       end
     end
 
     context 'when the establishment is not diffusible' do
       let(:siret) { '12345678900015' }
 
-      it { expect(authorization_request.wallet_identity_source).to eq(:non_diffusible) }
+      it { expect(authorization_request.wallet_identity_state).to eq(:non_diffusible) }
 
       it 'requires the address and a proof' do
         expect(authorization_request.errors.attribute_names).to include(:wallet_postal_address, :wallet_address_proof)

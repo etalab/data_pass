@@ -1724,14 +1724,14 @@ FactoryBot.define do
       form_uid { 'registre-wallet' }
 
       after(:build) do |authorization_request, evaluator|
-        authorization_request.copy_identity_from_sirene if authorization_request.identity_source.nil?
+        AuthorizationRequestIdentity.new(authorization_request).copy_from_organization if authorization_request.identity_state.nil?
 
         if authorization_request.need_complete_validation? || evaluator.fill_all_attributes
           authorization_request.wallet_privacy_policy_url ||= 'https://www.clamart.fr/confidentialite'
           authorization_request.wallet_support_email ||= 'contact@clamart.fr'
           authorization_request.wallet_not_registered_elsewhere = true if authorization_request.data['wallet_not_registered_elsewhere'].nil?
-          if %i[sirene_unavailable sirene_pending].include?(authorization_request.wallet_identity_source)
-            authorization_request.identity_source = 'sirene'
+          if %i[sirene_unavailable sirene_pending].include?(authorization_request.wallet_identity_state)
+            authorization_request.identity_state = 'sirene'
             authorization_request.identity_legal_name = 'COMMUNE DE CLAMART'
           end
           authorization_request.wallet_postal_address ||= '1 place Maurice Gunsbourg, 92140 Clamart'
