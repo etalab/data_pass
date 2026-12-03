@@ -1,4 +1,4 @@
 <%= authorization_request_form(@authorization_request) do |f| %>
-  <%= render_custom_form_or_default(@authorization_request, "legal", { f: }) %>
+  <%= render partial: form_block_partial(@authorization_request, "legal"), locals: { f: } %>
   <%= render partial: 'authorization_request_forms/build/wizard_buttons', locals: { f: } %>
 <% end %>

@@ -19,7 +19,7 @@
         </div>
 
         <div class="fr-modal__footer">
-          <%= render partial: archive_modal_buttons_partial(@authorization_request), locals: { archive_path: namespace?(:instruction) ? instruction_authorization_request_archive_index_path(@authorization_request) : authorization_request_archive_index_path(@authorization_request) } %>
+          <%= render partial: archive_buttons_partial(@authorization_request), locals: { archive_path: namespace?(:instruction) ? instruction_authorization_request_archive_index_path(@authorization_request) : authorization_request_archive_index_path(@authorization_request) } %>
         </div>
       </turbo-frame>
     </div>
