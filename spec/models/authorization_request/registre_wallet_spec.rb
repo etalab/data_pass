@@ -289,7 +289,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'speaks of « votre organisation », without the SIRET, while the legal name is not known' do
-      authorization_request = build(:authorization_request, :registre_wallet, organization:, identity_state: 'sirene_pending', identity_legal_name: nil)
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
 
       expect(authorization_request.wallet_commitment_label).to eq('Je déclare que votre organisation n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
     end

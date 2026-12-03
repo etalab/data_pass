@@ -127,22 +127,20 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et le répertoire Sirene ne répond plus
     Et je clique sur "Mettre à jour les informations de l’organisation"
     Alors la page contient "Le répertoire Sirene ne répond pas"
-    Et la page contient "Relancer la récupération"
     Et la page ne contient pas "Nom officiel de l’organisation"
     Quand le répertoire Sirene répond de nouveau
-    Et je clique sur "Relancer la récupération"
+    Et je clique sur "Mettre à jour les informations de l’organisation"
     Alors la page contient "MGDIS"
     Et la page ne contient pas "Le répertoire Sirene ne répond pas"
 
-  Scénario: L’identité affichée est celle copiée dans la demande
+  Scénario: L’identité affichée suit les données INSEE de l’organisation tant que la demande est modifiable
     Sachant que je suis un demandeur de la commune de Clamart
     Et que je me connecte
     Quand je démarre une demande au registre wallet
     Et je clique sur "Enregistrer"
     Et l’INSEE renomme l’organisation en "VILLE DE CLAMART"
     Et je recharge la page
-    Alors la page contient "COMMUNE DE CLAMART"
-    Et la page ne contient pas "VILLE DE CLAMART"
+    Alors la page contient "VILLE DE CLAMART"
 
   @javascript
   Scénario: Le demandeur met à jour l’identité préremplie sans quitter le bloc

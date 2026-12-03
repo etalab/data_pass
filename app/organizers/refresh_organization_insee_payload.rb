@@ -1,4 +1,3 @@
 class RefreshOrganizationINSEEPayload < ApplicationOrganizer
-  organize SaveOrganizationINSEEPayload,
-    CopyIdentityToPendingDrafts
+  organize SaveOrganizationINSEEPayload
 end

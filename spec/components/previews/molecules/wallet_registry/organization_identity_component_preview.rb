@@ -1,6 +1,6 @@
 # @label Identité de l’organisation au registre wallet
 #
-# L’identité copiée dans la demande depuis les données INSEE de l’organisation, en lecture seule : nom, forme juridique et
+# L’identité lue dans les données INSEE de l’organisation, en lecture seule : nom, forme juridique et
 # NAF, badge du demandeur, SIRET, code pays, secteur
 # public d’après la catégorie juridique, adresse d’établissement.
 #
@@ -29,6 +29,6 @@ class Molecules::WalletRegistry::OrganizationIdentityComponentPreview < Applicat
   private
 
   def draft_for(siret)
-    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), form_uid: 'registre-wallet').tap(&:copy_identity_from_sirene)
+    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), form_uid: 'registre-wallet')
   end
 end
