@@ -8,7 +8,7 @@ module AuthorizationExtensions::WalletOrganization
   POSTAL_ADDRESS_FORMAT = /\A(?=.{12,}).*\b\d{5}\b/m
 
   included do
-    include AuthorizationCore::SireneIdentity
+    include AuthorizationExtensions::OrganizationIdentity
 
     add_attribute :wallet_privacy_policy_url
     add_attribute :wallet_website_url
@@ -39,8 +39,8 @@ module AuthorizationExtensions::WalletOrganization
     end
   end
 
-  def wallet_identity_source
-    IdentitySources::Sirene::STATES.include?(identity_source) ? identity_source.to_sym : :sirene_unavailable
+  def wallet_identity_state
+    IdentitySources::Sirene::STATES.include?(identity_state) ? identity_state.to_sym : :sirene_unavailable
   end
 
   def wallet_organization_name
@@ -48,7 +48,7 @@ module AuthorizationExtensions::WalletOrganization
   end
 
   def wallet_identity_entered_by_applicant?
-    wallet_identity_source == :non_diffusible
+    wallet_identity_state == :non_diffusible
   end
 
   def wallet_public_sector?
@@ -69,7 +69,7 @@ module AuthorizationExtensions::WalletOrganization
   private
 
   def wallet_identity_loaded
-    errors.add(:identity_source, :wallet_identity_pending) if identity_pending?
+    errors.add(:identity_state, :wallet_identity_pending) if identity_pending?
   end
 
   def wallet_support_channel_present

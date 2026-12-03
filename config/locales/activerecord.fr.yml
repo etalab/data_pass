@@ -181,7 +181,7 @@ fr:
         habilitation_certifiee: Certification de votre habilitation
         lettre_habilitation_document: Lettre de votre DSI ou DNUM
       authorization_request/registre_wallet:
-        identity_source: Informations de l’organisation
+        identity_state: Informations de l’organisation
         wallet_privacy_policy_url: Adresse de votre politique de confidentialité
         wallet_website_url: Site internet de l’organisation
         wallet_support: Assistance aux usagers
@@ -332,7 +332,7 @@ fr:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
         authorization_request/registre_wallet:
           attributes:
-            identity_source:
+            identity_state:
               format: "%{message}"
               wallet_identity_pending: Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.
             wallet_privacy_policy_url:

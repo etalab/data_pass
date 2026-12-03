@@ -13,7 +13,7 @@ class RefreshAuthorizationRequestIdentitySources < ApplicationInteractor
 
   def mark_identity_unavailable
     context.authorization_request.with_lock do
-      context.authorization_request.mark_identity_unavailable
+      AuthorizationRequestIdentity.new(context.authorization_request).mark_unavailable
       context.authorization_request.save!(validate: false)
     end
   end

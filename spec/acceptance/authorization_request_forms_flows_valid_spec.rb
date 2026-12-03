@@ -70,7 +70,7 @@ RSpec.describe 'Authorization requests forms validations', type: :acceptance do
 
   def handle_wallet_organization_step(authorization_request)
     authorization_request.organization.update!(insee_payload: JSON.parse(Rails.root.join('spec/fixtures/insee/21920023500014.json').read))
-    authorization_request.copy_identity_from_sirene
+    AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
   end
 
   def handle_scopes_step(authorization_request, full_request)

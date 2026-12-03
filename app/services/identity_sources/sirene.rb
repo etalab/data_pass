@@ -1,5 +1,5 @@
 class IdentitySources::Sirene
-  ATTRIBUTE_NAMES = %i[source siret legal_name legal_form legal_category_code naf public_sector address].freeze
+  ATTRIBUTE_NAMES = %i[state siret legal_name legal_form legal_category_code naf public_sector address].freeze
   DIFFUSIBLE = 'sirene'.freeze
   NON_DIFFUSIBLE = 'non_diffusible'.freeze
   PENDING = 'sirene_pending'.freeze
@@ -21,9 +21,14 @@ class IdentitySources::Sirene
 
   def attributes(organization)
     @organization = organization
-    return ATTRIBUTE_NAMES.index_with(nil).merge(source: missing_payload_source, siret: organization.siret) if organization.insee_payload.blank?
 
-    identity.merge(source: diffusible? ? DIFFUSIBLE : NON_DIFFUSIBLE, address: (address if diffusible?))
+    if organization.insee_payload.blank?
+      ATTRIBUTE_NAMES.index_with(nil).merge(state: state_without_payload, siret: organization.siret)
+    elsif diffusible?
+      identity.merge(state: DIFFUSIBLE, address:)
+    else
+      identity.merge(state: NON_DIFFUSIBLE, address: nil)
+    end
   end
 
   private
@@ -51,7 +56,7 @@ class IdentitySources::Sirene
     organization.legal_category_code
   end
 
-  def missing_payload_source
+  def state_without_payload
     organization.insee_consecutive_failures.to_i.positive? ? UNAVAILABLE : PENDING
   end
 
