@@ -110,6 +110,16 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
+  describe 'error messages' do
+    it 'drop the attribute name where the message is a full sentence' do
+      expect(authorization_request.errors.full_message(:wallet_website_url, 'Indiquez une adresse')).to eq('Indiquez une adresse')
+    end
+
+    it 'keep the attribute name elsewhere, for default messages' do
+      expect(authorization_request.errors.full_message(:wallet_address_proof, 'a un type de contenu invalide')).to eq('Justificatif a un type de contenu invalide')
+    end
+  end
+
   describe 'formats at submission' do
     let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, **complete_attributes) }
 
