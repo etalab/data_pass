@@ -29,9 +29,7 @@ class AuthorizationRequestForms::IntroductionsController < AuthenticatedUserCont
   private
 
   def introduction_template
-    custom_template = "authorization_request_forms/introductions/#{definition.id}"
-
-    template_exists?(custom_template) ? custom_template : 'authorization_request_forms/introductions/show'
+    helpers.introduction_template(definition)
   end
 
   def redirect_to_definition_page(formulaire: nil)
