@@ -1,0 +1,7 @@
+Recette sandbox : recette/2026-12-03
+Base : develop @ 5d3c38051
+
+2026-12-03 16:17 — construction
+  DPP-206    #1883   9e46f2c4a  feature/dpp-206-us-se-connecter-avec-proconnect-et-demarrer
+  DPP-293    #1887   42e66a75b  feature/dpp-293-us-attribuer-le-role-de-verificateur-du
+  DPP-243    #1897   4f5c6ce4d  feature/dpp-243-us-voir-les-demandes-denregistrement-wallet
