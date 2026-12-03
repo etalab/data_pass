@@ -130,7 +130,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
-  describe 'identity copied from the INSEE data when the request is built' do
+  describe 'identity read from the INSEE data of the organization' do
     context 'with a company (SAS)' do
       it 'is not a public sector body' do
         expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :unknown])
@@ -163,8 +163,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'denominationUniteLegale' => 'NOUVEAU NOM' } }))
       end
 
-      it 'keeps the copy of the request' do
-        expect(authorization_request.reload.identity_legal_name).not_to eq('NOUVEAU NOM')
+      it 'shows them in the draft' do
+        expect(authorization_request.reload.identity_legal_name).to eq('NOUVEAU NOM')
       end
     end
 

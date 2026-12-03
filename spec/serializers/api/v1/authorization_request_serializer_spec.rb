@@ -81,4 +81,18 @@ RSpec.describe API::V1::AuthorizationRequestSerializer, type: :serializer do
       expect(JSON.parse(data['manual_code_insee_communes'])).to eq(%w[75056])
     end
   end
+
+  describe 'identity of a draft read from the organization' do
+    let(:organization) { create(:organization, siret: '21920023500014') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:) }
+
+    before do
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'denominationUniteLegale' => 'NOUVEAU NOM' } }))
+      authorization_request.reload
+    end
+
+    it 'gives the identity read now' do
+      expect(described_class.new(authorization_request).serializable_hash[:data]).to include('identity_legal_name' => 'NOUVEAU NOM')
+    end
+  end
 end

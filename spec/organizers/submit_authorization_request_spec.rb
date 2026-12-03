@@ -32,6 +32,17 @@ RSpec.describe SubmitAuthorizationRequest do
         end
       end
 
+      context 'with a request whose identity is read from the organization' do
+        let(:authorization_request) { create(:authorization_request, :registre_wallet, :draft, fill_all_attributes: true) }
+
+        it 'keeps a copy of the identity once submitted, whatever the INSEE data become' do
+          submit_authorization_request
+          authorization_request.organization.update!(insee_payload: nil)
+
+          expect([authorization_request.reload.state, authorization_request.identity_legal_name]).to eq(['submitted', 'COMMUNE DE CLAMART'])
+        end
+      end
+
       context 'with invalid params' do
         let(:authorization_request) { create(:authorization_request, :api_entreprise, :draft, fill_all_attributes: true) }
 
