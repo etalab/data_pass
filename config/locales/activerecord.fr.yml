@@ -331,29 +331,36 @@ fr:
             lettre_habilitation_document:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
         authorization_request/registre_wallet:
-          format: "%{message}"
           attributes:
             identity_source:
+              format: "%{message}"
               wallet_identity_pending: Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.
             wallet_privacy_policy_url:
+              format: "%{message}"
               blank: Indiquez l’adresse de votre politique de confidentialité, par exemple https://www.exemple.fr/confidentialite
               wallet_https_format: &wallet_https_format Indiquez une adresse qui commence par https://, par exemple https://www.exemple.fr
             wallet_website_url:
+              format: "%{message}"
               wallet_https_format: *wallet_https_format
             wallet_support_url:
+              format: "%{message}"
               wallet_https_format: *wallet_https_format
               wallet_support_channel_missing: "Indiquez au moins un moyen d’assistance : un site, une adresse électronique ou un téléphone. L’usager s’en sert aussi pour demander la suppression de ses données."
             wallet_support_email:
+              format: "%{message}"
               wallet_email_format: Indiquez une adresse électronique valide, par exemple nom@domaine.fr
             wallet_support_phone:
+              format: "%{message}"
               invalid_french_phone_format: Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00
             wallet_not_registered_elsewhere:
+              format: "%{message}"
               accepted: Cochez cette case pour continuer.
             wallet_postal_address:
+              format: "%{message}"
               blank: &wallet_postal_address_format "Indiquez une adresse complète : numéro, voie, code postal et commune. Par exemple : 12 rue des Cyclistes, 69003 Lyon"
               wallet_postal_address_format: *wallet_postal_address_format
             wallet_address_proof:
-              blank: Joignez un justificatif pour continuer.
+              blank: doit être joint pour continuer.
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
             scopes:
