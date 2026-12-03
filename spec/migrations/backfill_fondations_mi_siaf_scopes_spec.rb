@@ -69,7 +69,12 @@ RSpec.describe BackfillFondationsMiSiafScopes do
       end
     end
 
-    %w[api-entreprise api-entreprise-editeur api-entreprise-portail-gru-instruction].each do |form_uid|
+    %w[
+      api-entreprise
+      api-entreprise-editeur
+      api-entreprise-portail-gru-instruction
+      api-entreprise-subventions-associations
+    ].each do |form_uid|
       it "leaves a request made with the #{form_uid} form untouched" do
         request = request_from(form_uid, :submitted)
 
