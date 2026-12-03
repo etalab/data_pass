@@ -1,0 +1,41 @@
+module SpecificOrDefaultHelper
+  def form_block_partial(authorization_request, block)
+    specific_or_default_path(
+      specific_paths: [authorization_request.form.uid.tr('-', '_'), authorization_request.definition.id].map { |folder| "authorization_request_forms/blocks/#{folder}/#{block}" },
+      default_path: "authorization_request_forms/blocks/default/#{block}"
+    )
+  end
+
+  def editable_block_partial(authorization_request, block_id)
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/blocks/#{authorization_request.definition.id}/#{block_id}"],
+      default_path: "authorization_request_forms/blocks/default/#{block_id}"
+    )
+  end
+
+  def summary_block_partial(authorization_request, block_id)
+    specific_or_default_path(
+      specific_paths: ["authorization_requests/blocks/#{authorization_request.definition.id}/#{block_id}"],
+      default_path: "authorization_requests/blocks/default/#{block_id}"
+    )
+  end
+
+  def unauthenticated_start_partial(authorization_definition)
+    specific_or_default_path(
+      specific_paths: ["authorization_requests/unauthenticated_start/#{authorization_definition.id}/start"],
+      default_path: 'authorization_requests/unauthenticated_start/default_start'
+    )
+  end
+
+  def introduction_template(authorization_definition)
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/introductions/#{authorization_definition.id}"],
+      default_path: 'authorization_request_forms/introductions/show',
+      partial: false
+    )
+  end
+
+  def specific_or_default_path(specific_paths:, default_path:, partial: true)
+    specific_paths.find { |path| lookup_context.exists?(path, [], partial) } || default_path
+  end
+end
