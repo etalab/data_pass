@@ -1,0 +1,46 @@
+<% set_title! t('.page_title') %>
+
+<p>
+  <%= t('.sub_title_html') %>
+</p>
+
+<ol class="fr-sr-only" id="wallet_registry_steps_list">
+  <li><%= t('.steps.identification') %></li>
+  <li><%= t('.steps.declaration') %></li>
+  <li><%= t('.steps.verification') %> (<%= t('.verification_delay') %>)</li>
+  <li><%= t('.steps.certificates') %></li>
+</ol>
+
+<div class="steps-timeline" id="wallet_registry_steps" aria-hidden="true">
+  <div class="next-steps">
+    <% { identification: 'digital/avatar', declaration: 'document/document-add', verification: 'digital/search', certificates: 'document/document-download' }.each do |step, pictogram| %>
+      <div>
+        <div>
+          <%= render Atoms::PictogramComponent.new(name: pictogram) %>
+        </div>
+        <div><%= t(".steps.#{step}") %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="timeline">
+    <% 4.times do |index| %>
+      <div>
+        <div class="step"></div>
+        <% if index == 1 %>
+          <div class="time-indication"><%= t('.verification_delay') %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<hr>
+
+<%= render Organisms::WalletRegistry::SignInComponent.new(
+  answer: params[:parcours],
+  violation: (start_violation if user_signed_in?),
+  verification: flash[:dirigeant_verification],
+  eligibility: (policy(@authorization_definition).wallet_registry_eligibility if user_signed_in?),
+  signed_in: user_signed_in?
+) %>
