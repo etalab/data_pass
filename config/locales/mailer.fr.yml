@@ -226,6 +226,14 @@ fr:
         La demande %{authorization_request_id} « %{authorization_request_name} », appartenant initialement à %{old_applicant_email}, a été transférée avec succès à %{new_applicant_email}.
 
         Vous pouvez consulter la demande en suivant le lien suivant: %{authorization_request_url}
+  wallet_registry_mailer:
+    new_request_to_verify:
+      subject: "[DataPass] Demande d’enregistrement %{authorization_request_id} à vérifier"
+      description: "Une demande d’enregistrement au registre wallet attend d’être vérifiée :"
+      organization: "Organisation : %{organization_name}"
+      service: "Service : %{service_name}"
+      due_date: "Date limite de réponse : %{due_date}"
+      dashboard: "Voir les demandes à vérifier : %{dashboard_url}"
   hubee_mailer:
     formulaire_qf_validation:
       subject: "[DataPass] Habilitation FQF %{authorization_id} délivrée — %{organization_name}"

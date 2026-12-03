@@ -61,6 +61,14 @@ Setting.unset(:european_wallet_registry_open)         # refermer (défaut : fals
 Pour la transition, l’ancienne variable `EUROPEAN_WALLET_REGISTRY_OPEN` est encore lue en repli
 (`env:`), après la base : une valeur en base l’emporte toujours.
 
+`wallet_registry_notification_email` est l’adresse du bureau d’enregistrement du registre wallet. Elle
+reçoit le courriel « nouvelle demande à vérifier » à chaque soumission, à la place des vérificateurs. Son
+défaut, `datapass@api.gouv.fr`, vaut tant que la boîte commune du registre n’existe pas :
+
+```ruby
+Setting.set(:wallet_registry_notification_email, 'adresse-de-la-boite@exemple.gouv.fr')
+```
+
 ## Depuis la console
 
 ```ruby
