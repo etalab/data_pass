@@ -2,6 +2,14 @@
   max-width: 48rem;
 }
 
+.lp-newsletter__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .lp-eco-panel {
   margin-top: 1.5rem;
   padding: 2rem 1rem;

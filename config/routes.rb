@@ -99,6 +99,8 @@ Rails.application.routes.draw do
 
     get 'faq', to: 'pages#faq', as: :faq
     get 'portefeuille-europeen', to: 'pages#european_wallet', as: :european_wallet_page
+    post 'lettre-information', to: 'newsletter_subscriptions#create', as: :newsletter_subscriptions, format: false
+    get 'lettre-information/confirmation', to: 'newsletter_subscriptions#show', as: :newsletter_subscription_confirmation, format: false
     get 'accessibilite', to: 'pages#accessibilite', as: :accessibilite
     get 'plan_action_accessibilite', to: 'pages#plan_action_accessibilite', as: :plan_action_accessibilite
     get 'mentions-legales', to: 'pages#mentions_legales', as: :mentions_legales

@@ -16,8 +16,10 @@ Fonctionnalité: Page publique Portefeuille européen
       | Ce qui vous concerne                          |
       | Calendrier                                    |
       | Questions fréquentes                          |
+      | Suivre l’actualité de DataPass                |
     Et la page contient "Le registre ouvre le 24 décembre 2026."
-    Et la page ne contient pas "Être prévenu"
+    Et 2 liens « Être prévenu de l’ouverture » mènent au bloc de la lettre d’information
+    Et 2 liens « Être prévenu » mènent au bloc de la lettre d’information
     Et la page ne contient pas "Enregistrer mon organisation"
     Et la page ne contient pas "Le registre des parties utilisatrices du portefeuille européen ouvre le 24 décembre 2026."
 
@@ -27,7 +29,7 @@ Fonctionnalité: Page publique Portefeuille européen
     Quand je me rends sur le chemin "/portefeuille-europeen"
     Alors la page contient un lien "Enregistrer mon organisation" vers "/connexion"
     Et la page ne contient pas "Le registre ouvre le 24 décembre 2026."
-    Et la page ne contient pas "Être prévenu"
+    Et la page ne contient pas "Être prévenu de l’ouverture"
     Et la page ne contient pas de lien "Consulter le registre public"
     Et la page ne contient pas de lien "Lire la politique d’enregistrement"
 

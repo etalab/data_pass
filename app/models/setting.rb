@@ -23,6 +23,7 @@ class Setting < ApplicationRecord
     piste_api_name: { type: :string, env: 'PISTE_API_NAME', default: 'CaptchEtat v2' },
     proconnect_dirigeant_open: { type: :enabled_if_true, env: 'PROCONNECT_DIRIGEANT_OPEN', default: false },
     proconnect_id_token_signature_check: { type: :enabled_unless_false, env: 'PROCONNECT_ID_TOKEN_SIGNATURE_CHECK', default: true },
+    brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key] },
   }.freeze
 
   REDIS_CACHE_KEY = 'setting:cache_version'.freeze
