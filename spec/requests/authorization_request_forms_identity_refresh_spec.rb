@@ -78,7 +78,7 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
       refresh_identity
 
       expect(flash[:warning]['title']).to eq('Le répertoire Sirene ne répond pas')
-      expect(flash[:warning]['description']).to include('datapass@api.gouv.fr')
+      expect(flash[:warning]['description']).to include('registre.portefeuille@data.gouv.fr')
     end
   end
 
