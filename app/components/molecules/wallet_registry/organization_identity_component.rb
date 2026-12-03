@@ -12,12 +12,12 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
 
   attr_reader :authorization_request, :executive_certified
 
-  delegate :wallet_identity_source, :wallet_public_sector?,
+  delegate :wallet_identity_state, :wallet_public_sector?,
     :identity_legal_name,
     to: :authorization_request
 
   def sirene_available?
-    %i[sirene non_diffusible].include?(wallet_identity_source)
+    %i[sirene non_diffusible].include?(wallet_identity_state)
   end
 
   def address_known?

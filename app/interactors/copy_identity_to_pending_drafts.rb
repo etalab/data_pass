@@ -8,6 +8,6 @@ class CopyIdentityToPendingDrafts < ApplicationInteractor
   def pending_drafts
     context.organization.authorization_requests
       .drafts
-      .where("data -> 'identity_source' = ?", IdentitySources::Sirene::PENDING)
+      .where("data -> 'identity_state' = ?", IdentitySources::Sirene::PENDING)
   end
 end

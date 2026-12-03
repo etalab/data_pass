@@ -13,12 +13,12 @@ class Molecules::WalletRegistry::IdentityStatusComponentPreview < ApplicationPre
 
   # @label 2. Sirene n’a pas répondu
   def sirene_unavailable
-    render_status(draft_for('21920023500014').tap { |draft| draft.identity_source = 'sirene_unavailable' })
+    render_status(draft_for('21920023500014').tap { |draft| draft.identity_state = 'sirene_unavailable' })
   end
 
   # @label 3. Sirene n’a pas répondu, sans droit de relancer
   def sirene_unavailable_without_retry
-    render_status(draft_for('21920023500014').tap { |draft| draft.identity_source = 'sirene_unavailable' }, can_retry: false)
+    render_status(draft_for('21920023500014').tap { |draft| draft.identity_state = 'sirene_unavailable' }, can_retry: false)
   end
 
   private

@@ -10,7 +10,7 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
   attr_reader :authorization_request
 
   def sirene_available?
-    %i[sirene non_diffusible].include?(authorization_request.wallet_identity_source)
+    %i[sirene non_diffusible].include?(authorization_request.wallet_identity_state)
   end
 
   def legal_name

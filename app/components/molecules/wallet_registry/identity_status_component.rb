@@ -19,19 +19,19 @@ class Molecules::WalletRegistry::IdentityStatusComponent < ApplicationComponent
   end
 
   def panel_title
-    wording('sirene_unavailable.panel_title') if source == :sirene_unavailable
+    wording('sirene_unavailable.panel_title') if state == :sirene_unavailable
   end
 
   def non_diffusible_notice?
-    source == :non_diffusible && !authorization_request.wallet_identity_address_missing?
+    state == :non_diffusible && !authorization_request.wallet_identity_address_missing?
   end
 
   def insee_correction_hint?
-    %i[sirene non_diffusible].include?(source)
+    %i[sirene non_diffusible].include?(state)
   end
 
-  def source
-    authorization_request.wallet_identity_source
+  def state
+    authorization_request.wallet_identity_state
   end
 
   def wording(key)
