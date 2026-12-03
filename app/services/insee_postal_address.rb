@@ -11,37 +11,60 @@ class INSEEPostalAddress
     'VLA' => 'villa', 'VLGE' => 'village'
   }.freeze
   LOWERCASE_WORDS = %w[à au aux d de des du en et l la le les sous sur].freeze
+  REPETITION_INDICES = { 'B' => 'bis', 'T' => 'ter', 'Q' => 'quater', 'C' => 'quinquies' }.freeze
+  WITHHELD_VALUE = '[ND]'.freeze
 
   def initialize(address_payload)
     @address_payload = address_payload || {}
   end
 
   def to_s
-    [street, town].compact_blank.join(', ')
+    [formatted_street, formatted_town].compact_blank.join(', ')
+  end
+
+  def known?
+    address_payload.values.exclude?(WITHHELD_VALUE) && town_known?
   end
 
   private
 
   attr_reader :address_payload
 
-  def street
-    street_type = address_payload['typeVoieEtablissement'].to_s
-    street_type = STREET_TYPES.fetch(street_type.upcase, street_type.downcase)
-
-    [address_payload['numeroVoieEtablissement'], street_type.presence, name_case(address_payload['libelleVoieEtablissement'], capitalize_first: street_type.blank?)].compact_blank.join(' ')
+  def formatted_street
+    [street_number, street_type, formatted_street_name].compact_blank.join(' ')
   end
 
-  def town
-    [address_payload['codePostalEtablissement'], name_case(address_payload['libelleCommuneEtablissement'], capitalize_first: true)].compact_blank.join(' ')
+  def street_number
+    repetition_index = address_payload['indiceRepetitionEtablissement'].to_s
+
+    [address_payload['numeroVoieEtablissement'], REPETITION_INDICES.fetch(repetition_index.upcase, repetition_index.downcase)].compact_blank.join(' ')
   end
 
-  def name_case(text, capitalize_first:)
-    parts = text.to_s.downcase.split(/([\s-])/)
+  def street_type
+    code = address_payload['typeVoieEtablissement'].to_s
 
-    parts.each_with_index.map { |part, index| part_case(part, capitalize: capitalize_first && index.zero?) }.join
+    STREET_TYPES.fetch(code.upcase, code.downcase)
   end
 
-  def part_case(part, capitalize:)
-    capitalize || LOWERCASE_WORDS.exclude?(part) ? part.capitalize : part
+  def formatted_street_name
+    capitalize_name(address_payload['libelleVoieEtablissement'], capitalize_first_word: street_type.blank?)
+  end
+
+  def formatted_town
+    [address_payload['codePostalEtablissement'], capitalize_name(address_payload['libelleCommuneEtablissement'], capitalize_first_word: true)].compact_blank.join(' ')
+  end
+
+  def town_known?
+    address_payload['codePostalEtablissement'].present? && address_payload['libelleCommuneEtablissement'].present?
+  end
+
+  def capitalize_name(text, capitalize_first_word:)
+    words = text.to_s.downcase.split(/([\s-])/)
+
+    words.each_with_index.map { |word, index| index.zero? && capitalize_first_word ? word.capitalize : capitalize_unless_lowercase_word(word) }.join
+  end
+
+  def capitalize_unless_lowercase_word(word)
+    LOWERCASE_WORDS.include?(word) ? word : word.capitalize
   end
 end

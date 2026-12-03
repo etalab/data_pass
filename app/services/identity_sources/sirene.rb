@@ -62,6 +62,8 @@ class IdentitySources::Sirene
   end
 
   def address
-    INSEEPostalAddress.new(organization.insee_payload.dig('etablissement', 'adresseEtablissement')).to_s
+    postal_address = INSEEPostalAddress.new(organization.insee_payload.dig('etablissement', 'adresseEtablissement'))
+
+    postal_address.to_s if postal_address.known?
   end
 end
