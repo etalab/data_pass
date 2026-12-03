@@ -1,4 +1,3 @@
 class RefreshAuthorizationRequestIdentity < ApplicationOrganizer
-  organize RefreshAuthorizationRequestIdentitySources,
-    SaveAuthorizationRequestIdentity
+  organize RefreshAuthorizationRequestIdentitySources
 end

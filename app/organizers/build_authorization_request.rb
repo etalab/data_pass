@@ -8,6 +8,5 @@ class BuildAuthorizationRequest < ApplicationOrganizer
   end
 
   organize AssignDefaultDataToAuthorizationRequest,
-    AssignQueryParamsDataToAuthorizationRequest,
-    AssignIdentityToAuthorizationRequest
+    AssignQueryParamsDataToAuthorizationRequest
 end
