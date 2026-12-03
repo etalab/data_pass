@@ -8,7 +8,7 @@ Fonctionnalité: Accès à la vérification du registre wallet
     Et que je me connecte
     Alors la page ne contient pas de lien "Espace instruction"
     Quand je clique sur "Vérification"
-    Alors le titre principal de la page contient "Demandes d’enregistrement"
+    Alors le titre principal de la page contient "Demandes et enregistrements"
 
   Scénario: Le retrait du rôle prend effet tout de suite
     Sachant que je suis un vérificateur du registre wallet
