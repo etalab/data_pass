@@ -21,7 +21,7 @@ module AuthorizationRequestsHelpers
 
   def authorization_request_form(authorization_request, url: nil, form_options: {}, &)
     authorization_request_form_tag(authorization_request, url:, form_options:) do |f|
-      render(layout: authorization_request_form_layout(authorization_request), locals: { f: }) do
+      render(layout: form_layout_partial(authorization_request), locals: { f: }) do
         yield f
       end
     end
@@ -116,11 +116,5 @@ module AuthorizationRequestsHelpers
   def skip_france_connect_authorization?(authorization_request)
     authorization_request.respond_to?(:skip_france_connect_authorization?) &&
       authorization_request.skip_france_connect_authorization?
-  end
-
-  def render_custom_editable_block_or_default(authorization_request, block_id, locals = {})
-    render partial: "authorization_request_forms/blocks/#{authorization_request.definition.id}/#{block_id}", locals: { authorization_request:, **locals }
-  rescue ActionView::MissingTemplate
-    render partial: "authorization_request_forms/blocks/default/#{block_id}", locals: { authorization_request:, **locals }
   end
 end

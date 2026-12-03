@@ -27,6 +27,20 @@ module SpecificOrDefaultHelper
     )
   end
 
+  def form_layout_partial(authorization_request)
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/#{authorization_request.definition.id}/form"],
+      default_path: 'authorization_request_forms/form'
+    )
+  end
+
+  def archive_buttons_partial(authorization_request)
+    specific_or_default_path(
+      specific_paths: ["archive_authorization_requests/#{authorization_request.definition.id}/buttons"],
+      default_path: 'archive_authorization_requests/buttons'
+    )
+  end
+
   def introduction_template(authorization_definition)
     specific_or_default_path(
       specific_paths: ["authorization_request_forms/introductions/#{authorization_definition.id}"],
