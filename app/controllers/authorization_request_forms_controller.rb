@@ -100,7 +100,7 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     if organizer.success?
       prefill.clear
-      creation_messages
+      creation_message
 
       redirect_to path_after_creation
     else
@@ -111,9 +111,8 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     end
   end
 
-  def creation_messages
+  def creation_message
     success_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.create', tiny: true) unless next_submit?
-    warn_about_set_aside_values(@authorization_request) if @authorization_request.draft_set_aside_values.any?
   end
 
   def path_after_creation

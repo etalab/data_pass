@@ -8,7 +8,6 @@ module AuthorizationExtensions::WalletOrganization
   POSTAL_ADDRESS_FORMAT = /\A(?=.{12,}).*\b\d{5}\b/m
 
   included do
-    include AuthorizationCore::DraftFormats
     include AuthorizationCore::SireneIdentity
 
     add_attribute :wallet_privacy_policy_url
@@ -22,15 +21,11 @@ module AuthorizationExtensions::WalletOrganization
 
     before_validation :normalize_wallet_support_phone, prepend: true
 
-    %i[wallet_privacy_policy_url wallet_website_url wallet_support_url].each do |attribute|
-      draft_format(attribute, :wallet_https_format) { |value| HTTPS_URL_FORMAT.match?(value) }
-    end
-    draft_format(:wallet_support_email, :wallet_email_format) { |value| EMAIL_FORMAT.match?(value) }
-    draft_format(:wallet_support_phone, :invalid_french_phone_format) { |value| FrenchPhoneNumberValidator.french_phone_number?(value) }
-    draft_format(:wallet_postal_address, :wallet_postal_address_format) { |value| POSTAL_ADDRESS_FORMAT.match?(value) }
-
     with_options if: -> { need_complete_validation?(:wallet_organization) } do
       validates :wallet_privacy_policy_url, presence: true
+      validates :wallet_privacy_policy_url, :wallet_website_url, :wallet_support_url, format: { with: HTTPS_URL_FORMAT, message: :wallet_https_format }, allow_blank: true
+      validates :wallet_support_email, format: { with: EMAIL_FORMAT, message: :wallet_email_format }, allow_blank: true
+      validates :wallet_support_phone, french_phone_number: true
       validate :wallet_support_channel_present
       validates :wallet_not_registered_elsewhere, acceptance: { accept: [true, 'true', '1'] }
     end
@@ -39,6 +34,7 @@ module AuthorizationExtensions::WalletOrganization
 
     with_options if: -> { need_complete_validation?(:wallet_organization) && wallet_identity_entered_by_applicant? } do
       validates :wallet_postal_address, presence: true
+      validates :wallet_postal_address, format: { with: POSTAL_ADDRESS_FORMAT, message: :wallet_postal_address_format }, allow_blank: true
       validates :wallet_address_proof, presence: true
     end
   end

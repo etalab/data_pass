@@ -101,40 +101,22 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     context 'with a badly formatted value' do
-      before do
-        authorization_request.assign_attributes(wallet_website_url: 'http://velocite.example', wallet_support_url: 'https://aide.velocite.example')
+      it 'keeps it as typed, to be fixed later' do
+        authorization_request.wallet_website_url = 'http://velocite.example'
         authorization_request.save(context: :save_within_wizard)
-      end
 
-      it 'saves the well formatted values and keeps the previous value of the badly formatted one' do
-        authorization_request.reload
-
-        expect([authorization_request.wallet_support_url, authorization_request.wallet_website_url]).to eq(['https://aide.velocite.example', nil])
-      end
-
-      it 'remembers the value set aside' do
-        expect(authorization_request.draft_set_aside_values).to eq(wallet_website_url: 'http://velocite.example')
-      end
-
-      it 'names the value set aside as the applicant reads it' do
-        expect(authorization_request.draft_set_aside_attribute_names).to eq(['Site internet de l’organisation'])
-      end
-
-      it 'gives the value back with its message, for display' do
-        authorization_request.reveal_draft_set_aside_values!
-
-        expect([authorization_request.wallet_website_url, authorization_request.errors.details[:wallet_website_url]]).to eq(['http://velocite.example', [{ error: :wallet_https_format }]])
+        expect(authorization_request.reload.wallet_website_url).to eq('http://velocite.example')
       end
     end
   end
 
-  describe 'formats outside the current step' do
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:) }
+  describe 'formats at submission' do
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, **complete_attributes) }
 
-    it 'are checked as soon as the value is filled, whatever the step' do
+    it 'rejects a badly formatted value kept in the draft' do
       authorization_request.wallet_website_url = 'http://velocite.example'
 
-      expect(authorization_request.valid?).to be false
+      expect(authorization_request.valid?(:submit)).to be false
     end
   end
 
