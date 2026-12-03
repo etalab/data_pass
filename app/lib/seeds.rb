@@ -3,6 +3,7 @@ class Seeds
     Seeds::DemCommuneReferenceRequests,
     Seeds::BoursiersHabilitationType,
     Seeds::OauthApplication,
+    Seeds::WalletRegistryTestAccounts,
     Seeds::VerifiedEmails,
     Seeds::StatsVolumeRequests,
     Seeds::HistoricalRequests,
