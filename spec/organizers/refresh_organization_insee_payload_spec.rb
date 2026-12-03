@@ -20,7 +20,7 @@ RSpec.describe RefreshOrganizationINSEEPayload do
   end
 
   it 'copies the identity into the drafts that were waiting for it' do
-    expect { refresh }.to change { pending_draft.reload.identity_source }.from('sirene_pending').to('sirene')
+    expect { refresh }.to change { pending_draft.reload.identity_state }.from('sirene_pending').to('sirene')
   end
 
   context 'with a draft of another organization waiting for its identity' do
@@ -30,17 +30,17 @@ RSpec.describe RefreshOrganizationINSEEPayload do
     end
 
     it 'leaves it waiting' do
-      expect { refresh }.not_to change { other_draft.reload.identity_source }
+      expect { refresh }.not_to change { other_draft.reload.identity_state }
     end
   end
 
   context 'with a submitted request waiting for its identity' do
     let(:submitted_request) { create(:authorization_request, :registre_wallet, :submitted, organization:) }
 
-    before { submitted_request.update_column(:data, submitted_request.data.merge('identity_source' => 'sirene_pending')) }
+    before { submitted_request.update_column(:data, submitted_request.data.merge('identity_state' => 'sirene_pending')) }
 
     it 'keeps the copy made at submission' do
-      expect { refresh }.not_to change { submitted_request.reload.identity_source }
+      expect { refresh }.not_to change { submitted_request.reload.identity_state }
     end
   end
 end

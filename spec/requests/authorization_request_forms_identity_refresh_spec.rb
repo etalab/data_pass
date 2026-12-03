@@ -99,7 +99,7 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
     it 'copies the identity and reloads the step, whose block changes shape' do
       expect(refresh_identity).to have_http_status(:see_other)
       expect(flash[:success]['title']).to eq('Les informations de votre organisation sont à jour.')
-      expect(authorization_request.reload.identity_source).to eq('sirene')
+      expect(authorization_request.reload.identity_state).to eq('sirene')
       expect(authorization_request.identity_legal_name).to eq('COMMUNE DE CLAMART')
     end
   end
@@ -116,20 +116,20 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
     it 'gives up loading: the step explains the applicant types the identity, and can try again' do
       refresh_identity
 
-      expect(authorization_request.reload.identity_source).to eq('sirene_unavailable')
+      expect(authorization_request.reload.identity_state).to eq('sirene_unavailable')
       expect(flash[:warning]).to be_nil
     end
   end
 
   context 'when nothing could be retrieved and Sirene answers on a new try' do
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:, identity_source: 'sirene_unavailable') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, organization:, identity_state: 'sirene_unavailable') }
 
     before { mock_insee_sirene_api_etablissement_valid(siret: '21920023500014', full: true) }
 
     it 'copies the identity' do
       refresh_identity
 
-      expect(authorization_request.reload.identity_source).to eq('sirene')
+      expect(authorization_request.reload.identity_state).to eq('sirene')
     end
   end
 

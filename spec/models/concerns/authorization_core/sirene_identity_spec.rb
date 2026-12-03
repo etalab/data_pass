@@ -15,7 +15,7 @@ RSpec.describe AuthorizationCore::SireneIdentity do
 
       draft_loaded_before.update!(wallet_support_email: 'support@clamart.fr')
 
-      expect(draft.reload).to have_attributes(identity_source: 'sirene', identity_legal_name: 'COMMUNE DE CLAMART', wallet_support_email: 'support@clamart.fr')
+      expect(draft.reload).to have_attributes(identity_state: 'sirene', identity_legal_name: 'COMMUNE DE CLAMART', wallet_support_email: 'support@clamart.fr')
     end
 
     it 'keeps waiting while the identity has not arrived, even after an INSEE failure' do
@@ -23,7 +23,7 @@ RSpec.describe AuthorizationCore::SireneIdentity do
 
       draft.update!(wallet_support_email: 'support@clamart.fr')
 
-      expect(draft.reload.identity_source).to eq('sirene_pending')
+      expect(draft.reload.identity_state).to eq('sirene_pending')
     end
   end
 
@@ -34,7 +34,7 @@ RSpec.describe AuthorizationCore::SireneIdentity do
 
       draft.save!
 
-      expect(draft.reload.identity_source).to eq('sirene')
+      expect(draft.reload.identity_state).to eq('sirene')
     end
   end
 
@@ -48,7 +48,7 @@ RSpec.describe AuthorizationCore::SireneIdentity do
 
       draft_loaded_by_job.copy_loaded_identity!
 
-      expect(draft.reload).to have_attributes(identity_source: 'sirene', wallet_support_email: 'support@clamart.fr')
+      expect(draft.reload).to have_attributes(identity_state: 'sirene', wallet_support_email: 'support@clamart.fr')
     end
   end
 end

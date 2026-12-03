@@ -14,7 +14,7 @@ class Molecules::WalletRegistry::OrganizationSummaryComponentPreview < Applicati
   # @label 2. Sirene n’a pas répondu : identité à récupérer
   def sirene_unavailable
     draft = filled_draft_for('21920023500014')
-    draft.identity_source = 'sirene_unavailable'
+    draft.identity_state = 'sirene_unavailable'
     draft.identity_legal_name = nil
     draft.identity_address = nil
 

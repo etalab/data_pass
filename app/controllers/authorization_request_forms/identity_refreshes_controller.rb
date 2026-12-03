@@ -6,10 +6,10 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
   def create
     authorize @authorization_request, :refresh_identity?
 
-    identity_source_before = @authorization_request.try(:identity_source)
+    identity_state_before = @authorization_request.try(:identity_state)
     @identity_refreshed = refresh_identity.success?
 
-    if @authorization_request.try(:identity_source) == identity_source_before
+    if @authorization_request.try(:identity_state) == identity_state_before
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_with_refresh_result }

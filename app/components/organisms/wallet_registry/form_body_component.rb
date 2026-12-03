@@ -45,7 +45,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def error_field_ids
-    { wallet_support: form.field_id(:wallet_support_url), identity_source: 'wallet-identity-refresh', identity_address: 'wallet-identity-refresh' }
+    { wallet_support: form.field_id(:wallet_support_url), identity_state: 'wallet-identity-refresh', identity_address: 'wallet-identity-refresh' }
   end
 
   def field_format_messages

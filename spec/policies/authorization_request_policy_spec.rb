@@ -217,13 +217,13 @@ RSpec.describe AuthorizationRequestPolicy do
     end
 
     context 'with a wallet registry draft whose identity could not be retrieved' do
-      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_source: 'sirene_unavailable') }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_state: 'sirene_unavailable') }
 
       it { is_expected.to be true }
     end
 
     context 'with a wallet registry draft whose identity is still loading' do
-      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_source: 'sirene_pending') }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, identity_state: 'sirene_pending') }
 
       it { is_expected.to be true }
     end
