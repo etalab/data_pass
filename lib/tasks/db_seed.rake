@@ -14,6 +14,8 @@ namespace :db_seed do
 
       seeds.flushdb
       seeds.perform
+
+      Seeds::Sandbox.new.perform
     ensure
       ActionMailer::Base.delivery_method = original_delivery_method
       ActiveJob::Base.queue_adapter = original_queue_adapter
