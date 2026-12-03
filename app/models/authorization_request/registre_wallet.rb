@@ -1,3 +1,3 @@
 class AuthorizationRequest::RegistreWallet < AuthorizationRequest
-  include AuthorizationExtensions::WalletOrganization
+  include AuthorizationExtensions::Wallet::Organization
 end
