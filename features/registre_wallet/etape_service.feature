@@ -94,7 +94,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
 
   @javascript
   Scénario: Le demandeur efface l’identifiant proposé pour taper le sien (CA8)
-    Quand je remplis "Nom du service" avec "Vélo Été"
+    Quand je tape au clavier "Vélo Été" dans le champ "Nom du service"
     Et j’efface au clavier le champ "Identifiant du service" puis tape "mon-service"
     Alors le champ "Identifiant du service" contient "mon-service"
     Quand je quitte le champ "Identifiant du service"
