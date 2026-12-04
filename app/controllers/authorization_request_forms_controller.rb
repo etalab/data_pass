@@ -290,15 +290,7 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
   end
 
   def summary_template
-    definition_summary_template? ? definition_summary_template : 'summary'
-  end
-
-  def definition_summary_template?
-    lookup_context.exists?(definition_summary_template)
-  end
-
-  def definition_summary_template
-    "authorization_request_forms/#{@authorization_request.definition.id}/summary"
+    helpers.summary_template(@authorization_request.definition)
   end
 
   def final_submit?
