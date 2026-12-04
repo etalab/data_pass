@@ -1,0 +1,32 @@
+<%= tag.div class: 'wx-body', data: body_data do %>
+  <div class="fr-container fr-container--with-tiny-alert">
+    <% if flash_alerts? %>
+      <div id="flash-alerts">
+        <%= render partial: 'shared/alerts', locals: { kinds: flash_kinds } %>
+      </div>
+    <% end %>
+
+    <% if wizard_step? %>
+      <div class="wx-step-head">
+        <p class="wx-kicker">
+          <span aria-hidden="true"><%= t('authorization_request_forms.registre_wallet.kicker', **step_position) %></span>
+          <span class="fr-sr-only"><%= t('authorization_request_forms.registre_wallet.kicker_sr', **step_position) %></span>
+        </p>
+        <h2 class="fr-h3 fr-mb-1w"><%= form.wording_for("#{current_step}.title") %></h2>
+        <% if first_step? %>
+          <p class="fr-text--lg fr-mb-0"><%= form.wording_for("#{current_step}.subtitle") %></p>
+          <p class="wx-required"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
+        <% else %>
+          <div class="fr-col-md-8 wx-step-head__lead">
+            <p><%= form.wording_for("#{current_step}.subtitle") %></p>
+            <p class="wx-required"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
+          </div>
+        <% end %>
+      </div>
+
+      <%= render Molecules::FormErrorSummaryComponent.new(record: authorization_request, field_ids: error_field_ids) %>
+    <% end %>
+
+    <%= content %>
+  </div>
+<% end %>

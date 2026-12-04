@@ -116,7 +116,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'keep the attribute name elsewhere, for default messages' do
-      expect(authorization_request.errors.full_message(:wallet_address_proof, 'a un type de contenu invalide')).to eq('Justificatif a un type de contenu invalide')
+      expect(authorization_request.errors.full_message(:wallet_support, 'est invalide')).to eq('Assistance aux usagers est invalide')
     end
   end
 
@@ -186,7 +186,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       it { expect(authorization_request.wallet_identity_state).to eq(:sirene_pending) }
 
       it 'lets the applicant continue, without asking to type the identity' do
-        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :wallet_postal_address, :wallet_address_proof)
+        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
 
       it 'asks to update the identity before submitting' do
@@ -202,24 +202,70 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it { expect(authorization_request.wallet_identity_state).to eq(:sirene_unavailable) }
 
+      it { expect(authorization_request.wallet_identity_retry_reason).to eq(:sirene_unavailable) }
+
       it 'lets the applicant continue, without asking to type the identity' do
-        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :wallet_postal_address, :wallet_address_proof)
+        expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
     end
 
-    context 'when the establishment is not diffusible' do
-      let(:siret) { '12345678900015' }
+    context 'when the establishment is not diffusible, Sirene giving its address (fixture : forme supposée de la réponse 3.11 privée, non vérifiée sur un vrai SIRET)' do
+      let(:siret) { '12345678900023' }
 
       it { expect(authorization_request.wallet_identity_state).to eq(:non_diffusible) }
 
-      it 'requires the address and a proof' do
-        expect(authorization_request.errors.attribute_names).to include(:wallet_postal_address, :wallet_address_proof)
+      it 'lets the applicant continue, without asking to type the address' do
+        expect(authorization_request.errors).to be_empty
       end
 
-      context 'with an address missing its postal code' do
-        let(:attributes) { complete_attributes.merge(wallet_postal_address: '1 place Maurice Gunsbourg Clamart') }
+      it 'keeps the address, but never as a publishable one' do
+        expect(authorization_request.values_at(:identity_address, :wallet_publishable_address)).to eq(['12 rue des Cyclistes, 69003 Lyon 3e Arrondissement', nil])
+      end
 
-        it { expect(error_messages_for(:wallet_postal_address)).to eq(['Indiquez une adresse complète : numéro, voie, code postal et commune. Par exemple : 12 rue des Cyclistes, 69003 Lyon']) }
+      it 'can be submitted as far as the address is concerned' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.attribute_names).not_to include(:identity_address)
+      end
+    end
+
+    context 'when the establishment is not diffusible and Sirene withholds its address as « [ND] »' do
+      let(:siret) { '12345678900015' }
+
+      it { expect(authorization_request.wallet_identity_retry_reason).to eq(:address_missing) }
+
+      it 'lets the applicant continue, without asking to type the address' do
+        expect(authorization_request.errors).to be_empty
+      end
+
+      it 'refuses the submission, telling to update the address with the INSEE then retry' do
+        authorization_request.valid?(:submit)
+
+        expect(error_messages_for(:identity_address)).to eq(['Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.'])
+      end
+    end
+
+    context 'when the establishment is diffusible' do
+      let(:siret) { '21920023500014' }
+
+      it 'publishes the address read in Sirene' do
+        expect(authorization_request.wallet_publishable_address).to eq('1 place Maurice Gunsbourg, 92140 Clamart')
+      end
+
+      it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
+    end
+
+    context 'when the establishment is diffusible but run by an individual entrepreneur' do
+      let(:siret) { '21920023500014' }
+      let(:organization) do
+        create(:organization, siret:).tap do |org|
+          org.insee_payload['etablissement']['uniteLegale']['categorieJuridiqueUniteLegale'] = '1000'
+          org.save!
+        end
+      end
+
+      it 'keeps the address, but never as a publishable one' do
+        expect(authorization_request.values_at(:identity_address, :wallet_publishable_address)).to eq(['1 place Maurice Gunsbourg, 92140 Clamart', nil])
       end
     end
   end
@@ -230,6 +276,51 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
     it 'keeps the draft valid' do
       expect(authorization_request.save(context: :save_within_wizard)).to be true
+    end
+  end
+
+  describe '#wallet_commitment_label' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'names the organization when its legal name is known' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_commitment_label).to eq('Je déclare que COMMUNE DE CLAMART n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+
+    it 'speaks of « votre organisation », without the SIRET, while the legal name is not known' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
+
+      expect(authorization_request.wallet_commitment_label).to eq('Je déclare que votre organisation n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+  end
+
+  describe '#wallet_executive_certified_by' do
+    subject(:certified) { authorization_request.wallet_executive_certified_by(user) }
+
+    let(:user) { create(:user) }
+    let(:organization) { create(:organization, siret: '32816124500027') }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
+
+    before { user.add_to_organization(organization).update!(dirigeant_verified_at:) }
+
+    context 'when the applicant is a certified executive of the company' do
+      let(:dirigeant_verified_at) { 1.day.ago }
+
+      it { is_expected.to be true }
+    end
+
+    context 'when the applicant is not a certified executive of the company' do
+      let(:dirigeant_verified_at) { nil }
+
+      it { is_expected.to be false }
+    end
+
+    context 'with a public organization' do
+      let(:organization) { create(:organization, siret: '21920023500014') }
+      let(:dirigeant_verified_at) { nil }
+
+      it { is_expected.to be_nil }
     end
   end
 end
