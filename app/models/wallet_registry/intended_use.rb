@@ -2,7 +2,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   PURPOSE_MIN_LENGTH = 15
   PURPOSE_MAX_LENGTH = 300
   WORD_CHARACTER = /[\p{L}\p{N}]/
-  HTTPS_URL_FORMAT = AuthorizationExtensions::WalletOrganization::HTTPS_URL_FORMAT
+  HTTPS_URL_FORMAT = AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT
 
   belongs_to :authorization_request, class_name: 'AuthorizationRequest::RegistreWallet', inverse_of: :wallet_intended_uses
   has_many :requested_attestations, -> { order(:id) }, class_name: 'WalletRegistry::IntendedUseAttestation', inverse_of: :intended_use, dependent: :destroy
