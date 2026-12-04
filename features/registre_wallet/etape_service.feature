@@ -83,18 +83,18 @@ Fonctionnalité: Registre wallet, étape « Le service »
 
   @javascript
   Scénario: L’identifiant suit le nom tant que le demandeur ne l’a pas modifié (CA8)
-    Quand je remplis "Nom du service" avec "Vélo Été"
+    Quand je saisis "Vélo Été" dans "Nom du service"
     Alors le champ "Identifiant du service" contient "velo-ete"
     Et la page contient "8/50 caractères"
-    Quand je remplis "Identifiant du service" avec "mon-service"
-    Et je remplis "Nom du service" avec "Vélo Été Lyon"
+    Quand je saisis "mon-service" dans "Identifiant du service"
+    Et je saisis "Vélo Été Lyon" dans "Nom du service"
     Alors le champ "Identifiant du service" contient "mon-service"
-    Quand je remplis "Identifiant du service" avec ""
+    Quand je saisis "" dans "Identifiant du service"
     Alors le champ "Identifiant du service" contient "velo-ete-lyon"
 
   @javascript
   Scénario: Le demandeur efface l’identifiant proposé pour taper le sien (CA8)
-    Quand je remplis "Nom du service" avec "Vélo Été"
+    Quand je tape au clavier "Vélo Été" dans le champ "Nom du service"
     Et j’efface au clavier le champ "Identifiant du service" puis tape "mon-service"
     Alors le champ "Identifiant du service" contient "mon-service"
     Quand je quitte le champ "Identifiant du service"
@@ -102,21 +102,21 @@ Fonctionnalité: Registre wallet, étape « Le service »
 
   @javascript
   Scénario: Le navigateur propose le même identifiant que le serveur pour les lettres sans accent décomposable (RG3)
-    Quand je remplis "Nom du service" avec "Straße Øst"
+    Quand je saisis "Straße Øst" dans "Nom du service"
     Alors le champ "Identifiant du service" contient "strasse-ost"
 
   @javascript
   Scénario: Le format de l’identifiant est contrôlé dès que le demandeur quitte le champ (RG6)
-    Quand je remplis "Identifiant du service" avec "Libre_Service"
+    Quand je saisis "Libre_Service" dans "Identifiant du service"
     Et je quitte le champ "Identifiant du service"
     Alors la page contient "L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets"
 
   @javascript
   Scénario: Le justificatif du nom suit la saisie du nom
     Alors la page ne contient pas "Justificatif du nom du service"
-    Quand je remplis "Nom du service" avec "Commune de Clamart"
+    Quand je saisis "Commune de Clamart" dans "Nom du service"
     Alors la page contient "Ce nom correspond à la dénomination de votre organisation dans le répertoire Sirene"
     Et la page ne contient pas "Justificatif du nom du service"
-    Quand je remplis "Nom du service" avec "Portail famille de Clamart"
+    Quand je saisis "Portail famille de Clamart" dans "Nom du service"
     Alors la page contient "Justificatif du nom du service"
     Et la page ne contient pas "Ce nom correspond"

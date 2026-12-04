@@ -126,6 +126,11 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
+  wait_for_stimulus_controller('wallet-service')
+  find_field(label).send_keys(value)
+end
+
 Quand('j’efface au clavier le champ {string} puis tape {string}') do |label, value|
   wait_for_stimulus_controller('wallet-service')
   field = find_field(label)
@@ -187,13 +192,24 @@ Quand('je remplis l’étape « L’organisation » du registre wallet') do
     Quand je remplis ce que le registre publie
     Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
     Et je clique sur "Suivant"
+    Alors la page contient "Quel service demandera des données au wallet ?"
   )
 end
 
+def fill_in_without_typing(label, with:)
+  return fill_in(label, with:) unless javascript?
+
+  page.execute_script('window._cuprite.set(arguments[0], arguments[1])', find_field(label), with)
+end
+
+Quand('je saisis {string} dans {string}') do |value, label|
+  fill_in_without_typing label, with: value
+end
+
 Quand('je décris le service {string} avec l’identifiant {string} sans justificatif') do |name, identifier|
-  fill_in 'Nom du service', with: name
-  fill_in 'Identifiant du service', with: identifier
-  fill_in 'Description du service', with: 'Location de vélos en libre-service dans la métropole de Lyon.'
+  fill_in_without_typing 'Nom du service', with: name
+  fill_in_without_typing 'Identifiant du service', with: identifier
+  fill_in_without_typing 'Description du service', with: 'Location de vélos en libre-service dans la métropole de Lyon.'
 end
 
 Quand('je décris le service {string} avec l’identifiant {string}') do |name, identifier|
