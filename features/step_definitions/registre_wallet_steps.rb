@@ -126,6 +126,11 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
+  wait_for_stimulus_controller('wallet-service')
+  find_field(label).send_keys(value)
+end
+
 Quand('j’efface au clavier le champ {string} puis tape {string}') do |label, value|
   wait_for_stimulus_controller('wallet-service')
   field = find_field(label)
@@ -183,6 +188,7 @@ Quand('je remplis l’étape « L’organisation » du registre wallet') do
     Quand je remplis ce que le registre publie
     Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
     Et je clique sur "Suivant"
+    Alors la page contient "Quel service demandera des données au wallet ?"
   )
 end
 
