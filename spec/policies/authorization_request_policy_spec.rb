@@ -174,6 +174,26 @@ RSpec.describe AuthorizationRequestPolicy do
 
       it { is_expected.to be true }
     end
+
+    context 'with a wallet registry request, whose transfer is disabled' do
+      let(:authorization_request_class) { authorization_request }
+
+      context 'when it is a draft' do
+        let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+
+        it 'offers neither the transfer nor the manual transfer page' do
+          expect([instance.transfer?, instance.manual_transfer_from_instructor?]).to eq([false, false])
+        end
+      end
+
+      context 'when it is submitted' do
+        let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, applicant: user) }
+
+        it 'sends the applicant to the manual transfer page' do
+          expect([instance.transfer?, instance.manual_transfer_from_instructor?]).to eq([false, true])
+        end
+      end
+    end
   end
 
   describe '#reopen?' do

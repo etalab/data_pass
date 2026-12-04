@@ -12,7 +12,7 @@
 
 
   <% @authorization_request.editable_blocks.each do |block| %>
-    <%= render_custom_block_or_default(@authorization_request, block[:name], f:, editable: true) %>
+    <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: true } %>
   <% end %>
 
   <% if @authorization_request.static_blocks.any? %>
@@ -26,7 +26,7 @@
     </div>
 
     <% @authorization_request.static_blocks.each do |block| %>
-      <%= render_custom_block_or_default(@authorization_request, block[:name], f:, editable: false) %>
+      <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: false } %>
     <% end %>
   <% end %>
 <% end %>
