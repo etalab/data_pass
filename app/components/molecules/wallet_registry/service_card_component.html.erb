@@ -1,0 +1,64 @@
+<%= tag.div class: 'wx-panel', data: stimulus_data do %>
+  <div class="wx-card-head fr-mb-2w">
+    <h3 class="fr-h5 fr-mb-0" id="wallet-service-card-title"><%= form.wording_for('wallet_service.card_title') %></h3>
+  </div>
+
+  <fieldset class="fr-fieldset fr-mb-0" aria-labelledby="wallet-service-card-title">
+    <div class="fr-fieldset__element">
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-7">
+          <%= form.dsfr_text_field :wallet_service_name,
+            required: true,
+            hint_text: safe_join([
+              form.wording_for('wallet_service_name.hint'),
+              ' ',
+              tag.span(counter(name.length), class: ['wx-count', ('is-over' if name_over_max_length?)], id: 'wallet-service-name-count', aria: { live: 'polite' }, data: { wallet_service_target: 'counter' }),
+            ]),
+            data: { wallet_service_target: 'name', action: 'input->wallet-service#nameChanged', field_format_kind: 'max_length', field_format_max_length: MAX_LENGTH } %>
+          <div aria-live="polite">
+            <%= tag.div class: 'fr-messages-group fr-mb-3w', hidden: sirene_kind.nil?, data: { wallet_service_target: 'sireneMatch' } do %>
+              <%= tag.p sirene_match_message, class: 'fr-message fr-message--info', data: { wallet_service_target: 'sireneMatchMessage' } %>
+            <% end %>
+          </div>
+          <%= tag.div hidden: !name_proof_required?, data: { wallet_service_target: 'nameProof' } do %>
+            <%= render partial: 'authorization_request_forms/registre_wallet/service_name_proof_field', locals: { f: form } %>
+          <% end %>
+          <%= form.dsfr_text_field :wallet_service_identifier,
+            required: true,
+            autocomplete: 'off',
+            spellcheck: false,
+            data: { wallet_service_target: 'identifier', action: 'input->wallet-service#identifierChanged blur->wallet-service#identifierLeft', field_format_kind: 'service_identifier' } %>
+        </div>
+        <div class="fr-col-12 fr-col-md-5">
+          <div class="wx-wallet" aria-hidden="true">
+            <p class="wx-wallet__kicker"><%= form.wording_for('wallet_service.preview.kicker') %></p>
+            <p class="wx-wallet__row">
+              <span class="wx-avatar" data-wallet-service-target="previewInitial"><%= preview_initial %></span>
+              <span>
+                <strong data-wallet-service-target="previewName"><%= preview_name %></strong>
+                <br>
+                <span class="fr-text--xs"><%= form.wording_for('wallet_service.preview.sentence') %></span>
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-fieldset__element">
+      <%= form.dsfr_text_area :wallet_service_description, required: true, rows: 3, data: { field_format_kind: 'service_description' } %>
+    </div>
+
+    <div class="fr-fieldset__element fr-mb-0">
+      <div>
+        <p class="fr-label fr-mb-0" id="wallet-service-entitlement-label">
+          <%= form.wording_for('wallet_service.entitlement.label') %>
+          <span class="fr-hint-text"><%= form.wording_for('wallet_service.entitlement.hint') %></span>
+        </p>
+        <p class="fr-text--bold fr-mt-1w fr-mb-0" id="wallet-service-entitlement">
+          <%= form.wording_for("wallet_service.entitlement.values.#{authorization_request.wallet_entitlement}") %>
+        </p>
+      </div>
+    </div>
+  </fieldset>
+<% end %>

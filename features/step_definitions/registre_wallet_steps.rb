@@ -126,6 +126,17 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
+  wait_for_stimulus_controller('wallet-service')
+  find_field(label).send_keys(value)
+end
+
+Quand('j’efface au clavier le champ {string} puis tape {string}') do |label, value|
+  wait_for_stimulus_controller('wallet-service')
+  field = find_field(label)
+  field.send_keys(*Array.new(field.value.length, :backspace), value)
+end
+
 Quand('je remplis {string} avec {string}, je quitte le champ et le brouillon s’enregistre') do |label, value|
   wait_for_stimulus_controller('autosave')
   previous_saved_at = find_by_id('wallet-saved-at')['data-saved-at']
@@ -156,4 +167,38 @@ end
 
 Quand('je recharge la page') do
   visit current_url
+end
+
+WALLET_REQUEST_STATES = {
+  'en cours de vérification' => :submitted,
+  'en brouillon' => :draft,
+}.freeze
+
+Sachantque('un autre service de mon organisation, {string}, utilise l’identifiant {string}') do |state, identifier|
+  organization = current_user!.current_organization
+  other_applicant = FactoryBot.create(:user)
+  add_current_organization_to_user(other_applicant, organization)
+  other_applicant.save!
+
+  FactoryBot.create(:authorization_request, :registre_wallet, WALLET_REQUEST_STATES.fetch(state), organization:, applicant: other_applicant, wallet_service_identifier: identifier)
+end
+
+Quand('je remplis l’étape « L’organisation » du registre wallet') do
+  steps %(
+    Quand je remplis ce que le registre publie
+    Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
+    Et je clique sur "Suivant"
+    Alors la page contient "Quel service demandera des données au wallet ?"
+  )
+end
+
+Quand('je décris le service {string} avec l’identifiant {string} sans justificatif') do |name, identifier|
+  fill_in 'Nom du service', with: name
+  fill_in 'Identifiant du service', with: identifier
+  fill_in 'Description du service', with: 'Location de vélos en libre-service dans la métropole de Lyon.'
+end
+
+Quand('je décris le service {string} avec l’identifiant {string}') do |name, identifier|
+  steps %(Quand je décris le service "#{name}" avec l’identifiant "#{identifier}" sans justificatif)
+  find_field('authorization_request_registre_wallet_wallet_service_name_proof', visible: :all).set(Rails.root.join('spec/fixtures/dummy.pdf').to_s)
 end
