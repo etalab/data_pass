@@ -478,13 +478,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     describe 'saving a draft with a badly formatted name' do
       let(:attributes) { service_attributes.merge(wallet_service_name: 'V' * 51) }
 
-      it 'saves the rest of the draft and shows the name again with its error' do
+      it 'keeps the name as typed, checked when leaving the step' do
         expect(authorization_request.save(context: :save_within_wizard)).to be true
 
-        authorization_request.reveal_draft_set_aside_values!
-
-        expect(authorization_request.reload.wallet_service_identifier).to eq('libre-service')
-        expect(authorization_request.data['wallet_service_name']).to be_nil
+        expect(authorization_request.reload.wallet_service_name).to eq('V' * 51)
       end
     end
 
