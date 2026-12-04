@@ -56,6 +56,14 @@ module SpecificOrDefaultHelper
     )
   end
 
+  def summary_template(authorization_definition)
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/#{authorization_definition.id}/summary"],
+      default_path: 'authorization_request_forms/summary',
+      partial: false
+    )
+  end
+
   def specific_or_default_path(specific_paths:, default_path:, partial: true)
     specific_paths.find { |path| lookup_context.exists?(path, [], partial) } || default_path
   end
