@@ -14,8 +14,6 @@ module AuthorizationExtensions::WalletService
   end
 
   included do
-    include AuthorizationCore::DraftFormats
-
     add_attribute :wallet_service_name
     add_attribute :wallet_service_identifier
     add_attribute :wallet_service_description
@@ -23,18 +21,13 @@ module AuthorizationExtensions::WalletService
 
     before_validation :propose_wallet_service_identifier
 
-    draft_format(:wallet_service_name, :wallet_service_name_too_long, options: ->(value) { { count: value.length } }) do |value|
-      value.length <= SERVICE_NAME_MAX_LENGTH
-    end
-    draft_format(:wallet_service_identifier, :wallet_service_identifier_format) { |value| SERVICE_IDENTIFIER_FORMAT.match?(value) }
-    draft_format(:wallet_service_description, :wallet_service_description_too_short) do |value|
-      value.strip.length >= SERVICE_DESCRIPTION_MIN_LENGTH && WORD_CHARACTER.match?(value)
-    end
-
     with_options if: -> { need_complete_validation?(:wallet_service) } do
       validates :wallet_service_name, presence: true
       validates :wallet_service_identifier, presence: true
+      validates :wallet_service_identifier, format: { with: SERVICE_IDENTIFIER_FORMAT, message: :wallet_service_identifier_format }, allow_blank: true
       validates :wallet_service_description, presence: true
+      validate :wallet_service_name_short_enough
+      validate :wallet_service_description_meaningful
       validate :wallet_service_name_proof_attached
     end
 
@@ -66,6 +59,19 @@ module AuthorizationExtensions::WalletService
     return if wallet_service_name_proof.attached?
 
     errors.add(:wallet_service_name_proof, :wallet_service_name_proof_missing)
+  end
+
+  def wallet_service_name_short_enough
+    return if wallet_service_name.blank? || wallet_service_name.length <= SERVICE_NAME_MAX_LENGTH
+
+    errors.add(:wallet_service_name, :wallet_service_name_too_long, count: wallet_service_name.length)
+  end
+
+  def wallet_service_description_meaningful
+    return if wallet_service_description.blank?
+    return if wallet_service_description.strip.length >= SERVICE_DESCRIPTION_MIN_LENGTH && WORD_CHARACTER.match?(wallet_service_description)
+
+    errors.add(:wallet_service_description, :wallet_service_description_too_short)
   end
 
   def wallet_service_identifier_available

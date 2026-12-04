@@ -12,7 +12,7 @@
     <% end %>
 
     <% @authorization_request.blocks.each do |block| %>
-      <%= render_custom_block_or_default(@authorization_request, block[:name], f:, editable: @authorization_request.editable_by_applicant? && block[:editable]) %>
+      <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: @authorization_request.editable_by_applicant? && block[:editable] } %>
     <% end %>
 
     <% if @authorization_request.draft? %>
