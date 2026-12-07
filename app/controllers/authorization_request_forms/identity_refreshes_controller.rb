@@ -6,10 +6,10 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
   def create
     authorize @authorization_request, :refresh_identity?
 
-    identity_state_before = @authorization_request.try(:identity_state)
+    identity_situation_before = identity_situation
     @identity_refreshed = refresh_identity.success?
 
-    if @authorization_request.try(:identity_state) == identity_state_before
+    if identity_situation == identity_situation_before
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_with_refresh_result }
@@ -20,6 +20,10 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
   end
 
   private
+
+  def identity_situation
+    [@authorization_request.try(:identity_state), @authorization_request.try(:wallet_identity_retry_reason)]
+  end
 
   def refresh_identity
     RefreshAuthorizationRequestIdentity.call(authorization_request: @authorization_request.object)
