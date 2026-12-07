@@ -16,6 +16,12 @@ RSpec.describe 'Autosave of an authorization request draft' do
 
   before { sign_in(user) if signed_in }
 
+  def stream_target(method, target)
+    stream = Nokogiri::HTML5.fragment(response.body).at_css(%(turbo-stream[action="replace"][method="#{method}"][target="#{target}"]))
+
+    stream && Nokogiri::HTML5.fragment(stream.at_css('template').inner_html)
+  end
+
   context 'with the wallet registry, which enables autosave' do
     it 'saves the incomplete draft and refreshes the last save time' do
       expect(autosave).to have_http_status(:ok)
@@ -29,6 +35,45 @@ RSpec.describe 'Autosave of an authorization request draft' do
       it 'saves every value as typed, the format being checked when the step is validated' do
         expect(autosave).to have_http_status(:ok)
         expect([authorization_request.reload.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', 'http://www.clamart.fr'])
+      end
+    end
+
+    context 'when the service name changes' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_name: 'Vélo Été Lyon', wallet_service_identifier: 'velo-ete' } }
+
+      it 'sends back the identifier proposed from the new name' do
+        autosave
+
+        expect(stream_target(:morph, 'wallet-service-identifier').at_css('input')['value']).to eq('velo-ete-lyon')
+      end
+
+      it 'sends back the comparison of the name with Sirene' do
+        autosave
+
+        expect(stream_target(:morph, 'wallet-service-name-check')).to be_present
+      end
+    end
+
+    context 'when the applicant types an identifier' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_identifier: 'Mon_Service' } }
+
+      it 'leaves the field as typed, with its format message' do
+        autosave
+
+        expect(response.body).not_to include('wallet-service-identifier')
+      end
+    end
+
+    context 'when another field changes' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_description: 'Location de vélos à Lyon.' } }
+
+      it 'leaves the service name check and the identifier as they are on the page' do
+        autosave
+
+        expect(response.body).not_to include('wallet-service-name-check', 'wallet-service-identifier')
       end
     end
 

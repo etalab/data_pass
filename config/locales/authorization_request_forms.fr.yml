@@ -1441,6 +1441,7 @@ fr:
         label: Justificatif du nom du service
         hint: "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene : dénomination, sigle, dénomination usuelle ou enseigne. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
         attached: "Fichier joint : %{filename}"
+        required_notice: "Ce nom ne figure pas dans le répertoire Sirene : joignez un justificatif dans le champ qui suit le nom du service."
         sirene_match:
           denomination: "Ce nom correspond à la dénomination de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
           sigle: "Ce nom correspond au sigle de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."

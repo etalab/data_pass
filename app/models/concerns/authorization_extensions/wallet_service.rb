@@ -42,6 +42,10 @@ module AuthorizationExtensions::WalletService
     IdentitySources::SireneNames.new(organization).kind_of(wallet_service_name)
   end
 
+  def wallet_service_identifier_proposed?
+    @wallet_service_identifier_proposed == true
+  end
+
   def wallet_service_name_proof_required?
     IdentitySources::SireneNames.normalize(wallet_service_name).present? && wallet_service_name_sirene_kind.nil?
   end
@@ -49,9 +53,16 @@ module AuthorizationExtensions::WalletService
   private
 
   def propose_wallet_service_identifier
-    return if wallet_service_identifier.present? || wallet_service_name.blank?
+    return if wallet_service_name.blank?
+    return unless wallet_service_identifier.blank? || wallet_service_identifier_proposed_from_former_name?
 
     self.wallet_service_identifier = AuthorizationExtensions::WalletService.propose_identifier(wallet_service_name)
+    @wallet_service_identifier_proposed = true
+  end
+
+  def wallet_service_identifier_proposed_from_former_name?
+    wallet_service_name_changed? &&
+      wallet_service_identifier == AuthorizationExtensions::WalletService.propose_identifier(wallet_service_name_was)
   end
 
   def wallet_service_name_proof_attached

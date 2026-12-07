@@ -12,8 +12,16 @@ RSpec.describe Molecules::WalletRegistry::ServiceCardComponent, type: :component
   end
 
   it 'asks for a proof when the name is not in Sirene' do
-    expect(rendered).to have_css('[data-wallet-service-target="nameProof"]:not([hidden])')
-    expect(rendered).to have_css('[data-wallet-service-target="sireneMatch"][hidden]', visible: :all)
+    expect(rendered).to have_css('[data-wallet-service-name-proof]:not([hidden])')
+    expect(rendered).to have_css('[data-wallet-service-sirene-match][hidden]', visible: :all)
+  end
+
+  it 'announces the proof field, which appears above the focused field' do
+    expect(rendered).to have_css('[aria-live="polite"] .fr-sr-only', text: 'joignez un justificatif', visible: :all)
+  end
+
+  it 'marks the proof upload as required without making it invalid before any submission' do
+    expect(rendered).to have_css('input[type="file"][aria-required="true"]:not([required])')
   end
 
   it 'labels the proof upload with its hint, inside the label' do
@@ -25,8 +33,9 @@ RSpec.describe Molecules::WalletRegistry::ServiceCardComponent, type: :component
     let(:service_name) { 'Commune de Clamart' }
 
     it 'says where Sirene knows the name, without asking for a proof' do
-      expect(rendered).to have_css('[data-wallet-service-target="sireneMatch"]:not([hidden])')
-      expect(rendered).to have_css('[data-wallet-service-target="nameProof"][hidden]', visible: :all)
+      expect(rendered).to have_css('[data-wallet-service-sirene-match]:not([hidden])')
+      expect(rendered).to have_css('[data-wallet-service-name-proof][hidden]', visible: :all)
+      expect(rendered).to have_no_css('.fr-sr-only', text: 'joignez un justificatif', visible: :all)
     end
   end
 
@@ -38,9 +47,7 @@ RSpec.describe Molecules::WalletRegistry::ServiceCardComponent, type: :component
     end
   end
 
-  it 'gives the Sirene names to the browser, normalized' do
-    names = JSON.parse(rendered.at_css('[data-controller="wallet-service"]')['data-wallet-service-sirene-names-value'])
-
-    expect(names['denomination']).to eq(['communedeclamart'])
+  it 'keeps the Sirene names on the server' do
+    expect(rendered.at_css('[data-controller="wallet-service"]').attributes.keys).not_to include('data-wallet-service-sirene-names-value')
   end
 end
