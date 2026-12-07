@@ -1,5 +1,5 @@
 <div class="wx-sum-group">
-  <h3 class="wx-sum-group__title"><%= t('.identification') %></h3>
+  <h3 class="fr-text--md fr-mb-1w wx-sum-group__title"><%= t('.identification') %></h3>
   <div class="fr-container-fluid">
     <div class="fr-grid-row fr-grid-row--gutters">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.legal_name'), value: legal_name) %>
@@ -22,7 +22,7 @@
 </div>
 
 <div class="wx-sum-group">
-  <h3 class="wx-sum-group__title"><%= t('.for_users') %></h3>
+  <h3 class="fr-text--md fr-mb-1w wx-sum-group__title"><%= t('.for_users') %></h3>
   <div class="fr-container-fluid">
     <div class="fr-grid-row fr-grid-row--gutters">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.privacy_policy'), value: value_or_not_filled(authorization_request.wallet_privacy_policy_url), width: :half) %>

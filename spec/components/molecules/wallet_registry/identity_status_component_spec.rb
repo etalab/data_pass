@@ -10,7 +10,7 @@ RSpec.describe Molecules::WalletRegistry::IdentityStatusComponent, type: :compon
 
     it 'shows the identity in a panel, with the way to correct it at the INSEE' do
       expect(rendered).to have_css('.wx-panel', text: 'Carte d’identité')
-      expect(rendered).to have_css('.wx-panel p.wx-muted', text: 'INSEE')
+      expect(rendered).to have_css('.wx-panel p.fr-text-mention--grey', text: 'INSEE')
     end
 
     it 'asks for no retry' do
@@ -28,7 +28,7 @@ RSpec.describe Molecules::WalletRegistry::IdentityStatusComponent, type: :compon
 
     it 'titles the panel and gives no INSEE correction hint' do
       expect(rendered).to have_css('.wx-panel-title h3')
-      expect(rendered).to have_no_css('.wx-panel p.wx-muted')
+      expect(rendered).to have_no_css('.wx-panel p.fr-text-mention--grey')
     end
 
     context 'when the applicant cannot retry' do

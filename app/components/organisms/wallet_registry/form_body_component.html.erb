@@ -1,4 +1,4 @@
-<%= tag.div class: 'wx-body', data: body_data do %>
+<%= tag.div class: 'wx-body fr-background-alt--grey fr-pt-5w fr-pb-4w', data: body_data do %>
   <div class="fr-container fr-container--with-tiny-alert">
     <% if flash_alerts? %>
       <div id="flash-alerts">
@@ -7,19 +7,19 @@
     <% end %>
 
     <% if wizard_step? %>
-      <div class="wx-step-head">
+      <div class="fr-mb-3w">
         <p class="wx-kicker">
           <span aria-hidden="true"><%= t('authorization_request_forms.registre_wallet.kicker', **step_position) %></span>
           <span class="fr-sr-only"><%= t('authorization_request_forms.registre_wallet.kicker_sr', **step_position) %></span>
         </p>
         <h2 class="fr-h3 fr-mb-1w"><%= form.wording_for("#{current_step}.title") %></h2>
         <% if first_step? %>
-          <p class="fr-text--lg fr-mb-0"><%= form.wording_for("#{current_step}.subtitle") %></p>
-          <p class="wx-required"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
+          <p class="fr-text--lg fr-mb-0 fr-text-mention--grey"><%= form.wording_for("#{current_step}.subtitle") %></p>
+          <p class="fr-text--xs fr-mt-3v fr-mb-0 fr-text-mention--grey"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
         <% else %>
           <div class="fr-col-md-8 wx-step-head__lead">
-            <p><%= form.wording_for("#{current_step}.subtitle") %></p>
-            <p class="wx-required"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
+            <p class="fr-text-mention--grey"><%= form.wording_for("#{current_step}.subtitle") %></p>
+            <p class="fr-text--xs fr-mt-3v fr-mb-0 fr-text-mention--grey"><%= t('authorization_request_forms.registre_wallet.required_fields') %></p>
           </div>
         <% end %>
       </div>
