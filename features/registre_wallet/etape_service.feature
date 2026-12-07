@@ -35,7 +35,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Quand je décris le service "Vélocité Libre-service de la métropole de Lyon 2026" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Alors la page contient "Un point à corriger avant de continuer"
-    Et la page contient "Étape 2/3"
+    Et la page contient "Étape 2/4"
     Et la page contient "Quel service demandera des données au wallet ?"
     Et la page contient "51/50 caractères"
     Et la page contient "Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus : il s’affiche dans le wallet."
