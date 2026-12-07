@@ -1343,6 +1343,9 @@ fr:
         unavailable:
           title: Le répertoire Sirene ne répond pas
           description: Les informations affichées n’ont pas changé. Réessayez dans quelques minutes ; si le problème persiste, écrivez au support à %{support_email}.
+        too_many_attempts:
+          title: Vous avez relancé la récupération plusieurs fois de suite
+          description: Patientez une minute avant de réessayer.
 
     registre_wallet:
       saved_at: Brouillon enregistré à %{time}

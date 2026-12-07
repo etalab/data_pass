@@ -162,6 +162,18 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
     end
   end
 
+  context 'when the applicant tried too many times in a minute' do
+    before do
+      mock_insee_sirene_api_etablissement_valid(siret: '21920023500014', full: true)
+      5.times { post authorization_request_form_identity_refresh_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id) }
+    end
+
+    it 'tells them to wait before trying again' do
+      expect(refresh_identity).to have_http_status(:see_other)
+      expect(flash[:warning]['title']).to eq('Vous avez relancé la récupération plusieurs fois de suite')
+    end
+  end
+
   context 'with a submitted request' do
     let(:submitted_request) { create(:authorization_request, :registre_wallet, :submitted, applicant: user, organization:) }
 
