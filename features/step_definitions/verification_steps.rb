@@ -77,7 +77,9 @@ Quand('je consulte la demande au registre de {string}') do |organization_name|
 end
 
 Quand('j’appuie sur la flèche droite depuis l’onglet {string}') do |title|
-  find('[role="tab"]', exact_text: title).send_keys(:right)
+  tab = find('[role="tab"][data-fr-js-tab-button]', exact_text: title)
+  page.evaluate_async_script('requestAnimationFrame(() => requestAnimationFrame(arguments[0]))')
+  tab.send_keys(:right)
 end
 
 Alors('le panneau affiché contient {string}') do |text|
