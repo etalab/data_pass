@@ -22,11 +22,11 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def body_data
-    return { controller: 'field-format', field_format_messages_value: field_format_messages } unless autosave?
+    return { controller: 'field-format', field_format_rules_value: field_format_rules } unless autosave?
 
     {
       controller: 'autosave field-format',
-      field_format_messages_value: field_format_messages,
+      field_format_rules_value: field_format_rules,
       autosave_url_value: helpers.authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id),
       autosave_status_id_value: 'wallet-saved-at',
       autosave_failure_message_value: t('authorization_request_forms.registre_wallet.autosave_failed'),
@@ -55,11 +55,19 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
     { wallet_support: form.field_id(:wallet_support_url), identity_state: 'wallet-identity-refresh', identity_address: 'wallet-identity-refresh' }
   end
 
-  def field_format_messages
+  def field_format_rules
     {
-      https_url: t("#{FORMAT_MESSAGES_SCOPE}.wallet_website_url.wallet_https_format"),
-      email: t("#{FORMAT_MESSAGES_SCOPE}.wallet_support_email.wallet_email_format"),
-      phone: t("#{FORMAT_MESSAGES_SCOPE}.wallet_support_phone.invalid_french_phone_format"),
+      https_url: field_format_rule([AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT], 'wallet_website_url.wallet_https_format'),
+      email: field_format_rule([AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT], 'wallet_support_email.wallet_email_format'),
+      phone: field_format_rule(FrenchPhoneNumberValidator::FRENCH_PHONE_FORMATS, 'wallet_support_phone.invalid_french_phone_format'),
     }.to_json
+  end
+
+  def field_format_rule(formats, message_key)
+    { pattern: formats.map { |format| javascript_source(format) }.join('|'), message: t("#{FORMAT_MESSAGES_SCOPE}.#{message_key}") }
+  end
+
+  def javascript_source(format)
+    format.source.gsub('\\A', '^').gsub('\\z', '$')
   end
 end

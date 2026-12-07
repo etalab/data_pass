@@ -25,6 +25,16 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
     expect(rendered).to have_css('.wx-body[data-autosave-status-id-value="wallet-saved-at"][data-autosave-failure-message-value*="n’a pas pu être enregistré"]')
   end
 
+  it 'gives the field format check the formats the model validates, with their messages' do
+    rules = JSON.parse(rendered.at_css('.wx-body')['data-field-format-rules-value'])
+    accepts = ->(kind, value) { Regexp.new(rules[kind]['pattern']).match?(value) }
+
+    expect([accepts.call('https_url', 'https://www.clamart.fr'), accepts.call('https_url', 'http://www.clamart.fr')]).to eq([true, false])
+    expect([accepts.call('email', 'contact@clamart.fr'), accepts.call('email', 'contact@clamart')]).to eq([true, false])
+    expect([accepts.call('phone', '+689 40 12 34'), accepts.call('phone', '12 34')]).to eq([true, false])
+    expect(rules['phone']['message']).to be_present
+  end
+
   context 'when the applicant may not save the request' do
     let(:autosave) { false }
 
