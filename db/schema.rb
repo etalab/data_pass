@@ -530,6 +530,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
     t.bigint "user_id"
     t.boolean "verified", default: true, null: false
     t.string "verified_reason"
+    t.datetime "dirigeant_verified_at"
     t.index ["organization_id", "user_id"], name: "index_organizations_users_on_organization_id_and_user_id", unique: true
     t.index ["organization_id"], name: "index_organizations_users_on_organization_id"
     t.index ["user_id", "current"], name: "index_organizations_users_on_user_id_and_current", where: "(current = true)"

@@ -13,10 +13,10 @@ class SkipLinksImplementedChecker
     authorization_request_forms#show
     authorization_request_forms#create
     authorization_request_forms#update
-    authorization_request_forms#start
     authorization_request_forms#summary
     authorization_request_forms/build#show
     authorization_request_forms/build#update
+    authorization_request_forms/introductions#show
     authorization_requests/blocks#edit
     authorization_requests/blocks#update
     cancel_authorization_reopenings#new
@@ -152,6 +152,7 @@ class SkipLinksImplementedChecker
     reopen_authorizations#new
     transfer_authorization_requests#new
     transfer_authorization_requests#create
+    verification/wallet_registry#show
   ].freeze
 
   def initialize(controller_name:, action_name:, has_skip_links: false)

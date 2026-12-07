@@ -173,6 +173,14 @@ Available test accounts (full list with roles in `app/lib/seeds/test_accounts.rb
 - `instructeur-apie@yopmail.com` — instructeur API Entreprise ; `dev-apie@yopmail.com` owns the seeded OAuth application ; `dev-multi-fd@yopmail.com` est développeur sur deux fournisseurs de données (DINUM et CNAM) et possède une application OAuth seedée pour tester les droits API sur `/admin/acces-api`
 - `dem-editeur@yopmail.com` — demandeuse rattachée à une entreprise privée (MGDIS, `32816124500027`, seedée avec sa fixture INSEE) : compte dirigeant de référence pour recetter la certification dirigeant ProConnect. `/local-sign-in` ne donne pas le statut de dirigeant, qui vient de l’`acr` renvoyé par ProConnect (`docs/technique/insee_coupure_et_rattrapage.md`)
 - `dem-departement@yopmail.com` — demandeur rattaché à une collectivité département (Département du Rhône). Sert à tester le bloc CNOUS « Boursiers » en mode périmètre automatique avec appel à l’API Géo (dérivation commune → département). Le type d’habilitation `Boursiers` (slug `boursiers-dyn`) est seedé avec le bloc `cnous_data_extraction_criteria` : démarrer une demande via `/demandes/boursiers_dyn/nouveau`.
+- Comptes de recette du registre wallet (`app/lib/seeds/wallet_registry_test_accounts.rb`), tous rattachés et vérifiés sauf mention contraire. Les organisations créées pour eux portent des SIRET fictifs, y compris l’annexe de Clamart (vrai SIREN, NIC inventé) :
+  - `dem-dirigeant@yopmail.com` : dirigeant certifié de MGDIS (organisation courante), rattaché sans certification à une seconde entreprise privée (`99900003000018`) ;
+  - `dem-nd-sans-adresse@yopmail.com` et `dem-nd-avec-adresse@yopmail.com` : dirigeants certifiés d’entrepreneurs individuels non diffusibles (`99900001000010`, adresse non diffusée ; `99900002000019`, adresse connue) ;
+  - `dem-epic@yopmail.com` (catégorie juridique 4110, `99900005000016`) et `dem-caisse@yopmail.com` (8110, `99900007000014`) : agents d’organismes classés publics ;
+  - `dem-clamart-annexe@yopmail.com` : agent d’un autre établissement actif de Clamart (`21920023599990`) ;
+  - `dem-secteur-inconnu@yopmail.com` : organisation sans fiche INSEE (`99900004000017`, ajouté par les seeds au réglage `insee_skipped_identifiers`) ;
+  - `dem-clamart-non-verifie@yopmail.com` : membre de Clamart, rattachement non vérifié ;
+  - `manager-wallet@yopmail.com` : DINUM, rôle `dinum:registre_wallet:manager`.
 
 #### Protection par token (staging & sandbox)
 
@@ -243,9 +251,10 @@ ambiguous. The rules below are the ones you apply yourself:
 - Before moving a ticket to Review PO/UX: the branch is deployed on sandbox by
   a developer, through the shared recette branch (see "Recetter plusieurs
   branches en même temps" in `CONTRIBUTING.md`). Never trigger the deployment
-  yourself. Prepare the test data as a script to run on sandbox, without running
-  it, and list in the Linear comment which record (request number, name)
-  illustrates which case.
+  yourself. Prepare the test data as a script in `db/seeds/sandbox/` (one file
+  per ticket, replayed after the seeds by `Seeds::Sandbox` on every sandbox
+  deployment and on `db:seed:replant`), and list in the Linear comment which
+  record (request number, name) illustrates which case.
 - Never merge a pull request yourself. A developer merges it once the PO has
   approved it at the end of Review PO/UX, even when it is already approved by a
   developer.

@@ -231,9 +231,17 @@ Chaque déploiement sur sandbox recrée la base à partir de `db/schema.rb`
 règle pas depuis l’application : c’est le déploiement, géré par les ops, qui
 l’impose. En pratique :
 
-- les données préparées pour la recette disparaissent à chaque déploiement :
-  on les prépare après le dernier, et si la recette dure plusieurs jours, on
-  prévient avant de redéployer ;
+- les données préparées en console disparaissent à chaque déploiement. Celles
+  dont une recette a besoin s’écrivent donc dans un script de
+  `db/seeds/sandbox/`, un fichier par ticket (`dpp-123-sujet.rb`), livré avec
+  la branche. Après les seeds, `Seeds::Sandbox` exécute ces scripts dans
+  l’ordre alphabétique, sur le sandbox comme en développement
+  (`db:seed:replant`) ; un script en erreur est signalé dans le journal sans
+  bloquer les suivants. La base est neuve à chaque fois : le script n’a pas à
+  être rejouable. Il s’appuie sur les briques des seeds
+  (`Seeds::AuthorizationRequestInState`…) et commence par un commentaire qui
+  liste ses comptes et ce qu’ils permettent de vérifier. Les scripts restent
+  après le merge et on retire de temps en temps ceux qui ne servent plus ;
 - les migrations ne sont jamais jouées sur sandbox : une migration de données
   ne s’y recette pas.
 

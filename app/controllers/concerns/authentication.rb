@@ -41,6 +41,10 @@ module Authentication
     raise ApplicationController::BannedUserError if user.banned?
   end
 
+  def ensure_signed_in_user_not_banned!
+    ensure_not_banned!(current_user) if user_signed_in?
+  end
+
   def sign_out
     session.delete(:user_id)
     @current_user = nil

@@ -169,13 +169,14 @@ class AuthorizationRequestDecorator < ApplicationDecorator # rubocop:disable Met
     object.errors.reject { |e| e.type == :all_terms_not_accepted }
   end
 
-  def status_badge(no_icon: false, scope: nil)
+  def status_badge(no_icon: false, scope: nil, extra_css_class: nil)
     h.content_tag(
       :span,
       t(status_badge_translation(scope)),
       class: [
         'fr-badge',
         no_icon ? 'fr-badge--no-icon' : nil,
+        extra_css_class,
       ]
         .concat(status_badge_class)
         .compact,
@@ -251,12 +252,15 @@ class AuthorizationRequestDecorator < ApplicationDecorator # rubocop:disable Met
   end
 
   def status_badge_translation(scope)
-    case scope
-    when :instruction, 'instruction'
-      "instruction.authorization_requests.index.status.#{state}"
-    else
-      "authorization_request.status.#{state}"
-    end
+    shared_key = case scope
+                 when :instruction, 'instruction'
+                   "instruction.authorization_requests.index.status.#{state}"
+                 else
+                   "authorization_request.status.#{state}"
+                 end
+
+    definition_status_key = "authorization_request.status_by_definition.#{definition.id}.#{state}"
+    I18n.exists?(definition_status_key) ? definition_status_key : shared_key
   end
 
   def card_provider_applicant_details(user)
