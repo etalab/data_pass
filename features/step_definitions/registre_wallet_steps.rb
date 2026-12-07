@@ -230,9 +230,9 @@ Quand('j’ajoute une utilisation prévue {string}') do |name|
   expect(page).to have_css('.usage-card', count: count + 1)
 
   within(last_wallet_intended_use_card) do
-    fill_in 'Nom de l’utilisation prévue', with: name
-    fill_in 'Pourquoi demandez-vous ces données ?', with: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.'
-    fill_in 'Date de début', with: Date.current.iso8601
+    fill_in_without_typing 'Nom de l’utilisation prévue', with: name
+    fill_in_without_typing 'Pourquoi demandez-vous ces données ?', with: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.'
+    fill_in_without_typing 'Date de début', with: Date.current.iso8601
   end
 end
 
@@ -266,11 +266,11 @@ Quand('je coche les données {string} de la dernière utilisation') do |labels|
 end
 
 Quand('je remplis le champ {string} de la dernière utilisation avec {string}') do |label, value|
-  within(last_wallet_intended_use_card) { fill_in label, with: value }
+  within(last_wallet_intended_use_card) { fill_in_without_typing label, with: value }
 end
 
 Quand('je remplis le champ {string} de la première utilisation avec {string}') do |label, value|
-  within(first('.usage-card')) { fill_in label, with: value }
+  within(first('.usage-card')) { fill_in_without_typing label, with: value }
 end
 
 Quand('je clique sur {string} dans la dernière utilisation') do |label|
