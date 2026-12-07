@@ -67,5 +67,9 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
     it 'leaves out the step head' do
       expect(rendered).to have_no_css('.wx-kicker')
     end
+
+    it 'does not save the draft on its own' do
+      expect(rendered).to have_css('.wx-body[data-controller="field-format"]')
+    end
   end
 end

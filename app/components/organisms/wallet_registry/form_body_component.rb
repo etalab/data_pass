@@ -18,7 +18,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def autosave?
-    @autosave && authorization_request.persisted?
+    @autosave && wizard_step? && authorization_request.persisted?
   end
 
   def body_data
