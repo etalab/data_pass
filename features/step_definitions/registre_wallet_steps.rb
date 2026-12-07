@@ -157,3 +157,7 @@ end
 Quand('je recharge la page') do
   visit current_url
 end
+
+Quand('ma demande du registre wallet ne peut plus être modifiée') do
+  AuthorizationRequest::RegistreWallet.last.archive!
+end

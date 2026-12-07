@@ -1346,6 +1346,7 @@ fr:
 
     registre_wallet:
       saved_at: Brouillon enregistré à %{time}
+      autosave_failed: Votre brouillon n’a pas pu être enregistré. Cliquez sur « Enregistrer » pour réessayer.
       kicker: Étape %{current}/%{total}
       kicker_sr: Étape %{current} sur %{total}
       required_fields: Les champs marqués d’un astérisque * sont obligatoires.

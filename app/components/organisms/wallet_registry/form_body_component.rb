@@ -28,6 +28,8 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       controller: 'autosave field-format',
       field_format_messages_value: field_format_messages,
       autosave_url_value: helpers.authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id),
+      autosave_status_id_value: 'wallet-saved-at',
+      autosave_failure_message_value: t('authorization_request_forms.registre_wallet.autosave_failed'),
     }
   end
 

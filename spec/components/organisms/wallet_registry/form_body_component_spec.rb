@@ -21,6 +21,10 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
     expect(rendered).to have_css('.wx-body[data-controller="autosave field-format"][data-autosave-url-value]')
   end
 
+  it 'tells where to say that the draft could not be saved' do
+    expect(rendered).to have_css('.wx-body[data-autosave-status-id-value="wallet-saved-at"][data-autosave-failure-message-value*="n’a pas pu être enregistré"]')
+  end
+
   context 'when the applicant may not save the request' do
     let(:autosave) { false }
 

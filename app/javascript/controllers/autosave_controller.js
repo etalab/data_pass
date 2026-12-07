@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus'
 
 export default class extends Controller {
-  static values = { url: String }
+  static values = { url: String, statusId: String, failureMessage: String }
 
   connect () {
     this.form = this.element.closest('form')
@@ -31,9 +31,21 @@ export default class extends Controller {
       credentials: 'same-origin',
       signal: this.controller.signal
     })
-      .then((response) => this.isTurboStream(response) ? response.text() : '')
-      .then((html) => { if (html) window.Turbo.renderStreamMessage(html) })
-      .catch(() => {})
+      .then((response) => {
+        if (!this.isTurboStream(response)) throw new Error('autosave failed')
+
+        return response.text()
+      })
+      .then((html) => window.Turbo.renderStreamMessage(html))
+      .catch((error) => { if (error.name !== 'AbortError') this.showFailure() })
+  }
+
+  showFailure () {
+    const status = document.getElementById(this.statusIdValue)
+    if (!status) return
+
+    status.classList.add('wx-saved--failed')
+    status.textContent = this.failureMessageValue
   }
 
   isTurboStream (response) {

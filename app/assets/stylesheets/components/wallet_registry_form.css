@@ -9,6 +9,7 @@
 .wx-head .fr-badge-group { margin: 0; }
 .wx-head .fr-badge-group > li { margin-bottom: 0; line-height: 1; }
 .wx-saved { display: flex; align-items: center; gap: .25rem; color: var(--text-mention-grey); }
+.wx-saved--failed { color: var(--text-default-error); }
 .wx-body { background-color: var(--background-alt-grey); padding: 2.5rem 0 2rem; }
 .wx-step-head { margin: 0 0 1.5rem; }
 .wx-step-head p { color: var(--text-mention-grey); }
