@@ -35,7 +35,7 @@ class UpdateOrganizationINSEEPayloadJob < ApplicationJob
 
     @organization = Organization.find(organization_id)
 
-    RefreshOrganizationINSEEPayload.call(organization:) if insee_update_wanted?(force:)
+    update_organization_insee_payload if insee_update_wanted?(force:)
   # rubocop:disable Lint/SuppressedException
   rescue ActiveRecord::RecordNotFound
   end
@@ -64,5 +64,17 @@ class UpdateOrganizationINSEEPayloadJob < ApplicationJob
 
   def last_update_within_24h?
     organization.last_insee_update_within_24h?
+  end
+
+  def update_organization_insee_payload
+    organization.update(
+      insee_payload:,
+      last_insee_payload_updated_at: DateTime.current,
+      insee_consecutive_failures: 0,
+    )
+  end
+
+  def insee_payload
+    INSEESireneAPIClient.new.etablissement(siret: organization.siret)
   end
 end
