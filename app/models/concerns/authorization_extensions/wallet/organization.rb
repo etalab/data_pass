@@ -41,7 +41,7 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_identity_address_missing?
-    %i[sirene non_diffusible].include?(wallet_identity_state) && identity_address.blank?
+    identity_retrieved? && identity_address.blank?
   end
 
   def wallet_identity_retry_needed?

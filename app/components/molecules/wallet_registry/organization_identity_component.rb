@@ -17,7 +17,7 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
     to: :authorization_request
 
   def sirene_available?
-    %i[sirene non_diffusible].include?(wallet_identity_state)
+    authorization_request.identity_retrieved?
   end
 
   def address_known?
