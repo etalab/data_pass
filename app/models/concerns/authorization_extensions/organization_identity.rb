@@ -24,7 +24,7 @@ module AuthorizationExtensions::OrganizationIdentity
   end
 
   def identity_data
-    ATTRIBUTES.index_with { |attribute| public_send(attribute) }.compact.stringify_keys
+    ATTRIBUTES.index_with { |attribute| public_send(attribute) }.stringify_keys
   end
 
   private
