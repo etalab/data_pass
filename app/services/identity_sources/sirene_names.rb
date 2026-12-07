@@ -18,10 +18,6 @@ class IdentitySources::SireneNames
     @payload = organization&.insee_payload || {}
   end
 
-  def normalized_by_kind
-    KINDS.index_with { |kind| names_of(kind).map { |name| self.class.normalize(name) }.compact_blank.uniq }
-  end
-
   def kind_of(name)
     normalized_name = self.class.normalize(name)
     return if normalized_name.blank?
@@ -32,6 +28,10 @@ class IdentitySources::SireneNames
   private
 
   attr_reader :payload
+
+  def normalized_by_kind
+    KINDS.index_with { |kind| names_of(kind).map { |name| self.class.normalize(name) }.compact_blank.uniq }
+  end
 
   def names_of(kind)
     LEGAL_UNIT_FIELDS.fetch(kind, []).map { |field| legal_unit[field] } +

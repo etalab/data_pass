@@ -120,3 +120,15 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Quand je saisis "Portail famille de Clamart" dans "Nom du service"
     Alors la page contient "Justificatif du nom du service"
     Et la page ne contient pas "Ce nom correspond"
+
+  @javascript
+  Scénario: Le justificatif choisi reste joint quand le nom change encore (RG7)
+    Quand je saisis "Portail des seniors" dans "Nom du service"
+    Et je remplis "Justificatif du nom du service" avec le fichier "spec/fixtures/dummy.pdf"
+    Et je saisis "Portail des aînés" dans "Nom du service"
+    Alors le champ "Identifiant du service" contient "portail-des-aines"
+    Quand je saisis "Inscriptions aux activités des aînés de Clamart." dans "Description du service"
+    Et je clique sur "Suivant"
+    Alors la page ne contient pas "à corriger avant de continuer"
+    Et la page contient "Portail des aînés"
+    Et la page contient "dummy.pdf (non publié)"

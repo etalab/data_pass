@@ -78,7 +78,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
 
       it 'takes a single required file, like the prototype' do
         expect(proof_input['multiple']).to be_nil
-        expect(proof_input['required']).to eq('required')
+        expect(proof_input['aria-required']).to eq('true')
         expect(proof_input['name']).to eq("#{param_key}[wallet_service_name_proof][]")
       end
     end
@@ -92,7 +92,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
       it 'names the attached file in plain text, without a link nor a delete button' do
         expect(response.body).to include('Fichier joint : dummy.pdf')
         expect(response.body).not_to include('Supprimer ce fichier', 'rails/active_storage')
-        expect(proof_input['required']).to be_nil
+        expect(proof_input['aria-required']).to eq('false')
       end
     end
   end
