@@ -12,8 +12,7 @@
     name: "#{f.object_name}[#{attribute}][]",
     class: ['fr-upload', ('fr-input--error' if errors.any?)],
     autocomplete: 'off',
-    required: attached_file.nil?,
-    aria: { describedby: (messages_id if errors.any?) } %>
+    aria: { required: attached_file.nil?, describedby: (messages_id if errors.any?) } %>
   <% if errors.any? %>
     <p class="fr-error-text" id="<%= messages_id %>"><%= errors.to_sentence %></p>
   <% end %>
