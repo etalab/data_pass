@@ -16,9 +16,7 @@
 .wx-org__icon { width: 3rem; height: 3rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background-color: var(--background-alt-blue-france); color: var(--text-action-high-blue-france); }
 .wx-org__name { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; margin: 0; }
 .wx-org__badge { margin-left: auto; }
-.wx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--border-default-grey); border-bottom: 1px solid var(--border-default-grey); }
-.wx-facts dt { font-size: .75rem; line-height: 1.25rem; color: var(--text-mention-grey); margin-bottom: .25rem; }
-.wx-facts dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wx-facts { margin: 0 0 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--border-default-grey); border-bottom: 1px solid var(--border-default-grey); }
 .wx-actions { border-top: 1px solid var(--border-default-grey); z-index: 10; }
 .wx-actions.sticky-shadow { box-shadow: none; }
 @media (max-width: 767px) {

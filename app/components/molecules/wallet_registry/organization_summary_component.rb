@@ -25,10 +25,6 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
     authorization_request.identity_address.present? && authorization_request.wallet_publishable_address.nil?
   end
 
-  def missing_identity_value
-    authorization_request.identity_pending? ? t('.loading') : t('.not_filled')
-  end
-
   def support_channels
     [
       authorization_request.wallet_support_url,

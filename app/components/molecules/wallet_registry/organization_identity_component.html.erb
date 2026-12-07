@@ -22,25 +22,15 @@
   <% end %>
 <% end %>
 
-<dl class="wx-facts">
-  <div>
-    <dt><%= siret_label %></dt>
-    <dd><%= formatted_siret %></dd>
-  </div>
-  <div>
-    <dt><%= t('.country_code') %></dt>
-    <dd>FR</dd>
-  </div>
-  <% if sirene_available? %>
-    <div>
-      <dt><%= t('.public_sector.label') %></dt>
-      <dd><%= public_sector_label %></dd>
-    </div>
-  <% end %>
-  <% if address_known? %>
-    <div>
-      <dt><%= t('.address') %></dt>
-      <dd><%= formatted_address %></dd>
-    </div>
-  <% end %>
-</dl>
+<div class="fr-container-fluid wx-facts">
+  <dl class="fr-grid-row fr-grid-row--gutters fr-pl-0 fr-my-0">
+    <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: siret_label, value: formatted_siret) %>
+    <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
+    <% if sirene_available? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector.label'), value: public_sector_label) %>
+    <% end %>
+    <% if address_known? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: formatted_address, width: :full) %>
+    <% end %>
+  </dl>
+</div>
