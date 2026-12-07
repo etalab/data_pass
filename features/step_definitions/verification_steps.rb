@@ -105,6 +105,17 @@ Alors('l’en-tête de la demande contient {string}') do |text|
   expect(page).to have_css('#wallet-registry-request-header', text:)
 end
 
+Alors('l’en-tête de la demande a pour sous-titre {string}') do |subtitle|
+  within('#wallet-registry-request-header') do
+    expect(page).to have_css('h1', text: AuthorizationRequest::RegistreWallet.last.name)
+    expect(page).to have_css('h2', exact_text: subtitle)
+  end
+end
+
+Alors('l’historique de la demande s’intitule {string}') do |title|
+  expect(page).to have_css('#tab-history-panel h2', exact_text: title)
+end
+
 Alors('les onglets de la demande sont {string}') do |titles|
   expect(all('[role="tablist"] [role="tab"]').map { |tab| tab.text.strip }).to eq(titles.split(', '))
 end

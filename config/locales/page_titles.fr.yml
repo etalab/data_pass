@@ -53,7 +53,7 @@ fr:
     instruction_edit_request: "Nouvelle demande instructeur %{definition_name} - %{project_name}"
     instruction_user_rights: Gestion des droits
     verification_wallet_registry: Demandes d’enregistrement
-    verification_wallet_registry_request: Demande d’enregistrement %{authorization_request_name}
+    verification_wallet_registry_request: Vérification de la demande %{formatted_id} · %{organization_name}
     admin_habilitation_types: "Formulaires"
 
     notification_unsubscription_show: Désinscription des notifications
