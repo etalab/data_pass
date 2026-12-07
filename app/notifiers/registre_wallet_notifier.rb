@@ -1,0 +1,7 @@
+class RegistreWalletNotifier < BaseNotifier
+  def submit(_params)
+    notification_policy.deliver('instructors_new_request') do
+      WalletRegistryMailer.with(authorization_request:).new_request_to_verify.deliver_later
+    end
+  end
+end
