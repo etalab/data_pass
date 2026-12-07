@@ -24,7 +24,7 @@ class Organisms::WalletRegistry::FormBodyComponentPreview < ApplicationPreview
   private
 
   def render_body(authorization_request)
-    render Organisms::WalletRegistry::FormBodyComponent.new(authorization_request:, form: form_for(authorization_request), current_step: 'wallet_organization', wizard_step: true) do
+    render Organisms::WalletRegistry::FormBodyComponent.new(authorization_request:, form: form_for(authorization_request), current_step: 'wallet_organization', wizard_step: true, autosave: true) do
       'Contenu de l’étape'
     end
   end

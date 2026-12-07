@@ -53,6 +53,22 @@ RSpec.describe 'Wallet registry, step « L’organisation »' do
     end
   end
 
+  describe 'GET a submitted request' do
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, applicant: user, organization:) }
+    let(:page) { Capybara.string(response.body) }
+
+    before { get summary_authorization_request_form_path(form_uid: 'registre-wallet', id: authorization_request.id) }
+
+    it 'only shows the header above the tabs' do
+      expect(page).to have_css('h1', count: 1)
+      expect(page).to have_no_css('.wx-head')
+    end
+
+    it 'does not save it automatically' do
+      expect(page).to have_no_css('[data-controller~="autosave"]')
+    end
+  end
+
   describe 'GET the step while Sirene did not answer' do
     let(:organization) { create(:organization, siret: '21920023500022').tap { |org| org.update!(insee_payload: nil, insee_consecutive_failures: 1) } }
     let(:page) { Capybara.string(response.body) }

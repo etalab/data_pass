@@ -1,12 +1,13 @@
 RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
   subject(:rendered) do
-    render_inline(described_class.new(authorization_request:, form:, current_step: 'wallet_organization', wizard_step:)) { 'Contenu de l’étape' }
+    render_inline(described_class.new(authorization_request:, form:, current_step: 'wallet_organization', wizard_step:, autosave:)) { 'Contenu de l’étape' }
   end
 
   let(:organization) { create(:organization, siret: '21920023500014') }
   let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:) }
   let(:form) { AuthorizationRequestFormBuilder.new(:authorization_request_registre_wallet, authorization_request, vc_test_controller.view_context, {}) }
   let(:wizard_step) { true }
+  let(:autosave) { true }
 
   it 'renders the step content' do
     expect(rendered).to have_text('Contenu de l’étape')
@@ -18,6 +19,14 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
 
   it 'saves the draft automatically once it exists' do
     expect(rendered).to have_css('.wx-body[data-controller="autosave field-format"][data-autosave-url-value]')
+  end
+
+  context 'when the applicant may not save the request' do
+    let(:autosave) { false }
+
+    it 'only checks the field formats' do
+      expect(rendered).to have_css('.wx-body[data-controller="field-format"]')
+    end
   end
 
   context 'with a draft not saved yet' do

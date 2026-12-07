@@ -1,11 +1,12 @@
 class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   FORMAT_MESSAGES_SCOPE = 'activerecord.errors.models.authorization_request/registre_wallet.attributes'.freeze
 
-  def initialize(authorization_request:, form:, current_step:, wizard_step:)
+  def initialize(authorization_request:, form:, current_step:, wizard_step:, autosave:)
     @authorization_request = authorization_request
     @form = form
     @current_step = current_step
     @wizard_step = wizard_step
+    @autosave = autosave
   end
 
   private
@@ -16,8 +17,12 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
     @wizard_step
   end
 
+  def autosave?
+    @autosave && authorization_request.persisted?
+  end
+
   def body_data
-    return { controller: 'field-format', field_format_messages_value: field_format_messages } unless authorization_request.persisted?
+    return { controller: 'field-format', field_format_messages_value: field_format_messages } unless autosave?
 
     {
       controller: 'autosave field-format',
