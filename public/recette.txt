@@ -1,0 +1,7 @@
+Recette sandbox : recette/2026-12-08
+Base : develop @ 3ed29addc
+
+2026-12-08 00:22 — construction
+  DPP-415    #1909   4a9c2a466  feature/dpp-415-ts-socle-technique-de-letape-lorganisation
+  DPP-207    #1902   8ddda30df  feature/dpp-207-us-declarer-son-organisation-a-letape-1-de
+  DPP-417    #1912   e6af14f47  feature/dpp-417-api-entreprise-retirer-les-scopes-fondations
