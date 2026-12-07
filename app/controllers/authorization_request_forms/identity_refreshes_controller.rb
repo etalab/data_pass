@@ -22,7 +22,7 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
   private
 
   def identity_situation
-    [@authorization_request.try(:identity_state), @authorization_request.try(:wallet_identity_retry_reason)]
+    [@authorization_request.identity_state, @authorization_request.identity_address.present?]
   end
 
   def refresh_identity
