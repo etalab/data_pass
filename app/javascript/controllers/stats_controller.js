@@ -58,6 +58,7 @@ export default class extends Controller {
       await this.loadData()
     } catch (error) {
       this.isInitializing = false
+      this.markLoaded()
       ui.showError(this.errorElement, this.errorLoadFiltersValue || 'Impossible de charger les filtres. Veuillez réessayer.')
     }
   }
@@ -101,6 +102,7 @@ export default class extends Controller {
   async loadData () {
     if (this.currentAbortController) this.currentAbortController.abort()
     this.currentAbortController = new AbortController()
+    this.element.dataset.loading = 'true'
     try {
       ui.showLoading(this.loadingElement)
       ui.hideError(this.errorElement)
@@ -117,11 +119,17 @@ export default class extends Controller {
       )
       dataManager.updateDurationCards(this.durationTargets, data.durations)
       ui.hideLoading(this.loadingElement)
+      this.markLoaded()
     } catch (error) {
       if (error.name === 'AbortError') return
       ui.hideLoading(this.loadingElement)
+      this.markLoaded()
       ui.showError(this.errorElement, error.message || this.errorLoadStatsValue || 'Impossible de charger les statistiques. Veuillez réessayer.')
     }
+  }
+
+  markLoaded () {
+    this.element.dataset.loading = 'false'
   }
 
   get loadingElement () { return this.hasLoadingIndicatorTarget ? this.loadingIndicatorTarget : null }

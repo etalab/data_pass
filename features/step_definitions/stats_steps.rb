@@ -26,3 +26,7 @@ Alors('les champs de date de la page des stats sont renseignés') do
   expect(page).to have_field('start-date', type: 'date', with: /.+/)
   expect(page).to have_field('end-date', type: 'date', with: /.+/)
 end
+
+Quand('les statistiques sont chargées') do
+  expect(page).to have_css('[data-controller="stats"][data-loading="false"]')
+end
