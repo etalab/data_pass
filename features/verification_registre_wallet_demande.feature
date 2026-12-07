@@ -11,9 +11,10 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Et que je me connecte
     Quand je me rends sur le chemin "/verification/registre-wallet"
     Et que je consulte la demande au registre de "LOCAVÉLO" depuis la liste
-    Alors l’en-tête de la demande contient "LOCAVÉLO"
+    Alors l’en-tête de la demande a pour sous-titre "LOCAVÉLO"
     Et l’en-tête de la demande contient "En cours de vérification"
-    Et l’en-tête de la demande contient "Soumise le 12/10/2026"
+    Et le titre de la page contient "Vérification de la demande"
+    Et le titre de la page contient "LOCAVÉLO"
     Et les onglets de la demande sont "Demande, Historique"
     Et l’onglet sélectionné est "Demande"
 
@@ -38,7 +39,7 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Alors la page ne contient pas de lien "Messagerie"
     Et la page ne contient pas "message"
 
-  Scénario: L’historique liste les événements dans l’ordre, avec leur auteur et leur heure
+  Scénario: L’historique liste les événements du plus récent au plus ancien, avec leur auteur et leur heure
     Sachant que la demande au registre de "LOCAVÉLO" a connu les événements suivants :
       | Événement       | Auteur         | Date             |
       | approve         | Victor Hugo    | 15/10/2026 16:45 |
@@ -47,11 +48,12 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Et que je suis un vérificateur du registre wallet
     Et que je me connecte
     Quand je consulte la demande au registre de "LOCAVÉLO"
-    Alors l’historique de la demande montre, dans cet ordre :
+    Alors l’historique de la demande s’intitule "Derniers événements liés à cette demande"
+    Et l’historique de la demande montre, dans cet ordre :
       | Auteur         | Date               |
-      | MARTIN Camille | 12/10/2026 à 10:00 |
-      | HUGO Victor    | 13/10/2026 à 09:30 |
       | HUGO Victor    | 15/10/2026 à 16:45 |
+      | HUGO Victor    | 13/10/2026 à 09:30 |
+      | MARTIN Camille | 12/10/2026 à 10:00 |
     Et l’historique de la demande ne propose aucun lien vers une habilitation
 
   @javascript
