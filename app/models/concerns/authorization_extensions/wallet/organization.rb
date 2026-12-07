@@ -66,9 +66,11 @@ module AuthorizationExtensions::Wallet::Organization
     identity_public_sector == 'true'
   end
 
-  def wallet_executive_certified_by(user)
-    return if identity_public_sector.nil? || wallet_public_sector? || !FeatureFlag.enabled?(:proconnect_dirigeant)
+  def wallet_executive_check_applies?
+    !identity_public_sector.nil? && !wallet_public_sector? && FeatureFlag.enabled?(:proconnect_dirigeant)
+  end
 
+  def wallet_certified_executive?(user)
     user.organizations_users.certified_dirigeant.exists?(organization:)
   end
 

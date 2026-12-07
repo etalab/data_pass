@@ -7,7 +7,7 @@
   <%= form_with url: authorization_request_form_identity_refresh_path(form_uid: @authorization_request.form_uid, authorization_request_id: @authorization_request.id), method: :post, id: 'wallet-identity-refresh-form', data: { controller: 'identity-refresh', identity_refresh_panel_value: 'wallet-identity-panel' }, html: { hidden: true } do %><% end %>
 <% end %>
 
-<% unless @authorization_request.wallet_executive_certified_by(current_user).nil? %>
+<% if @authorization_request.wallet_executive_check_applies? %>
   <%= form_with url: '/auth/proconnect_dirigeant', method: :post, id: Molecules::WalletRegistry::OrganizationIdentityComponent::EXECUTIVE_VERIFICATION_FORM_ID, data: { turbo: false }, html: { hidden: true } do %>
     <%= hidden_field_tag :siret_hint, @authorization_request.organization.siret, id: nil %>
     <%= hidden_field_tag :return_to, request.path, id: nil %>

@@ -5,7 +5,7 @@
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.legal_name'), value: legal_name) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.siret'), value: formatted_siret) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
-      <% if sirene_available? || authorization_request.identity_pending? %>
+      <% if authorization_request.identity_retrieved? || authorization_request.identity_pending? %>
         <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector'), value: public_sector_label) %>
       <% end %>
       <% if address_withheld_from_public? %>

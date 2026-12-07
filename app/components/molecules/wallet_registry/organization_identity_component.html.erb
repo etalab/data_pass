@@ -1,4 +1,4 @@
-<% if sirene_available? %>
+<% if identity_retrieved? %>
   <div class="wx-org__head">
     <span class="wx-org__icon fr-icon-building-line" aria-hidden="true"></span>
     <div>
@@ -26,7 +26,7 @@
   <dl class="fr-grid-row fr-grid-row--gutters fr-pl-0 fr-my-0">
     <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: siret_label, value: formatted_siret) %>
     <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
-    <% if sirene_available? %>
+    <% if identity_retrieved? %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector.label'), value: public_sector_label) %>
     <% end %>
     <% if address_known? %>

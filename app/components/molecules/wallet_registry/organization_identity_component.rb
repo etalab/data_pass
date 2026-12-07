@@ -12,13 +12,9 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
 
   attr_reader :authorization_request, :executive_certified
 
-  delegate :wallet_identity_state, :wallet_public_sector?,
-    :identity_legal_name,
+  delegate :wallet_public_sector?,
+    :identity_legal_name, :identity_retrieved?,
     to: :authorization_request
-
-  def sirene_available?
-    authorization_request.identity_retrieved?
-  end
 
   def address_known?
     authorization_request.identity_address.present?
@@ -29,7 +25,7 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
   end
 
   def siret_label
-    sirene_available? ? t('.siret') : t('.siret_from_pro_connect')
+    identity_retrieved? ? t('.siret') : t('.siret_from_pro_connect')
   end
 
   def applicant_capacity

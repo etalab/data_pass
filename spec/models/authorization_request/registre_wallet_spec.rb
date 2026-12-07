@@ -295,9 +295,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
-  describe '#wallet_executive_certified_by' do
-    subject(:certified) { authorization_request.wallet_executive_certified_by(user) }
-
+  describe 'executive certification' do
     let(:user) { create(:user) }
     let(:organization) { create(:organization, siret: '32816124500027') }
     let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
@@ -307,20 +305,26 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     context 'when the applicant is a certified executive of the company' do
       let(:dirigeant_verified_at) { 1.day.ago }
 
-      it { is_expected.to be true }
+      it 'applies, and is certified' do
+        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, true])
+      end
     end
 
     context 'when the applicant is not a certified executive of the company' do
       let(:dirigeant_verified_at) { nil }
 
-      it { is_expected.to be false }
+      it 'applies, and is not certified' do
+        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, false])
+      end
     end
 
     context 'with a public organization' do
       let(:organization) { create(:organization, siret: '21920023500014') }
       let(:dirigeant_verified_at) { nil }
 
-      it { is_expected.to be_nil }
+      it 'does not apply' do
+        expect(authorization_request.wallet_executive_check_applies?).to be false
+      end
     end
   end
 end

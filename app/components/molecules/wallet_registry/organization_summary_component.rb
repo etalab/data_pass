@@ -9,10 +9,6 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
 
   attr_reader :authorization_request
 
-  def sirene_available?
-    authorization_request.identity_retrieved?
-  end
-
   def legal_name
     authorization_request.identity_legal_name.presence || missing_identity_value
   end
