@@ -650,11 +650,11 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.save(context: :save_within_wizard)).to be true
       end
 
-      it 'sets a badly formatted phone number aside and keeps the rest' do
-        authorization_request.assign_attributes(wallet_technical_contact_family_name: 'Lefèvre', wallet_technical_contact_phone_number: '04 72')
+      it 'keeps a badly formatted phone number as typed, to be fixed later' do
+        authorization_request.wallet_technical_contact_phone_number = '04 72'
         authorization_request.save(context: :save_within_wizard)
 
-        expect(authorization_request.reload.slice(:wallet_technical_contact_family_name, :wallet_technical_contact_phone_number).values).to eq(['Lefèvre', nil])
+        expect(authorization_request.reload.wallet_technical_contact_phone_number).to eq('04 72')
       end
     end
 

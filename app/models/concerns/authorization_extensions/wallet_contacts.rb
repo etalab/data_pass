@@ -13,25 +13,13 @@ module AuthorizationExtensions::WalletContacts
   end
 
   included do
-    include AuthorizationCore::DraftFormats
-
     CONTACT_TYPES.each do |contact_type|
       contact contact_type,
         validation_condition: ->(record) { record.need_complete_validation?(:wallet_contacts) },
         options: { except: %w[job_title], email_format: false }
-
-      contact_in_message = ->(_value) { { contact: AuthorizationExtensions::WalletContacts.contact_title(contact_type) } }
-
-      NAME_ATTRIBUTES.each do |attribute|
-        draft_format(:"#{contact_type}_#{attribute}", :blank) { |value| WORD_CHARACTER.match?(value) }
-      end
-      draft_format(:"#{contact_type}_email", :wallet_contact_email_format, options: contact_in_message) do |value|
-        AuthorizationExtensions::WalletOrganization::EMAIL_FORMAT.match?(value)
-      end
-      draft_format(:"#{contact_type}_phone_number", :wallet_contact_phone_format, options: contact_in_message) do |value|
-        CONTACT_PHONE_FORMAT.match?(value)
-      end
     end
+
+    validate :wallet_contacts_well_formatted, if: -> { need_complete_validation?(:wallet_contacts) }
   end
 
   def wallet_contact_of_applicant(user)
@@ -45,6 +33,29 @@ module AuthorizationExtensions::WalletContacts
   end
 
   private
+
+  def wallet_contacts_well_formatted
+    CONTACT_TYPES.each do |contact_type|
+      NAME_ATTRIBUTES.each { |attribute| wallet_contact_name_meaningful(:"#{contact_type}_#{attribute}") }
+      wallet_contact_format(contact_type, :email, AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT, :wallet_contact_email_format)
+      wallet_contact_format(contact_type, :phone_number, CONTACT_PHONE_FORMAT, :wallet_contact_phone_format)
+    end
+  end
+
+  def wallet_contact_name_meaningful(attribute)
+    value = public_send(attribute)
+    return if value.blank? || WORD_CHARACTER.match?(value)
+
+    errors.add(attribute, :blank)
+  end
+
+  def wallet_contact_format(contact_type, field, format, error_type)
+    attribute = :"#{contact_type}_#{field}"
+    value = public_send(attribute)
+    return if value.blank? || format.match?(value)
+
+    errors.add(attribute, error_type, contact: AuthorizationExtensions::WalletContacts.contact_title(contact_type))
+  end
 
   def comparable(value)
     value.to_s.strip.downcase
