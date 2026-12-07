@@ -54,6 +54,7 @@ end
 
 After do
   Capybara.reset_sessions!
+  DatabaseCleaner.strategy = :truncation if javascript?
   DatabaseCleaner.clean
   AuthorizationDefinition.reset!
   AuthorizationRequestForm.reset!
