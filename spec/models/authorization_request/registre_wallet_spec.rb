@@ -399,6 +399,36 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
           expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
         end
       end
+
+      context 'when the name changes on a saved draft' do
+        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été', wallet_service_identifier: identifier) }
+
+        def rename_service
+          authorization_request.save!(context: :save_within_wizard)
+          authorization_request.wallet_service_name = 'Vélo Été Lyon'
+          authorization_request.save!(context: :save_within_wizard)
+        end
+
+        context 'with the identifier proposed from the former name' do
+          let(:identifier) { 'velo-ete' }
+
+          it 'follows the new name' do
+            rename_service
+
+            expect(authorization_request.reload.wallet_service_identifier).to eq('velo-ete-lyon')
+          end
+        end
+
+        context 'with an identifier typed by the applicant' do
+          let(:identifier) { 'mon-service' }
+
+          it 'keeps it' do
+            rename_service
+
+            expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
+          end
+        end
+      end
     end
 
     describe 'validation of the step' do
