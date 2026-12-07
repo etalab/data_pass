@@ -27,10 +27,17 @@ module SpecificOrDefaultHelper
     )
   end
 
-  def form_layout_partial(authorization_request)
+  def form_header_partial(authorization_request)
     specific_or_default_path(
-      specific_paths: ["authorization_request_forms/#{authorization_request.definition.id}/form"],
-      default_path: 'authorization_request_forms/form'
+      specific_paths: ["authorization_request_forms/#{authorization_request.definition.id}/header"],
+      default_path: 'authorization_request_forms/build/header'
+    )
+  end
+
+  def form_body_partial(authorization_request)
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/#{authorization_request.definition.id}/body"],
+      default_path: 'authorization_request_forms/body'
     )
   end
 
