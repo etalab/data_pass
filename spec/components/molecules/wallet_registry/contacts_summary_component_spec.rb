@@ -3,7 +3,7 @@ RSpec.describe Molecules::WalletRegistry::ContactsSummaryComponent, type: :compo
 
   let(:organization) { create(:organization, siret: '21920023500014') }
   let(:applicant) { create(:user, given_name: 'YASMINE marie-ÉLODIE', family_name: 'DEMANDEUSE COMMUNE', email: 'yasmine@clamart.fr') }
-  let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:, applicant:, identity_public_sector: 'true', identity_legal_category_code: '7210', wallet_technical_contact_phone_number: '0146629000') }
+  let(:authorization_request) { build(:authorization_request, :registre_wallet, :submitted, organization:, applicant:, identity_public_sector: 'true', identity_legal_category_code: '7210', wallet_technical_contact_phone_number: '0146629000') }
 
   it 'opens the contacts with the applicant, given name first, in normal case, accents kept' do
     expect(rendered.css('.contact-card__kind').first.text).to eq('Demandeur')
