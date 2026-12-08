@@ -54,5 +54,23 @@ RSpec.describe RecordWalletIdentityCheck do
 
       it { is_expected.to be_failure }
     end
+
+    context 'when the request was decided after the page was loaded' do
+      subject(:record_identity_check) { described_class.call(authorization_request: stale_request, user: verifier, identity_check_params:) }
+
+      let(:stale_request) { AuthorizationRequest.find(authorization_request.id) }
+      let(:identity_check_params) { { point: 'website', result: 'conforming' } }
+
+      before do
+        stale_request
+        authorization_request.update_column(:state, 'validated')
+      end
+
+      it { is_expected.to be_failure }
+
+      it 'records neither the check nor its event' do
+        expect { record_identity_check }.not_to change { [WalletRegistry::IdentityCheck.count, AuthorizationRequestEvent.count] }
+      end
+    end
   end
 end
