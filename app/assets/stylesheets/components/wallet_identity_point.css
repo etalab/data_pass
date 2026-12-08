@@ -1,0 +1,25 @@
+.wallet-identity-point + .wallet-identity-point {
+  border-top: 1px solid var(--border-default-grey);
+}
+
+.wallet-identity-point__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.wallet-identity-point__facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.wallet-identity-point__facts dd {
+  margin: 0;
+}
+
+.wallet-identity-point [hidden] {
+  display: none;
+}

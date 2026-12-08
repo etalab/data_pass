@@ -1,0 +1,117 @@
+# language: fr
+
+Fonctionnalité: Contrôle à la main des points d’identité d’une demande au registre wallet
+  Le vérificateur dit, pour chaque point d’identité, s’il est conforme ou non, avec un motif,
+  pour fonder sa décision sur un contrôle point par point.
+
+  Contexte:
+    Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+
+  Scénario: Tous les points contrôlés en V1 arrivent à vérifier, chacun avec la source de sa valeur (CA7)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors les onglets de la demande sont "Demande, Vérification, Historique"
+    Et l’onglet « Vérification » liste les points "Nom officiel, Nom du service, Identifiant (SIREN), Adresse d’établissement, Site internet, Code pays, Organisme du secteur public, Habilitation"
+    Et l’onglet « Vérification » indique pour chaque point « Annexe I, point » suivi de "1, 2, 3, 4, 5, 6, 11, 12"
+    Et tous les points sont « À vérifier »
+    Et le bilan des contrôles indique "0 conforme, 0 non conforme, 8 à vérifier"
+    Et les points portent les badges de source suivants :
+      | Point                       | Source                                 |
+      | Nom officiel                | Sirene                                 |
+      | Nom du service              | Déclaré, avec justificatif             |
+      | Identifiant (SIREN)         | Sirene                                 |
+      | Adresse d’établissement     | Sirene                                 |
+      | Site internet               | Déclaré par le demandeur               |
+      | Code pays                   | Fixé par le registre                   |
+      | Organisme du secteur public | Liste du secteur public de ProConnect  |
+      | Habilitation                | Fixé par le registre                   |
+
+  Scénario: Le vérificateur classe le site conforme (CA1)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je classe le point "Site internet" « Conforme »
+    Alors le point "Site internet" est « Conforme »
+    Et le point "Site internet" affiche "Résultat fixé par"
+    Et le point "Site internet" affiche "DUPONT Jean"
+    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+    Et l’historique de la demande contient "DUPONT Jean a classé le point « Site internet » conforme."
+
+  Scénario: Un point non conforme exige un motif (CA2)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je classe le point "Nom officiel" « Non conforme » avec le motif ""
+    Alors il y a un message d'erreur contenant "Indiquez le motif de non-conformité"
+    Et le point "Nom officiel" est « À vérifier »
+    Et le bilan des contrôles indique "0 conforme, 0 non conforme, 8 à vérifier"
+
+  Scénario: Un point non conforme garde son motif
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je classe le point "Nom officiel" « Non conforme » avec le motif "Le nom ne correspond pas à l’Annuaire des entreprises."
+    Alors le point "Nom officiel" est « Non conforme »
+    Et le point "Nom officiel" affiche "Le nom ne correspond pas à l’Annuaire des entreprises."
+    Et le bilan des contrôles indique "0 conforme, 1 non conforme, 7 à vérifier"
+
+  Scénario: Le vérificateur change d’avis tant qu’il n’a pas décidé, et l’historique garde chaque choix (RG6)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je classe le point "Nom officiel" « Non conforme » avec le motif "Nom différent de l’Annuaire."
+    Et que je classe le point "Nom officiel" « Conforme »
+    Alors le point "Nom officiel" est « Conforme »
+    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+    Et l’historique de la demande contient "DUPONT Jean a classé le point « Nom officiel » non conforme."
+    Et l’historique de la demande contient "DUPONT Jean a classé le point « Nom officiel » conforme."
+
+  Scénario: Le nom du service accompagné d’une pièce montre la pièce, et reste à vérifier (CA3)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le point "Nom du service" affiche "Pièce justificative"
+    Et le point "Nom du service" contient un lien "dummy.pdf" qui s’ouvre dans un nouvel onglet
+    Et le point "Nom du service" affiche "Ouvrez la pièce : elle doit venir de l’organisation ou d’une source officielle"
+    Et le point "Nom du service" est « À vérifier »
+
+  Scénario: Un nom de service trouvé dans Sirene porte son badge et reste à vérifier (CA10)
+    Sachant que le service de la demande au registre de "LOCAVÉLO" s’appelle "Locavélo"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le point "Nom du service" porte le badge de source "Trouvé dans Sirene"
+    Et le point "Nom du service" est « À vérifier »
+
+  Scénario: Le nom officiel renvoie à la fiche de l’organisation sur l’Annuaire des entreprises (CA8)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le point "Nom officiel" contient un lien "Fiche de l’organisation sur l’Annuaire des entreprises" qui s’ouvre dans un nouvel onglet
+    Et le lien "Fiche de l’organisation sur l’Annuaire des entreprises" du point "Nom officiel" mène à la fiche du SIREN de "LOCAVÉLO"
+
+  Scénario: Après une décision, les contrôles ne sont plus modifiables (CA4)
+    Sachant que la demande au registre de "LOCAVÉLO" est inscrite
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors l’onglet « Vérification » affiche "Organisation inscrite : les contrôles ne sont plus modifiables."
+    Et aucun contrôle n’est modifiable
+
+  Scénario: Un vérificateur qui a perdu son rôle ne classe plus de point (RG7)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que mon rôle de vérificateur est retiré
+    Et que je classe le point "Site internet" « Conforme »
+    Alors il y a un message d'erreur contenant "Vous n'avez pas le droit d'accéder à cette page"
+
+  Scénario: Un entrepreneur individuel non diffusible, sans site déclaré (CA9, CA11)
+    Sachant que l’entrepreneur individuel non diffusible "RECETTE-AVECADRESSE BASILE" a soumis une demande au registre wallet sans site déclaré
+    Quand je consulte la demande au registre de "RECETTE-AVECADRESSE BASILE"
+    Alors le point "Nom officiel" porte le badge de source "Sirene, diffusion partielle"
+    Et le point "Adresse d’établissement" porte le badge de source "Sirene, diffusion partielle"
+    Et tous les points sont « À vérifier »
+    Et le point "Nom officiel" affiche "L’Annuaire masque le nom d’un entrepreneur individuel non diffusible."
+    Et le point "Adresse d’établissement" affiche "L’Annuaire ne montre pas cette adresse : elle vient de l’accès de l’INSEE aux unités à diffusion partielle."
+    Et le point "Site internet" affiche "Aucun site déclaré : rien à vérifier, classez ce point conforme."
+
+  @javascript
+  Scénario: Le choix « Conforme » s’enregistre au clic, sans recharger la page (RG1)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je classe le point "Code pays" « Conforme »
+    Alors le point "Code pays" est « Conforme »
+    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+    Et l’onglet sélectionné est "Vérification"
+
+  @javascript
+  Scénario: Sans motif, le champ motif est signalé et relié à son erreur (CA2, CA5)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je classe le point "Site internet" « Non conforme » avec le motif ""
+    Alors le champ motif du point "Site internet" est en erreur "Indiquez le motif de non-conformité. Il vous servira à motiver le rejet."
+    Et le point "Site internet" est « À vérifier »

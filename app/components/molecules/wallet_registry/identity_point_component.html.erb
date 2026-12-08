@@ -1,0 +1,92 @@
+<section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point fr-py-4w" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
+  <div class="wallet-identity-point__head">
+    <div>
+      <h3 class="fr-h5 fr-mb-0" id="<%= self.class.dom_id(point.key) %>-title"><%= point_label %></h3>
+      <p class="fr-text--sm fr-mb-0"><%= t('.annex_point', number: point.annex_number) %></p>
+    </div>
+    <p class="<%= state_badge_class %>"><%= t(".states.#{point.state}") %></p>
+  </div>
+
+  <dl class="wallet-identity-point__facts fr-mt-2w">
+    <div>
+      <dt class="fr-text--bold"><%= t('.value_title') %></dt>
+      <dd>
+        <span class="fr-text--lg"><%= displayed_value %></span>
+        <span class="<%= source_badge_class %>"><%= t(".sources.#{point.source}") %></span>
+      </dd>
+    </div>
+
+    <% if point.check %>
+      <div>
+        <dt class="fr-text--bold"><%= t('.decided_by_title') %></dt>
+        <dd><%= decided_by %></dd>
+      </div>
+      <% if point.check.non_conforming? %>
+        <div>
+          <dt class="fr-text--bold"><%= t('.reason_title') %></dt>
+          <dd><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if point.proof %>
+      <div>
+        <dt class="fr-text--bold"><%= t('.proof_title') %></dt>
+        <dd>
+          <% if point.proof.unsafe? %>
+            <a aria-disabled="true"><%= point.proof.filename %></a>
+          <% else %>
+            <%= link_to url_for(point.proof), target: '_blank', rel: 'noopener', class: 'fr-link fr-link--icon-left fr-icon-file-pdf-fill' do %>
+              <%= point.proof.filename %><span class="fr-sr-only"><%= t('.new_window') %></span>
+            <% end %>
+          <% end %>
+          <%= malware_badge %>
+        </dd>
+      </div>
+    <% end %>
+
+    <div>
+      <dt class="fr-text--bold"><%= t('.help_title') %></dt>
+      <dd>
+        <p class="fr-mb-1v"><%= help_text %></p>
+        <% if help_link %>
+          <% link_label, link_url = help_link %>
+          <%= link_to link_url, target: '_blank', rel: 'noopener noreferrer', class: 'fr-link fr-link--sm' do %>
+            <%= link_label %><span class="fr-sr-only"><%= t('.new_window') %></span>
+          <% end %>
+        <% end %>
+      </dd>
+    </div>
+  </dl>
+
+  <% if verification.editable? %>
+    <%= form_with model: identity_check, scope: :identity_check, url: form_url, method: :post, namespace: form_namespace, builder: DsfrFormBuilder,
+          data: { controller: 'wallet-identity-check', wallet_identity_check_focus_value: focus } do |f| %>
+      <%= f.hidden_field :point %>
+
+      <fieldset class="<%= result_fieldset_class %>" id="<%= form_namespace %>-result" aria-labelledby="<%= result_fieldset_labelledby %>">
+        <legend class="fr-fieldset__legend" id="<%= form_namespace %>-result-legend"><%= t('.form.legend') %></legend>
+        <% %w[conforming non_conforming].each do |result| %>
+          <%= f.dsfr_radio_option :result, result, radio_group_class: 'fr-radio-rich', required: false,
+                input_options: { data: { action: 'wallet-identity-check#choose', wallet_identity_check_target: 'result' } } do %>
+            <%= t(".form.#{result}") %>
+            <span class="fr-hint-text"><%= t(".form.#{result}_hint") %></span>
+          <% end %>
+        <% end %>
+        <% if result_errors.any? %>
+          <div class="fr-messages-group" id="<%= form_namespace %>-result-messages" aria-live="polite">
+            <% result_errors.each do |message| %>
+              <p class="fr-message fr-message--error"><%= message %></p>
+            <% end %>
+          </div>
+        <% end %>
+      </fieldset>
+
+      <div data-wallet-identity-check-target="reasonGroup">
+        <%= f.dsfr_text_area :reason, required: false, hint_text: t('.form.reason_hint'), rows: 3,
+              data: { wallet_identity_check_target: 'reason' } %>
+        <%= f.button t('.form.submit'), type: :submit, class: 'fr-btn fr-btn--secondary fr-btn--sm' %>
+      </div>
+    <% end %>
+  <% end %>
+</section>

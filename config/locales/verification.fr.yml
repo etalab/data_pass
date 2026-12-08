@@ -37,8 +37,25 @@ fr:
           request:
             title: Demande
             icon: article-line
+          verification:
+            title: Vérification
+            icon: checkbox-circle-line
           history:
             title: Historique
             icon: time-line
         history_title: Derniers événements liés à cette demande
         empty_history: Aucun événement n’est enregistré pour cette demande.
+      identity_verification:
+        title: Points d’identité à contrôler
+        intro:
+          one: Contrôlez le point un par un. À côté de chaque valeur, un badge dit d’où elle vient.
+          other: Contrôlez les %{count} points un par un. À côté de chaque valeur, un badge dit d’où elle vient.
+        locked:
+          validated: "Organisation inscrite : les contrôles ne sont plus modifiables."
+          refused: "Demande rejetée : les contrôles ne sont plus modifiables."
+          changes_requested: "Correction demandée : les contrôles ne sont plus modifiables jusqu’à la nouvelle soumission."
+          default: "Une décision a été prise : les contrôles ne sont plus modifiables."
+    wallet_registry_identity_checks:
+      create:
+        error:
+          title: Le contrôle n’a pas été enregistré

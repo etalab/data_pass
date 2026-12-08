@@ -1,0 +1,13 @@
+<% if !@verification.editable? %>
+  <%= turbo_stream.replace 'wallet-identity-verification', partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification } %>
+<% else %>
+  <% point = @verification.points.find { |identity_point| identity_point.key.to_s == @identity_check.point } %>
+  <% if point %>
+    <%= turbo_stream.replace Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key) do %>
+      <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification: @verification, identity_check: (@identity_check unless @identity_check.persisted?), focus: true) %>
+    <% end %>
+  <% end %>
+  <%= turbo_stream.update 'wallet-identity-verification-summary' do %>
+    <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification: @verification) %>
+  <% end %>
+<% end %>
