@@ -1,0 +1,58 @@
+RSpec.describe RecordWalletIdentityCheck do
+  describe '.call' do
+    subject(:record_identity_check) { described_class.call(authorization_request:, user: verifier, identity_check_params:) }
+
+    let!(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
+    let(:verifier) { create(:user, :wallet_verifier) }
+
+    context 'when the point is conforming' do
+      let(:identity_check_params) { { point: 'website', result: 'conforming' } }
+
+      it { is_expected.to be_success }
+
+      it 'records the choice with its author' do
+        record_identity_check
+
+        expect(authorization_request.wallet_identity_checks.last).to have_attributes(point: 'website', result: 'conforming', user: verifier)
+      end
+
+      it 'does not change the state of the request' do
+        expect { record_identity_check }.not_to change { authorization_request.reload.state }
+      end
+
+      it_behaves_like 'creates an event', event_name: :wallet_identity_check, entity_type: :'wallet_registry/identity_check'
+    end
+
+    context 'when the verifier changes their mind' do
+      let(:identity_check_params) { { point: 'website', result: 'non_conforming', reason: 'Le site imite celui de la mairie.' } }
+
+      before { described_class.call(authorization_request:, user: verifier, identity_check_params: { point: 'website', result: 'conforming' }) }
+
+      it 'traces each choice in the history' do
+        expect { record_identity_check }.to change { AuthorizationRequestEvent.where(name: 'wallet_identity_check', authorization_request:).count }.from(1).to(2)
+      end
+    end
+
+    context 'when the point is non conforming without a reason' do
+      let(:identity_check_params) { { point: 'website', result: 'non_conforming', reason: '' } }
+
+      it { is_expected.to be_failure }
+
+      it 'records nothing' do
+        expect { record_identity_check }.not_to change(AuthorizationRequestEvent, :count)
+        expect(WalletRegistry::IdentityCheck.where(authorization_request:)).to be_empty
+      end
+
+      it 'returns the choice and its error' do
+        expect(record_identity_check.wallet_identity_check.errors.details[:reason]).to include(error: :blank)
+      end
+    end
+
+    context 'when the request is already decided' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated) }
+      let(:identity_check_params) { { point: 'website', result: 'conforming' } }
+
+      it { is_expected.to be_failure }
+    end
+  end
+end

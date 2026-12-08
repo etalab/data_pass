@@ -63,7 +63,8 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
       **escaped_author_texts,
       copied_from_authorization_request_id:,
       transfer_text:,
-      definition_name: event.entity.try(:definition)&.name
+      definition_name: event.entity.try(:definition)&.name,
+      **(entity.try(:history_summary_texts) || {})
     ).strip
   end
 
@@ -114,6 +115,7 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
 
   def compute_message_details_text
     return formatted_reason if REASON_EVENTS.include?(name)
+    return identity_check_reason if name == 'wallet_identity_check'
     return formatted_body if MESSAGE_EVENTS.include?(name)
     return formatted_approval_message if approval_with_message?
 
@@ -130,6 +132,10 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
 
   def formatted_reason
     simple_format(entity.reason)
+  end
+
+  def identity_check_reason
+    formatted_reason if entity.reason.present?
   end
 
   def formatted_body
@@ -187,7 +193,7 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
     case event.name
     when 'refuse', 'revoke', 'request_changes', 'applicant_message', 'instructor_message', 'bulk_update', 'approve', 'cancel_reopening'
       :message
-    when 'admin_change'
+    when 'admin_change', 'wallet_identity_check'
       :details
     when 'submit', 'admin_update', 'create_by_api', 'update_by_api'
       :changelog

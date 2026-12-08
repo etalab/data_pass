@@ -33,6 +33,8 @@ class AuthorizationRequestEvent < ApplicationRecord
 
     create_by_api
     update_by_api
+
+    wallet_identity_check
   ].freeze
 
   belongs_to :user, optional: true
@@ -62,6 +64,7 @@ class AuthorizationRequestEvent < ApplicationRecord
     return if name == 'admin_change' && entity_type == 'AdminChange'
     return if %w[bulk_update].include?(name) && entity_type == 'BulkAuthorizationRequestUpdate'
     return if name == 'claim' && entity_type == 'InstructorDraftRequest'
+    return if name == 'wallet_identity_check' && entity_type == 'WalletRegistry::IdentityCheck'
 
     errors.add(:entity_type, :invalid)
   end

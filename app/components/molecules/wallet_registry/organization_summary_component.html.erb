@@ -4,7 +4,7 @@
     <div class="fr-grid-row fr-grid-row--gutters">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.legal_name'), value: legal_name) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.siret'), value: formatted_siret) %>
-      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: WalletRegistry::COUNTRY_CODE) %>
       <% if sirene_available? || authorization_request.identity_pending? %>
         <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector'), value: public_sector_label) %>
       <% end %>

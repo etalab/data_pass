@@ -1,4 +1,6 @@
 module WalletRegistry
+  COUNTRY_CODE = 'FR'.freeze
+
   REFERENCE_TABLES = %w[
     wallet_registry_rulebooks
     wallet_registry_rulebook_formats

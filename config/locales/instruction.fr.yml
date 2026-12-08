@@ -454,6 +454,16 @@ fr:
               %{message_details_text}
             </blockquote>
           view_authorization: Consulter l'habilitation <strong>%{definition_name} %{formatted_id}</strong>.
+        wallet_identity_check:
+          message_summary: |
+            <strong>%{user_full_name}</strong> a classé le point « %{point_label} » %{result_label}.
+          message_details: |
+            <blockquote>
+              %{message_details_text}
+            </blockquote>
+          results:
+            conforming: conforme
+            non_conforming: non conforme
         request_changes:
           message_summary: |
             <strong>%{user_full_name}</strong> a demandé des modifications sur la demande :

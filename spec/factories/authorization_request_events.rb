@@ -191,6 +191,24 @@ FactoryBot.define do
       authorization_request
     end
 
+    trait :wallet_identity_check do
+      name { 'wallet_identity_check' }
+
+      transient do
+        point { 'website' }
+        result { 'conforming' }
+        reason { nil }
+      end
+
+      entity do
+        build(:wallet_identity_check, point:, result:, reason:, user:, authorization_request: authorization_request || build(:authorization_request, :registre_wallet, :submitted))
+      end
+
+      after(:build) do |authorization_request_event|
+        authorization_request_event.authorization_request = authorization_request_event.entity.authorization_request
+      end
+    end
+
     trait :applicant_message do
       name { 'applicant_message' }
 
