@@ -31,7 +31,7 @@ Fonctionnalité: Inscription d’une organisation au registre wallet
   Scénario: Une inscription forcée alors qu’un point reste à vérifier est refusée (RG1)
     Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes
     Quand je consulte la demande au registre de "LOCAVÉLO"
-    Et que le point "Site internet" est classé non conforme par un autre vérificateur
+    Et que le point "Site internet" de la demande au registre de "LOCAVÉLO" est classé non conforme par un autre vérificateur
     Et que je confirme l’inscription de l’organisation
     Alors il y a un message d'erreur contenant "L’organisation n’a pas été inscrite"
     Et la demande au registre de "LOCAVÉLO" est toujours en cours de vérification
