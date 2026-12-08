@@ -5,7 +5,7 @@ module WalletRegistryRequestPage
 
   def prepare_wallet_registry_request_page(authorization_request, selected_tab:, failed_identity_check: nil)
     @authorization_request = authorization_request.decorate
-    @events = authorization_request.events.includes(%i[user entity]).reorder(created_at: :desc)
+    @events = authorization_request.events.includes(%i[authorization_request user entity]).reorder(created_at: :desc)
     @verification = WalletRegistry::IdentityVerification.new(authorization_request)
     @failed_identity_check = failed_identity_check
     @tabs = TABS
