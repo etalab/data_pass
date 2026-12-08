@@ -68,7 +68,7 @@
         <legend class="fr-fieldset__legend" id="<%= form_namespace %>-result-legend"><%= t('.form.legend') %></legend>
         <% %w[conforming non_conforming].each do |result| %>
           <%= f.dsfr_radio_option :result, result, radio_group_class: 'fr-radio-rich', required: false,
-                input_options: { data: { action: 'wallet-identity-check#choose', wallet_identity_check_target: 'result' } } do %>
+                input_options: { data: { action: 'wallet-identity-check#choose keydown->wallet-identity-check#navigate', wallet_identity_check_target: 'result' } } do %>
             <%= t(".form.#{result}") %>
             <span class="fr-hint-text"><%= t(".form.#{result}_hint") %></span>
           <% end %>

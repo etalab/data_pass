@@ -23,6 +23,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
     organizer = RecordWalletIdentityCheck.call(authorization_request: @authorization_request, user: current_user, identity_check_params:)
     @identity_check = organizer.wallet_identity_check
     @verification = WalletRegistry::IdentityVerification.new(@authorization_request)
+    @events = wallet_registry_request_events(@authorization_request)
     organizer
   end
 
@@ -35,7 +36,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
   end
 
   def render_page_with_errors
-    error_message_for(@identity_check, title: t('.error.title'))
+    error_message_for(@identity_check, title: t('verification.wallet_registry_identity_checks.create.error.title'))
     prepare_wallet_registry_request_page(@authorization_request, selected_tab: :verification, failed_identity_check: @identity_check)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content

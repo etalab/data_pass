@@ -69,6 +69,14 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Alors l’onglet sélectionné est "Historique"
     Et le panneau affiché contient "a soumis la demande"
 
+  Scénario: Un justificatif signalé comme malveillant ne se télécharge pas
+    Sachant que le justificatif du nom de la demande au registre de "LOCAVÉLO" est signalé comme malveillant
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors il y a un badge "Ce fichier contient un virus"
+    Et le lien de téléchargement de pièce jointe est désactivé
+
   Scénario: Un instructeur sans le rôle de vérificateur n’ouvre pas une demande
     Sachant que je suis un instructeur "API Entreprise"
     Et que je me connecte

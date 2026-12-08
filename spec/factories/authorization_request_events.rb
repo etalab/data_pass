@@ -201,11 +201,13 @@ FactoryBot.define do
       end
 
       entity do
-        build(:wallet_identity_check, point:, result:, reason:, user:, authorization_request: authorization_request || build(:authorization_request, :registre_wallet, :submitted))
+        registry_request = authorization_request.is_a?(AuthorizationRequest::RegistreWallet) ? authorization_request : build(:authorization_request, :registre_wallet, :submitted)
+
+        build(:wallet_identity_check, point:, result:, reason:, user:, authorization_request: registry_request)
       end
 
       after(:build) do |authorization_request_event|
-        authorization_request_event.authorization_request = authorization_request_event.entity.authorization_request
+        authorization_request_event.authorization_request ||= authorization_request_event.entity.authorization_request
       end
     end
 

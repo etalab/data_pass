@@ -1,4 +1,4 @@
-<% if namespace?(:instruction) %>
+<% if namespace?(:instruction) || namespace?(:verification) %>
   <% if document.unsafe? %>
     <a aria-disabled="true"><%= document.filename %></a>
   <% else %>

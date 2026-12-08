@@ -6,8 +6,8 @@ def identity_point_labels
   all('#tab-verification-panel section.wallet-identity-point h3', visible: :all).map { |title| title.text(:all).strip }
 end
 
-Quand('j’ouvre l’onglet « Vérification »') do
-  find('[role="tab"]', exact_text: 'Vérification').click
+Quand('j’ouvre l’onglet « {}»') do |title|
+  find('[role="tab"]', exact_text: title.strip).click
 end
 
 Quand('je classe le point {string} « Conforme »') do |label|
@@ -22,6 +22,20 @@ Quand('je classe le point {string} « Non conforme » avec le motif {string}') d
     choose('Non conforme', allow_label_click: true)
     fill_in 'Motif', with: reason
     click_on 'Enregistrer le contrôle'
+  end
+end
+
+Quand('je passe au choix « Conforme » du point {string} avec la flèche du haut, depuis « Non conforme »') do |label|
+  within(identity_point_section(label)) do
+    choose('Non conforme', allow_label_click: true)
+    find_field('Non conforme', visible: :all).send_keys(:up)
+    expect(find_field('Conforme', visible: :all)).to be_checked
+  end
+end
+
+Quand('j’appuie sur Espace sur le choix « Conforme » du point {string}') do |label|
+  within(identity_point_section(label)) do
+    find_field('Conforme', visible: :all).send_keys(:space)
   end
 end
 
