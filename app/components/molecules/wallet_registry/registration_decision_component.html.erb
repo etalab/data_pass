@@ -11,7 +11,7 @@
       <% end %>
       <% modal.with_button do %>
         <li>
-          <%= form_with url: verification_wallet_registry_request_registration_path(authorization_request), method: :post, data: { turbo: false } do %>
+          <%= form_with url: verification_wallet_registry_request_registration_path(authorization_request), method: :post, data: { turbo: false, controller: 'submit-once', action: 'submit->submit-once#disable' } do %>
             <button type="submit" class="fr-btn"><%= t('.modal.confirm') %></button>
           <% end %>
         </li>
