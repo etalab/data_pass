@@ -25,6 +25,20 @@ Quand('je classe le point {string} « Non conforme » avec le motif {string}') d
   end
 end
 
+Quand('je passe au choix « Conforme » du point {string} avec la flèche du haut, depuis « Non conforme »') do |label|
+  within(identity_point_section(label)) do
+    choose('Non conforme', allow_label_click: true)
+    find_field('Non conforme', visible: :all).send_keys(:up)
+    expect(find_field('Conforme', visible: :all)).to be_checked
+  end
+end
+
+Quand('j’appuie sur Espace sur le choix « Conforme » du point {string}') do |label|
+  within(identity_point_section(label)) do
+    find_field('Conforme', visible: :all).send_keys(:space)
+  end
+end
+
 Alors('l’onglet « Vérification » liste les points {string}') do |labels|
   expect(identity_point_labels).to eq(labels.split(', '))
 end
