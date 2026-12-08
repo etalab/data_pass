@@ -4,6 +4,10 @@ class RegisterWalletOrganization < ApplicationOrganizer
     context.event_entity = :authorization
   end
 
+  around do |organizer|
+    context.authorization_request.with_lock { organizer.call }
+  end
+
   organize CheckWalletOrganizationRegistrable,
     CreateAuthorization,
     ExecuteAuthorizationRequestTransitionWithCallbacks

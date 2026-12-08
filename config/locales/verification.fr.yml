@@ -62,6 +62,7 @@ fr:
         error:
           title: L’organisation n’a pas été inscrite
           description: Tous les points d’identité doivent être conformes, et la demande encore en cours de vérification.
+          transition_failed_description: L’inscription n’a pas pu être enregistrée. Rechargez la page, puis inscrivez à nouveau l’organisation.
     wallet_registry_identity_checks:
       create:
         error:
