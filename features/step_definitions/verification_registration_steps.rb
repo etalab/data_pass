@@ -24,10 +24,10 @@ Sachantque('tous les points d’identité de la demande au registre de {string} 
   end
 end
 
-Quand('le point {string} est classé non conforme par un autre vérificateur') do |label|
+Quand('le point {string} de la demande au registre de {string} est classé non conforme par un autre vérificateur') do |label, organization_name|
   FactoryBot.create(
     :wallet_identity_check,
-    authorization_request: wallet_registry_request_of('LOCAVÉLO'),
+    authorization_request: wallet_registry_request_of(organization_name),
     user: FactoryBot.create(:user, :wallet_verifier),
     point: identity_point_key(label),
     result: 'non_conforming',
