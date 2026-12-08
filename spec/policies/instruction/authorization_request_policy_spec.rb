@@ -46,6 +46,7 @@ RSpec.describe Instruction::AuthorizationRequestPolicy do
     let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
     let(:user) { create(:user, roles:) }
     let(:decisions) { [policy.approve?, policy.refuse?, policy.request_changes?] }
+    let(:decisions_left_to_instruction) { [policy.refuse?, policy.request_changes?] }
 
     [
       %w[dinum:registre_wallet:instructor],
@@ -65,8 +66,9 @@ RSpec.describe Instruction::AuthorizationRequestPolicy do
       context "with #{instruction_roles.first} and the verifier role" do
         let(:roles) { instruction_roles + %w[dinum:registre_wallet:verifier] }
 
-        it 'allows every decision' do
-          expect(decisions).to all(be true)
+        it 'allows to refuse or request changes, and leaves the registration to the verification of the identity points' do
+          expect(decisions_left_to_instruction).to all(be true)
+          expect(policy.approve?).to be false
         end
       end
     end
@@ -74,8 +76,9 @@ RSpec.describe Instruction::AuthorizationRequestPolicy do
     context 'with the verifier role and a read access' do
       let(:roles) { %w[dinum:*:reporter dinum:registre_wallet:verifier] }
 
-      it 'allows every decision' do
-        expect(decisions).to all(be true)
+      it 'allows to refuse or request changes, and leaves the registration to the verification of the identity points' do
+        expect(decisions_left_to_instruction).to all(be true)
+        expect(policy.approve?).to be false
       end
     end
 
