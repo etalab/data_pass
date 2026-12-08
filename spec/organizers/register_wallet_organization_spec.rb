@@ -51,5 +51,40 @@ RSpec.describe RegisterWalletOrganization do
         expect { register }.not_to change { [Authorization.count, AuthorizationRequestEvent.count] }
       end
     end
+
+    context 'when the request refuses the transition to registered' do
+      before do
+        check_all
+        allow(authorization_request).to receive(:approve).and_return(false)
+      end
+
+      it { is_expected.to be_failure }
+
+      it 'leaves no authorization behind' do
+        expect { register }.not_to change(Authorization, :count)
+      end
+
+      it 'tells that the registration failed, not that a point is missing' do
+        expect(register.error[:key]).to eq(:trigger_event_failed)
+      end
+    end
+
+    context 'when another verifier registered the organization in the meantime' do
+      subject(:register) { described_class.call(authorization_request: stale_request, user: verifier) }
+
+      let(:stale_request) { AuthorizationRequest.find(authorization_request.id) }
+
+      before do
+        check_all
+        stale_request
+        described_class.call(authorization_request: AuthorizationRequest.find(authorization_request.id), user: verifier)
+      end
+
+      it { is_expected.to be_failure }
+
+      it 'registers the organization only once' do
+        expect { register }.not_to change { [Authorization.count, AuthorizationRequestEvent.count] }
+      end
+    end
   end
 end
