@@ -49,5 +49,15 @@ RSpec.describe WalletRegistry::IdentityCheck do
         'legal_name' => legal_name_check
       )
     end
+
+    it 'forgets the choices made before the last submission, which checked values since corrected' do
+      check(point: 'website', result: 'conforming').save!
+      travel 1.minute
+      authorization_request.update!(last_submitted_at: Time.zone.now)
+      travel 1.minute
+      legal_name_check = check(point: 'legal_name', result: 'conforming').tap(&:save!)
+
+      expect(described_class.latest_by_point(authorization_request)).to eq('legal_name' => legal_name_check)
+    end
   end
 end

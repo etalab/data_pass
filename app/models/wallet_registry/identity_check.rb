@@ -13,7 +13,7 @@ class WalletRegistry::IdentityCheck < ApplicationRecord
   before_validation :forget_reason, unless: :non_conforming?
 
   def self.latest_by_point(authorization_request)
-    where(authorization_request:)
+    where(authorization_request:, created_at: authorization_request.last_submitted_at..)
       .order(:created_at, :id)
       .index_by(&:point)
   end
