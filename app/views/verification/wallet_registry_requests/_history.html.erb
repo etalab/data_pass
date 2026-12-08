@@ -1,0 +1,7 @@
+<% if events.empty? %>
+  <p><%= t('verification.wallet_registry_requests.show.empty_history') %></p>
+<% else %>
+  <ul class="authorization-request-events">
+    <%= render(Molecules::WalletRegistry::HistoryEventComponent.with_collection(events)) %>
+  </ul>
+<% end %>

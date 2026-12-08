@@ -53,13 +53,9 @@
       <div class="fr-container fr-py-4w">
         <h2 class="fr-h3"><%= t('.history_title') %></h2>
 
-        <% if @events.empty? %>
-          <p><%= t('.empty_history') %></p>
-        <% else %>
-          <ul class="authorization-request-events">
-            <%= render(Molecules::WalletRegistry::HistoryEventComponent.with_collection(@events)) %>
-          </ul>
-        <% end %>
+        <div id="wallet-registry-history">
+          <%= render partial: 'verification/wallet_registry_requests/history', locals: { events: @events } %>
+        </div>
       </div>
     </div>
   </div>

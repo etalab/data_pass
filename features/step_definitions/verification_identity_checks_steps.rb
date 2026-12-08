@@ -6,8 +6,8 @@ def identity_point_labels
   all('#tab-verification-panel section.wallet-identity-point h3', visible: :all).map { |title| title.text(:all).strip }
 end
 
-Quand('j’ouvre l’onglet « Vérification »') do
-  find('[role="tab"]', exact_text: 'Vérification').click
+Quand('j’ouvre l’onglet « {}»') do |title|
+  find('[role="tab"]', exact_text: title.strip).click
 end
 
 Quand('je classe le point {string} « Conforme »') do |label|

@@ -11,3 +11,5 @@
     <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification: @verification) %>
   <% end %>
 <% end %>
+
+<%= turbo_stream.update 'wallet-registry-history', partial: 'verification/wallet_registry_requests/history', locals: { events: @events } %>

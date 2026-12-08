@@ -109,6 +109,15 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Et l’onglet sélectionné est "Vérification"
 
   @javascript
+  Scénario: Un contrôle enregistré sans recharger la page apparaît aussitôt dans l’historique
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je classe le point "Code pays" « Conforme »
+    Et que le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+    Et que j’ouvre l’onglet « Historique »
+    Alors le panneau affiché contient "a classé le point « Code pays » conforme"
+
+  @javascript
   Scénario: Parcourir les choix aux flèches du clavier n’enregistre rien, Espace enregistre (RG1, RGAA 7.5)
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que j’ouvre l’onglet « Vérification »
