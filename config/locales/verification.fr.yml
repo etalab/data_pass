@@ -55,6 +55,13 @@ fr:
           refused: "Demande rejetée : les contrôles ne sont plus modifiables."
           changes_requested: "Correction demandée : les contrôles ne sont plus modifiables jusqu’à la nouvelle soumission."
           default: "Une décision a été prise : les contrôles ne sont plus modifiables."
+    wallet_registry_registrations:
+      create:
+        success:
+          title: L’organisation %{organization_name} est inscrite au registre pour son service « %{service_name} »
+        error:
+          title: L’organisation n’a pas été inscrite
+          description: Tous les points d’identité doivent être conformes, et la demande encore en cours de vérification.
     wallet_registry_identity_checks:
       create:
         error:

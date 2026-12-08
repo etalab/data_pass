@@ -21,6 +21,10 @@ RSpec.describe Molecules::WalletRegistry::HistoryEventComponent, type: :componen
     expect(rendered.css('a')).to be_empty
   end
 
+  it 'says that the verifier registered the organization' do
+    expect(rendered.text.squish).to include('MARTIN Camille a inscrit l’organisation au registre.')
+  end
+
   context 'with a point checked by the verifier' do
     let(:event) do
       create(:authorization_request_event, :wallet_identity_check, authorization_request:, user: author, point: 'website', result: 'conforming')

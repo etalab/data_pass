@@ -76,6 +76,7 @@ fr:
     status_by_definition:
       registre_wallet:
         submitted: En cours de vérification
+        validated: Inscrit
     reopening: Mise à jour
     stage:
       sandbox: Bac à sable

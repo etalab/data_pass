@@ -106,6 +106,14 @@ RSpec.describe AuthorizationRequestDecorator, type: :decorator do
       end
     end
 
+    context 'with a registered wallet registry request' do
+      let(:authorization_request) { build(:authorization_request, :registre_wallet, :submitted, state: 'validated') }
+
+      it 'says the organization is registered' do
+        expect(badge).to include('Inscrit')
+      end
+    end
+
     context 'with a submitted authorization request' do
       let(:authorization_request) { build(:authorization_request, :api_entreprise, :submitted) }
 

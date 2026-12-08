@@ -10,4 +10,7 @@
   <%= turbo_stream.update 'wallet-identity-verification-summary' do %>
     <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification: @verification) %>
   <% end %>
+  <%= turbo_stream.replace Molecules::WalletRegistry::RegistrationDecisionComponent::DOM_ID do %>
+    <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @verification) %>
+  <% end %>
 <% end %>
