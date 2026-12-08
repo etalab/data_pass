@@ -81,7 +81,8 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
   describe 'submit while the public sector of the organization is still unknown' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_public_sector' => nil))
+      payload_without_legal_category = organization.insee_payload.deep_dup.tap { |payload| payload['etablissement']['uniteLegale'].delete('categorieJuridiqueUniteLegale') }
+      organization.update!(insee_payload: payload_without_legal_category)
       submit(both_consents)
     end
 
@@ -94,7 +95,8 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
   describe 'submit while the organization identity is still loading' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('identity_source' => 'sirene_pending', 'identity_public_sector' => nil))
+      authorization_request
+      organization.update!(insee_payload: nil, insee_consecutive_failures: 0, last_insee_payload_updated_at: 1.hour.ago)
       submit(both_consents)
     end
 
