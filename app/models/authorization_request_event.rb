@@ -36,6 +36,9 @@ class AuthorizationRequestEvent < ApplicationRecord
 
     wallet_identity_check
   ].freeze
+  VERIFICATION_NAMES = %w[wallet_identity_check].freeze
+
+  scope :visible_to_applicant, -> { where.not(name: VERIFICATION_NAMES) }
 
   belongs_to :user, optional: true
   belongs_to :entity, polymorphic: true
