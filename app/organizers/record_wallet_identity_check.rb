@@ -4,6 +4,10 @@ class RecordWalletIdentityCheck < ApplicationOrganizer
     context.event_entity = :wallet_identity_check
   end
 
+  around do |organizer|
+    context.authorization_request.with_lock { organizer.call }
+  end
+
   organize CreateWalletIdentityCheckModel,
     CreateAuthorizationRequestEventModel
 end
