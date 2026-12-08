@@ -4,6 +4,7 @@
 <% chart_labels = [t('stats.chart.labels.submitted'), t('stats.chart.labels.validated'), t('stats.chart.labels.refused'), t('stats.chart.labels.pending')].to_json %>
 
 <div id="content"
+     aria-busy="true"
      data-controller="<%= stimulus_controller %>"
      data-<%= stimulus_controller %>-migration-date-value="<%= migration_date %>"
      data-<%= stimulus_controller %>-chart-labels-value="<%= h(chart_labels) %>"

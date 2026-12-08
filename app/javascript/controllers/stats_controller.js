@@ -59,6 +59,7 @@ export default class extends Controller {
     } catch (error) {
       this.isInitializing = false
       ui.showError(this.errorElement, this.errorLoadFiltersValue || 'Impossible de charger les filtres. Veuillez réessayer.')
+      ui.markBusy(this.element, false)
     }
   }
 
@@ -102,6 +103,7 @@ export default class extends Controller {
     if (this.currentAbortController) this.currentAbortController.abort()
     this.currentAbortController = new AbortController()
     try {
+      ui.markBusy(this.element, true)
       ui.showLoading(this.loadingElement)
       ui.hideError(this.errorElement)
       ui.updateMigrationWarning(this.migrationElement, this.startDateTarget.value, this.migrationDateValue)
@@ -117,10 +119,12 @@ export default class extends Controller {
       )
       dataManager.updateDurationCards(this.durationTargets, data.durations)
       ui.hideLoading(this.loadingElement)
+      ui.markBusy(this.element, false)
     } catch (error) {
       if (error.name === 'AbortError') return
       ui.hideLoading(this.loadingElement)
       ui.showError(this.errorElement, error.message || this.errorLoadStatsValue || 'Impossible de charger les statistiques. Veuillez réessayer.')
+      ui.markBusy(this.element, false)
     }
   }
 

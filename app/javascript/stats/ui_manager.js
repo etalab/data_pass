@@ -24,6 +24,10 @@ export function hideLoading (loadingElement) {
   loadingElement.classList.remove('fr-modal--opened')
 }
 
+export function markBusy (element, busy) {
+  element.setAttribute('aria-busy', busy ? 'true' : 'false')
+}
+
 export function updateMigrationWarning (warningElement, startDateValue, migrationDateValue) {
   if (!warningElement) return
 

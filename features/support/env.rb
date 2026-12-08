@@ -51,15 +51,22 @@ Before do
 end
 
 After('@javascript') do
-  DatabaseCleaner.clean
+  expect(page).to have_no_css('[aria-busy="true"]')
+ensure
+  begin
+    Capybara.reset_sessions!
+  ensure
+    DatabaseCleaner.clean
+  end
 end
 
 After('not @javascript') do
+  Capybara.reset_sessions!
+ensure
   ActiveRecord::Base.connection_pool.unpin_connection!
 end
 
 After do
-  Capybara.reset_sessions!
   AuthorizationDefinition.reset!
   AuthorizationRequestForm.reset!
 end
