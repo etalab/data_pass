@@ -40,6 +40,11 @@ class AddWalletIdentityCheckConstraintToAuthorizationRequestEvents < ActiveRecor
     SQL
 
     execute <<-SQL.squish
+      DELETE FROM authorization_request_events
+      WHERE name = 'wallet_identity_check'
+    SQL
+
+    execute <<-SQL.squish
       ALTER TABLE authorization_request_events
       ADD CONSTRAINT entity_type_validation
       CHECK (
