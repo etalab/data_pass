@@ -26,7 +26,7 @@ require 'cucumber/rails'
 ActionController::Base.allow_rescue = false
 
 DatabaseCleaner.allow_remote_database_url = true
-DatabaseCleaner.strategy = :transaction
+DatabaseCleaner.strategy = :truncation
 
 Capybara.enable_aria_label = true
 
@@ -38,23 +38,35 @@ World(FactoryBot::Syntax::Methods)
 Seeds.new.flushdb
 
 Before('@javascript') do
-  DatabaseCleaner.strategy = :truncation
+  DatabaseCleaner.clean
 end
 
 Before('not @javascript') do
-  DatabaseCleaner.strategy = :transaction
+  ActiveRecord::Base.connection_pool.pin_connection!(true)
 end
 
 Before do
-  DatabaseCleaner.clean
-  DatabaseCleaner.start
   Kredis.redis.flushdb
   Rails.cache.clear
 end
 
-After do
+After('@javascript') do
+  expect(page).to have_no_css('[aria-busy="true"]')
+ensure
+  begin
+    Capybara.reset_sessions!
+  ensure
+    DatabaseCleaner.clean
+  end
+end
+
+After('not @javascript') do
   Capybara.reset_sessions!
-  DatabaseCleaner.clean
+ensure
+  ActiveRecord::Base.connection_pool.unpin_connection!
+end
+
+After do
   AuthorizationDefinition.reset!
   AuthorizationRequestForm.reset!
 end
