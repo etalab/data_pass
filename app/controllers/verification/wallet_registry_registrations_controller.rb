@@ -8,14 +8,13 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
   def create
     authorize %i[verification wallet_registry], :register?
 
-    authorization_request = AuthorizationRequest::RegistreWallet.submitted_at_least_once.find(params.expect(:wallet_registry_request_id))
-
-    organizer = RegisterWalletOrganization.call(authorization_request:, user: current_user)
+    @authorization_request = AuthorizationRequest::RegistreWallet.submitted_at_least_once.find(params.expect(:wallet_registry_request_id))
+    organizer = RegisterWalletOrganization.call(authorization_request: @authorization_request, user: current_user)
 
     if organizer.success?
-      redirect_after_registration(authorization_request)
+      redirect_after_registration(@authorization_request)
     else
-      render_page_with_error(authorization_request, organizer.error[:key])
+      render_page_with_error(@authorization_request, organizer.error[:key])
     end
   end
 
@@ -40,5 +39,9 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
     else
       t('verification.wallet_registry_registrations.create.error.description')
     end
+  end
+
+  def model_to_track_for_impersonation
+    @authorization_request
   end
 end
