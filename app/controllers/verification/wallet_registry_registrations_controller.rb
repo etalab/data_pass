@@ -10,10 +10,12 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
 
     authorization_request = AuthorizationRequest::RegistreWallet.submitted_at_least_once.find(params.expect(:wallet_registry_request_id))
 
-    if RegisterWalletOrganization.call(authorization_request:, user: current_user).success?
+    organizer = RegisterWalletOrganization.call(authorization_request:, user: current_user)
+
+    if organizer.success?
       redirect_after_registration(authorization_request)
     else
-      render_page_with_error(authorization_request)
+      render_page_with_error(authorization_request, organizer.error[:key])
     end
   end
 
@@ -25,10 +27,18 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
     redirect_to verification_wallet_registry_request_path(authorization_request, onglet: 'verification'), status: :see_other
   end
 
-  def render_page_with_error(authorization_request)
-    error_message(title: t('verification.wallet_registry_registrations.create.error.title'), description: t('verification.wallet_registry_registrations.create.error.description'))
+  def render_page_with_error(authorization_request, error_key)
+    error_message(title: t('verification.wallet_registry_registrations.create.error.title'), description: registration_error_description(error_key))
     prepare_wallet_registry_request_page(authorization_request.reload, selected_tab: :verification)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
+  end
+
+  def registration_error_description(error_key)
+    if error_key == :trigger_event_failed
+      t('verification.wallet_registry_registrations.create.error.transition_failed_description')
+    else
+      t('verification.wallet_registry_registrations.create.error.description')
+    end
   end
 end
