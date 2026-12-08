@@ -20,4 +20,8 @@ RSpec.describe Molecules::WalletRegistry::HistoryEventComponent, type: :componen
   it 'does not link to the authorization, which a verifier may not open' do
     expect(rendered.css('a')).to be_empty
   end
+
+  it 'says that the verifier registered the organization' do
+    expect(rendered.text.squish).to include('MARTIN Camille a inscrit l’organisation au registre.')
+  end
 end

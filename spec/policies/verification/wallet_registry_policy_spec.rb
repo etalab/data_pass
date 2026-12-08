@@ -9,6 +9,8 @@ RSpec.describe Verification::WalletRegistryPolicy do
     it { expect(policy.show?).to be true }
 
     it { expect(policy.check_identity?).to be true }
+
+    it { expect(policy.register?).to be true }
   end
 
   [[], %w[admin], %w[dinum:*:instructor], %w[dinum:*:manager], %w[dinum:registre_wallet:instructor]].each do |roles|
@@ -18,6 +20,8 @@ RSpec.describe Verification::WalletRegistryPolicy do
       it { expect(policy.show?).to be false }
 
       it { expect(policy.check_identity?).to be false }
+
+      it { expect(policy.register?).to be false }
     end
   end
 end
