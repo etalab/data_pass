@@ -41,4 +41,8 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
   end
+
+  def model_to_track_for_impersonation
+    @authorization_request
+  end
 end
