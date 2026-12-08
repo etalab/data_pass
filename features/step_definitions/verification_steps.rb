@@ -171,3 +171,9 @@ Alors('la consultation de la demande au registre de {string} est introuvable') d
 
   expect { visit "/verification/registre-wallet/#{authorization_request.id}" }.to raise_error(ActiveRecord::RecordNotFound)
 end
+
+Sachantque('le justificatif du nom de la demande au registre de {string} est signalé comme malveillant') do |organization_name|
+  name_proof = wallet_registry_request_of(organization_name).wallet_service_name_proof.first
+
+  MalwareScan.create!(sha256: SecureRandom.hex(32), attachment: name_proof, safety_state: 'unsafe')
+end
