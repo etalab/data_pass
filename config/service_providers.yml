@@ -89,6 +89,10 @@ shared:
     type: editor
     name: Devolis
     siret: "49383795900037"
+  jdm_apps:
+    type: editor
+    name: JDM Apps
+    siret: "75303242400024"
   nouvelle_epoque_industries:
     type: editor
     name: Nouvelle Epoque Industries

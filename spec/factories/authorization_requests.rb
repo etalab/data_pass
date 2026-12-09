@@ -553,6 +553,7 @@ FactoryBot.define do
       api-particulier-nexpublica
       api-particulier-devolis
       api-particulier-respublicia-petite-enfance
+      api-particulier-jdm-apps-petite-enfance
     ].each do |form_uid|
       trait form_uid.tr('-', '_') do
         api_particulier

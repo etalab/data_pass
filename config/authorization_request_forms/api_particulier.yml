@@ -3595,3 +3595,24 @@ api-particulier-devolis:
     contact_technique_job_title: Responsable technique
     modalities:
       - params
+
+api-particulier-jdm-apps-petite-enfance:
+  name: Hugo
+  description: Tarification PSU dans les établissements d’accueil du jeune enfant
+  authorization_request: APIParticulier
+  use_case: tarification_eaje
+  service_provider_id: jdm_apps
+  introduction: *api_particulier_introduction_editor_with_fixed_scopes
+  steps: *api_particulier_editor_steps_with_fixed_scopes
+  static_blocks: *api_particulier_editor_static_blocks_with_fixed_scopes
+  scopes_config:
+    disabled: *tarification_eaje_fixed_scopes
+    displayed: *tarification_eaje_fixed_scopes
+  initialize_with:
+    intitule: Tarification d’accueil du jeune enfant par un EAJE bénéficiant de la PSU
+    description: |
+      Gestion de la tarification des établissements d’accueil du jeune enfant en backoffice par des agents habilités
+    cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
+    scopes: *tarification_eaje_fixed_scopes
+    modalities:
+      - params

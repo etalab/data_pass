@@ -58,9 +58,10 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
     Et la page contient "<Description>"
 
     Exemples:
-      | Initiale | Nom de l'éditeur | Nom du formulaire | Description                 |
-      | N        | Nexpublica       | Pegase            | Tarification des transports |
-      | D        | Devolis          | Admitio           | Gestion de la vie étudiante |
+      | Initiale | Nom de l'éditeur | Nom du formulaire | Description                                                        |
+      | N        | Nexpublica       | Pegase            | Tarification des transports                                        |
+      | D        | Devolis          | Admitio           | Gestion de la vie étudiante                                        |
+      | J        | JDM Apps         | Hugo              | Tarification PSU dans les établissements d’accueil du jeune enfant |
 
   Scénario: Je choisis un éditeur inconnu de API Particulier
     Quand je démarre une nouvelle demande d'habilitation "API Particulier"
