@@ -233,6 +233,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Particulier (en plu
       | Periscolia          | Periscolia                |
       | Nouvelle Époque     | Nouvelle Epoque Industries |
       | Françoise           | Respublicia                |
+      | Territolia          | LMID Solutions             |
 
    Plan du scénario: Je soumets une demande d'habilitation d'un éditeur avec le contact technique non renseigné et des scopes non modifiables pour un cas d'usage lié au portail famille ou à la tarification QF
     Quand je veux remplir une demande pour "API Particulier" via le formulaire "<Nom du formulaire>" de l'éditeur "<Nom de l'éditeur>"
@@ -873,8 +874,8 @@ Plan du scénario: Je soumets une demande d’habilitation d’un éditeur avec 
       | Nom du formulaire                         |
       | Tarification du stationnement résidentiel |
 
-  Scénario: Le formulaire Françoise ne pré-coche que le quotient familial
-    Quand je veux remplir une demande pour "API Particulier" via le formulaire "Françoise" de l'éditeur "Respublicia"
+  Plan du scénario: Le formulaire <Nom du formulaire> ne pré-coche que le quotient familial
+    Quand je veux remplir une demande pour "API Particulier" via le formulaire "<Nom du formulaire>" de l'éditeur "<Nom de l'éditeur>"
     Et que je clique sur "Débuter ma demande"
     Et que je clique sur "Suivant"
     Alors les données proposées sont dans les états suivants :
@@ -882,6 +883,11 @@ Plan du scénario: Je soumets une demande d’habilitation d’un éditeur avec 
       | cnaf_allocataires      | décochée                 |
       | cnaf_adresse           | décochée                 |
       | cnaf_enfants           | décochée                 |
+
+    Exemples:
+      | Nom du formulaire | Nom de l'éditeur |
+      | Françoise         | Respublicia      |
+      | Territolia        | LMID Solutions   |
 
   Scénario: Je soumets une demande d’habilitation avec le formulaire Admitio, dont les données CNOUS sont pré-cochées et décochables
     Quand je veux remplir une demande pour "API Particulier" via le formulaire "Admitio" de l'éditeur "Devolis"

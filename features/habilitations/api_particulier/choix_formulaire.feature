@@ -62,6 +62,7 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
       | N        | Nexpublica       | Pegase            | Tarification des transports                                        |
       | D        | Devolis          | Admitio           | Gestion de la vie étudiante                                        |
       | J        | JDM Apps         | Hugo              | Tarification PSU dans les établissements d’accueil du jeune enfant |
+      | L        | LMID Solutions   | Territolia        | Tarification sur Quotient Familial des prestations                 |
 
   Scénario: Je choisis un éditeur inconnu de API Particulier
     Quand je démarre une nouvelle demande d'habilitation "API Particulier"

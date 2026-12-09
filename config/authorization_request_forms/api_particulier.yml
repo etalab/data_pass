@@ -3616,3 +3616,37 @@ api-particulier-jdm-apps-petite-enfance:
     scopes: *tarification_eaje_fixed_scopes
     modalities:
       - params
+
+api-particulier-lmid-solutions:
+  name: Territolia
+  description: *api_particulier_form_description_tarification_qf
+  authorization_request: APIParticulier
+  use_case: tarification_municipale_enfance
+  service_provider_id: lmid_solutions
+  introduction: *api_particulier_introduction_editor_with_editable_scopes
+  steps: *api_particulier_editor_steps_with_editable_scopes
+  static_blocks: *api_particulier_editor_static_blocks_with_editable_scopes
+  scopes_config:
+    disabled:
+      - cnaf_quotient_familial
+    displayed:
+      - cnaf_quotient_familial
+      - cnaf_allocataires
+      - cnaf_adresse
+      - cnaf_enfants
+  initialize_with:
+    intitule: Récupération du Quotient Familial pour le service enfance (Périscolaire, centre de loisirs, cantine)
+    description: |
+      Récupération de quotient familial :
+      - par les administrés sur leur compte d’inscription
+      - en mairie pour le compte d’un administré spécifique dans le cas d’un administré n’ayant pas accès à Internet ou pour le compte de l’ensemble des administrés gérés dans le cadre du service et en cours de validité au moment du traitement
+    cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
+    scopes:
+      - cnaf_quotient_familial
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_lmid_solutions_contact_technique_email, placeholder: 'tech-lmid-solutions@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_lmid_solutions_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_lmid_solutions_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_lmid_solutions_contact_technique_phone_number, placeholder: '0836656565') %>"
+    contact_technique_job_title: Gérant
+    modalities:
+      - params
