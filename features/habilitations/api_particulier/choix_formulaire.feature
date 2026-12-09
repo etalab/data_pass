@@ -40,6 +40,14 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
     Alors je vois 2 tuiles
     Et je vois 1 tuile "Manua Petite enfance"
 
+  Scénario: Je choisis Respublicia, qui a un formulaire de tarification enfance et un formulaire petite enfance
+    Quand je démarre une nouvelle demande d'habilitation "API Particulier"
+    Et que je choisis "Votre éditeur"
+    Et que je clique sur "R"
+    Et que je choisis "Respublicia"
+    Alors je vois 2 tuiles
+    Et je vois 1 tuile "Françoise Petite enfance"
+
   Plan du scénario: Je choisis un éditeur n’ayant qu’un formulaire
     Quand je démarre une nouvelle demande d'habilitation "API Particulier"
     Et que je choisis "Votre éditeur"
@@ -50,10 +58,11 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
     Et la page contient "<Description>"
 
     Exemples:
-      | Initiale | Nom de l'éditeur | Nom du formulaire | Description                                        |
-      | R        | Respublicia      | Françoise         | Tarification sur Quotient Familial des prestations |
-      | N        | Nexpublica       | Pegase            | Tarification des transports                        |
-      | D        | Devolis          | Admitio           | Gestion de la vie étudiante                        |
+      | Initiale | Nom de l'éditeur | Nom du formulaire | Description                                                        |
+      | N        | Nexpublica       | Pegase            | Tarification des transports                                        |
+      | D        | Devolis          | Admitio           | Gestion de la vie étudiante                                        |
+      | J        | JDM Apps         | Hugo              | Tarification PSU dans les établissements d’accueil du jeune enfant |
+      | L        | LMID Solutions   | Territolia        | Tarification sur Quotient Familial des prestations                 |
 
   Scénario: Je choisis un éditeur inconnu de API Particulier
     Quand je démarre une nouvelle demande d'habilitation "API Particulier"

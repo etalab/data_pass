@@ -12,7 +12,7 @@ Chaque cadre est factorisé en une ancre YAML unique, réutilisée par tous les 
 
 | Cadre | Ancre YAML | Formulaires | Texte du cadre juridique |
 |---|---|---:|---|
-| **Socle général** | `socle_general` | 65 | - Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers. |
+| **Socle général** | `socle_general` | 68 | - Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers. |
 | **CCAS** | `ccas` | 6 | - Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers.<br>- Cadre légal spécifique aux CCAS : Les articles L.123-5 et R.123-2 du Code de l’Action Sociale et des familles qui confient aux CCAS la charge de mener une action générale de prévention et de développement social dans la commune par le biais de prestations en espèces, remboursables ou non et de prestations en nature.<br>- Cadre légal spécifique pour les aides facultatives des CCAS : L’article R.123-21 du Code de l’Action Sociale et des familles donnant toute liberté au CCAS pour définir les conditions d’attribution des aides sociales facultatives. |
 | **Cantines** | `cantines` | 8 | - Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers.<br>- Cadre légal spécifique à la restauration scolaire : L’article R531-52 du Code de l’éducation confère aux collectivités territoriales compétentes la responsabilité de fixer les tarifs des services de restauration scolaire. |
 | **Transport** | `transport_complet` | 7 | - Cadre légal général : L’article L114-8 du Code des relations entre le public et l’administration définit le cadre juridique général en vertu duquel les administrations sont tenues d’échanger les données requises dans le cadre des démarches engagées par les usagers.<br>- Cadres légaux spécifiques : Les articles L1231-1 et L1231-3 du Code des transports pour les transports en commun ; les articles L. 3111-7 du Code des transports et L. 214-18 du Code de l’éducation pour les transports scolaires ; l’article L1113-1 du Code des transports en cas d’utilisation de la complémentaire santé solidaire comme critère de tarification. |
@@ -21,7 +21,7 @@ Chaque cadre est factorisé en une ancre YAML unique, réutilisée par tous les 
 
 ## Formulaires par cadre
 
-### Socle général — 65 formulaire(s)
+### Socle général — 68 formulaire(s)
 
 | Éditeur | Nom du formulaire | Formulaire (slug) |
 |---|---|---|
@@ -63,8 +63,10 @@ Chaque cadre est factorisé en une ancre YAML unique, réutilisée par tous les 
 | `hoptis` | Hoptis Petite enfance | `api-particulier-hoptis-petite-enfance` |
 | `icap` | CapCreche | `api-particulier-capcreche-petite-enfance` |
 | `jcdeveloppement` | FamilyClic | `api-particulier-jcdeveloppement-familyclic` |
+| `jdm_apps` | Hugo | `api-particulier-jdm-apps-petite-enfance` |
 | `jdealise` | Cantine de France | `api-particulier-cantine-de-france` |
 | `jvs_mairistem` | Mairistem | `api-particulier-jvs-mairistem` |
+| `lmid_solutions` | Territolia | `api-particulier-lmid-solutions` |
 | `mushroom_software` | City Family | `api-particulier-city-family-mushroom-software` |
 | `mushroom_software` | City Family Petite enfance | `api-particulier-city-family-mushroom-software-petite-enfance` |
 | `nfi` | NFI | `api-particulier-nfi` |
@@ -76,6 +78,7 @@ Chaque cadre est factorisé en une ancre YAML unique, réutilisée par tous les 
 | `qiis` | eTicket | `api-particulier-qiis-eticket` |
 | `resagenda` | Res'Agenda | `api-particulier-resagenda` |
 | `respublicia` | Françoise | `api-particulier-respublicia` |
+| `respublicia` | Françoise Petite enfance | `api-particulier-respublicia-petite-enfance` |
 | `sigec` | Maelis Petite enfance | `api-particulier-sigec-maelis-petite-enfance` |
 | `sigec` | Maelis Portail | `api-particulier-sigec-maelis` |
 | `studio1247` | Gertrude | `api-particulier-studio1247-petite-enfance` |
