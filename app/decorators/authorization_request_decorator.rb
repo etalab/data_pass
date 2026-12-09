@@ -140,7 +140,7 @@ class AuthorizationRequestDecorator < ApplicationDecorator # rubocop:disable Met
   end
 
   def card_name
-    base_card_name.truncate(50)
+    object.name.truncate(50)
   end
 
   def applicant_details
@@ -299,16 +299,5 @@ class AuthorizationRequestDecorator < ApplicationDecorator # rubocop:disable Met
   def empty_form_data?
     object.form.initialize_with.blank? ||
       object.form.initialize_with == { scopes: [] }
-  end
-
-  # rubocop:disable-next Metrics/AbcSize
-  def base_card_name
-    if object.data['intitule'].present?
-      object.data['intitule']
-    elsif object.form.name.present?
-      object.form.name
-    else
-      object.definition.name
-    end
   end
 end

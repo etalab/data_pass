@@ -1,0 +1,12 @@
+<%# locals: (f:) -%>
+<%= render Organisms::WalletRegistry::FormBodyComponent.new(authorization_request: @authorization_request, form: f, current_step: current_wizard_step_name, wizard_step: !within_summary_action?, autosave: policy(@authorization_request).autosave?) do %>
+  <%= yield %>
+<% end %>
+
+<% if content_for? :sticky_bar %>
+  <div class="fr-py-2w sticky-bar wx-actions" data-controller="sticky-bar">
+    <div class="fr-container-fluid">
+      <%= yield :sticky_bar %>
+    </div>
+  </div>
+<% end %>

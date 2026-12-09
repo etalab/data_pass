@@ -37,11 +37,15 @@ module AuthorizationRequestsHelpers
   end
 
   def step_name_in_params?
-    build_controller? || within_edit?
+    controller_name == 'build' || within_edit?
   end
 
   def within_edit?
     action_name == 'edit'
+  end
+
+  def within_summary_action?
+    action_name == 'summary'
   end
 
   # rubocop:disable-next Rails/HelperInstanceVariable
@@ -116,11 +120,5 @@ module AuthorizationRequestsHelpers
   def skip_france_connect_authorization?(authorization_request)
     authorization_request.respond_to?(:skip_france_connect_authorization?) &&
       authorization_request.skip_france_connect_authorization?
-  end
-
-  def render_custom_editable_block_or_default(authorization_request, block_id, locals = {})
-    render partial: "authorization_request_forms/blocks/#{authorization_request.definition.id}/#{block_id}", locals: { authorization_request:, **locals }
-  rescue ActionView::MissingTemplate
-    render partial: "authorization_request_forms/blocks/default/#{block_id}", locals: { authorization_request:, **locals }
   end
 end

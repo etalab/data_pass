@@ -1,0 +1,19 @@
+<%= turbo_stream.replace 'wallet-saved-at' do %>
+  <%= render partial: 'authorization_request_forms/registre_wallet/saved_at', locals: { authorization_request: @authorization_request } %>
+<% end %>
+
+<% if @authorization_request.respond_to?(:wallet_service_name) %>
+  <% f = AuthorizationRequestFormBuilder.new(@authorization_request.model_name.param_key, @authorization_request, self, {}) %>
+
+  <% if @authorization_request.saved_change_to_wallet_service_name? %>
+    <%= turbo_stream.replace 'wallet-service-name-check', method: :morph do %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/service_name_check', locals: { f:, authorization_request: @authorization_request } %>
+    <% end %>
+  <% end %>
+
+  <% if @authorization_request.wallet_service_identifier_proposed? %>
+    <%= turbo_stream.replace 'wallet-service-identifier', method: :morph do %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/service_identifier_field', locals: { f: } %>
+    <% end %>
+  <% end %>
+<% end %>

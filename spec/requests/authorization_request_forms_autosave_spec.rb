@@ -1,0 +1,129 @@
+RSpec.describe 'Autosave of an authorization request draft' do
+  subject(:autosave) do
+    patch authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id),
+      params: { param_key => attributes },
+      headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
+
+    response
+  end
+
+  let(:user) { create(:user) }
+  let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+  let(:param_key) { authorization_request.model_name.param_key }
+  let(:attributes) { { wallet_website_url: 'https://www.clamart.fr' } }
+
+  let(:signed_in) { true }
+
+  before { sign_in(user) if signed_in }
+
+  def stream_target(method, target)
+    stream = Nokogiri::HTML5.fragment(response.body).at_css(%(turbo-stream[action="replace"][method="#{method}"][target="#{target}"]))
+
+    stream && Nokogiri::HTML5.fragment(stream.at_css('template').inner_html)
+  end
+
+  context 'with the wallet registry, which enables autosave' do
+    it 'saves the incomplete draft and refreshes the last save time' do
+      expect(autosave).to have_http_status(:ok)
+      expect(response.body).to include('wallet-saved-at', 'Brouillon enregistré à')
+      expect(authorization_request.reload.wallet_website_url).to eq('https://www.clamart.fr')
+    end
+
+    context 'with a badly formatted value' do
+      let(:attributes) { { wallet_website_url: 'http://www.clamart.fr', wallet_support_email: 'contact@clamart.fr' } }
+
+      it 'saves every value as typed, the format being checked when the step is validated' do
+        expect(autosave).to have_http_status(:ok)
+        expect([authorization_request.reload.wallet_support_email, authorization_request.wallet_website_url]).to eq(['contact@clamart.fr', 'http://www.clamart.fr'])
+      end
+    end
+
+    context 'when the service name changes' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_name: 'Vélo Été Lyon', wallet_service_identifier: 'velo-ete' } }
+
+      it 'sends back the identifier proposed from the new name' do
+        autosave
+
+        expect(stream_target(:morph, 'wallet-service-identifier').at_css('input')['value']).to eq('velo-ete-lyon')
+      end
+
+      it 'sends back the comparison of the name with Sirene' do
+        autosave
+
+        expect(stream_target(:morph, 'wallet-service-name-check')).to be_present
+      end
+    end
+
+    context 'when the applicant types an identifier' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_identifier: 'Mon_Service' } }
+
+      it 'leaves the field as typed, with its format message' do
+        autosave
+
+        expect(response.body).not_to include('wallet-service-identifier')
+      end
+    end
+
+    context 'when another field changes' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
+      let(:attributes) { { wallet_service_description: 'Location de vélos à Lyon.' } }
+
+      it 'leaves the service name check and the identifier as they are on the page' do
+        autosave
+
+        expect(response.body).not_to include('wallet-service-name-check', 'wallet-service-identifier')
+      end
+    end
+
+    it 'creates no event' do
+      expect { autosave }.not_to change(AuthorizationRequestEvent, :count)
+    end
+
+    it 'sends no email' do
+      expect { autosave }.not_to have_enqueued_mail
+    end
+
+    it 'sends no webhook' do
+      expect { autosave }.not_to have_enqueued_job(DeliverAuthorizationRequestWebhookJob)
+    end
+  end
+
+  context 'with a definition without autosave' do
+    let(:authorization_request) { create(:authorization_request, :api_entreprise, applicant: user) }
+    let(:attributes) { { intitule: 'Nouveau titre' } }
+
+    it 'refuses without a flash message' do
+      expect(autosave).to have_http_status(:forbidden)
+      expect(flash[:error]).to be_nil
+      expect(authorization_request.reload.intitule).not_to eq('Nouveau titre')
+    end
+  end
+
+  context 'with an archived draft' do
+    before { authorization_request.update!(state: 'archived') }
+
+    it { expect(autosave).to have_http_status(:forbidden) }
+  end
+
+  context 'with a draft of another user' do
+    let(:authorization_request) { create(:authorization_request, :registre_wallet) }
+
+    it { expect(autosave).to have_http_status(:forbidden) }
+  end
+
+  context 'when the session has ended' do
+    let(:signed_in) { false }
+
+    it 'answers unauthorized instead of the sign in page' do
+      expect(autosave).to have_http_status(:unauthorized)
+    end
+
+    it 'does not come back to the autosave address after sign in' do
+      autosave
+
+      expect(session[:return_to_after_sign_in]).to be_nil
+    end
+  end
+end

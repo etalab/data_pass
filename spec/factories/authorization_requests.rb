@@ -1722,6 +1722,30 @@ FactoryBot.define do
       type { 'AuthorizationRequest::RegistreWallet' }
 
       form_uid { 'registre-wallet' }
+
+      after(:build) do |authorization_request, evaluator|
+        organization = authorization_request.organization
+        if organization&.insee_payload.blank? && (authorization_request.need_complete_validation? || evaluator.fill_all_attributes)
+          organization&.assign_attributes(insee_payload: JSON.parse(Rails.root.join('spec/fixtures/insee/21920023500014.json').read), last_insee_payload_updated_at: Time.zone.now)
+          organization&.save! if organization&.persisted?
+        end
+
+        AuthorizationRequestIdentity.new(authorization_request).copy_from_organization if authorization_request.data['identity_state'].nil?
+
+        if authorization_request.need_complete_validation? || evaluator.fill_all_attributes
+          authorization_request.wallet_privacy_policy_url ||= 'https://www.clamart.fr/confidentialite'
+          authorization_request.wallet_support_email ||= 'contact@clamart.fr'
+          authorization_request.wallet_not_registered_elsewhere = true if authorization_request.data['wallet_not_registered_elsewhere'].nil?
+          authorization_request.wallet_service_name ||= 'Vélocité Libre-service'
+          authorization_request.wallet_service_identifier ||= 'velocite-libre-service'
+          authorization_request.wallet_service_description ||= 'Location de vélos en libre-service dans la métropole de Lyon.'
+          authorization_request.wallet_service_name_proof.attach(
+            io: Rails.root.join('spec/fixtures/dummy.pdf').open,
+            filename: 'dummy.pdf',
+            content_type: 'application/pdf'
+          )
+        end
+      end
     end
   end
 end

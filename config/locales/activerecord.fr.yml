@@ -180,6 +180,20 @@ fr:
         contact_metier_job_title: Fonction du responsable métier
         habilitation_certifiee: Certification de votre habilitation
         lettre_habilitation_document: Lettre de votre DSI ou DNUM
+      authorization_request/registre_wallet:
+        identity_state: Informations de l’organisation
+        identity_address: Adresse d’établissement
+        wallet_privacy_policy_url: Adresse de votre politique de confidentialité
+        wallet_website_url: Site internet de l’organisation
+        wallet_support: Assistance aux usagers
+        wallet_support_url: Site d’assistance
+        wallet_support_email: Adresse électronique d’assistance
+        wallet_support_phone: Téléphone d’assistance
+        wallet_not_registered_elsewhere: Déclaration de non-enregistrement dans un autre État de l’Union
+        wallet_service_name: Nom du service
+        wallet_service_identifier: Identifiant du service
+        wallet_service_description: Description du service
+        wallet_service_name_proof: Justificatif du nom du service
 
       authorization:
         message: Message complémentaire (optionnel)
@@ -319,6 +333,46 @@ fr:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
             lettre_habilitation_document:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
+        authorization_request/registre_wallet:
+          attributes:
+            identity_state:
+              format: "%{message}"
+              wallet_identity_pending: Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.
+            identity_address:
+              format: "%{message}"
+              wallet_identity_address_missing: Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.
+            wallet_privacy_policy_url:
+              format: "%{message}"
+              blank: Indiquez l’adresse de votre politique de confidentialité, par exemple https://www.exemple.fr/confidentialite
+              wallet_https_format: &wallet_https_format Indiquez une adresse qui commence par https://, par exemple https://www.exemple.fr
+            wallet_website_url:
+              format: "%{message}"
+              wallet_https_format: *wallet_https_format
+            wallet_support_url:
+              format: "%{message}"
+              wallet_https_format: *wallet_https_format
+              wallet_support_channel_missing: "Indiquez au moins un moyen d’assistance : un site, une adresse électronique ou un téléphone. L’usager s’en sert aussi pour demander la suppression de ses données."
+            wallet_support_email:
+              format: "%{message}"
+              wallet_email_format: Indiquez une adresse électronique valide, par exemple nom@domaine.fr
+            wallet_support_phone:
+              format: "%{message}"
+              invalid_french_phone_format: Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00
+            wallet_not_registered_elsewhere:
+              format: "%{message}"
+              accepted: Cochez cette case pour continuer.
+            wallet_service_name:
+              blank: Indiquez le nom du service.
+              wallet_service_name_too_long: "Le nom du service compte %{count} caractères. Raccourcissez-le à 50 caractères au plus : il s’affiche dans le wallet."
+            wallet_service_identifier:
+              blank: Indiquez l’identifiant du service.
+              wallet_service_identifier_format: L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets, par exemple libre-service-lyon.
+              wallet_service_identifier_taken: Un autre service de votre organisation utilise déjà cet identifiant. Choisissez-en un autre.
+            wallet_service_description:
+              blank: Décrivez le service en une ou deux phrases.
+              wallet_service_description_too_short: Décrivez le service en une ou deux phrases, 15 caractères au moins, avec des mots et non seulement des signes de ponctuation.
+            wallet_service_name_proof:
+              wallet_service_name_proof_missing: "Joignez un justificatif du nom du service : le registre en a besoin pour le vérifier."
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
             scopes:
