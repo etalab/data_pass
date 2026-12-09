@@ -48,15 +48,15 @@ fr:
         hint: Une organisation, un SIRET ou un SIREN, une API ou un service, un fournisseur, un numéro
         button: Rechercher
       origin_filter_component:
-        title: Origine
+        title: Que souhaitez-vous consulter ?
       download_callout_component:
         title: Télécharger le registre
         text: Les habilitations du registre sont aussi publiées en open data sur data.gouv.fr, avec les mêmes champs, comme le prévoit l’article L114-8 du code des relations entre le public et l’administration. Le fichier est mis à jour %{update_frequency}.
       opening_alert_component:
-        title: Le registre des parties utilisatrices du portefeuille européen ouvre le 24 décembre 2026
-        text: Les organisations enregistrées y figureront, avec leurs services, les données qu’elles demandent au portefeuille et pourquoi. Seule l’adresse de leur établissement restera privée.
+        title: Le registre du portefeuille européen n’est pas encore ouvert
+        text: Dès l’ouverture, vous pourrez retrouver les parties utilisatrices enregistrées sur cette page.
         link: Découvrir le registre du portefeuille européen
   organisms:
     public_registry:
-      sidebar_component:
-        label: Filtres et téléchargement
+      banner_component:
+        title: Registre public

@@ -6,20 +6,10 @@
 # par les emplacements `with_main` et `with_aside` ; sans `with_aside`, seule la colonne
 # principale est rendue.
 #
-# **Où** : pages publiques « Registre public » (tuiles à gauche, panneau latéral à droite) et
-# « Fiche d’une habilitation » (champs à gauche, encart « Source » à droite).
+# **Où** : page publique « Fiche d’une habilitation » (champs à gauche, encart « Source » à
+# droite). La liste du registre public est sur une seule colonne et n’utilise pas ce composant.
 class Organisms::PublicRegistry::TwoColumnLayoutComponentPreview < ApplicationPreview
-  # @label 1. Liste : tuiles et panneau latéral
-  #
-  # Sous 992 px, le panneau latéral n’est pas affiché : le filtre « Origine » mobile passe
-  # au-dessus de la liste, et l’encart « Télécharger le registre » n’est pas repris.
-  #
-  # **Où** : page publique « Registre public ».
-  def list
-    render_with_template(template: 'organisms/public_registry/two_column_layout_component_preview/list')
-  end
-
-  # @label 2. Fiche : champs et encart « Source »
+  # @label 1. Fiche : champs et encart « Source »
   #
   # Sous 992 px, l’encart « Source » passe sous la liste des champs.
   #
