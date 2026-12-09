@@ -34,6 +34,11 @@ fr:
           legal_basis: Fondement juridique
           validated_on: Date de validation
           number: Numéro au registre
+      legal_basis_component:
+        show: Afficher la suite
+        hide: Masquer la suite
+        subject: " du fondement juridique"
+        new_window_title: "%{url} - nouvelle fenêtre"
       source_callout_component:
         title: Source
         text: Ces informations sont aussi publiées en open data, mises à jour %{update_frequency}. DataPass ne publie ni les contacts, ni les pièces jointes, ni les échanges de l’instruction.

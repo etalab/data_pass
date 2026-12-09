@@ -1,3 +1,24 @@
 .r-code {
   overflow-wrap: anywhere;
 }
+
+.r-legal-basis__toggle {
+  margin-left: -0.75rem;
+}
+
+.r-legal-basis__toggle::after {
+  transition: transform 0.3s;
+}
+
+.r-legal-basis__toggle[aria-expanded="true"]::after {
+  transform: rotate(-180deg);
+}
+
+.r-legal-basis__toggle[aria-expanded="true"] .r-legal-basis__show,
+.r-legal-basis__toggle:not([aria-expanded="true"]) .r-legal-basis__hide {
+  display: none;
+}
+
+.r-legal-basis:has(.r-legal-basis__toggle[aria-expanded="true"]) .r-legal-basis__ellipsis {
+  display: none;
+}

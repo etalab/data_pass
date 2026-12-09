@@ -21,5 +21,8 @@
   ">
     <%= yield %> <!-- rendered preview will be injected here -->
   </div>
+
+  <%= javascript_include_tag "dsfr.module.min", type: "module" %>
+  <%= javascript_include_tag "dsfr.nomodule.min", nomodule: true %>
 </body>
 </html>
