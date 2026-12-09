@@ -881,6 +881,45 @@ Plan du scénario: Je soumets une demande d’habilitation d’un éditeur avec 
       | cnaf_adresse           | décochée                 |
       | cnaf_enfants           | décochée                 |
 
+  Scénario: Je soumets une demande d’habilitation avec le formulaire Françoise CCAS, dont aucune donnée n’est pré-cochée
+    Quand je veux remplir une demande pour "API Particulier" via le formulaire "Françoise CCAS" de l'éditeur "Respublicia"
+    Et que je clique sur "Débuter ma demande"
+    Et que je clique sur "Suivant"
+    Alors les données proposées sont dans les états suivants :
+      | cnaf_quotient_familial              | décochée |
+      | cnaf_allocataires                   | décochée |
+      | cnaf_enfants                        | décochée |
+      | cnaf_adresse                        | décochée |
+      | revenu_solidarite_active            | décochée |
+      | revenu_solidarite_active_majoration | décochée |
+      | cnav_foyer_rsa_beneficiaires        | décochée |
+      | cnav_foyer_rsa_personnes_a_charge   | décochée |
+      | prime_activite                      | décochée |
+      | prime_activite_majoration           | décochée |
+      | allocation_soutien_familial         | décochée |
+      | allocation_adulte_handicape         | décochée |
+      | cnav_allocation_enfant_handicape    | décochée |
+      | cnav_allocation_rentree_scolaire    | décochée |
+      | complementaire_sante_solidaire      | décochée |
+
+    * je coche "Statut RSA"
+    * je clique sur "Suivant"
+
+    * je clique sur "Suivant"
+
+    * je renseigne les infos concernant les données personnelles
+    * je clique sur "Suivant"
+
+    * je renseigne les informations du délégué à la protection des données
+    * je renseigne les informations du contact métier
+    * je clique sur "Suivant"
+
+    * j'adhère aux conditions générales
+    * je clique sur "Soumettre la demande d'habilitation"
+
+    Alors il y a un message de succès contenant "soumise avec succès"
+    Et je suis sur la page "Demandes et habilitations"
+
   Scénario: Je soumets une demande d’habilitation avec le formulaire Admitio, dont les données CNOUS sont pré-cochées et décochables
     Quand je veux remplir une demande pour "API Particulier" via le formulaire "Admitio" de l'éditeur "Devolis"
     Et que je clique sur "Débuter ma demande"
