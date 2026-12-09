@@ -540,6 +540,8 @@ fr:
       <<: *api_particulier_editor_common_wordings
     api_particulier_respublicia:
       <<: *api_particulier_editor_common_wordings
+    api_particulier_respublicia_petite_enfance:
+      <<: *api_particulier_tarification_eaje_editor_wordings
     api_particulier_studio1247_petite_enfance:
       <<: *api_particulier_tarification_eaje_editor_wordings
     api_particulier_sigec_maelis:

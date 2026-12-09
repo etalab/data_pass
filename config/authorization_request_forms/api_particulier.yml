@@ -3493,11 +3493,34 @@ api-particulier-respublicia:
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
     scopes:
       - cnaf_quotient_familial
-    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_email, placeholder: 'tech-respublicia@yopmail.com') %>"
-    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_given_name, placeholder: 'Jean') %>"
-    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_family_name, placeholder: 'Dupont') %>"
-    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_phone_number, placeholder: '0836656565') %>"
-    contact_technique_job_title: Directeur technique
+    <<: &api_particulier_respublicia_contact_technique
+      contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_email, placeholder: 'tech-respublicia@yopmail.com') %>"
+      contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_given_name, placeholder: 'Jean') %>"
+      contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_family_name, placeholder: 'Dupont') %>"
+      contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_respublicia_contact_technique_phone_number, placeholder: '0836656565') %>"
+      contact_technique_job_title: Directeur technique
+    modalities:
+      - params
+
+api-particulier-respublicia-petite-enfance:
+  name: Françoise Petite enfance
+  description: Tarification PSU dans les établissements d’accueil du jeune enfant
+  authorization_request: APIParticulier
+  use_case: tarification_eaje
+  service_provider_id: respublicia
+  introduction: *api_particulier_introduction_editor_with_fixed_scopes
+  steps: *api_particulier_editor_steps_with_fixed_scopes
+  static_blocks: *api_particulier_editor_static_blocks_with_fixed_scopes
+  scopes_config:
+    disabled: *tarification_eaje_fixed_scopes
+    displayed: *tarification_eaje_fixed_scopes
+  initialize_with:
+    intitule: Tarification d’accueil du jeune enfant par un EAJE bénéficiant de la PSU
+    description: |
+      Gestion de la tarification des établissements d’accueil du jeune enfant en backoffice par des agents habilités
+    cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
+    scopes: *tarification_eaje_fixed_scopes
+    <<: *api_particulier_respublicia_contact_technique
     modalities:
       - params
 
