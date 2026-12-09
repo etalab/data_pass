@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-09
+Base : develop @ c460a641c
+
+2026-12-09 23:30 — construction
+  DPP-208    #1913   bb62ca46a  feature/dpp-208-us-decrire-son-service-a-letape-2-de
