@@ -156,3 +156,13 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Alors la page ne contient pas "à corriger avant de continuer"
     Et la page contient "Portail des aînés"
     Et la page contient "dummy.pdf (non publié)"
+
+  Scénario: Quand le répertoire Sirene ne répond pas, le justificatif le dit (RG7)
+    Sachant que j’ai un brouillon du registre wallet dont l’identité n’a pas pu être récupérée
+    Quand je reprends mon brouillon du registre wallet
+    Et je remplis l’étape « L’organisation » du registre wallet
+    Et je décris le service "Mairie" avec l’identifiant "mairie" sans justificatif
+    Et je clique sur "Suivant"
+    Alors la page contient "Justificatif du nom du service : joignez un document."
+    Et la page contient "Le répertoire Sirene ne répond pas : nous ne pouvons pas comparer ce nom à ceux de votre organisation."
+    Et la page ne contient pas "Ce nom ne correspond à aucun nom de votre organisation"
