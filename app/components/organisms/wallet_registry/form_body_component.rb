@@ -61,7 +61,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       email: field_format_rule([AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT], 'wallet_support_email.wallet_email_format'),
       phone: field_format_rule(FrenchPhoneNumberValidator::FRENCH_PHONE_FORMATS, 'wallet_support_phone.invalid_french_phone_format'),
       max_length: { message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__') },
-      service_identifier: field_format_rule([AuthorizationExtensions::Wallet::Service::SERVICE_IDENTIFIER_FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
+      service_identifier: field_format_rule([Wallet::ServiceIdentifier::FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
       service_description: service_description_rule,
     }.to_json
   end
