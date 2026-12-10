@@ -56,7 +56,11 @@ export default class extends Controller {
   }
 
   typingSnapshot () {
-    return new Map(Array.from(this.form.elements).map((field) => [field, field.value]))
+    return new Map(Array.from(this.form.elements).map((field) => [field, this.fieldState(field)]))
+  }
+
+  fieldState (field) {
+    return field.type === 'checkbox' || field.type === 'radio' ? field.checked : field.value
   }
 
   withoutStreamsOverTyping (html, valuesWhenSent) {
@@ -66,7 +70,7 @@ export default class extends Controller {
     template.content.querySelectorAll('turbo-stream[target]').forEach((stream) => {
       const target = document.getElementById(stream.getAttribute('target'))
       const typedSinceSent = target && Array.from(target.querySelectorAll('input, textarea, select'))
-        .some((field) => valuesWhenSent.has(field) && field.value !== valuesWhenSent.get(field))
+        .some((field) => valuesWhenSent.has(field) && this.fieldState(field) !== valuesWhenSent.get(field))
 
       if (typedSinceSent) stream.remove()
     })
