@@ -8,7 +8,7 @@
       <% end %>
     <% end %>
     <% if authorization_request.wallet_service_name_proof_required? %>
-      <p class="fr-sr-only"><%= f.wording_for('wallet_service_name_proof.required_notice') %></p>
+      <p class="fr-sr-only"><%= f.wording_for("wallet_service_name_proof.#{authorization_request.wallet_service_name_proof_reason}.required_notice") %></p>
     <% end %>
   </div>
   <%= tag.div hidden: !authorization_request.wallet_service_name_proof_required?, data: { wallet_service_name_proof: true } do %>

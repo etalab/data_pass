@@ -2,6 +2,7 @@ import { Controller } from '@hotwired/stimulus'
 
 export default class extends Controller {
   static values = { rules: Object }
+  static targets = ['announcer']
 
   connect () {
     this.check = this.check.bind(this)
@@ -43,8 +44,11 @@ export default class extends Controller {
     const existing = document.getElementById(messageId)
 
     if (existing) existing.remove()
-    group.classList.toggle('fr-input-group--error', Boolean(message))
-    input.classList.toggle('fr-input--error', Boolean(message))
+    if (input.value !== input.defaultValue) this.removeServerMessage(input)
+
+    const inError = Boolean(message) || Boolean(document.getElementById(this.serverMessageId(input)))
+    group.classList.toggle('fr-input-group--error', inError)
+    input.classList.toggle('fr-input--error', inError)
     this.describe(input, messageId, Boolean(message))
 
     if (!message) return
@@ -54,6 +58,36 @@ export default class extends Controller {
     paragraph.className = 'fr-message fr-message--error'
     paragraph.textContent = message
     input.insertAdjacentElement('afterend', paragraph)
+    this.announce(`${this.labelText(input)} : ${message}`)
+  }
+
+  announce (text) {
+    if (!this.hasAnnouncerTarget) return
+
+    this.announcerTarget.textContent = ''
+    window.setTimeout(() => { this.announcerTarget.textContent = text }, 100)
+  }
+
+  labelText (input) {
+    const label = input.labels && input.labels[0]
+    if (!label) return ''
+
+    const copy = label.cloneNode(true)
+    copy.querySelectorAll('.fr-hint-text').forEach((hint) => hint.remove())
+
+    return copy.textContent.replace('*', '').replace(/\s+/g, ' ').trim()
+  }
+
+  removeServerMessage (input) {
+    const serverMessage = document.getElementById(this.serverMessageId(input))
+    if (!serverMessage) return
+
+    serverMessage.remove()
+    this.describe(input, serverMessage.id, false)
+  }
+
+  serverMessageId (input) {
+    return `${input.id}-messages`
   }
 
   describe (input, messageId, add) {

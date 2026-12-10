@@ -50,6 +50,10 @@ module AuthorizationExtensions::WalletService
     IdentitySources::SireneNames.normalize(wallet_service_name).present? && wallet_service_name_sirene_kind.nil?
   end
 
+  def wallet_service_name_proof_reason
+    wallet_identity_state == :sirene_unavailable ? :sirene_unavailable : :no_sirene_match
+  end
+
   private
 
   def propose_wallet_service_identifier
