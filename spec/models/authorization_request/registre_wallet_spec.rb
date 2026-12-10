@@ -454,7 +454,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         let(:attributes) { service_attributes.except(:wallet_service_name_proof) }
 
         it 'asks for a proof of the name' do
-          expect(error_messages_for(:wallet_service_name_proof)).to eq(['Joignez un justificatif du nom du service : le registre en a besoin pour le vérifier.'])
+          expect(error_messages_for(:wallet_service_name_proof)).to eq(['Joignez un document qui montre que votre organisation utilise ce nom.'])
         end
       end
 
@@ -478,7 +478,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         let(:attributes) { service_attributes.merge(wallet_service_name: 'V' * 51) }
 
         it 'asks to shorten it, with its length' do
-          expect(error_messages_for(:wallet_service_name)).to eq(['Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus : il s’affiche dans le wallet.'])
+          expect(error_messages_for(:wallet_service_name)).to eq(['Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus.'])
         end
       end
 
@@ -493,7 +493,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
           let(:attributes) { service_attributes.merge(wallet_service_identifier: identifier) }
 
           it 'refuses its format' do
-            expect(error_messages_for(:wallet_service_identifier)).to eq(['L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets, par exemple libre-service-lyon.'])
+            expect(error_messages_for(:wallet_service_identifier)).to eq(['L’identifiant n’accepte que des lettres minuscules sans accent et des chiffres, avec un seul tiret entre les mots, par exemple libre-service-lyon.'])
           end
         end
       end
@@ -525,7 +525,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         create(:authorization_request, :registre_wallet, *traits, organization:, applicant: other_applicant, wallet_service_identifier: identifier)
       end
 
-      let(:taken_message) { 'Un autre service de votre organisation utilise déjà cet identifiant. Choisissez-en un autre.' }
+      let(:taken_message) { 'Un service d’un établissement de votre organisation utilise déjà cet identifiant. Ajoutez un mot pour le distinguer, par exemple libre-service-velo.' }
 
       %i[submitted changes_requested validated].each do |state|
         context "when another request of the organization is #{state} with it" do
