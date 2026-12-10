@@ -1439,9 +1439,13 @@ fr:
         hint: En français, en une ou deux phrases, 15 caractères au moins. Elle est publiée au registre.
       wallet_service_name_proof:
         label: Justificatif du nom du service
-        hint: "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene : dénomination, sigle, dénomination usuelle ou enseigne. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
         attached: "Fichier joint : %{filename}"
-        required_notice: "Ce nom ne figure pas dans le répertoire Sirene : joignez un justificatif dans le champ qui suit le nom du service."
+        no_sirene_match:
+          hint: "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene : dénomination, sigle, dénomination usuelle ou enseigne. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
+          required_notice: "Ce nom ne figure pas dans le répertoire Sirene : joignez un justificatif dans le champ qui suit le nom du service."
+        sirene_unavailable:
+          hint: "Le répertoire Sirene ne répond pas : nous ne pouvons pas comparer ce nom à ceux de votre organisation. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
+          required_notice: "Le répertoire Sirene ne répond pas : joignez un justificatif du nom dans le champ qui suit le nom du service."
         sirene_match:
           denomination: "Ce nom correspond à la dénomination de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
           sigle: "Ce nom correspond au sigle de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
