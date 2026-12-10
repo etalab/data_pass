@@ -43,8 +43,11 @@ export default class extends Controller {
     const existing = document.getElementById(messageId)
 
     if (existing) existing.remove()
-    group.classList.toggle('fr-input-group--error', Boolean(message))
-    input.classList.toggle('fr-input--error', Boolean(message))
+    if (input.value !== input.defaultValue) this.removeServerMessage(input)
+
+    const inError = Boolean(message) || Boolean(document.getElementById(this.serverMessageId(input)))
+    group.classList.toggle('fr-input-group--error', inError)
+    input.classList.toggle('fr-input--error', inError)
     this.describe(input, messageId, Boolean(message))
 
     if (!message) return
@@ -54,6 +57,18 @@ export default class extends Controller {
     paragraph.className = 'fr-message fr-message--error'
     paragraph.textContent = message
     input.insertAdjacentElement('afterend', paragraph)
+  }
+
+  removeServerMessage (input) {
+    const serverMessage = document.getElementById(this.serverMessageId(input))
+    if (!serverMessage) return
+
+    serverMessage.remove()
+    this.describe(input, serverMessage.id, false)
+  }
+
+  serverMessageId (input) {
+    return `${input.id}-messages`
   }
 
   describe (input, messageId, add) {

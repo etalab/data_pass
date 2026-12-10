@@ -112,6 +112,24 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Alors la page contient "L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets"
 
   @javascript
+  Scénario: Le message d’erreur du serveur disparaît dès que le demandeur corrige le champ (RG6)
+    Quand je décris le service "Vélocité Libre-service de la métropole de Lyon 2026" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Alors la page contient "Le nom du service compte 51 caractères"
+    Quand je saisis "Vélocité Libre-service" dans "Nom du service"
+    Et je quitte le champ "Nom du service"
+    Alors le champ "Nom du service" n’a plus de message d’erreur
+
+  @javascript
+  Scénario: Le message d’erreur du serveur reste quand le demandeur traverse le champ sans le changer (RG6)
+    Sachant qu'un autre service de mon organisation, "en cours de vérification", utilise l’identifiant "libre-service"
+    Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Alors la page contient "utilise déjà cet identifiant"
+    Quand je quitte le champ "Identifiant du service"
+    Alors le champ "Identifiant du service" a pour message d’erreur "utilise déjà cet identifiant"
+
+  @javascript
   Scénario: Le justificatif du nom suit la saisie du nom
     Alors la page ne contient pas "Justificatif du nom du service"
     Quand je saisis "Commune de Clamart" dans "Nom du service"
