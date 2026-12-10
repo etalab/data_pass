@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_100001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -123,7 +123,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.index ["user_id"], name: "index_authorization_request_events_on_user_id"
     t.check_constraint "name::text !~~ 'system_%'::text AND user_id IS NOT NULL OR name::text ~~ 'system_%'::text", name: "user_id_not_null_unless_system_event"
     t.check_constraint "name::text = 'bulk_update'::text AND authorization_request_id IS NULL OR name::text <> 'bulk_update'::text AND authorization_request_id IS NOT NULL", name: "authorization_request_events_auth_req_id_not_null_except_bulk"
-    t.check_constraint "name::text = 'refuse'::text AND entity_type::text = 'DenialOfAuthorization'::text OR name::text = 'request_changes'::text AND entity_type::text = 'InstructorModificationRequest'::text OR name::text = 'approve'::text AND entity_type::text = 'Authorization'::text OR name::text = 'auto_generate'::text AND entity_type::text = 'Authorization'::text OR name::text = 'reopen'::text AND entity_type::text = 'Authorization'::text OR name::text = 'submit'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'admin_update'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'admin_change'::text AND entity_type::text = 'AdminChange'::text OR name::text = 'applicant_message'::text AND entity_type::text = 'Message'::text OR name::text = 'instructor_message'::text AND entity_type::text = 'Message'::text OR name::text = 'revoke'::text AND entity_type::text = 'RevocationOfAuthorization'::text OR name::text = 'transfer'::text AND entity_type::text = 'AuthorizationRequestTransfer'::text OR name::text = 'cancel_reopening'::text AND entity_type::text = 'AuthorizationRequestReopeningCancellation'::text OR name::text = 'bulk_update'::text AND entity_type::text = 'BulkAuthorizationRequestUpdate'::text OR name::text = 'claim'::text AND entity_type::text = 'InstructorDraftRequest'::text OR name::text = 'create_by_api'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'update_by_api'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR entity_type::text = 'AuthorizationRequest'::text", name: "entity_type_validation"
+    t.check_constraint "name::text = 'refuse'::text AND entity_type::text = 'DenialOfAuthorization'::text OR name::text = 'request_changes'::text AND entity_type::text = 'InstructorModificationRequest'::text OR name::text = 'approve'::text AND entity_type::text = 'Authorization'::text OR name::text = 'auto_generate'::text AND entity_type::text = 'Authorization'::text OR name::text = 'reopen'::text AND entity_type::text = 'Authorization'::text OR name::text = 'submit'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'admin_update'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'admin_change'::text AND entity_type::text = 'AdminChange'::text OR name::text = 'applicant_message'::text AND entity_type::text = 'Message'::text OR name::text = 'instructor_message'::text AND entity_type::text = 'Message'::text OR name::text = 'revoke'::text AND entity_type::text = 'RevocationOfAuthorization'::text OR name::text = 'transfer'::text AND entity_type::text = 'AuthorizationRequestTransfer'::text OR name::text = 'cancel_reopening'::text AND entity_type::text = 'AuthorizationRequestReopeningCancellation'::text OR name::text = 'bulk_update'::text AND entity_type::text = 'BulkAuthorizationRequestUpdate'::text OR name::text = 'claim'::text AND entity_type::text = 'InstructorDraftRequest'::text OR name::text = 'create_by_api'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'update_by_api'::text AND entity_type::text = 'AuthorizationRequestChangelog'::text OR name::text = 'wallet_identity_check'::text AND entity_type::text = 'WalletRegistry::IdentityCheck'::text OR entity_type::text = 'AuthorizationRequest'::text", name: "entity_type_validation"
   end
 
   create_table "authorization_request_reopening_cancellations", force: :cascade do |t|
@@ -743,6 +743,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
 
+  create_table "wallet_registry_identity_checks", force: :cascade do |t|
+    t.bigint "authorization_request_id", null: false
+    t.bigint "user_id", null: false
+    t.string "point", null: false
+    t.string "result", null: false
+    t.text "reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorization_request_id", "point", "created_at"], name: "index_wallet_registry_identity_checks_latest"
+    t.index ["user_id"], name: "index_wallet_registry_identity_checks_on_user_id"
+  end
+
   create_table "wallet_registry_intended_use_attestations", force: :cascade do |t|
     t.bigint "intended_use_id", null: false
     t.bigint "rulebook_id", null: false
@@ -903,6 +915,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
   add_foreign_key "rails_pulse_requests", "rails_pulse_routes", column: "route_id"
   add_foreign_key "revocation_of_authorizations", "authorization_requests"
   add_foreign_key "revocation_of_authorizations", "authorizations"
+  add_foreign_key "wallet_registry_identity_checks", "authorization_requests", on_delete: :cascade
+  add_foreign_key "wallet_registry_identity_checks", "users"
   add_foreign_key "wallet_registry_intended_use_attestations", "wallet_registry_intended_uses", column: "intended_use_id", on_delete: :cascade
   add_foreign_key "wallet_registry_intended_use_attestations", "wallet_registry_rulebooks", column: "rulebook_id"
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_intended_use_attestations", column: "intended_use_attestation_id", on_delete: :cascade

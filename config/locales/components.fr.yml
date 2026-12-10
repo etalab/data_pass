@@ -41,6 +41,94 @@ fr:
           wallet_intended_use_start_date_past: "%{use_name} : la date de début est passée."
           wallet_intended_use_end_date_before_start_date: "%{use_name} : la date de fin est avant la date de début."
     wallet_registry:
+      identity_verification_summary_component:
+        title: Bilan des contrôles
+        counts: "%{conforming}, %{non_conforming}, %{to_verify}"
+        conforming:
+          zero: 0 conforme
+          one: 1 conforme
+          other: "%{count} conformes"
+        non_conforming:
+          zero: 0 non conforme
+          one: 1 non conforme
+          other: "%{count} non conformes"
+        to_verify: "%{count} à vérifier"
+        guidance:
+          non_conforming: Un point non conforme suffit pour rejeter la demande. Reprenez les motifs dans le motif du rejet.
+          to_verify: Classez chaque point conforme ou non conforme avant de décider.
+          all_conforming: Tous les points sont conformes.
+      identity_point_component:
+        annex_point: Annexe I, point %{number}
+        labels:
+          legal_name: Nom officiel
+          service_name: Nom du service
+          siren: Identifiant (SIREN)
+          address: Adresse d’établissement
+          website: Site internet
+          country_code: Code pays
+          public_sector: Organisme du secteur public
+          entitlement: Habilitation
+        states:
+          to_verify: À vérifier
+          conforming: Conforme
+          non_conforming: Non conforme
+        sources:
+          sirene: Sirene
+          sirene_partial: Sirene, diffusion partielle
+          found_in_sirene: Trouvé dans Sirene
+          declared_with_proof: Déclaré, avec justificatif
+          declared: Déclaré par le demandeur
+          registry: Fixé par le registre
+          public_sector_list: Liste du secteur public de ProConnect
+        values:
+          no_website: Aucun site déclaré
+          public_sector:
+            'true': Oui
+            'false': Non
+            unknown: Inconnu
+          entitlement: Fournisseur de services (%{entitlement})
+          missing: Non renseigné
+        value_title: Valeur déclarée
+        decided_by_title: Résultat fixé par
+        decided_by: "%{user_full_name}, le %{date} à %{time}"
+        reason_title: Motif
+        proof_title: Pièce justificative
+        help_title: À contrôler
+        new_window: " - nouvelle fenêtre"
+        links:
+          organization: Fiche de l’organisation sur l’Annuaire des entreprises
+          establishment: Page de l’établissement sur l’Annuaire des entreprises
+          website: Ouvrir le site déclaré
+        help:
+          legal_name:
+            sirene: Comparez le nom officiel avec la dénomination de l’organisation sur l’Annuaire des entreprises. Un sigle ajouté entre parenthèses par l’Annuaire ne rend pas le point non conforme.
+            sirene_partial: "L’Annuaire masque le nom d’un entrepreneur individuel non diffusible. Ce nom vient de l’accès de l’INSEE aux unités à diffusion partielle : classez le point conforme."
+          service_name:
+            found_in_sirene: "Vérifiez que ce nom correspond à la dénomination, au sigle ou à une enseigne de l’organisation sur l’Annuaire des entreprises. Pour un entrepreneur individuel non diffusible, l’enseigne est masquée : classez le point conforme."
+            declared: "Aucune source ne confirme ce nom et aucune pièce n’est jointe : sans preuve du nom du service, classez le point non conforme."
+            declared_with_proof: "Ouvrez la pièce : elle doit venir de l’organisation ou d’une source officielle, nommer %{organization} et porter le nom « %{service_name} ». Pièces acceptées : acte qui crée ou nomme le service, marque dont l’organisation est titulaire, extrait d’immatriculation portant ce nom commercial, ou page du site déclaré si le site est conforme. Sans preuve, la demande est rejetée."
+          siren:
+            sirene: Comparez le SIREN avec celui de l’Annuaire des entreprises et vérifiez que l’organisation est en activité.
+          address:
+            sirene: Comparez l’adresse avec celle de l’établissement %{siret} sur l’Annuaire des entreprises et vérifiez qu’il est en activité.
+            sirene_partial: "L’Annuaire ne montre pas cette adresse : elle vient de l’accès de l’INSEE aux unités à diffusion partielle. Vérifiez que l’établissement %{siret} est en activité, puis classez le point conforme."
+          website:
+            declared: "Ouvrez le site : il doit mentionner %{organization} ou son SIREN, et ne pas imiter un autre site. S’il ne répond pas, réessayez le lendemain avant de le classer non conforme."
+            none: "Aucun site déclaré : rien à vérifier, classez ce point conforme."
+          country_code:
+            registry: "Le code pays FR est fixé par le registre français : classez ce point conforme."
+          public_sector:
+            public_sector_list: "La mention est calculée par DataPass à partir de la catégorie juridique Sirene et de la liste du secteur public de ProConnect : classez le point conforme."
+          entitlement:
+            registry: "L’habilitation Fournisseur de services (Service_Provider) est fixée par le registre pour un service qui demande des données : classez ce point conforme si la demande déclare au moins une utilisation."
+        form:
+          legend: Ce point est-il conforme ?
+          conforming: Conforme
+          conforming_hint: Le point compte pour l’inscription.
+          non_conforming: Non conforme
+          non_conforming_hint: Vous devrez rejeter la demande.
+          reason_hint: Obligatoire pour un point non conforme. À reprendre dans le motif du rejet.
+          submit: Enregistrer le contrôle
       organization_summary_component:
         identification: Identification
         for_users: Informations pour les usagers

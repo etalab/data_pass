@@ -4,6 +4,12 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   include AuthorizationExtensions::WalletIntendedUses
   include AuthorizationExtensions::WalletContacts
 
+  has_many :wallet_identity_checks,
+    class_name: 'WalletRegistry::IdentityCheck',
+    foreign_key: :authorization_request_id,
+    inverse_of: :authorization_request,
+    dependent: :delete_all
+
   scope :submitted_at_least_once, -> { where.not(last_submitted_at: nil) }
   scope :awaiting_verification, -> { where(state: 'submitted').order(:last_submitted_at) }
 

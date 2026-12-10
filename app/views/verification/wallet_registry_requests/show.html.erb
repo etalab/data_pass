@@ -25,14 +25,15 @@
 
   <div class="fr-tabs" id="wallet-registry-request">
     <ul class="fr-tabs__list fr-container" role="tablist" aria-label="<%= t('.tabs_label') %>">
-      <% { request: true, history: false }.each do |id, selected| %>
+      <% @tabs.each do |id| %>
+        <% selected = id == @selected_tab %>
         <li role="presentation">
           <button type="button" class="fr-tabs__tab fr-icon-<%= t(".tabs.#{id}.icon") %> fr-tabs__tab--icon-left" id="tab-<%= id %>" role="tab" tabindex="<%= selected ? 0 : -1 %>" aria-selected="<%= selected %>" aria-controls="tab-<%= id %>-panel"><%= t(".tabs.#{id}.title") %></button>
         </li>
       <% end %>
     </ul>
 
-    <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :request %>" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
       <div class="fr-container fr-py-4w">
         <%= fields_for :authorization_request, @authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
           <% @authorization_request.blocks.each do |block| %>
@@ -42,17 +43,19 @@
       </div>
     </div>
 
-    <div class="fr-tabs__panel fr-bg-white" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :verification %>" id="tab-verification-panel" role="tabpanel" aria-labelledby="tab-verification" tabindex="0">
+      <div class="fr-container fr-py-4w">
+        <%= render partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification, failed_identity_check: @failed_identity_check } %>
+      </div>
+    </div>
+
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :history %>" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
       <div class="fr-container fr-py-4w">
         <h2 class="fr-h3"><%= t('.history_title') %></h2>
 
-        <% if @events.empty? %>
-          <p><%= t('.empty_history') %></p>
-        <% else %>
-          <ul class="authorization-request-events">
-            <%= render(Molecules::WalletRegistry::HistoryEventComponent.with_collection(@events)) %>
-          </ul>
-        <% end %>
+        <div id="wallet-registry-history">
+          <%= render partial: 'verification/wallet_registry_requests/history', locals: { events: @events } %>
+        </div>
       </div>
     </div>
   </div>

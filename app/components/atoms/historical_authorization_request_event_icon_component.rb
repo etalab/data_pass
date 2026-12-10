@@ -8,6 +8,7 @@ class Atoms::HistoricalAuthorizationRequestEventIconComponent < IconComponent
       'refuse' => { icon: 'close-circle-line', color: 'error' },
       'revoke' => { icon: 'close-circle-line', color: 'error' },
       'admin_change' => { icon: 'settings-5-line', color: 'info' },
+      'wallet_identity_check' => { icon: 'checkbox-circle-line', color: 'info' },
     }.freeze
   end
 

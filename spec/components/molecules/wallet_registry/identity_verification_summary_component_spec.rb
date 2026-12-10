@@ -1,0 +1,32 @@
+RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, type: :component do
+  subject(:rendered) { render_inline(described_class.new(verification:)) }
+
+  let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
+  let(:verification) { WalletRegistry::IdentityVerification.new(authorization_request) }
+  let(:verifier) { create(:user, :wallet_verifier) }
+
+  def check(point, result, reason = nil)
+    authorization_request.wallet_identity_checks.create!(user: verifier, point:, result:, reason:)
+  end
+
+  it 'counts the points to verify' do
+    expect(rendered).to have_css('.fr-alert--info', text: '0 conforme, 0 non conforme, 8 à vérifier')
+  end
+
+  context 'with a non conforming point' do
+    before do
+      check('legal_name', 'conforming')
+      check('website', 'non_conforming', 'Site d’hameçonnage')
+    end
+
+    it 'warns that the request will have to be rejected' do
+      expect(rendered).to have_css('.fr-alert--warning', text: '1 conforme, 1 non conforme, 6 à vérifier')
+    end
+  end
+
+  context 'when every point is conforming' do
+    before { WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') } }
+
+    it { expect(rendered).to have_css('.fr-alert--success', text: '8 conformes, 0 non conforme, 0 à vérifier') }
+  end
+end
