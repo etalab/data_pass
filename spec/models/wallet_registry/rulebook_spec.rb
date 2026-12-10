@@ -21,7 +21,15 @@ RSpec.describe WalletRegistry::Rulebook do
         [['SD-JWT VC', { 'vct_values' => ['urn:eudi:pid:1'] }], ['mdoc', { 'doctype_value' => 'eu.europa.ec.eudi.pid.1' }]]
       )
       expect(mdl.formats.map(&:format)).to eq(['mso_mdoc'])
-      expect(mdl.sd_jwt_format).to be_nil
+      expect(mdl.sd_jwt_format).not_to be_offered
+      expect(mdl.sd_jwt_format.credential_for(mdl.claims)).to be_nil
+    end
+
+    it 'gives no format nor path to a rulebook still being written' do
+      draft = described_class.new(claims: [WalletRegistry::RulebookClaim.new(sd_jwt_path: ['family_name'])])
+
+      expect(draft.formats).to be_empty
+      expect(draft.claims.first.path_for(draft.sd_jwt_format)).to be_nil
     end
   end
 

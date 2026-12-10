@@ -16,15 +16,15 @@ class WalletRegistry::Rulebook < ApplicationRecord
   end
 
   def formats
-    [sd_jwt_format, mdoc_format].compact
+    [sd_jwt_format, mdoc_format].select(&:offered?)
   end
 
   def sd_jwt_format
-    WalletRegistry::RulebookFormat.sd_jwt(format_sd_jwt_vct) if format_sd_jwt_vct.present?
+    WalletRegistry::RulebookFormat.for(:sd_jwt, format_sd_jwt_vct)
   end
 
   def mdoc_format
-    WalletRegistry::RulebookFormat.mdoc(format_mdoc_doctype) if format_mdoc_doctype.present?
+    WalletRegistry::RulebookFormat.for(:mdoc, format_mdoc_doctype)
   end
 
   def retired?

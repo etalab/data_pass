@@ -2,21 +2,22 @@ class WalletRegistry::RulebookFormat
   SD_JWT = 'dc+sd-jwt'.freeze
   MDOC = 'mso_mdoc'.freeze
   LABELS = { SD_JWT => 'SD-JWT VC', MDOC => 'mdoc' }.freeze
+  FORMATS = { sd_jwt: SD_JWT, mdoc: MDOC }.freeze
 
   attr_reader :format, :type_identifier
 
-  def self.sd_jwt(vct)
-    new(SD_JWT, vct)
-  end
+  def self.for(kind, type_identifier)
+    return WalletRegistry::RulebookFormat::Missing.new if type_identifier.blank?
 
-  def self.mdoc(doctype)
-    new(MDOC, doctype)
+    new(FORMATS.fetch(kind), type_identifier)
   end
 
   def initialize(format, type_identifier)
     @format = format
     @type_identifier = type_identifier
   end
+
+  def offered? = true
 
   def label
     LABELS.fetch(format)

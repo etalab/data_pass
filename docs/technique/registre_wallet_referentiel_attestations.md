@@ -13,8 +13,11 @@ conduire mobile du catalogue de la Commission européenne, et rien d’autre (d�
 
 Les formats ne sont pas une table. Un rulebook propose le SD-JWT VC (`dc+sd-jwt`) quand
 `format_sd_jwt_vct` est rempli, le mdoc (`mso_mdoc`) quand `format_mdoc_doctype` l’est, et au
-moins l’un des deux. `Rulebook#formats` en rend un `WalletRegistry::RulebookFormat` (objet sans
-table) par colonne remplie ; `sd_jwt_format` et `mdoc_format` rendent chacun le sien, ou `nil`.
+moins l’un des deux pour être enregistré. `Rulebook#formats` rend un
+`WalletRegistry::RulebookFormat` (objet sans table) par colonne remplie. `sd_jwt_format` et
+`mdoc_format` passent par `RulebookFormat.for`, qui rend `WalletRegistry::RulebookFormat::Missing`
+quand la colonne est vide : un format absent qui ne donne ni chemin ni `Credential`, sans `nil` à
+tester (cas d’un rulebook en cours de saisie).
 
 Les chemins sont rangés et non calculés : le SD-JWT VC de la PID renomme ou imbrique 17 données sur
 24 (`birth_date` en mdoc, `birthdate` en SD-JWT ; `resident_street` sous `address`), et le
