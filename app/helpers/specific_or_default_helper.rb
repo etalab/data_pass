@@ -64,6 +64,15 @@ module SpecificOrDefaultHelper
     )
   end
 
+  def autosave_step_partial(authorization_request, step)
+    return if step.blank?
+
+    specific_or_default_path(
+      specific_paths: ["authorization_request_forms/#{authorization_request.definition.id}/autosave/#{step}"],
+      default_path: nil
+    )
+  end
+
   def specific_or_default_path(specific_paths:, default_path:, partial: true)
     specific_paths.find { |path| lookup_context.exists?(path, [], partial) } || default_path
   end

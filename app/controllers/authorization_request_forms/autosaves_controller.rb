@@ -3,6 +3,7 @@ class AuthorizationRequestForms::AutosavesController < AuthorizationRequestForms
     authorize @authorization_request, :autosave?
 
     if save_draft.success?
+      @step = saved_step
       render :update, formats: :turbo_stream
     else
       head :unprocessable_content
@@ -10,6 +11,10 @@ class AuthorizationRequestForms::AutosavesController < AuthorizationRequestForms
   end
 
   private
+
+  def saved_step
+    params.fetch(:step, nil).presence_in(@authorization_request.form.steps.pluck(:name))
+  end
 
   def save_draft
     UpdateAuthorizationRequestModel.call(
