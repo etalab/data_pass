@@ -5,7 +5,7 @@ module AuthorizationExtensions::Wallet::Organization
   EMAIL_FORMAT = /\A[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}\z/
   SUPPORT_CHANNELS = %i[wallet_support_url wallet_support_email wallet_support_phone].freeze
   NATIONAL_PREFIX_AFTER_COUNTRY_CODE = /(\+\d{1,3})\s*\(\s*0\s*\)/
-  POSTAL_ADDRESS_FORMAT = /\A(?=.{12,}).*\b\d{5}\b/m
+  INDIVIDUAL_ENTREPRENEUR_CATEGORY_CODE = '1000'.freeze
 
   included do
     include AuthorizationExtensions::OrganizationIdentity
@@ -16,8 +16,6 @@ module AuthorizationExtensions::Wallet::Organization
     add_attribute :wallet_support_email
     add_attribute :wallet_support_phone
     add_attribute :wallet_not_registered_elsewhere, type: :boolean
-    add_attribute :wallet_postal_address
-    add_documents :wallet_address_proof, content_type: ['application/pdf', 'image/png', 'image/jpeg'], size: { less_than: 10.megabytes }, limit: { max: 1 }
 
     before_validation :normalize_wallet_support_phone, prepend: true
 
@@ -31,12 +29,7 @@ module AuthorizationExtensions::Wallet::Organization
     end
 
     validate :wallet_identity_loaded, on: :submit
-
-    with_options if: -> { need_complete_validation?(:wallet_organization) && wallet_identity_entered_by_applicant? } do
-      validates :wallet_postal_address, presence: true
-      validates :wallet_postal_address, format: { with: POSTAL_ADDRESS_FORMAT, message: :wallet_postal_address_format }, allow_blank: true
-      validates :wallet_address_proof, presence: true
-    end
+    validate :wallet_identity_address_present, on: :submit
   end
 
   def wallet_identity_state
@@ -47,12 +40,46 @@ module AuthorizationExtensions::Wallet::Organization
     identity_legal_name.presence || organization.name
   end
 
-  def wallet_identity_entered_by_applicant?
-    wallet_identity_state == :non_diffusible
+  def wallet_identity_address_missing?
+    identity_retrieved? && identity_address.blank?
+  end
+
+  def wallet_identity_retry_needed?
+    wallet_identity_retry_reason.present?
+  end
+
+  def wallet_identity_retry_reason
+    return :address_missing if wallet_identity_address_missing?
+
+    :sirene_unavailable if wallet_identity_state == :sirene_unavailable
+  end
+
+  def wallet_publishable_address
+    identity_address if wallet_identity_state == :sirene && !wallet_individual_entrepreneur?
+  end
+
+  def wallet_individual_entrepreneur?
+    identity_legal_category_code == INDIVIDUAL_ENTREPRENEUR_CATEGORY_CODE
   end
 
   def wallet_public_sector?
     identity_public_sector == 'true'
+  end
+
+  def wallet_executive_check_applies?
+    !identity_public_sector.nil? && !wallet_public_sector? && FeatureFlag.enabled?(:proconnect_dirigeant)
+  end
+
+  def wallet_certified_executive?(user)
+    user.organizations_users.certified_dirigeant.exists?(organization:)
+  end
+
+  def wallet_commitment_label
+    scope = 'authorization_request_forms.registre_wallet.wallet_not_registered_elsewhere'
+
+    return I18n.t("#{scope}.label_unknown_name") if identity_legal_name.blank?
+
+    I18n.t("#{scope}.label", organization_name: identity_legal_name)
   end
 
   def applicant_capacity(executive_certified: nil)
@@ -70,6 +97,10 @@ module AuthorizationExtensions::Wallet::Organization
 
   def wallet_identity_loaded
     errors.add(:identity_state, :wallet_identity_pending) if identity_pending?
+  end
+
+  def wallet_identity_address_present
+    errors.add(:identity_address, :wallet_identity_address_missing) if wallet_identity_address_missing?
   end
 
   def wallet_support_channel_present
