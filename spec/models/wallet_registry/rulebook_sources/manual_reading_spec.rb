@@ -29,6 +29,12 @@ RSpec.describe WalletRegistry::RulebookSources::ManualReading do
     expect(catalog).to eq([['pid', '1.7', true], ['pid', '1.8', false]])
   end
 
+  it 'reads the type identifier of each format' do
+    import([pid])
+
+    expect(WalletRegistry::Rulebook.sole).to have_attributes(format_sd_jwt_vct: 'urn:eudi:pid:1', format_mdoc_doctype: 'eu.europa.ec.eudi.pid.1')
+  end
+
   it 'refuses a version listed twice' do
     expect { import([pid, pid.merge('retired' => true)]) }.to raise_error(described_class::InvalidReading, /pid 1\.7/)
     expect(WalletRegistry::Rulebook.count).to eq(0)

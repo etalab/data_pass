@@ -23,7 +23,7 @@ rulebooks:
     keywords: "identité nom prénom naissance adresse nationalité photo email téléphone"
     formats:
       dc+sd-jwt:
-        vct_values: ["urn:eudi:pid:1"]
+        vct_value: "urn:eudi:pid:1"
       mso_mdoc:
         doctype_value: "eu.europa.ec.eudi.pid.1"
     groups:

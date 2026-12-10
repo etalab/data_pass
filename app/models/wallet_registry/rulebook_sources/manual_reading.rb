@@ -40,7 +40,7 @@ class WalletRegistry::RulebookSources::ManualReading
     raise InvalidReading, "Formats inconnus dans le relevé : #{unknown_formats.join(', ')}" if unknown_formats.any?
 
     {
-      'format_sd_jwt_vct' => Array(formats.dig(WalletRegistry::RulebookFormat::SD_JWT, 'vct_values')).first,
+      'format_sd_jwt_vct' => formats.dig(WalletRegistry::RulebookFormat::SD_JWT, 'vct_value'),
       'format_mdoc_doctype' => formats.dig(WalletRegistry::RulebookFormat::MDOC, 'doctype_value')
     }
   end

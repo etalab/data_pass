@@ -92,8 +92,10 @@ la base.
    - `identifier` (clé courte : `pid`, `mdl`), `version` (celle du rulebook), `version_label`, `name` (en français), `category`,
      `documentation_url`, `schema_uri` (URI permanente du catalogue, TS11 §5.2.3, ou `~` tant
      qu’il n’en fournit pas), `keywords` (mots de la recherche du catalogue) ;
-   - `formats` : pour chaque format, `vct_values` (SD-JWT VC, `dc+sd-jwt`) ou `doctype_value`
-     (mdoc, `mso_mdoc`). Un autre format est refusé à l’import ;
+   - `formats` : pour chaque format, `vct_value` (SD-JWT VC, `dc+sd-jwt`) ou `doctype_value`
+     (mdoc, `mso_mdoc`), une seule valeur chacun. La requête DCQL accepte une liste de vct,
+     mais un rulebook n’en définit qu’un : il faudra une migration le jour où l’on en voudra
+     plusieurs. Un autre format est refusé à l’import ;
    - `groups`, puis pour chaque donnée : `id` (identifiant du rulebook), `label` et `description`
      en français, `presence` (`mandatory`, `optional_by_country` ou `optional_by_issuer`) et
      `paths`, le chemin de claim **par format**.
