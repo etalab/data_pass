@@ -141,6 +141,10 @@ Alors('le champ {string} a pour message d’erreur {string}') do |label, message
   expect(error_messages_under_field(label).join(' ')).to include(message)
 end
 
+Alors('le lecteur d’écran annonce {string}') do |text|
+  expect(page).to have_css('[role="status"]#wallet-field-format-announcer', text:, visible: :all)
+end
+
 Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
   wait_for_stimulus_controller('wallet-service')
   find_field(label).send_keys(value)
