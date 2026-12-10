@@ -1,14 +1,14 @@
-<section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point fr-py-4w" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
-  <div class="wallet-identity-point__head">
-    <div>
+<section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point fr-pt-4w" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
+  <div class="wallet-identity-point__head fr-grid-row fr-grid-row--gutters fr-grid-row--top">
+    <div class="fr-col">
       <h3 class="fr-h5 fr-mb-0" id="<%= self.class.dom_id(point.key) %>-title"><%= point_label %></h3>
       <p class="fr-text--sm fr-mb-0"><%= t('.annex_point', number: point.annex_number) %></p>
     </div>
     <p class="<%= state_badge_class %>"><%= t(".states.#{point.state}") %></p>
   </div>
 
-  <dl class="wallet-identity-point__facts fr-mt-2w">
-    <div>
+  <dl class="wallet-identity-point__facts fr-mt-2w fr-mb-0">
+    <div class="fr-mb-2w">
       <dt class="fr-text--bold"><%= t('.value_title') %></dt>
       <dd>
         <span class="fr-text--lg"><%= displayed_value %></span>
@@ -17,12 +17,12 @@
     </div>
 
     <% if point.check %>
-      <div>
+      <div class="fr-mb-2w">
         <dt class="fr-text--bold"><%= t('.decided_by_title') %></dt>
         <dd><%= decided_by %></dd>
       </div>
       <% if point.check.non_conforming? %>
-        <div>
+        <div class="fr-mb-2w">
           <dt class="fr-text--bold"><%= t('.reason_title') %></dt>
           <dd><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
         </div>
@@ -30,7 +30,7 @@
     <% end %>
 
     <% if point.proof %>
-      <div>
+      <div class="fr-mb-2w">
         <dt class="fr-text--bold"><%= t('.proof_title') %></dt>
         <dd>
           <% if point.proof.unsafe? %>
@@ -45,7 +45,7 @@
       </div>
     <% end %>
 
-    <div>
+    <div class="fr-mb-2w">
       <dt class="fr-text--bold"><%= t('.help_title') %></dt>
       <dd>
         <p class="fr-mb-1v"><%= help_text %></p>
@@ -89,4 +89,5 @@
       </div>
     <% end %>
   <% end %>
+  <hr class="fr-hr fr-mt-4w fr-mb-0">
 </section>
