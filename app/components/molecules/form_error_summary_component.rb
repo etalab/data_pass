@@ -30,7 +30,7 @@ class Molecules::FormErrorSummaryComponent < ApplicationComponent
     key = error_key(error)
 
     if I18n.exists?("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}")
-      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}", attribute:)
+      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}", attribute:, **error.options.slice(:count))
     else
       I18n.t("molecules.form_error_summary_component.messages.#{model}.#{key}", attribute:, default: error.full_message)
     end
