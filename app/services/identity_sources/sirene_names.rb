@@ -18,7 +18,7 @@ class IdentitySources::SireneNames
     @payload = organization&.insee_payload || {}
   end
 
-  def kind_of(name)
+  def matching_kind(name)
     normalized_name = self.class.normalize(name)
     return if normalized_name.blank?
 
