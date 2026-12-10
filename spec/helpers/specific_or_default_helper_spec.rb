@@ -54,6 +54,18 @@ RSpec.describe SpecificOrDefaultHelper do
       expect([helper.unauthenticated_start_partial(registre_wallet), helper.unauthenticated_start_partial(api_particulier)]).to eq(%w[authorization_requests/unauthenticated_start/registre_wallet/start authorization_requests/unauthenticated_start/default_start])
     end
 
+    it 'gives the form header of the definition, or the default one' do
+      wallet_request = build(:authorization_request, :registre_wallet)
+
+      expect([helper.form_header_partial(wallet_request), helper.form_header_partial(authorization_request)]).to eq(%w[authorization_request_forms/registre_wallet/header authorization_request_forms/build/header])
+    end
+
+    it 'gives the form body of the definition, or the default one' do
+      wallet_request = build(:authorization_request, :registre_wallet)
+
+      expect([helper.form_body_partial(wallet_request), helper.form_body_partial(authorization_request)]).to eq(%w[authorization_request_forms/registre_wallet/body authorization_request_forms/body])
+    end
+
     it 'gives the introduction of the definition, or the default one' do
       expect([helper.introduction_template(registre_wallet), helper.introduction_template(api_particulier)]).to eq(%w[authorization_request_forms/introductions/registre_wallet authorization_request_forms/introductions/show])
     end
