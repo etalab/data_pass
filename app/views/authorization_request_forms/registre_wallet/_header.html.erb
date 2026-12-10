@@ -7,7 +7,7 @@
         <h1 class="fr-h3 fr-mb-1w"><%= @authorization_request.form.name %></h1>
         <div class="wx-head__meta">
           <div role="status">
-            <% unless within_summary_action? %>
+            <% unless summary_action? %>
               <%= render partial: 'authorization_request_forms/registre_wallet/saved_at', locals: { authorization_request: @authorization_request } %>
             <% end %>
           </div>
