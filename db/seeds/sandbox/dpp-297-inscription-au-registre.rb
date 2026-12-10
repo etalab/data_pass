@@ -19,6 +19,7 @@
 
 verifier = User.find_by!(email: 'verificateur-wallet@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
+minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 
 add_contacts = lambda do |request, suffix, phone_prefix|
   {
@@ -33,7 +34,7 @@ add_contacts = lambda do |request, suffix, phone_prefix|
   end
 end
 
-submitted_request = lambda do |email, contacts:, **attributes|
+submitted_request = lambda do |email, contacts:, proof_filename:, **attributes|
   applicant = User.find_by!(email:)
   request = AuthorizationRequest::RegistreWallet.new(
     form_uid: 'registre-wallet',
@@ -50,6 +51,7 @@ submitted_request = lambda do |email, contacts:, **attributes|
   use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
   use.add_attestation(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
   add_contacts.call(request, *contacts)
+  request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: proof_filename, content_type: 'application/pdf')
   request.save!(validate: false)
   AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
   request
@@ -67,7 +69,8 @@ media_library_request = submitted_request.call(
   wallet_service_identifier: 'mediatheque-annexe-recette',
   wallet_service_description: 'Inscription à la médiathèque de l’annexe et réservation de documents.',
   wallet_website_url: 'https://www.clamart.fr',
-  contacts: %w[mediatheque 019900040]
+  contacts: %w[mediatheque 019900040],
+  proof_filename: 'deliberation-creation-mediatheque-annexe.pdf'
 )
 check_all.call(media_library_request)
 
@@ -77,6 +80,7 @@ ticketing_request = submitted_request.call(
   wallet_service_identifier: 'billetterie-epic-recette',
   wallet_service_description: 'Vente en ligne de billets à tarif réduit pour les jeunes.',
   wallet_website_url: 'https://billetterie-epic-recette.example.fr',
-  contacts: %w[billetterie 019900041]
+  contacts: %w[billetterie 019900041],
+  proof_filename: 'statuts-billetterie-epic-recette.pdf'
 )
 check_all.call(ticketing_request, except: %w[country_code])
