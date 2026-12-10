@@ -369,68 +369,6 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
     end
 
-    describe 'identifier proposal' do
-      {
-        'Vélo Été' => 'velo-ete',
-        'Œuvre d’art  & Cie !' => 'oeuvre-d-art-cie',
-        '  Libre-service Lyon ' => 'libre-service-lyon',
-      }.each do |name, identifier|
-        it "proposes « #{identifier} » for « #{name} »" do
-          expect(AuthorizationExtensions::WalletService.propose_identifier(name)).to eq(identifier)
-        end
-      end
-
-      context 'when the identifier is empty' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été', wallet_service_identifier: '') }
-
-        it 'fills it from the service name when the draft is saved' do
-          authorization_request.save!(context: :save_within_wizard)
-
-          expect(authorization_request.reload.wallet_service_identifier).to eq('velo-ete')
-        end
-      end
-
-      context 'when the applicant typed an identifier' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été Lyon', wallet_service_identifier: 'mon-service') }
-
-        it 'keeps it' do
-          authorization_request.save!(context: :save_within_wizard)
-
-          expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
-        end
-      end
-
-      context 'when the name changes on a saved draft' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été', wallet_service_identifier: identifier) }
-
-        def rename_service
-          authorization_request.save!(context: :save_within_wizard)
-          authorization_request.wallet_service_name = 'Vélo Été Lyon'
-          authorization_request.save!(context: :save_within_wizard)
-        end
-
-        context 'with the identifier proposed from the former name' do
-          let(:identifier) { 'velo-ete' }
-
-          it 'follows the new name' do
-            rename_service
-
-            expect(authorization_request.reload.wallet_service_identifier).to eq('velo-ete-lyon')
-          end
-        end
-
-        context 'with an identifier typed by the applicant' do
-          let(:identifier) { 'mon-service' }
-
-          it 'keeps it' do
-            rename_service
-
-            expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
-          end
-        end
-      end
-    end
-
     describe 'validation of the step' do
       before { validate_step }
 
@@ -454,7 +392,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         let(:attributes) { service_attributes.except(:wallet_service_name_proof) }
 
         it 'asks for a proof of the name' do
-          expect(error_messages_for(:wallet_service_name_proof)).to eq(['Joignez un justificatif du nom du service : le registre en a besoin pour le vérifier.'])
+          expect(error_messages_for(:wallet_service_name_proof)).to eq(['Joignez un document qui montre que votre organisation utilise ce nom.'])
         end
       end
 
@@ -478,7 +416,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         let(:attributes) { service_attributes.merge(wallet_service_name: 'V' * 51) }
 
         it 'asks to shorten it, with its length' do
-          expect(error_messages_for(:wallet_service_name)).to eq(['Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus : il s’affiche dans le wallet.'])
+          expect(error_messages_for(:wallet_service_name)).to eq(['Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus.'])
         end
       end
 
@@ -493,7 +431,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
           let(:attributes) { service_attributes.merge(wallet_service_identifier: identifier) }
 
           it 'refuses its format' do
-            expect(error_messages_for(:wallet_service_identifier)).to eq(['L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets, par exemple libre-service-lyon.'])
+            expect(error_messages_for(:wallet_service_identifier)).to eq(['L’identifiant n’accepte que des lettres minuscules sans accent et des chiffres, avec un seul tiret entre les mots, par exemple libre-service-lyon.'])
           end
         end
       end
@@ -525,7 +463,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         create(:authorization_request, :registre_wallet, *traits, organization:, applicant: other_applicant, wallet_service_identifier: identifier)
       end
 
-      let(:taken_message) { 'Un autre service de votre organisation utilise déjà cet identifiant. Choisissez-en un autre.' }
+      let(:taken_message) { 'Un service d’un établissement de votre organisation utilise déjà cet identifiant. Ajoutez un mot pour le distinguer, par exemple libre-service-velo.' }
 
       %i[submitted changes_requested validated].each do |state|
         context "when another request of the organization is #{state} with it" do

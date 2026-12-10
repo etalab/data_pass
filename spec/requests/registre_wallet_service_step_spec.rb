@@ -56,6 +56,10 @@ RSpec.describe 'Wallet registry, step « Le service »' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('3 points à corriger avant de continuer', "href=\"##{param_key}_wallet_service_name\"")
     end
+
+    it 'tells in the error summary what each empty field needs' do
+      expect(response.body).to include('Nom du service : indiquez un nom', 'Identifiant du service : indiquez un identifiant', 'Description du service : décrivez le service')
+    end
   end
 
   describe 'clicking « Suivant » with a name absent from Sirene and no proof' do
@@ -122,6 +126,14 @@ RSpec.describe 'Wallet registry, step « Le service »' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('51/50 caractères', 'wx-count is-over', 'Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus')
     end
+
+    it 'counts the characters in the error summary' do
+      expect(response.body).to include('Nom du service : 51 caractères, le maximum est 50')
+    end
+
+    it 'does not put the field label before the message under the field (RG6)' do
+      expect(response.parsed_body.at_css("##{param_key}_wallet_service_name-messages").text.squish).to start_with('Le nom du service compte 51 caractères')
+    end
   end
 
   describe 'clicking « Suivant » with a badly formatted identifier' do
@@ -129,7 +141,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
 
     it 'names the field in the error summary' do
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include('Identifiant du service : format non valide.')
+      expect(response.body).to include('Identifiant du service : corrigez le format, par exemple libre-service-lyon')
     end
   end
 
@@ -138,7 +150,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
 
     it 'stays on the step with a message linked to the field' do
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include('Description du service : trop courte.', "href=\"##{param_key}_wallet_service_description\"")
+      expect(response.body).to include('Description du service : 15 caractères au moins, avec des mots', "href=\"##{param_key}_wallet_service_description\"")
     end
   end
 
@@ -155,7 +167,7 @@ RSpec.describe 'Wallet registry, step « Le service »' do
 
       it 'stays on the step with a message linked to the field' do
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response.body).to include('Un autre service de votre organisation utilise déjà cet identifiant. Choisissez-en un autre.', "href=\"##{param_key}_wallet_service_identifier\"")
+        expect(response.body).to include('Un service d’un établissement de votre organisation utilise déjà cet identifiant. Ajoutez un mot pour le distinguer, par exemple libre-service-velo.', "href=\"##{param_key}_wallet_service_identifier\"")
       end
     end
 

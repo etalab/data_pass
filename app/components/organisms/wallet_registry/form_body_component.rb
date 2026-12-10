@@ -27,7 +27,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
     {
       controller: 'autosave field-format',
       field_format_rules_value: field_format_rules,
-      autosave_url_value: helpers.authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id),
+      autosave_url_value: helpers.authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id, step: current_step),
       autosave_status_id_value: 'wallet-saved-at',
       autosave_failure_message_value: t('authorization_request_forms.registre_wallet.autosave_failed'),
     }
@@ -61,7 +61,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       email: field_format_rule([AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT], 'wallet_support_email.wallet_email_format'),
       phone: field_format_rule(FrenchPhoneNumberValidator::FRENCH_PHONE_FORMATS, 'wallet_support_phone.invalid_french_phone_format'),
       max_length: { message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__') },
-      service_identifier: field_format_rule([AuthorizationExtensions::WalletService::SERVICE_IDENTIFIER_FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
+      service_identifier: field_format_rule([Wallet::ServiceIdentifier::FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
       service_description: service_description_rule,
     }.to_json
   end
@@ -71,8 +71,8 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def service_description_rule
-    minimum_length = AuthorizationExtensions::WalletService::SERVICE_DESCRIPTION_MIN_LENGTH
-    letter_or_digit = AuthorizationExtensions::WalletService::LETTER_OR_DIGIT.source
+    minimum_length = AuthorizationExtensions::Wallet::Service::SERVICE_DESCRIPTION_MIN_LENGTH
+    letter_or_digit = AuthorizationExtensions::Wallet::Service::LETTER_OR_DIGIT.source
 
     { pattern: "^(?=[\\s\\S]{#{minimum_length},})[\\s\\S]*#{letter_or_digit}", flags: 'u', message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_description.wallet_service_description_too_short") }
   end
