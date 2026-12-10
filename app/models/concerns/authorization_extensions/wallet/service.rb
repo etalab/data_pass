@@ -1,4 +1,4 @@
-module AuthorizationExtensions::WalletService
+module AuthorizationExtensions::Wallet::Service
   extend ActiveSupport::Concern
 
   SERVICE_NAME_MAX_LENGTH = 50
@@ -39,7 +39,7 @@ module AuthorizationExtensions::WalletService
   end
 
   def wallet_service_name_sirene_kind
-    IdentitySources::SireneNames.new(organization).kind_of(wallet_service_name)
+    IdentitySources::SireneNames.new(organization).matching_kind(wallet_service_name)
   end
 
   def wallet_service_identifier_proposed?
@@ -60,13 +60,13 @@ module AuthorizationExtensions::WalletService
     return if wallet_service_name.blank?
     return unless wallet_service_identifier.blank? || wallet_service_identifier_proposed_from_former_name?
 
-    self.wallet_service_identifier = AuthorizationExtensions::WalletService.propose_identifier(wallet_service_name)
+    self.wallet_service_identifier = AuthorizationExtensions::Wallet::Service.propose_identifier(wallet_service_name)
     @wallet_service_identifier_proposed = true
   end
 
   def wallet_service_identifier_proposed_from_former_name?
     wallet_service_name_changed? &&
-      wallet_service_identifier == AuthorizationExtensions::WalletService.propose_identifier(wallet_service_name_was)
+      wallet_service_identifier == AuthorizationExtensions::Wallet::Service.propose_identifier(wallet_service_name_was)
   end
 
   def wallet_service_name_proof_attached
