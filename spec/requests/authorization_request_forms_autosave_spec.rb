@@ -1,6 +1,6 @@
 RSpec.describe 'Autosave of an authorization request draft' do
   subject(:autosave) do
-    patch authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id),
+    patch authorization_request_form_autosave_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id, step:),
       params: { param_key => attributes },
       headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
 
@@ -11,6 +11,7 @@ RSpec.describe 'Autosave of an authorization request draft' do
   let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
   let(:param_key) { authorization_request.model_name.param_key }
   let(:attributes) { { wallet_website_url: 'https://www.clamart.fr' } }
+  let(:step) { 'wallet_organization' }
 
   let(:signed_in) { true }
 
@@ -41,6 +42,7 @@ RSpec.describe 'Autosave of an authorization request draft' do
     context 'when the service name changes' do
       let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
       let(:attributes) { { wallet_service_name: 'Vélo Été Lyon', wallet_service_identifier: 'velo-ete' } }
+      let(:step) { 'wallet_service' }
 
       it 'sends back the identifier proposed from the new name' do
         autosave
@@ -53,11 +55,31 @@ RSpec.describe 'Autosave of an authorization request draft' do
 
         expect(stream_target(:morph, 'wallet-service-name-check')).to be_present
       end
+
+      context 'when saved from a step which is not the service one' do
+        let(:step) { 'wallet_organization' }
+
+        it 'only refreshes the last save time' do
+          autosave
+
+          expect(response.body).not_to include('wallet-service-name-check', 'wallet-service-identifier')
+        end
+      end
+
+      context 'when saved from a step which is not one of the form' do
+        let(:step) { '../../layouts/application' }
+
+        it 'only refreshes the last save time' do
+          expect(autosave).to have_http_status(:ok)
+          expect(response.body).not_to include('wallet-service-name-check', 'wallet-service-identifier')
+        end
+      end
     end
 
     context 'when the applicant types an identifier' do
       let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
       let(:attributes) { { wallet_service_identifier: 'Mon_Service' } }
+      let(:step) { 'wallet_service' }
 
       it 'leaves the field as typed, with its format message' do
         autosave
@@ -69,6 +91,7 @@ RSpec.describe 'Autosave of an authorization request draft' do
     context 'when another field changes' do
       let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, wallet_service_name: 'Vélo Été', wallet_service_identifier: 'velo-ete') }
       let(:attributes) { { wallet_service_description: 'Location de vélos à Lyon.' } }
+      let(:step) { 'wallet_service' }
 
       it 'leaves the service name check and the identifier as they are on the page' do
         autosave
