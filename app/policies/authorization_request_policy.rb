@@ -31,6 +31,11 @@ class AuthorizationRequestPolicy < ApplicationPolicy
       record.editable_by_applicant?
   end
 
+  def autosave?
+    update? &&
+      feature_enabled?(:autosave)
+  end
+
   def submit?
     same_user_and_organization? &&
       record.persisted? &&
