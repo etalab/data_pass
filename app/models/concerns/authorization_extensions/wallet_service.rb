@@ -91,7 +91,7 @@ module AuthorizationExtensions::WalletService
 
   def wallet_service_identifier_available
     return if wallet_service_identifier.blank?
-    return unless WalletServiceIdentifierHoldersQuery.new(self).perform.exists?
+    return unless WalletServiceIdentifierConflictsQuery.new(self).perform.exists?
 
     errors.add(:wallet_service_identifier, :wallet_service_identifier_taken)
   end
