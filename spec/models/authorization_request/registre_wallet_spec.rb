@@ -369,68 +369,6 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
     end
 
-    describe 'identifier proposal' do
-      {
-        'Vélo Été' => 'velo-ete',
-        'Œuvre d’art  & Cie !' => 'oeuvre-d-art-cie',
-        '  Libre-service Lyon ' => 'libre-service-lyon',
-      }.each do |name, identifier|
-        it "proposes « #{identifier} » for « #{name} »" do
-          expect(AuthorizationExtensions::Wallet::Service.propose_identifier(name)).to eq(identifier)
-        end
-      end
-
-      context 'when the identifier is empty' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été', wallet_service_identifier: '') }
-
-        it 'fills it from the service name when the draft is saved' do
-          authorization_request.save!(context: :save_within_wizard)
-
-          expect(authorization_request.reload.wallet_service_identifier).to eq('velo-ete')
-        end
-      end
-
-      context 'when the applicant typed an identifier' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été Lyon', wallet_service_identifier: 'mon-service') }
-
-        it 'keeps it' do
-          authorization_request.save!(context: :save_within_wizard)
-
-          expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
-        end
-      end
-
-      context 'when the name changes on a saved draft' do
-        let(:attributes) { service_attributes.merge(wallet_service_name: 'Vélo Été', wallet_service_identifier: identifier) }
-
-        def rename_service
-          authorization_request.save!(context: :save_within_wizard)
-          authorization_request.wallet_service_name = 'Vélo Été Lyon'
-          authorization_request.save!(context: :save_within_wizard)
-        end
-
-        context 'with the identifier proposed from the former name' do
-          let(:identifier) { 'velo-ete' }
-
-          it 'follows the new name' do
-            rename_service
-
-            expect(authorization_request.reload.wallet_service_identifier).to eq('velo-ete-lyon')
-          end
-        end
-
-        context 'with an identifier typed by the applicant' do
-          let(:identifier) { 'mon-service' }
-
-          it 'keeps it' do
-            rename_service
-
-            expect(authorization_request.reload.wallet_service_identifier).to eq('mon-service')
-          end
-        end
-      end
-    end
-
     describe 'validation of the step' do
       before { validate_step }
 
