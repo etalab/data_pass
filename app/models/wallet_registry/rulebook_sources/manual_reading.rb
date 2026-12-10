@@ -31,13 +31,18 @@ class WalletRegistry::RulebookSources::ManualReading
       'source' => @config.fetch('source'),
       'provisional' => @config.fetch('provisional'),
       'source_details' => @config.fetch('source_details'),
-      'formats' => hash.fetch('formats').map { |format, meta| format_payload(format, meta) },
       'claims' => claims_payload(hash.fetch('groups'))
-    )
+    ).merge(formats_payload(hash.fetch('formats')))
   end
 
-  def format_payload(format, meta)
-    { 'format' => format, 'vct' => Array(meta['vct_values']).first, 'doctype' => meta['doctype_value'] }
+  def formats_payload(formats)
+    unknown_formats = formats.keys - WalletRegistry::RulebookFormat::LABELS.keys
+    raise InvalidReading, "Formats inconnus dans le relevé : #{unknown_formats.join(', ')}" if unknown_formats.any?
+
+    {
+      'format_sd_jwt_vct' => Array(formats.dig(WalletRegistry::RulebookFormat::SD_JWT, 'vct_values')).first,
+      'format_mdoc_doctype' => formats.dig(WalletRegistry::RulebookFormat::MDOC, 'doctype_value')
+    }
   end
 
   def claims_payload(groups)
@@ -53,7 +58,8 @@ class WalletRegistry::RulebookSources::ManualReading
       'requirement' => claim.fetch('presence'),
       'group_name' => claim.fetch('group_name'),
       'position' => position,
-      'paths' => claim.fetch('paths')
+      'sd_jwt_path' => claim.fetch('paths')[WalletRegistry::RulebookFormat::SD_JWT],
+      'mdoc_path' => claim.fetch('paths')[WalletRegistry::RulebookFormat::MDOC]
     }
   end
 end

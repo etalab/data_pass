@@ -8,10 +8,20 @@ conduire mobile du catalogue de la Commission européenne, et rien d’autre (d�
 
 | Table | Modèle | Contenu |
 | -- | -- | -- |
-| `wallet_registry_rulebooks` | `WalletRegistry::Rulebook` | Un rulebook dans une version : `source`, `identifier` (`pid`, `mdl`), `version`, nom, catégorie, lien, mots-clés, `source_details` (provenance du relevé), `provisional`, `retired_at` |
-| `wallet_registry_rulebook_formats` | `WalletRegistry::RulebookFormat` | L’attestation dans un format : `dc+sd-jwt` (avec `vct`) ou `mso_mdoc` (avec `doctype`) |
-| `wallet_registry_rulebook_claims` | `WalletRegistry::RulebookClaim` | Une donnée, commune à tous les formats : identifiant, libellé et description en français, `requirement` (`mandatory`, `optional_by_country`, `optional_by_issuer`), groupe, ordre |
-| `wallet_registry_rulebook_claim_paths` | `WalletRegistry::RulebookClaimPath` | Le chemin de la donnée dans un format (`birth_date` en mdoc, `birthdate` en SD-JWT). Une donnée absente d’un format n’a pas de chemin pour lui |
+| `wallet_registry_rulebooks` | `WalletRegistry::Rulebook` | Un rulebook dans une version : `source`, `identifier` (`pid`, `mdl`), `version`, nom, catégorie, lien, mots-clés, `format_sd_jwt_vct` et `format_mdoc_doctype` (identifiant du type dans chaque format proposé), `source_details` (provenance du relevé), `provisional`, `retired_at` |
+| `wallet_registry_rulebook_claims` | `WalletRegistry::RulebookClaim` | Une donnée : identifiant, libellé et description en français, `requirement` (`mandatory`, `optional_by_country`, `optional_by_issuer`), groupe, ordre, et son chemin dans chaque format, `sd_jwt_path` et `mdoc_path` |
+
+Les formats ne sont pas une table. Un rulebook propose le SD-JWT VC (`dc+sd-jwt`) quand
+`format_sd_jwt_vct` est rempli, le mdoc (`mso_mdoc`) quand `format_mdoc_doctype` l’est, et au
+moins l’un des deux. `Rulebook#formats` en rend un `WalletRegistry::RulebookFormat` (objet sans
+table) par colonne remplie ; `sd_jwt_format` et `mdoc_format` rendent chacun le sien, ou `nil`.
+
+Les chemins sont rangés et non calculés : le SD-JWT VC de la PID renomme ou imbrique 17 données sur
+24 (`birth_date` en mdoc, `birthdate` en SD-JWT ; `resident_street` sous `address`), et le
+namespace mdoc du permis (`org.iso.18013.5.1`) n’est pas son doctype (`org.iso.18013.5.1.mDL`). Une
+donnée absente d’un format a un chemin vide pour lui (`resident_house_number` n’existe qu’en
+SD-JWT). Le groupe et l’ordre des données ne viennent pas des rulebooks : ils sont propres au relevé,
+pour l’affichage.
 
 `source` vaut `eu_catalog` (catalogue de la Commission), `national` (rulebook national) ou `custom`
 (rulebook défini dans DataPass). Un rulebook est unique par `source`, `identifier` et `version`.
@@ -67,8 +77,8 @@ l’ISO/IEC 18013-5 sans lister ses données : la liste vient du prototype V1 et
 ### Brancher une source
 
 Écrire une classe sous `WalletRegistry::RulebookSources` qui rend la même liste de hachages que
-`ManualReading#rulebooks` (`source`, `identifier`, `version`, attributs du rulebook, `formats`,
-`claims` avec leurs `paths` par format), puis appeler `WalletRegistry::ImportRulebook.call` sur
+`ManualReading#rulebooks` (`source`, `identifier`, `version`, attributs du rulebook dont
+`format_sd_jwt_vct` et `format_mdoc_doctype`, `claims` avec leurs `sd_jwt_path` et `mdoc_path`), puis appeler `WalletRegistry::ImportRulebook.call` sur
 chacun. Rien d’autre ne change : le catalogue, le formulaire, l’aperçu et le récapitulatif lisent
 la base.
 
@@ -80,7 +90,7 @@ la base.
      `documentation_url`, `schema_uri` (URI permanente du catalogue, TS11 §5.2.3, ou `~` tant
      qu’il n’en fournit pas), `keywords` (mots de la recherche du catalogue) ;
    - `formats` : pour chaque format, `vct_values` (SD-JWT VC, `dc+sd-jwt`) ou `doctype_value`
-     (mdoc, `mso_mdoc`) ;
+     (mdoc, `mso_mdoc`). Un autre format est refusé à l’import ;
    - `groups`, puis pour chaque donnée : `id` (identifiant du rulebook), `label` et `description`
      en français, `presence` (`mandatory`, `optional_by_country` ou `optional_by_issuer`) et
      `paths`, le chemin de claim **par format**.

@@ -15,6 +15,16 @@ RSpec.describe WalletRegistry::Rulebook do
     expect(pid.source_details).to include('method' => 'manual', 'commit' => '36f8adcf91', 'read_on' => '2026-11-17')
   end
 
+  describe '#formats' do
+    it 'derives the formats from the type identifiers the rulebook carries' do
+      expect(pid.formats.map { |format| [format.label, format.meta] }).to eq(
+        [['SD-JWT VC', { 'vct_values' => ['urn:eudi:pid:1'] }], ['mdoc', { 'doctype_value' => 'eu.europa.ec.eudi.pid.1' }]]
+      )
+      expect(mdl.formats.map(&:format)).to eq(['mso_mdoc'])
+      expect(mdl.sd_jwt_format).to be_nil
+    end
+  end
+
   describe 'RulebookFormat#credential_for' do
     it 'gives one TS5 Credential per format of the PID' do
       claims = claims_of(pid, 'family_name', 'birth_date')

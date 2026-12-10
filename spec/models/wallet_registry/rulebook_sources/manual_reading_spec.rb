@@ -34,6 +34,10 @@ RSpec.describe WalletRegistry::RulebookSources::ManualReading do
     expect(WalletRegistry::Rulebook.count).to eq(0)
   end
 
+  it 'refuses a format it does not know' do
+    expect { import([pid.deep_merge('formats' => { 'jwt_vc_json' => {} })]) }.to raise_error(described_class::InvalidReading, /jwt_vc_json/)
+  end
+
   it 'refuses two versions of a rulebook in service' do
     expect { import([pid, pid.merge('version' => '1.8')]) }.to raise_error(described_class::InvalidReading, /en service.*pid/)
   end
