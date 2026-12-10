@@ -112,6 +112,12 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Alors la page contient "L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets"
 
   @javascript
+  Scénario: L’erreur posée en quittant un champ est annoncée au lecteur d’écran, avec le nom du champ (CA5)
+    Quand je saisis "Libre_Service" dans "Identifiant du service"
+    Et je quitte le champ "Identifiant du service"
+    Alors le lecteur d’écran annonce "Identifiant du service : L’identifiant ne peut contenir que des lettres minuscules"
+
+  @javascript
   Scénario: Le message d’erreur du serveur disparaît dès que le demandeur corrige le champ (RG6)
     Quand je décris le service "Vélocité Libre-service de la métropole de Lyon 2026" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
