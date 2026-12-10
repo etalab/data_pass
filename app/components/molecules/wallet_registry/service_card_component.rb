@@ -1,5 +1,5 @@
 class Molecules::WalletRegistry::ServiceCardComponent < ApplicationComponent
-  MAX_LENGTH = AuthorizationExtensions::WalletService::SERVICE_NAME_MAX_LENGTH
+  MAX_LENGTH = AuthorizationExtensions::Wallet::Service::SERVICE_NAME_MAX_LENGTH
 
   def initialize(authorization_request:, form:)
     @authorization_request = authorization_request

@@ -44,7 +44,7 @@ module AuthorizationRequestsHelpers
     action_name == 'edit'
   end
 
-  def within_summary_action?
+  def summary_action?
     action_name == 'summary'
   end
 

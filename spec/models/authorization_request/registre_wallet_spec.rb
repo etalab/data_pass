@@ -376,7 +376,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         '  Libre-service Lyon ' => 'libre-service-lyon',
       }.each do |name, identifier|
         it "proposes « #{identifier} » for « #{name} »" do
-          expect(AuthorizationExtensions::WalletService.propose_identifier(name)).to eq(identifier)
+          expect(AuthorizationExtensions::Wallet::Service.propose_identifier(name)).to eq(identifier)
         end
       end
 
