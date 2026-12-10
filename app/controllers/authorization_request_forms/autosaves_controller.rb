@@ -2,7 +2,9 @@ class AuthorizationRequestForms::AutosavesController < AuthorizationRequestForms
   def update
     authorize @authorization_request, :autosave?
 
-    if save_draft.success?
+    @autosave = save_draft
+
+    if @autosave.success?
       @step = saved_step
       render :update, formats: :turbo_stream
     else

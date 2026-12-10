@@ -6,7 +6,7 @@
   <% end %>
 <% end %>
 
-<% if authorization_request.wallet_service_identifier_proposed? %>
+<% if autosave.wallet_service_identifier_proposed %>
   <%= turbo_stream.replace 'wallet-service-identifier', method: :morph do %>
     <%= render partial: 'authorization_request_forms/registre_wallet/service_identifier_field', locals: { f: } %>
   <% end %>
