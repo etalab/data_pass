@@ -126,6 +126,21 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+def error_messages_under_field(label)
+  field = find_field(label)
+
+  field.find(:xpath, 'ancestor::div[contains(@class, "fr-input-group")][1]').all('.fr-message--error').map(&:text)
+end
+
+Alors('le champ {string} n’a plus de message d’erreur') do |label|
+  expect(page).to have_no_css("##{find_field(label)[:id]}-messages")
+  expect(error_messages_under_field(label)).to be_empty
+end
+
+Alors('le champ {string} a pour message d’erreur {string}') do |label, message|
+  expect(error_messages_under_field(label).join(' ')).to include(message)
+end
+
 Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
   wait_for_stimulus_controller('wallet-service')
   find_field(label).send_keys(value)
