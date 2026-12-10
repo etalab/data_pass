@@ -122,6 +122,10 @@ RSpec.describe 'Wallet registry, step « Le service »' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('51/50 caractères', 'wx-count is-over', 'Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus')
     end
+
+    it 'does not put the field label before the message under the field (RG6)' do
+      expect(response.parsed_body.at_css("##{param_key}_wallet_service_name-messages").text.squish).to start_with('Le nom du service compte 51 caractères')
+    end
   end
 
   describe 'clicking « Suivant » with a badly formatted identifier' do
