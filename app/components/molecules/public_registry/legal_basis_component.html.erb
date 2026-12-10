@@ -1,0 +1,15 @@
+<% if legal_basis.text.empty? %>
+  <span class="fr-text-mention--grey"><%= t('public_registry.not_provided') %></span>
+<% else %>
+  <div class="r-legal-basis r-code">
+    <% if folded? %>
+      <%= paragraphs(legal_basis.head, ellipsis: true) %>
+      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line r-legal-basis__toggle" aria-expanded="false" aria-controls="<%= COLLAPSE_ID %>"><span class="r-legal-basis__show"><%= t('.show') %></span><span class="r-legal-basis__hide"><%= t('.hide') %></span><span class="fr-sr-only"><%= t('.subject') %></span></button>
+      <div class="fr-collapse" id="<%= COLLAPSE_ID %>">
+        <%= paragraphs(legal_basis.tail) %>
+      </div>
+    <% else %>
+      <%= paragraphs(legal_basis.text) %>
+    <% end %>
+  </div>
+<% end %>

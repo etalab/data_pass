@@ -1,24 +1,13 @@
 class Molecules::PublicRegistry::OriginFilterComponent < ApplicationComponent
-  PLACEMENTS = %i[sidebar mobile].freeze
+  TITLE_ID = 'public-registry-origin'.freeze
 
-  def initialize(url:, placement:, origins: [], query: nil)
-    raise ArgumentError, "placement must be one of #{PLACEMENTS}" unless PLACEMENTS.include?(placement)
-
+  def initialize(url:, origins: [], query: nil)
     @url = url
-    @placement = placement
     @origins = Molecules::PublicRegistry::Origin.normalize(origins)
     @query = query
   end
 
-  attr_reader :url, :placement, :origins, :query
-
-  def title_id
-    "public-registry-origin-#{placement}"
-  end
-
-  def sidebar?
-    placement == :sidebar
-  end
+  attr_reader :url, :origins, :query
 
   def tag_for(value)
     DsfrComponent::TagComponent.new(

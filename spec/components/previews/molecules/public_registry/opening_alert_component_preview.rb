@@ -4,10 +4,10 @@
 # avant l’ouverture du registre du portefeuille européen, quand le filtre « Partie utilisatrice du
 # portefeuille européen » est choisi seul, ou quand une recherche sur « portefeuille », « wallet »
 # ou « partie utilisatrice » ne donne rien (DPP-223, RG10). La page décide de l’afficher, d’après
-# `european_wallet_registry_open?`, le filtre et la recherche. La date d’ouverture est écrite dans
-# la clé de traduction du titre.
+# `european_wallet_registry_open?`, le filtre et la recherche. Le titre et le texte ne portent
+# aucune date (décision du 08/12).
 #
-# **Où** : page publique « Registre public », colonne principale, sous le compteur d’entrées.
+# **Où** : page publique « Registre public », sous le compteur d’entrées.
 class Molecules::PublicRegistry::OpeningAlertComponentPreview < ApplicationPreview
   # @label 1. Avant l’ouverture
   #

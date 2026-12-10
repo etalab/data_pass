@@ -1,0 +1,6 @@
+Règlement eIDAS, notamment l'article 26. Ainsi que suite au Mandat M460, la norme ETSI 319 411-1 et son article 6.2.2
+REG-6.2.2-02: The TSP shall collect either direct evidence or an attestation from an appropriate and
+authorized source, of the identity (e.g. name) and if applicable, any specific attributes of subjects to whom a
+certificate is issued. Submitted evidence may be in the form of either paper or electronic documentation (in
+both cases the RA shall validate their authenticity). Verification of the subject's identity shall be at time of
+registration by appropriate means.

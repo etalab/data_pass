@@ -7,7 +7,10 @@
 # relié au champ par `aria-describedby` : en placeholder, il était coupé à 375 px. Quand un filtre
 # « Origine » est choisi, un champ caché `origine` le garde.
 #
-# **Où** : page publique « Registre public », sous le chapô.
+# Deux tailles (`size:`) : `:md` par défaut, avec sa propre marge basse ; `:lg`
+# (`fr-search-bar--lg`), sans marge basse, pour le bandeau de tête.
+#
+# **Où** : page publique « Registre public », dans le bandeau de tête, sous le chapô.
 class Molecules::PublicRegistry::SearchBarComponentPreview < ApplicationPreview
   # @label 1. Vide
   #
@@ -33,5 +36,15 @@ class Molecules::PublicRegistry::SearchBarComponentPreview < ApplicationPreview
   # **Où** : page publique « Registre public », recherche sans résultat.
   def no_result
     render Molecules::PublicRegistry::SearchBarComponent.new(url: '#', query: 'lorvain')
+  end
+
+  # @label 4. Grande taille
+  #
+  # Taille du bandeau de tête : barre `fr-search-bar--lg`, sans marge basse propre, texte d’aide
+  # inchangé sous la barre.
+  #
+  # **Où** : page publique « Registre public », bandeau de tête.
+  def large
+    render Molecules::PublicRegistry::SearchBarComponent.new(url: '#', size: :lg)
   end
 end
