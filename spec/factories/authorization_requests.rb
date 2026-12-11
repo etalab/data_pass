@@ -1736,12 +1736,6 @@ FactoryBot.define do
           authorization_request.wallet_privacy_policy_url ||= 'https://www.clamart.fr/confidentialite'
           authorization_request.wallet_support_email ||= 'contact@clamart.fr'
           authorization_request.wallet_not_registered_elsewhere = true if authorization_request.data['wallet_not_registered_elsewhere'].nil?
-          authorization_request.wallet_postal_address ||= '1 place Maurice Gunsbourg, 92140 Clamart'
-          authorization_request.wallet_address_proof.attach(
-            io: Rails.root.join('spec/fixtures/dummy.pdf').open,
-            filename: 'dummy.pdf',
-            content_type: 'application/pdf'
-          )
         end
       end
     end
