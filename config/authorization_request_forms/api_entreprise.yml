@@ -30,6 +30,7 @@ api-entreprise-socle-de-base:
       - data_subvention_subventions
       - associations_djepva
       - fondations_mi_siaf
+      - associations_mi_siaf
     hide:
       - effectifs_urssaf
       - beneficiaires_effectifs_inpi
@@ -47,6 +48,9 @@ api-entreprise-socle-de-base:
       - cotisations_probtp
       - attestation_cotisations_conges_payes_chomage_intemperies_cibtp_cnetp
       - certifications_qualiopi_france_competences
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   static_blocks:
     - name: "scopes"
   initialize_with:
@@ -65,6 +69,7 @@ api-entreprise-socle-de-base:
       - data_subvention_subventions
       - associations_djepva
       - fondations_mi_siaf
+      - associations_mi_siaf
 
 api-entreprise-marches-publics:
   name: "Marchés publics"
@@ -90,8 +95,11 @@ api-entreprise-marches-publics:
       - beneficiaires_effectifs_inpi
       - fondations_mi_siaf
       - fondations_mi_siaf_comptes
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
     hide:
       - fondations_mi_siaf_controle
+      - associations_mi_siaf_controle
   initialize_with:
     cadre_juridique_nature: "R2143-13 Code de la commande publique"
     cadre_juridique_url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037730589"
@@ -106,6 +114,9 @@ api-entreprise-marches-publics:
       - fondations_mi_siaf
       - fondations_mi_siaf_comptes
       - fondations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
 
 api-entreprise-aides-publiques:
   name: "Aides publiques"
@@ -131,9 +142,13 @@ api-entreprise-aides-publiques:
       - beneficiaires_effectifs_inpi
       - fondations_mi_siaf
       - fondations_mi_siaf_comptes
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
     hide:
       - fondations_mi_siaf_beneficiaires_effectifs
       - fondations_mi_siaf_controle
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     scopes:
       - unites_legales_etablissements_insee
@@ -148,6 +163,8 @@ api-entreprise-aides-publiques:
       - cotisations_msa
       - fondations_mi_siaf
       - fondations_mi_siaf_comptes
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
 
 api-entreprise-subventions-associations:
   name: "Subventions des associations"
@@ -169,6 +186,9 @@ api-entreprise-subventions-associations:
     - name: "personal_data"
     - name: "contacts"
   scopes_config:
+    disabled:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
     hide:
       - beneficiaires_effectifs_inpi
       - fondations_mi_siaf
@@ -180,6 +200,8 @@ api-entreprise-subventions-associations:
       - cotisations_msa
       - cotisations_probtp
       - attestation_cotisations_conges_payes_chomage_intemperies_cibtp_cnetp
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     scopes:
       - unites_legales_etablissements_insee
@@ -190,6 +212,8 @@ api-entreprise-subventions-associations:
       - bilans_bdf
       - liasses_fiscales_dgfip
       - liens_capitalistiques_dgfip
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
 
 api-entreprise-detection-fraude:
   name: "Détection de la fraude"
@@ -218,6 +242,8 @@ api-entreprise-detection-fraude:
       - liens_capitalistiques_dgfip
       - fondations_mi_siaf
       - fondations_mi_siaf_comptes
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
   initialize_with:
     scopes:
       - unites_legales_etablissements_insee
@@ -235,6 +261,10 @@ api-entreprise-detection-fraude:
       - fondations_mi_siaf_comptes
       - fondations_mi_siaf_beneficiaires_effectifs
       - fondations_mi_siaf_controle
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
 
 api-entreprise-observatoire-economique:
   name: "Observatoire économique"
@@ -305,6 +335,12 @@ api-entreprise-editeur:
     - name: "scopes"
     - name: "personal_data"
     - name: "contacts"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Merci de préciser le nom de votre solution logicielle"
     description: |+
@@ -368,6 +404,12 @@ api-entreprise-portail-gru-preremplissage:
     - name: "contacts"
   static_blocks:
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Démarches liées au portail de gestion relation usagers"
     description: "Accès aux données ouvertes permettant aux usagers de pré-remplir les informations liées à leurs entreprises."
@@ -392,6 +434,11 @@ api-entreprise-portail-gru-instruction:
   scopes_config:
     disabled:
       - beneficiaires_effectifs_inpi
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Démarches liées au portail de gestion relation usagers"
     description: "Accès aux données ouvertes permettant aux usagers de pré-remplir les informations liées à leurs entreprises, ainsi qu'aux données protégées permettant l'instruction de demandes par des agents habilités"
@@ -429,6 +476,12 @@ api-entreprise-e-attestations:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Logiciel de contrôle de conformité des opérateurs économiques en vue de l'attribution ou du suivi des marchés - Solution Approval"
     description: "Dans le cadre des procédures de passation de marchés publics, nous mettons en place un outil, à destination de nos agents habilités en interne, leur permettant de récupérer les justificatifs nécessaires au dépôt et à l'instruction du dossier de candidature.\r\nL'accès à l'API Entreprise nous permettra d'accéder aux justificatifs sans avoir à les demander aux prestataires.\r\nCet outil s'appuie sur la solution de l'éditeur Approval."
@@ -470,6 +523,12 @@ api-entreprise-provigis:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Outil de contrôle de conformité des titulaires de marchés - Solution Provigis"
     description: "Dans le cadre des procédures de passation de marchés publics, nous mettons en place un outil, à destination de nos agents habilités en interne, leur permettant de collecter, contrôler et stocker les documents de conformité de leurs prestataires et sous-traitants.\r\nL’accès à l’API Entreprise nous permettra d’accéder aux justificatifs sans avoir à les demander aux prestataires.\r\n\r\nCet outil s’appuie sur la solution de l’éditeur Provigis.\r\n\r\nhttps://www.provigis.com/"
@@ -511,6 +570,12 @@ api-entreprise-entrouvert:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Démarches liées au portail de gestion relation usagers"
     description: "Logiciel de gestion de la relation usagers particuliers , entreprises et associations pour les collectivités"
@@ -549,6 +614,12 @@ api-entreprise-achat-solution:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Outil de contrôle de conformité des candidats et titulaires de marchés publics"
     description: "Dans le cadre des procédures de passation de marchés publics, nous mettons en place un outil, à destination des acheteurs adhérents, leur permettant de récupérer les justificatifs nécessaires au dépôt et à l’instruction du dossier de candidature ainsi qu’au contrôle périodique de la régularité fiscale et sociale des entreprises\r\nL’accès à l’API Entreprise nous permettra d’accéder aux justificatifs sans avoir à les demander aux prestataires.\r\nCet outil s’appuie sur la solution de l’éditeur Achat Solution.\r\n\r\nhttps://www.achat-solution.com/"
@@ -590,6 +661,12 @@ api-entreprise-mgdis:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Solution Portail des aides de l'éditeur MGDIS"
     description: |
@@ -636,6 +713,12 @@ api-entreprise-mgdis-nexys-relation-usagers:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Nexys Relation Usagers de l’éditeur MGDIS"
     description: |
@@ -668,6 +751,12 @@ api-entreprise-atexo:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Outil de dématérialisation des appels d’offres des marchés publics - Solution LOCAL TRUST MPE"
     description: "Afin de faciliter cette investigation du marché fournisseurs, ATEXO propose le module de Sourcing. Combiné au profil acheteur MPE, il permet aux entreprises de mettre en avant leurs informations.\r\nBasé sur l’open data et les renseignements des entreprises, ce module présente aux acheteurs des fiches fournisseurs complètes : établissements, éléments financiers, contrats publics, références significatives, expertises, contacts qualifiés, etc."
@@ -714,6 +803,12 @@ api-entreprise-setec-atexo:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: "Outil de dématérialisation des appels d’offres des marchés publics - Solution LOCAL TRUST MPE via SETEC"
     description: |+
@@ -766,6 +861,12 @@ api-entreprise-inetum:
     - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+  scopes_config:
+    hide:
+      - associations_mi_siaf
+      - associations_mi_siaf_comptes
+      - associations_mi_siaf_beneficiaires_effectifs
+      - associations_mi_siaf_controle
   initialize_with:
     intitule: Gestion financière pour les services financiers des collectivités territoriales
     description: Astre GF est une solution logicielle Back office, de gestion financière destinée aux services financiers des collectivités territoriales. Les données "Insee , unités légales" récupérées via API entreprise permettent de fiabiliser la base des tiers des collectivités pour le suivi des contrats des marchés publics.
