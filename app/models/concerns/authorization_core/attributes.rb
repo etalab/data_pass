@@ -1,6 +1,12 @@
 module AuthorizationCore::Attributes
   extend ActiveSupport::Concern
 
+  def self.sanitize_html(value)
+    return if value.blank?
+
+    CGI.unescapeHTML(Loofah.fragment(value.to_s).scrub!(:strip).to_text)
+  end
+
   included do
     unless respond_to?(:extra_attributes)
       def self.extra_attributes
@@ -9,6 +15,10 @@ module AuthorizationCore::Attributes
 
       def self.extra_array_attributes
         @extra_array_attributes ||= []
+      end
+
+      def self.extra_nested_attributes
+        @extra_nested_attributes ||= {}
       end
 
       def self.add_attributes(*names)
@@ -84,9 +94,7 @@ module AuthorizationCore::Attributes
       private
 
       def sanitize_html(value)
-        return if value.blank?
-
-        CGI.unescapeHTML(Loofah.fragment(value.to_s).scrub!(:strip).to_text)
+        AuthorizationCore::Attributes.sanitize_html(value)
       end
     end
   end

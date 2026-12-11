@@ -1,4 +1,6 @@
 class Molecules::FormErrorSummaryComponent < ApplicationComponent
+  INTERPOLATED_OPTIONS = %i[count use_name attestation_name].freeze
+
   def initialize(record:, field_ids: {})
     @record = record
     @field_ids = field_ids
@@ -26,17 +28,21 @@ class Molecules::FormErrorSummaryComponent < ApplicationComponent
 
   def summary_for(error)
     model = record.model_name.element
-    attribute = error.base.class.human_attribute_name(error.attribute)
+    options = interpolation_options(error)
     key = error_key(error)
 
     if I18n.exists?("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}")
-      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}", attribute:, **error.options.slice(:count))
+      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{error.attribute}.#{key}", **options)
     else
-      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{key}", attribute:, default: error.full_message)
+      I18n.t("molecules.form_error_summary_component.messages.#{model}.#{key}", **options, default: error.full_message)
     end
   end
 
   def error_key(error)
     error.options[:message].is_a?(Symbol) ? error.options[:message] : error.type
+  end
+
+  def interpolation_options(error)
+    error.options.slice(*INTERPOLATED_OPTIONS).merge(attribute: error.base.class.human_attribute_name(error.attribute))
   end
 end
