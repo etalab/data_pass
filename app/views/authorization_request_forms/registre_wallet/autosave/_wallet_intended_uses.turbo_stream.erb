@@ -1,4 +1,7 @@
 <% authorization_request.wallet_intended_uses.each do |use| %>
+  <%= turbo_stream.update "wallet-preview-#{use.id}" do %>
+    <%= render Molecules::WalletRegistry::WalletPreviewScreenComponent.new(authorization_request:, use:) %>
+  <% end %>
   <%= turbo_stream.replace Molecules::WalletRegistry::AttestationsSummaryComponent.dom_id(use) do %>
     <%= render Molecules::WalletRegistry::AttestationsSummaryComponent.new(use:) %>
   <% end %>

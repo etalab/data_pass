@@ -1,0 +1,30 @@
+<div class="wx-sticky">
+  <h3 class="wx-preview-title fr-mb-1w"><%= wallet_intended_uses_t('preview.title') %></h3>
+  <% if uses.size > 1 %>
+    <div class="fr-select-group fr-mb-2w">
+      <label class="fr-label" for="wallet-preview-use">
+        <%= wallet_intended_uses_t('preview.select_label') %>
+        <span class="fr-hint-text"><%= wallet_intended_uses_t('preview.select_hint') %></span>
+      </label>
+      <select class="fr-select" id="wallet-preview-use" data-wallet-intended-uses-target="previewSelect" data-action="wallet-intended-uses#previewChanged">
+        <% uses.each do |use| %>
+          <%= tag.option use.display_name, value: use.id, selected: use == previewed_use %>
+        <% end %>
+      </select>
+    </div>
+  <% end %>
+
+  <% if uses.empty? %>
+    <div class="wallet-preview fr-mb-2w">
+      <div class="wallet-preview__screen">
+        <p class="fr-text--sm fr-mb-0"><%= wallet_intended_uses_t('preview.empty') %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <% uses.each do |use| %>
+    <%= tag.div class: 'wallet-preview fr-mb-2w', id: "wallet-preview-#{use.id}", data: { wallet_intended_uses_target: 'preview', use_id: use.id } do %>
+      <%= render Molecules::WalletRegistry::WalletPreviewScreenComponent.new(authorization_request:, use:) %>
+    <% end %>
+  <% end %>
+</div>

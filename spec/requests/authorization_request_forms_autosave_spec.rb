@@ -106,9 +106,11 @@ RSpec.describe 'Autosave of an authorization request draft' do
       let(:attributes) { { wallet_intended_uses_attributes: { '0' => { id: use.id, purpose: 'Vérifier l’âge avant de louer un vélo.' } } } }
       let(:step) { 'wallet_intended_uses' }
 
-      it 'refreshes the summary of each card' do
+      it 'refreshes the preview of each use, and the summary of its card' do
         autosave
 
+        preview = Nokogiri::HTML5.fragment(response.body).at_css(%(turbo-stream[action="update"][target="wallet-preview-#{use.id}"]))
+        expect(preview.at_css('template').inner_html).to include('Vérifier l’âge avant de louer un vélo.', 'Plus de 18 ans')
         expect(response.body).to include(%(turbo-stream action="replace" target="wallet-card-summary-#{use.id}"))
       end
     end

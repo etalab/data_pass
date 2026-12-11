@@ -81,10 +81,19 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
 .cat-item p { margin: 0; font-size: .875rem; }
 .cat-badges { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: .25rem 0 .5rem; }
 .cat-count { font-size: .875rem; color: var(--text-mention-grey); margin: .75rem 0; }
+.wx-sticky { position: sticky; top: 4.5rem; }
+.wx-preview-title { font-size: 1rem; line-height: 1.5rem; color: var(--text-default-grey); }
+.wallet-preview { border: 1px solid var(--border-default-grey); border-radius: 1.5rem; padding: 1.25rem 1rem; background: var(--background-alt-grey); }
+.wallet-preview__screen { background: var(--background-default-grey); border-radius: .75rem; padding: 1rem; }
+.wallet-preview__label { font-size: .75rem; color: var(--text-mention-grey); margin: .75rem 0 .125rem; }
+.wallet-preview__value { font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.wallet-preview .fr-btns-group { margin-top: 1rem; }
+.wallet-preview ul { margin: .25rem 0 0; padding-left: 1rem; }
 .sum-usage { padding: .5rem 1.5rem 1.5rem; background-color: var(--background-default-grey); }
 .sum-usage__data { margin-top: 1rem; }
 .sum-usage .contact-card__attribute-value { overflow-wrap: anywhere; }
 .sum-usage__att { margin: 0 0 .25rem; font-weight: 700; font-size: .875rem; }
 .sum-usage__att + .fr-tags-group { margin-bottom: .5rem; }
+@media (max-width: 767px) { .wx-sticky { position: static; } }
 .wx-body [hidden] { display: none !important; }
 .wx-card-head:has([aria-expanded="true"]) .att-summary { display: none; }

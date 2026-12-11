@@ -1570,6 +1570,23 @@ fr:
             description_html: "Le catalogue appartient à la Commission européenne : DataPass ne peut pas l’enrichir. Pour l’instant, le registre ne propose que les attestations de ce catalogue. Si celle dont vous avez besoin n’y figure pas, écrivez à <a class=\"fr-link\" href=\"mailto:%{support_email}\" title=\"Écrire à l’équipe du registre : %{support_email}\">l’équipe du registre</a>."
           page_title: Ajouter une attestation à l’utilisation prévue « %{name} »
           back: Revenir à l’utilisation prévue
+        preview:
+          title: Ce que verra l’usager
+          select_label: Utilisation prévue affichée
+          select_hint: Choisissez l’utilisation à prévisualiser.
+          kicker: Demande de partage de données
+          who: Qui demande
+          what: Ce qui est demandé
+          why: Pourquoi
+          rights: Vos droits
+          no_data: Aucune donnée
+          no_purpose: Finalité à rédiger
+          empty: Ajoutez une utilisation prévue pour voir l’aperçu.
+          privacy_policy: Politique de confidentialité
+          privacy_policy_title: Politique de confidentialité - nouvelle fenêtre
+          authority: "Autorité : CNIL"
+          refuse: Refuser
+          share: Partager
         summary:
           none: Aucune utilisation prévue.
           purpose: Finalité

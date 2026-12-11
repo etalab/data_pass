@@ -34,11 +34,16 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   describe 'GET the step with one use' do
     before { get step_path }
 
-    it 'shows the use and its attestation with the checked data' do
+    it 'shows the use, its attestation with the checked data, and no preview selector' do
       age_over_18 = mdl.claims.find_by!(identifier: 'age_over_18')
 
       expect(response.body).to include('Vérifier la majorité', 'Permis de conduire mobile · ', '1 donnée demandée', 'soit <strong>1</strong>')
       expect(response.body).to match(/value="#{age_over_18.id}"[^>]*checked="checked"/)
+      expect(response.body).not_to include('Utilisation prévue affichée', 'Ajoutez une utilisation prévue pour voir l’aperçu.')
+    end
+
+    it 'links the preview to the privacy policy of the use' do
+      expect(response.body).to include("href=\"#{use.effective_privacy_policy_url}\"", 'title="Politique de confidentialité - nouvelle fenêtre"')
     end
   end
 

@@ -10,13 +10,14 @@ export function plural (wordings, count) {
 }
 
 export default class extends Controller {
-  static targets = ['card', 'cardToggle', 'title', 'totals', 'purposeCounter', 'attestation', 'claimsCount', 'group', 'groupCount', 'groupToggle', 'sectionToggle', 'claimError']
+  static targets = ['card', 'cardToggle', 'title', 'totals', 'purposeCounter', 'attestation', 'claimsCount', 'group', 'groupCount', 'groupToggle', 'sectionToggle', 'preview', 'previewSelect', 'claimError']
   static values = { wordings: Object }
 
   connect () {
     this.cardTargets.forEach((card) => this.setCardOpen(card, card.dataset.open === 'true'))
     this.attestationTargets.forEach((attestation) => this.initializeGroups(attestation))
     this.sectionToggleTargets.forEach((button) => this.setExpanded(button, false))
+    this.showPreview(this.hasPreviewSelectTarget ? this.previewSelectTarget.value : this.previewTargets[0]?.dataset.useId)
   }
 
   toggleCard (event) {
@@ -43,6 +44,7 @@ export default class extends Controller {
     const title = card.querySelector('[data-wallet-intended-uses-target~="title"]')
 
     if (name) title.textContent = name
+    this.previewOptionsOf(card).forEach((option) => { if (name) option.textContent = name })
   }
 
   purposeChanged (event) {
@@ -63,6 +65,41 @@ export default class extends Controller {
     group.querySelector('[data-wallet-intended-uses-target~="groupCount"]').textContent = plural(this.wordingsValue.groupCount, this.checkedIn(group).length)
     this.refreshTotals(card)
     if (this.checkedIn(attestation).length > 0) this.clearClaimError(attestation)
+  }
+
+  disconnect () {
+    window.cancelAnimationFrame(this.scrollFrame)
+  }
+
+  previewChanged () {
+    this.showPreview(this.previewSelectTarget.value)
+  }
+
+  followFocus (event) {
+    this.follow(this.cardOf(event.target))
+  }
+
+  followScroll () {
+    if (!this.hasPreviewSelectTarget || this.scrollFrame) return
+
+    this.scrollFrame = window.requestAnimationFrame(() => {
+      this.scrollFrame = null
+      this.follow(this.cardAtReadingLine())
+    })
+  }
+
+  follow (card) {
+    if (!this.hasPreviewSelectTarget || !card || card.dataset.useId === this.previewSelectTarget.value) return
+
+    this.previewSelectTarget.value = card.dataset.useId
+    this.showPreview(card.dataset.useId)
+  }
+
+  cardAtReadingLine () {
+    const readingLine = window.innerHeight / 3
+    const reached = this.cardTargets.filter((card) => card.getBoundingClientRect().top <= readingLine)
+
+    return reached[reached.length - 1] || this.cardTargets[0]
   }
 
   setCardOpen (card, open) {
@@ -106,11 +143,19 @@ export default class extends Controller {
     card.querySelectorAll('[data-wallet-intended-uses-target~="totals"]').forEach((element) => { element.textContent = text })
   }
 
+  showPreview (useId) {
+    this.previewTargets.forEach((preview) => { preview.hidden = preview.dataset.useId !== useId })
+  }
+
   checkedIn (element) {
     return Array.from(element.querySelectorAll('input[type="checkbox"]:checked'))
   }
 
   cardOf (element) {
     return element.closest('[data-wallet-intended-uses-target~="card"]')
+  }
+
+  previewOptionsOf (card) {
+    return this.hasPreviewSelectTarget ? Array.from(this.previewSelectTarget.options).filter((option) => option.value === card.dataset.useId) : []
   }
 }

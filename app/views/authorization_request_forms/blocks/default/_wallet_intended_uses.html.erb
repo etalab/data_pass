@@ -1,6 +1,6 @@
 <% uses = @authorization_request.wallet_intended_uses_with_rulebooks %>
 
-<%= tag.div id: 'wallet-intended-uses', data: { controller: 'wallet-intended-uses', wallet_intended_uses_wordings_value: wallet_intended_uses_client_wordings } do %>
+<%= tag.div id: 'wallet-intended-uses', data: { controller: 'wallet-intended-uses', action: 'focusin->wallet-intended-uses#followFocus scroll@window->wallet-intended-uses#followScroll:passive', wallet_intended_uses_wordings_value: wallet_intended_uses_client_wordings } do %>
   <div class="wx-counter fr-mb-3w">
     <span class="fr-icon-award-line fr-icon--sm" aria-hidden="true"></span>
     <p class="fr-text--sm fr-mb-0"><%= wallet_intended_uses_t('certificates_html', count: @authorization_request.wallet_registration_certificates_count) %></p>
@@ -23,6 +23,10 @@
         id: 'wallet-add-intended-use',
         class: 'fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-add-line fr-mt-3w',
         autofocus: params[:focus] == 'add_use') %>
+    </div>
+
+    <div class="fr-col-12 fr-col-lg-4">
+      <%= render Molecules::WalletRegistry::WalletPreviewComponent.new(authorization_request: @authorization_request, uses:, previewed_use: wallet_previewed_use(@authorization_request, uses)) %>
     </div>
   </div>
 <% end %>
