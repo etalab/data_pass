@@ -23,6 +23,18 @@ fr:
             wallet_support_channel_missing: "Assistance aux usagers : indiquez au moins un moyen."
           wallet_not_registered_elsewhere:
             accepted: Cochez cette case pour continuer.
+          wallet_service_name:
+            blank: "Nom du service : indiquez un nom"
+            wallet_service_name_too_long: "Nom du service : %{count} caractères, le maximum est 50"
+          wallet_service_identifier:
+            blank: "Identifiant du service : indiquez un identifiant"
+            wallet_service_identifier_format: "Identifiant du service : corrigez le format, par exemple libre-service-lyon"
+            wallet_service_identifier_taken: "Identifiant du service : déjà utilisé, choisissez-en un autre"
+          wallet_service_description:
+            blank: "Description du service : décrivez le service"
+            wallet_service_description_too_short: "Description du service : 15 caractères au moins, avec des mots"
+          wallet_service_name_proof:
+            wallet_service_name_proof_missing: "Justificatif du nom du service : joignez un document"
     wallet_registry:
       organization_summary_component:
         identification: Identification

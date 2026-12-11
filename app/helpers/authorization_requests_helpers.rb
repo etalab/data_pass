@@ -37,11 +37,15 @@ module AuthorizationRequestsHelpers
   end
 
   def step_name_in_params?
-    build_controller? || within_edit?
+    controller_name == 'build' || within_edit?
   end
 
   def within_edit?
     action_name == 'edit'
+  end
+
+  def summary_action?
+    action_name == 'summary'
   end
 
   # rubocop:disable-next Rails/HelperInstanceVariable

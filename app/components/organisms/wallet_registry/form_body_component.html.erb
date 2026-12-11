@@ -1,5 +1,6 @@
 <%= tag.div class: 'wx-body fr-background-alt--grey fr-pt-5w fr-pb-4w', data: body_data do %>
   <div class="fr-container fr-container--with-tiny-alert">
+    <p class="fr-sr-only" role="status" id="wallet-field-format-announcer" data-field-format-target="announcer"></p>
     <% if flash_alerts? %>
       <div id="flash-alerts">
         <%= render partial: 'shared/alerts', locals: { kinds: flash_kinds } %>

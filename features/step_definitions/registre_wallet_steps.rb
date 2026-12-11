@@ -126,6 +126,36 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+def error_messages_under_field(label)
+  field = find_field(label)
+
+  field.find(:xpath, 'ancestor::div[contains(@class, "fr-input-group")][1]').all('.fr-message--error').map(&:text)
+end
+
+Alors('le champ {string} n’a plus de message d’erreur') do |label|
+  expect(page).to have_no_css("##{find_field(label)[:id]}-messages")
+  expect(error_messages_under_field(label)).to be_empty
+end
+
+Alors('le champ {string} a pour message d’erreur {string}') do |label, message|
+  expect(error_messages_under_field(label).join(' ')).to include(message)
+end
+
+Alors('le lecteur d’écran annonce {string}') do |text|
+  expect(page).to have_css('[role="status"]#wallet-field-format-announcer', text:, visible: :all)
+end
+
+Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
+  wait_for_stimulus_controller('wallet-service')
+  find_field(label).send_keys(value)
+end
+
+Quand('j’efface au clavier le champ {string} puis tape {string}') do |label, value|
+  wait_for_stimulus_controller('wallet-service')
+  field = find_field(label)
+  field.send_keys(*Array.new(field.value.length, :backspace), value)
+end
+
 Quand('je remplis {string} avec {string}, je quitte le champ et le brouillon s’enregistre') do |label, value|
   wait_for_stimulus_controller('autosave')
   previous_saved_at = find_by_id('wallet-saved-at')['data-saved-at']
@@ -160,4 +190,48 @@ end
 
 Quand('ma demande du registre wallet ne peut plus être modifiée') do
   AuthorizationRequest::RegistreWallet.last.archive!
+end
+
+WALLET_REQUEST_STATES = {
+  'en cours de vérification' => :submitted,
+  'en brouillon' => :draft,
+}.freeze
+
+Sachantque('un autre service de mon organisation, {string}, utilise l’identifiant {string}') do |state, identifier|
+  organization = current_user!.current_organization
+  other_applicant = FactoryBot.create(:user)
+  add_current_organization_to_user(other_applicant, organization)
+  other_applicant.save!
+
+  FactoryBot.create(:authorization_request, :registre_wallet, WALLET_REQUEST_STATES.fetch(state), organization:, applicant: other_applicant, wallet_service_identifier: identifier)
+end
+
+Quand('je remplis l’étape « L’organisation » du registre wallet') do
+  steps %(
+    Quand je remplis ce que le registre publie
+    Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
+    Et je clique sur "Suivant"
+    Alors la page contient "Quel service demandera des données au wallet ?"
+  )
+end
+
+def fill_in_without_typing(label, with:)
+  return fill_in(label, with:) unless javascript?
+
+  page.execute_script('window._cuprite.set(arguments[0], arguments[1])', find_field(label), with)
+end
+
+Quand('je saisis {string} dans {string}') do |value, label|
+  fill_in_without_typing label, with: value
+end
+
+Quand('je décris le service {string} avec l’identifiant {string} sans justificatif') do |name, identifier|
+  fill_in_without_typing 'Nom du service', with: name
+  fill_in_without_typing 'Identifiant du service', with: identifier
+  fill_in_without_typing 'Description du service', with: 'Location de vélos en libre-service dans la métropole de Lyon.'
+end
+
+Quand('je décris le service {string} avec l’identifiant {string}') do |name, identifier|
+  steps %(Quand je décris le service "#{name}" avec l’identifiant "#{identifier}" sans justificatif)
+  find_field('authorization_request_registre_wallet_wallet_service_name_proof', visible: :all).set(Rails.root.join('spec/fixtures/dummy.pdf').to_s)
 end
