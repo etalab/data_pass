@@ -38,6 +38,16 @@ name_proof = lambda do
   }
 end
 
+declare_an_intended_use = lambda do |request|
+  driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
+  use = request.wallet_intended_uses.build(
+    name: 'Vérifier la majorité',
+    purpose: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.',
+    start_date: Date.current + 30
+  )
+  use.add_attestation(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
+end
+
 create_wallet_request = lambda do |applicant, service, under_verification:|
   request = AuthorizationRequest::RegistreWallet.create!(
     form_uid: 'registre-wallet',
@@ -49,6 +59,7 @@ create_wallet_request = lambda do |applicant, service, under_verification:|
   next request unless under_verification
 
   request.wallet_service_name_proof.attach(name_proof.call)
+  declare_an_intended_use.call(request)
   AuthorizationRequestIdentity.new(request).copy_from_organization
   request.update!(state: 'submitted', last_submitted_at: Time.zone.now)
   request
