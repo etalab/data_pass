@@ -13,7 +13,7 @@ RSpec.describe Molecules::WalletRegistry::CatalogRulebookComponent, type: :compo
   end
 
   it 'submits the form of the step from the window, out of the frame' do
-    expect(rendered).to have_css("button[type='submit'][name='wallet_command'][value='#{command}'][data-turbo-frame='_top']")
+    expect(rendered).to have_css("button[type='submit'][form='#{ActionView::RecordIdentifier.dom_id(authorization_request)}'][name='wallet_command'][value='#{command}'][data-turbo-frame='_top']")
     expect(rendered).to have_no_css('form')
   end
 

@@ -3,7 +3,7 @@
 <% end %>
 
 <%= render Molecules::WalletRegistry::PanelComponent.new(title: f.wording_for('wallet_organization.published.title')) do %>
-  <p class="fr-text--sm wx-muted"><%= f.wording_for('wallet_organization.published.description') %></p>
+  <p class="fr-text--sm fr-text-mention--grey"><%= f.wording_for('wallet_organization.published.description') %></p>
 
   <div class="fr-grid-row">
     <div class="fr-col-12 fr-col-md-8">
@@ -48,7 +48,7 @@
 <% end %>
 
 <%= render Molecules::WalletRegistry::PanelComponent.new do %>
-  <div class="wx-engage">
+  <div class="fr-background-alt--grey fr-pt-5v fr-px-5v fr-pb-1w fr-mt-3w">
     <p class="fr-text--bold fr-mb-2w"><%= f.wording_for('wallet_organization.commitment.title') %></p>
     <%= f.dsfr_check_box :wallet_not_registered_elsewhere, required: true, label_text: @authorization_request.wallet_commitment_label, class: 'fr-mb-2w' %>
   </div>

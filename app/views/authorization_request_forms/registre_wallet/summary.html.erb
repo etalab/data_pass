@@ -1,5 +1,4 @@
 <% set_title! t('page_titles.authorization_request_summary', definition_name: @authorization_request.definition.name) %>
-<% provide :wallet_registry_summary, 'true' %>
 
 <%= authorization_request_form(@authorization_request) do |f| %>
   <div id="<%= dom_id(@authorization_request, :summary) %>">

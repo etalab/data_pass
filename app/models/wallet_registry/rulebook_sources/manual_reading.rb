@@ -1,6 +1,8 @@
 class WalletRegistry::RulebookSources::ManualReading
   PATH = Rails.root.join('db/wallet_registry/releve_catalogue_ue.yml')
-  RULEBOOK_KEYS = %w[version name category version_label documentation_url schema_uri keywords provisional_note].freeze
+  RULEBOOK_KEYS = %w[identifier version retired name category version_label documentation_url schema_uri keywords provisional_note].freeze
+
+  class InvalidReading < StandardError; end
 
   def self.import!(path = PATH)
     new(path).rulebooks.map { |payload| WalletRegistry::ImportRulebook.call(payload) }
@@ -11,24 +13,36 @@ class WalletRegistry::RulebookSources::ManualReading
   end
 
   def rulebooks
-    @config.fetch('rulebooks').map { |identifier, hash| rulebook_payload(identifier, hash) }
+    entries = @config.fetch('rulebooks')
+    refuse_duplicates(entries.map { |entry| entry.values_at('identifier', 'version').join(' ') }, 'Versions en double dans le relevé')
+    refuse_duplicates(entries.reject { |entry| entry['retired'] }.map { |entry| entry.fetch('identifier') }, 'Plusieurs versions en service dans le relevé')
+    entries.map { |entry| rulebook_payload(entry) }
   end
 
   private
 
-  def rulebook_payload(identifier, hash)
-    hash.slice(*RULEBOOK_KEYS).merge(
-      'source' => @config.fetch('source'),
-      'identifier' => identifier,
-      'provisional' => @config.fetch('provisional'),
-      'source_details' => @config.fetch('source_details'),
-      'formats' => hash.fetch('formats').map { |format, meta| format_payload(format, meta) },
-      'claims' => claims_payload(hash.fetch('groups'))
-    )
+  def refuse_duplicates(keys, message)
+    duplicates = keys.tally.select { |_, count| count > 1 }.keys
+    raise InvalidReading, "#{message} : #{duplicates.join(', ')}" if duplicates.any?
   end
 
-  def format_payload(format, meta)
-    { 'format' => format, 'vct' => Array(meta['vct_values']).first, 'doctype' => meta['doctype_value'] }
+  def rulebook_payload(hash)
+    hash.slice(*RULEBOOK_KEYS).merge(
+      'source' => @config.fetch('source'),
+      'provisional' => @config.fetch('provisional'),
+      'source_details' => @config.fetch('source_details'),
+      'claims' => claims_payload(hash.fetch('groups'))
+    ).merge(formats_payload(hash.fetch('formats')))
+  end
+
+  def formats_payload(formats)
+    unknown_formats = formats.keys - WalletRegistry::RulebookFormat::LABELS.keys
+    raise InvalidReading, "Formats inconnus dans le relevé : #{unknown_formats.join(', ')}" if unknown_formats.any?
+
+    {
+      'format_sd_jwt_vct' => formats.dig(WalletRegistry::RulebookFormat::SD_JWT, 'vct_value'),
+      'format_mdoc_doctype' => formats.dig(WalletRegistry::RulebookFormat::MDOC, 'doctype_value')
+    }
   end
 
   def claims_payload(groups)
@@ -44,7 +58,8 @@ class WalletRegistry::RulebookSources::ManualReading
       'requirement' => claim.fetch('presence'),
       'group_name' => claim.fetch('group_name'),
       'position' => position,
-      'paths' => claim.fetch('paths')
+      'sd_jwt_path' => claim.fetch('paths')[WalletRegistry::RulebookFormat::SD_JWT],
+      'mdoc_path' => claim.fetch('paths')[WalletRegistry::RulebookFormat::MDOC]
     }
   end
 end

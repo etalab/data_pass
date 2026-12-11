@@ -52,10 +52,6 @@ module WalletIntendedUsesHelper
     ].join(' · ')
   end
 
-  def wallet_selected_claims(attestation)
-    attestation.selected_claims
-  end
-
   def wallet_intended_uses_client_wordings
     {
       purposeCounter: wallet_intended_uses_t('fields.purpose.counter', count: '__count__', max: WalletRegistry::IntendedUse::PURPOSE_MAX_LENGTH),
@@ -67,40 +63,11 @@ module WalletIntendedUsesHelper
       edit: wallet_intended_uses_t('card.edit'),
       collapse: wallet_intended_uses_t('card.collapse'),
       showClaims: wallet_intended_uses_t('attestation.show_claims'),
-      hideClaims: wallet_intended_uses_t('attestation.hide_claims'),
-      noData: wallet_intended_uses_t('preview.no_data'),
-      noPurpose: wallet_intended_uses_t('preview.no_purpose'),
-      errorSummaryTitle: error_summary_title_wordings
+      hideClaims: wallet_intended_uses_t('attestation.hide_claims')
     }.to_json
   end
 
-  def wallet_preview_privacy_policy(use)
-    label = wallet_intended_uses_t('preview.privacy_policy')
-    url = use.effective_privacy_policy_url
-    return label unless url.present? && WalletRegistry::IntendedUse::HTTPS_URL_FORMAT.match?(url)
-
-    link_to(url, target: '_blank', rel: 'noopener', title: wallet_intended_uses_t('preview.privacy_policy_title')) do
-      safe_join([label, tag.span(wallet_intended_uses_t('new_window'), class: 'fr-sr-only')])
-    end
-  end
-
-  def wallet_summary_period(use)
-    return wallet_intended_uses_t('summary.period_missing') if use.start_date.blank?
-
-    start = l(use.start_date)
-    return wallet_intended_uses_t('summary.period_open', start:) if use.end_date.blank?
-
-    wallet_intended_uses_t('summary.period_from_to', start:, end: l(use.end_date))
-  end
-
   private
-
-  def error_summary_title_wordings
-    scope = 'molecules.form_error_summary_component.title'
-    one = t("#{scope}.one", count: '__count__')
-
-    { zero: one, one:, other: t("#{scope}.other", count: '__count__') }
-  end
 
   def plural_wordings(key)
     one = t("#{WORDING_SCOPE}.#{key}.one", count: '__count__')

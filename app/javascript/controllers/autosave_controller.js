@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus'
 
 export default class extends Controller {
-  static values = { url: String }
+  static values = { url: String, statusId: String, failureMessage: String }
 
   connect () {
     this.form = this.element.closest('form')
@@ -23,6 +23,7 @@ export default class extends Controller {
 
     this.abort()
     this.controller = new AbortController()
+    const typing = this.typingSnapshot()
 
     fetch(this.urlValue, {
       method: 'POST',
@@ -31,15 +32,50 @@ export default class extends Controller {
       credentials: 'same-origin',
       signal: this.controller.signal
     })
-      .then((response) => this.isTurboStream(response) ? response.text() : '')
-      .then((html) => { if (html) window.Turbo.renderStreamMessage(html) })
-      .catch(() => {})
+      .then((response) => {
+        if (!this.isTurboStream(response)) throw new Error('autosave failed')
+
+        return response.text()
+      })
+      .then((html) => window.Turbo.renderStreamMessage(this.withoutStreamsOverTyping(html, typing)))
+      .catch((error) => { if (error.name !== 'AbortError') this.showFailure() })
+  }
+
+  showFailure () {
+    const status = document.getElementById(this.statusIdValue)
+    if (!status) return
+
+    status.classList.add('wx-saved--failed')
+    status.textContent = this.failureMessageValue
   }
 
   isTurboStream (response) {
     const contentType = response.headers.get('Content-Type') || ''
 
     return response.ok && !response.redirected && contentType.startsWith('text/vnd.turbo-stream.html')
+  }
+
+  typingSnapshot () {
+    return new Map(Array.from(this.form.elements).map((field) => [field, this.fieldState(field)]))
+  }
+
+  fieldState (field) {
+    return field.type === 'checkbox' || field.type === 'radio' ? field.checked : field.value
+  }
+
+  withoutStreamsOverTyping (html, valuesWhenSent) {
+    const template = document.createElement('template')
+    template.innerHTML = html
+
+    template.content.querySelectorAll('turbo-stream[target]').forEach((stream) => {
+      const target = document.getElementById(stream.getAttribute('target'))
+      const typedSinceSent = target && Array.from(target.querySelectorAll('input, textarea, select'))
+        .some((field) => valuesWhenSent.has(field) && this.fieldState(field) !== valuesWhenSent.get(field))
+
+      if (typedSinceSent) stream.remove()
+    })
+
+    return template.innerHTML
   }
 
   abort () {

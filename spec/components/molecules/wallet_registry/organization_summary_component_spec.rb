@@ -43,7 +43,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
   describe 'public sector line' do
     def public_sector_value
       rendered
-      page.find(:xpath, "//div[contains(@class, 'contact-card__attribute-label')][normalize-space() = 'Organisme du secteur public']/following-sibling::div").text.strip
+      page.find(:xpath, "//dt[normalize-space() = 'Organisme du secteur public']/following-sibling::dd").text.strip
     end
 
     it 'says yes for a municipality, with the reason' do

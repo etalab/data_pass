@@ -10,7 +10,9 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
   it 'lists the attestations, the first one opened, and offers the catalog' do
     expect(rendered).to have_css('.att-d', count: 1)
     expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"]', text: 'Permis de conduire mobile')
-    expect(rendered).to have_css("button##{add_button_id}[aria-controls='wallet-catalog-#{use.id}'][data-fr-opened='false']", text: 'Ajouter une attestation')
+    catalog_path = "/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations"
+
+    expect(rendered).to have_css("a##{add_button_id}[href='#{catalog_path}'][aria-controls='main-modal'][data-turbo-frame='main-modal-content']", text: 'Ajouter une attestation')
   end
 
   context 'when the applicant comes back from the catalog with a new attestation' do
@@ -33,7 +35,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
     it 'says that no attestation is requested, and links the error to the add button' do
       expect(rendered).to have_text('Aucune attestation')
       expect(rendered).to have_css("##{add_button_id}-messages .fr-message--error")
-      expect(rendered).to have_css("button##{add_button_id}[aria-describedby='#{add_button_id}-messages']")
+      expect(rendered).to have_css("a##{add_button_id}[aria-describedby='#{add_button_id}-messages']")
     end
   end
 
@@ -41,7 +43,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
     let(:focus_key) { 'add_attestation' }
 
     it 'focuses it' do
-      expect(rendered).to have_css("button##{add_button_id}[autofocus]")
+      expect(rendered).to have_css("a##{add_button_id}[autofocus]")
     end
   end
 end

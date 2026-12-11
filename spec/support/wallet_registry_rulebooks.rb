@@ -1,5 +1,5 @@
 RSpec.configure do |config|
-  config.before(:suite) do
-    WalletRegistry::RulebookSources::ManualReading.import!
+  config.before(:all) do
+    WalletRegistry::RulebookSources::ManualReading.import! unless WalletRegistry::Rulebook.exists?
   end
 end

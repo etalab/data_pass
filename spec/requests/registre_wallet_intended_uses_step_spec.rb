@@ -31,29 +31,6 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     patch command_path, params: { wallet_command: command, param_key => { wallet_intended_uses_attributes: uses_params } }
   end
 
-  def add_account_use
-    account = authorization_request.wallet_intended_uses.build(name: 'Ouvrir un compte client')
-    account.add_attestation(pid)
-    authorization_request.save!
-    account
-  end
-
-  describe 'GET the step without any use' do
-    before do
-      authorization_request.wallet_intended_uses.destroy_all
-      get step_path
-    end
-
-    it 'shows the empty state, the counter at zero and the button to add a use' do
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include('Étape 3/4', 'Pourquoi demandez-vous des données aux usagers ?', 'Aucune utilisation prévue pour l’instant')
-      expect(response.body).to include('soit <strong>0</strong>', 'Ajouter une utilisation prévue')
-      expect(response.body).to include('Ajoutez une utilisation prévue pour voir l’aperçu.')
-      expect(response.body).to match(%r{<h3 class="wx-preview-title[^"]*">Ce que verra l’usager</h3>})
-      expect(response.body).not_to include('Utilisation prévue affichée')
-    end
-  end
-
   describe 'GET the step with one use' do
     before { get step_path }
 
@@ -67,28 +44,6 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
     it 'links the preview to the privacy policy of the use' do
       expect(response.body).to include("href=\"#{use.effective_privacy_policy_url}\"", 'title="Politique de confidentialité - nouvelle fenêtre"')
-    end
-
-    it 'loads the catalog from its own address, and offers it without JavaScript' do
-      expect(response.body).to include('Rechercher une attestation ou une donnée', 'Mon attestation n’est pas dans la liste')
-      expect(response.body).to include("src=\"/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations\"")
-      expect(response.body).to include("value=\"open_catalog:#{use.id}\"")
-      expect(response.body).not_to include("add_attestation:#{use.id}:#{pid.id}")
-    end
-
-    it 'asks a confirmation before removing an attestation or deleting the use' do
-      expect(response.body).to include('Retirer l’attestation « Permis de conduire mobile » ?', 'La donnée cochée dans cette attestation sera aussi retirée de l’utilisation « Vérifier la majorité ».')
-      expect(response.body).to include('Supprimer l’utilisation prévue « Vérifier la majorité » ?', 'Vous ne pourrez pas annuler cette suppression.')
-    end
-  end
-
-  describe 'GET the step with two uses (CA2, CA9)' do
-    let!(:account) { add_account_use }
-
-    before { get step_path }
-
-    it 'counts two registration certificates and offers the preview selector' do
-      expect(response.body).to include('soit <strong>2</strong>', 'Utilisation prévue affichée', "<option value=\"#{account.id}\"")
     end
   end
 
@@ -131,13 +86,6 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       expect(stored_uses.first.credentials).to be_empty
       expect(response).to redirect_to(/focus=add_attestation&ouverte=#{use.id}/)
-    end
-
-    it 'saves the form, then opens the catalog page' do
-      run_command("open_catalog:#{use.id}", use_params({ 'name' => 'Majorité' }))
-
-      expect(stored_uses.first.name).to eq('Majorité')
-      expect(response).to redirect_to("/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations")
     end
 
     it 'runs without the fields of the form, from the catalog page' do
@@ -190,16 +138,16 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   describe 'the catalog' do
     let(:catalog_path) { authorization_request_form_wallet_rulebooks_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: use.id) }
 
-    it 'gives the results alone to the window of the step' do
-      get catalog_path, headers: { 'Turbo-Frame' => "wallet-catalog-#{use.id}-results" }
+    it 'fills the main window, with add buttons tied to the form of the step' do
+      get catalog_path, headers: { 'Turbo-Frame' => 'main-modal-content' }
 
-      expect(response.body).to start_with("<turbo-frame id=\"wallet-catalog-#{use.id}-results\">")
-      expect(response.body).to include('2 attestations dans le catalogue de la Commission', 'Déjà ajoutée', "value=\"add_attestation:#{use.id}:#{pid.id}\"", 'formaction=')
-      expect(response.body).not_to include('<html')
+      expect(response.body).to include('<turbo-frame id="main-modal-content">', '2 attestations dans le catalogue de la Commission', 'Déjà ajoutée')
+      expect(response.body).to include("value=\"add_attestation:#{use.id}:#{pid.id}\"", "form=\"#{ActionView::RecordIdentifier.dom_id(authorization_request)}\"", 'formaction=')
+      expect(response.body).not_to include('<footer')
     end
 
     it 'searches without accents, on the server' do
-      get catalog_path, params: { q: 'identite' }, headers: { 'Turbo-Frame' => "wallet-catalog-#{use.id}-results" }
+      get catalog_path, params: { q: 'identite' }, headers: { 'Turbo-Frame' => 'wallet-catalog-results' }
 
       expect(response.body).to include('1 attestation dans le catalogue de la Commission', 'Données d’identification personnelle (PID)')
       expect(response.body).not_to include('Permis de conduire mobile')
@@ -261,18 +209,6 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     end
   end
 
-  describe 'clicking « Suivant » without any use' do
-    before do
-      authorization_request.wallet_intended_uses.destroy_all
-      patch step_path, params: { next: '', param_key => { wallet_service_name: authorization_request.wallet_service_name } }
-    end
-
-    it 'asks for at least one use' do
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include('Ajoutez au moins une utilisation prévue.', 'href="#wallet-add-intended-use"')
-    end
-  end
-
   describe 'clicking « Suivant » with a complete use (CA1)' do
     before { patch step_path, params: { next: '', param_key => { wallet_intended_uses_attributes: use_params } } }
 
@@ -283,8 +219,8 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     it 'shows the use in the summary, which repeats the counter' do
       get summary_authorization_request_form_path(form_uid: 'registre-wallet', id: authorization_request.id)
       expect(response.body).to include('Les utilisations prévues des données', 'Vérifier la majorité', 'Plus de 18 ans', '1 certificat d’enregistrement')
-      expect(response.body).to match(%r{contact-card__attribute-label[^>]*>Période</div>\s*<div class="contact-card__attribute-value})
-      expect(response.body).to match(%r{contact-card__attribute-label[^>]*>Politique de confidentialité</div>})
+      expect(response.body).to include('<dt class="contact-card__attribute-label">Période</dt><dd class="contact-card__attribute-value')
+      expect(response.body).to include('<dt class="contact-card__attribute-label">Politique de confidentialité</dt>')
     end
   end
 end

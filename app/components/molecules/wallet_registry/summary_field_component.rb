@@ -12,10 +12,8 @@ class Molecules::WalletRegistry::SummaryFieldComponent < ApplicationComponent
   end
 
   def call
-    tag.div(class: COLUMNS.fetch(@width)) do
-      tag.div(class: 'contact-card__attribute') do
-        safe_join([tag.div(@label, class: 'contact-card__attribute-label'), tag.div(content || @value, class: 'contact-card__attribute-value')])
-      end
+    tag.div(class: [COLUMNS.fetch(@width), 'contact-card__attribute']) do
+      safe_join([tag.dt(@label, class: 'contact-card__attribute-label'), tag.dd(content || @value, class: 'contact-card__attribute-value fr-pl-0')])
     end
   end
 end

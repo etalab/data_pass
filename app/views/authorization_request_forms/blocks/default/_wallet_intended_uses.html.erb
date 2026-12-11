@@ -1,4 +1,4 @@
-<% uses = @authorization_request.wallet_intended_uses_loaded_for(:form) %>
+<% uses = @authorization_request.wallet_intended_uses_with_rulebooks %>
 
 <%= tag.div id: 'wallet-intended-uses', data: { controller: 'wallet-intended-uses', action: 'focusin->wallet-intended-uses#followFocus scroll@window->wallet-intended-uses#followScroll:passive', wallet_intended_uses_wordings_value: wallet_intended_uses_client_wordings } do %>
   <div class="wx-counter fr-mb-3w">

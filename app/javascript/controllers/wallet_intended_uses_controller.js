@@ -10,7 +10,7 @@ export function plural (wordings, count) {
 }
 
 export default class extends Controller {
-  static targets = ['card', 'cardToggle', 'title', 'totals', 'cardSummary', 'purposeCounter', 'attestation', 'claimsCount', 'group', 'groupCount', 'groupToggle', 'sectionToggle', 'preview', 'previewSelect', 'previewData', 'previewPurpose', 'claimError']
+  static targets = ['card', 'cardToggle', 'title', 'totals', 'purposeCounter', 'attestation', 'claimsCount', 'group', 'groupCount', 'groupToggle', 'sectionToggle', 'preview', 'previewSelect', 'claimError']
   static values = { wordings: Object }
 
   connect () {
@@ -54,7 +54,6 @@ export default class extends Controller {
 
     counter.textContent = this.wordingsValue.purposeCounter.replace('__count__', length)
     counter.classList.toggle('is-over', length > Number(input.dataset.maxLength))
-    this.previewOf(this.cardOf(input))?.querySelector('[data-wallet-intended-uses-target~="previewPurpose"]')?.replaceChildren(input.value.trim() || this.emphasis(this.wordingsValue.noPurpose))
   }
 
   claimChanged (event) {
@@ -65,7 +64,6 @@ export default class extends Controller {
     attestation.querySelector('[data-wallet-intended-uses-target~="claimsCount"]').textContent = plural(this.wordingsValue.claimsCount, this.checkedIn(attestation).length)
     group.querySelector('[data-wallet-intended-uses-target~="groupCount"]').textContent = plural(this.wordingsValue.groupCount, this.checkedIn(group).length)
     this.refreshTotals(card)
-    this.refreshPreviewData(card)
     if (this.checkedIn(attestation).length > 0) this.clearClaimError(attestation)
   }
 
@@ -106,12 +104,9 @@ export default class extends Controller {
 
   setCardOpen (card, open) {
     const button = card.querySelector('[data-wallet-intended-uses-target~="cardToggle"]')
-    const summary = card.querySelector('[data-wallet-intended-uses-target~="cardSummary"]')
 
     this.setExpanded(button, open)
     button.firstChild.textContent = open ? this.wordingsValue.collapse : this.wordingsValue.edit
-    if (!open) this.refreshCardSummary(card)
-    summary.hidden = open
   }
 
   initializeGroups (attestation) {
@@ -137,19 +132,6 @@ export default class extends Controller {
 
     message.remove()
     button.removeAttribute('aria-describedby')
-    this.removeSummaryLink(button.id)
-  }
-
-  removeSummaryLink (fieldId) {
-    const summary = document.getElementById('form-error-summary')
-    const link = summary && Array.from(summary.querySelectorAll('a')).find((anchor) => anchor.getAttribute('href') === `#${fieldId}`)
-    if (!link) return
-
-    link.closest('li').remove()
-    const remaining = summary.querySelectorAll('li').length
-    if (remaining === 0) return summary.remove()
-
-    summary.querySelector('.fr-alert__title').textContent = plural(this.wordingsValue.errorSummaryTitle, remaining)
   }
 
   refreshTotals (card) {
@@ -159,34 +141,6 @@ export default class extends Controller {
       : `${plural(this.wordingsValue.attestationsTotal, attestations.length)}, ${plural(this.wordingsValue.claimsTotal, this.checkedIn(card).length)}`
 
     card.querySelectorAll('[data-wallet-intended-uses-target~="totals"]').forEach((element) => { element.textContent = text })
-  }
-
-  refreshCardSummary (card) {
-    const summary = card.querySelector('[data-wallet-intended-uses-target~="cardSummary"]')
-
-    summary.replaceChildren(...this.selection(card).map(({ name, labels }) => {
-      const item = document.createElement('li')
-      const strong = document.createElement('strong')
-      strong.textContent = name
-      item.append(strong, ` : ${labels.map((label) => label.toLowerCase()).join(', ')}`)
-      return item
-    }))
-  }
-
-  refreshPreviewData (card) {
-    const container = this.previewOf(card)?.querySelector('[data-wallet-intended-uses-target~="previewData"]')
-    if (!container) return
-
-    const selection = this.selection(card)
-    if (selection.length === 0) return container.replaceChildren(this.paragraph(this.wordingsValue.noData, 'fr-text--sm fr-mb-0 wx-muted'))
-
-    container.replaceChildren(...selection.flatMap(({ name, labels }) => [this.paragraph(name, 'fr-text--sm fr-text--bold fr-mb-0'), this.list(labels)]))
-  }
-
-  selection (card) {
-    return Array.from(card.querySelectorAll('[data-wallet-intended-uses-target~="attestation"]'))
-      .map((attestation) => ({ name: attestation.dataset.attestationName, labels: this.checkedIn(attestation).map((input) => input.dataset.claimLabel) }))
-      .filter(({ labels }) => labels.length > 0)
   }
 
   showPreview (useId) {
@@ -201,29 +155,7 @@ export default class extends Controller {
     return element.closest('[data-wallet-intended-uses-target~="card"]')
   }
 
-  previewOf (card) {
-    return this.previewTargets.find((preview) => preview.dataset.useId === card.dataset.useId)
-  }
-
   previewOptionsOf (card) {
     return this.hasPreviewSelectTarget ? Array.from(this.previewSelectTarget.options).filter((option) => option.value === card.dataset.useId) : []
-  }
-
-  paragraph (text, className) {
-    const paragraph = document.createElement('p')
-    paragraph.className = className
-    paragraph.textContent = text
-    return paragraph
-  }
-
-  list (labels) {
-    const list = document.createElement('ul')
-    list.className = 'fr-text--sm fr-mb-0'
-    list.replaceChildren(...labels.map((label) => Object.assign(document.createElement('li'), { textContent: label })))
-    return list
-  }
-
-  emphasis (text) {
-    return Object.assign(document.createElement('em'), { textContent: text })
   }
 }

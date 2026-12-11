@@ -1,7 +1,7 @@
 class WalletRegistry::IntendedUse < ApplicationRecord
   PURPOSE_MIN_LENGTH = 15
   PURPOSE_MAX_LENGTH = 300
-  WORD_CHARACTER = /[\p{L}\p{N}]/
+  LETTER_OR_DIGIT = AuthorizationExtensions::Wallet::Service::LETTER_OR_DIGIT
   HTTPS_URL_FORMAT = AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT
 
   belongs_to :authorization_request, class_name: 'AuthorizationRequest::RegistreWallet', inverse_of: :wallet_intended_uses
@@ -18,9 +18,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   before_save :follow_organization_privacy_policy
 
   def self.sanitize(value)
-    return if value.blank?
-
-    CGI.unescapeHTML(Loofah.fragment(value.to_s).scrub!(:strip).to_text).strip.presence
+    AuthorizationCore::Attributes.sanitize_html(value)&.strip.presence
   end
 
   def name=(value)
@@ -79,6 +77,13 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     attestations.sum(&:claim_count)
   end
 
+  def attestations_with_claims
+    attestations.filter_map do |attestation|
+      claims = attestation.selected_claims
+      [attestation, claims] if claims.any?
+    end
+  end
+
   def claim_error_for(attestation)
     errors.where(:attestations, :no_claim).find { |error| error.options[:attestation_id] == attestation.rulebook_id }
   end
@@ -94,7 +99,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     return errors.add(:purpose, :blank) if text.blank?
     return errors.add(:purpose, :too_long, count: text.length) if text.length > PURPOSE_MAX_LENGTH
 
-    errors.add(:purpose, :too_short) if text.length < PURPOSE_MIN_LENGTH || !WORD_CHARACTER.match?(text)
+    errors.add(:purpose, :too_short) if text.length < PURPOSE_MIN_LENGTH || !LETTER_OR_DIGIT.match?(text)
   end
 
   def privacy_policy_url_well_formed

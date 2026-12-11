@@ -8,9 +8,9 @@ RSpec.describe WalletRegistry::ImportRulebook do
       'keywords' => 'étudiant',
       'provisional' => true,
       'source_details' => { 'method' => 'manual' },
-      'formats' => [{ 'format' => 'dc+sd-jwt', 'vct' => 'urn:fr:etudiant:1' }],
+      'format_sd_jwt_vct' => 'urn:fr:etudiant:1',
       'claims' => [
-        { 'identifier' => 'family_name', 'label' => 'Nom', 'requirement' => 'mandatory', 'group_name' => 'Identité', 'position' => 1, 'paths' => { 'dc+sd-jwt' => ['family_name'] } }
+        { 'identifier' => 'family_name', 'label' => 'Nom', 'requirement' => 'mandatory', 'group_name' => 'Identité', 'position' => 1, 'sd_jwt_path' => ['family_name'] }
       ]
     }
   end
@@ -19,30 +19,38 @@ RSpec.describe WalletRegistry::ImportRulebook do
     rulebook = described_class.call(payload)
 
     expect(rulebook.formats.map(&:meta)).to eq([{ 'vct_values' => ['urn:fr:etudiant:1'] }])
-    expect(rulebook.claims.first.path_for(rulebook.formats.first)).to eq(['family_name'])
+    expect(rulebook.claims.first.path_for(rulebook.sd_jwt_format)).to eq(['family_name'])
     expect(rulebook.search_text).to eq('carte d etudiant etudiant nom')
   end
 
   it 'can be run again without duplicating anything' do
     described_class.call(payload)
 
-    expect { described_class.call(payload.merge('name' => 'Carte étudiante')) }.not_to change(WalletRegistry::RulebookClaimPath, :count)
+    expect { described_class.call(payload.merge('name' => 'Carte étudiante')) }.not_to change(WalletRegistry::RulebookClaim, :count)
     expect(WalletRegistry::Rulebook.where(identifier: 'carte_etudiant').pluck(:name)).to eq(['Carte étudiante'])
   end
 
-  it 'retires the previous versions of the same rulebook without deleting them' do
+  it 'refuses a rulebook without any format' do
+    expect { described_class.call(payload.except('format_sd_jwt_vct')) }.to raise_error(ActiveRecord::RecordInvalid, /au moins un format/)
+  end
+
+  it 'adds a new version without retiring the others' do
     first = described_class.call(payload)
     second = described_class.call(payload.merge('version' => '2'))
 
-    expect(first.reload).to be_retired
-    expect(second).not_to be_retired
-    expect(WalletRegistry::Rulebook.available.where(identifier: 'carte_etudiant')).to eq([second])
+    expect(WalletRegistry::Rulebook.available.where(identifier: 'carte_etudiant')).to contain_exactly(first, second)
   end
 
-  it 'leaves the same identifier of another source alone' do
-    other = described_class.call(payload.merge('source' => 'custom'))
-    described_class.call(payload.merge('version' => '2'))
+  it 'retires a version marked as retired without deleting it, and keeps its retirement date' do
+    rulebook = described_class.call(payload.merge('retired' => true))
+    retired_at = rulebook.retired_at
 
-    expect(other.reload).not_to be_retired
+    expect(described_class.call(payload.merge('retired' => true, 'name' => 'Carte étudiante'))).to have_attributes(id: rulebook.id, retired_at:, name: 'Carte étudiante')
+  end
+
+  it 'puts back in service a version no longer marked as retired' do
+    rulebook = described_class.call(payload.merge('retired' => true))
+
+    expect(described_class.call(payload)).to have_attributes(id: rulebook.id, retired_at: nil)
   end
 end

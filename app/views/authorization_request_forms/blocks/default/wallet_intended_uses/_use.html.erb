@@ -44,6 +44,5 @@
     </fieldset>
   <% end %>
 
-  <%= render Organisms::WalletRegistry::CatalogModalComponent.new(authorization_request: @authorization_request, use:) %>
   <%= render Molecules::WalletRegistry::ConfirmationModalComponent.delete_use(authorization_request: @authorization_request, use:) %>
 <% end %>

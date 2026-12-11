@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -775,17 +775,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.index ["authorization_request_id"], name: "idx_on_authorization_request_id_7fce0ddac2"
   end
 
-  create_table "wallet_registry_rulebook_claim_paths", force: :cascade do |t|
-    t.bigint "rulebook_claim_id", null: false
-    t.bigint "rulebook_format_id", null: false
-    t.string "path", null: false, array: true
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["rulebook_claim_id", "rulebook_format_id"], name: "idx_on_rulebook_claim_id_rulebook_format_id_694d2ffa1e", unique: true
-    t.index ["rulebook_claim_id"], name: "idx_on_rulebook_claim_id_b66c98bd97"
-    t.index ["rulebook_format_id"], name: "idx_on_rulebook_format_id_ffaf6eb68f"
-  end
-
   create_table "wallet_registry_rulebook_claims", force: :cascade do |t|
     t.bigint "rulebook_id", null: false
     t.string "identifier", null: false
@@ -794,21 +783,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.string "group_name", null: false
     t.text "description"
     t.integer "position", null: false
+    t.string "sd_jwt_path", array: true
+    t.string "mdoc_path", array: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["rulebook_id", "identifier"], name: "idx_on_rulebook_id_identifier_0606615909", unique: true
     t.index ["rulebook_id"], name: "index_wallet_registry_rulebook_claims_on_rulebook_id"
-  end
-
-  create_table "wallet_registry_rulebook_formats", force: :cascade do |t|
-    t.bigint "rulebook_id", null: false
-    t.string "format", null: false
-    t.string "vct"
-    t.string "doctype"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["rulebook_id", "format"], name: "idx_on_rulebook_id_format_85f6443ffc", unique: true
-    t.index ["rulebook_id"], name: "index_wallet_registry_rulebook_formats_on_rulebook_id"
   end
 
   create_table "wallet_registry_rulebooks", force: :cascade do |t|
@@ -821,6 +801,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.string "documentation_url"
     t.string "schema_uri"
     t.string "keywords"
+    t.string "format_sd_jwt_vct"
+    t.string "format_mdoc_doctype"
     t.text "search_text", default: "", null: false
     t.jsonb "source_details", default: {}, null: false
     t.boolean "provisional", default: true, null: false
@@ -908,10 +890,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_intended_use_attestations", column: "intended_use_attestation_id", on_delete: :cascade
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_rulebook_claims", column: "rulebook_claim_id"
   add_foreign_key "wallet_registry_intended_uses", "authorization_requests", on_delete: :cascade
-  add_foreign_key "wallet_registry_rulebook_claim_paths", "wallet_registry_rulebook_claims", column: "rulebook_claim_id", on_delete: :cascade
-  add_foreign_key "wallet_registry_rulebook_claim_paths", "wallet_registry_rulebook_formats", column: "rulebook_format_id", on_delete: :cascade
   add_foreign_key "wallet_registry_rulebook_claims", "wallet_registry_rulebooks", column: "rulebook_id", on_delete: :cascade
-  add_foreign_key "wallet_registry_rulebook_formats", "wallet_registry_rulebooks", column: "rulebook_id", on_delete: :cascade
   add_foreign_key "webhook_attempts", "authorization_requests"
   add_foreign_key "webhook_attempts", "webhooks"
 end

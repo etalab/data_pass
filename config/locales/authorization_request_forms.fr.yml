@@ -1346,9 +1346,13 @@ fr:
         unavailable:
           title: Le répertoire Sirene ne répond pas
           description: Les informations affichées n’ont pas changé. Réessayez dans quelques minutes ; si le problème persiste, écrivez au support à %{support_email}.
+        too_many_attempts:
+          title: Vous avez relancé la récupération plusieurs fois de suite
+          description: Patientez une minute avant de réessayer.
 
     registre_wallet:
       saved_at: Brouillon enregistré à %{time}
+      autosave_failed: Votre brouillon n’a pas pu être enregistré. Cliquez sur « Enregistrer » pour réessayer.
       kicker: Étape %{current}/%{total}
       kicker_sr: Étape %{current} sur %{total}
       required_fields: Les champs marqués d’un astérisque * sont obligatoires.
@@ -1431,14 +1435,19 @@ fr:
         hint: "Le nom que l’usager verra dans son wallet à chaque demande de données. Il figure dans tous vos certificats. 50 caractères au plus :"
       wallet_service_identifier:
         label: Identifiant du service
-        hint: Proposé à partir du nom du service, vous pouvez le modifier. Lettres minuscules sans accent, chiffres et tirets. Unique dans votre organisation, il sera figé à l’inscription.
+        hint: Proposé à partir du nom du service, vous pouvez le modifier. Lettres minuscules sans accent, chiffres et tirets. Unique pour tous les établissements de votre organisation, il sera figé à l’inscription.
       wallet_service_description:
         label: Description du service
         hint: En français, en une ou deux phrases, 15 caractères au moins. Elle est publiée au registre.
       wallet_service_name_proof:
         label: Justificatif du nom du service
-        hint: "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene : dénomination, sigle, dénomination usuelle ou enseigne. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
         attached: "Fichier joint : %{filename}"
+        no_sirene_match:
+          hint: "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene : dénomination, sigle, dénomination usuelle ou enseigne. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
+          required_notice: "Ce nom ne figure pas dans le répertoire Sirene : joignez un justificatif dans le champ qui suit le nom du service."
+        sirene_unavailable:
+          hint: "Le répertoire Sirene ne répond pas : nous ne pouvons pas comparer ce nom à ceux de votre organisation. Joignez un document qui montre que votre organisation utilise ce nom, le registre le vérifiera. Il n’est pas publié. PDF, PNG ou JPEG, 10 Mo au plus."
+          required_notice: "Le répertoire Sirene ne répond pas : joignez un justificatif du nom dans le champ qui suit le nom du service."
         sirene_match:
           denomination: "Ce nom correspond à la dénomination de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
           sigle: "Ce nom correspond au sigle de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
@@ -1473,20 +1482,15 @@ fr:
           period: Quand demanderez-vous ces données ?
         fields:
           name:
-            label: Nom de l’utilisation prévue
             hint: "Pour vous repérer. Il n’est pas publié : l’usager et la fiche publique voient la finalité. Le registre attribuera un identifiant à l’utilisation."
           purpose:
-            label: Pourquoi demandez-vous ces données ?
             hint: "Écrivez à l’usager, en une ou deux phrases simples. Elles s’afficheront dans son wallet. De 15 à 300 caractères :"
             counter: "%{count}/%{max} caractères"
           privacy_policy_url:
-            label: Politique de confidentialité de cette utilisation
             hint: Reprise de la politique de votre organisation, indiquée à l’étape 1. Changez-la si cette utilisation a sa propre politique.
           start_date:
-            label: Date de début
             hint: Premier jour où vous demanderez ces données, aujourd’hui ou plus tard
           end_date:
-            label: Date de fin
             hint: Facultative, si l’utilisation s’arrête à une date connue
         data:
           intro: "Ajoutez les attestations que votre service demandera, puis cochez les données utiles dans chacune. Ne demandez que le nécessaire : le wallet prévient l’usager si une demande dépasse ce que vous déclarez ici."
@@ -1565,11 +1569,7 @@ fr:
           missing:
             title: Mon attestation n’est pas dans la liste
             description_html: "Le catalogue appartient à la Commission européenne : DataPass ne peut pas l’enrichir. Pour l’instant, le registre ne propose que les attestations de ce catalogue. Si celle dont vous avez besoin n’y figure pas, écrivez à <a class=\"fr-link\" href=\"mailto:%{support_email}\" title=\"Écrire à l’équipe du registre : %{support_email}\">l’équipe du registre</a>."
-          close: Fermer
           page_title: Ajouter une attestation à l’utilisation prévue « %{name} »
-          loading: Chargement du catalogue des attestations…
-          open: Ouvrir le catalogue des attestations
-          for_sr: pour « %{name} »
           back: Revenir à l’utilisation prévue
         preview:
           title: Ce que verra l’usager
@@ -1592,7 +1592,6 @@ fr:
           none: Aucune utilisation prévue.
           purpose: Finalité
           period: Période
-          period_from: À partir du %{start}
           period_from_to: À partir du %{start} jusqu’au %{end}
           period_open: "À partir du %{start}, sans date de fin"
           period_missing: Date de début à renseigner

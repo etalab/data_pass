@@ -7,12 +7,12 @@
     <h3 class="scopes-group__title fr-h5"><%= use_title(use) %></h3>
     <div class="fr-grid-row fr-grid-row--gutters">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: wallet_intended_uses_t('summary.purpose'), value: purpose(use), width: :full) %>
-      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: wallet_intended_uses_t('summary.period'), value: wallet_summary_period(use)) %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: wallet_intended_uses_t('summary.period'), value: period(use)) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: wallet_intended_uses_t('summary.privacy_policy'), value: privacy_policy(use), width: :half) %>
     </div>
     <div class="sum-usage__data">
       <div class="contact-card__attribute-label fr-mb-1w"><%= wallet_intended_uses_t('summary.data') %></div>
-      <% selected = selected_attestations(use) %>
+      <% selected = use.attestations_with_claims %>
       <% if selected.empty? %>
         <p class="fr-mb-0"><%= wallet_intended_uses_t('summary.no_data') %></p>
       <% end %>

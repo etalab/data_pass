@@ -1,6 +1,6 @@
 class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   include AuthorizationExtensions::Wallet::Organization
-  include AuthorizationExtensions::WalletService
+  include AuthorizationExtensions::Wallet::Service
   include AuthorizationExtensions::WalletIntendedUses
   include AuthorizationExtensions::WalletContacts
 

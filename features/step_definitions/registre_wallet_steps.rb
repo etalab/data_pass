@@ -126,6 +126,25 @@ Quand('je quitte le champ {string}') do |label|
   find_field(label).send_keys(:tab)
 end
 
+def error_messages_under_field(label)
+  field = find_field(label)
+
+  field.find(:xpath, 'ancestor::div[contains(@class, "fr-input-group")][1]').all('.fr-message--error').map(&:text)
+end
+
+Alors('le champ {string} n’a plus de message d’erreur') do |label|
+  expect(page).to have_no_css("##{find_field(label)[:id]}-messages")
+  expect(error_messages_under_field(label)).to be_empty
+end
+
+Alors('le champ {string} a pour message d’erreur {string}') do |label, message|
+  expect(error_messages_under_field(label).join(' ')).to include(message)
+end
+
+Alors('le lecteur d’écran annonce {string}') do |text|
+  expect(page).to have_css('[role="status"]#wallet-field-format-announcer', text:, visible: :all)
+end
+
 Quand('je tape au clavier {string} dans le champ {string}') do |value, label|
   wait_for_stimulus_controller('wallet-service')
   find_field(label).send_keys(value)
@@ -167,6 +186,10 @@ end
 
 Quand('je recharge la page') do
   visit current_url
+end
+
+Quand('ma demande du registre wallet ne peut plus être modifiée') do
+  AuthorizationRequest::RegistreWallet.last.archive!
 end
 
 WALLET_REQUEST_STATES = {
@@ -237,25 +260,19 @@ Quand('j’ajoute une utilisation prévue {string}') do |name|
 end
 
 Quand('j’ouvre le catalogue des attestations de la dernière utilisation') do
-  within(last_wallet_intended_use_card) do
-    click_button 'Ajouter une attestation' if javascript?
-    click_button 'Ouvrir le catalogue des attestations' unless javascript?
-  end
+  click_button 'Enregistrer' unless javascript?
+  within(last_wallet_intended_use_card) { click_link 'Ajouter une attestation' }
   expect(page).to have_text('attestations dans le catalogue de la Commission')
 end
 
 Quand('je cherche {string} dans le catalogue des attestations') do |query|
-  if javascript?
-    within(last_wallet_intended_use_card) { fill_in 'Rechercher une attestation ou une donnée', with: query }
-  else
-    fill_in 'Rechercher une attestation ou une donnée', with: query
-    click_button 'Rechercher'
-  end
+  fill_in 'Rechercher une attestation ou une donnée', with: query
+  click_button 'Rechercher' unless javascript?
 end
 
 Quand('j’ajoute l’attestation {string} à la dernière utilisation') do |attestation|
   step 'j’ouvre le catalogue des attestations de la dernière utilisation'
-  javascript? ? within(last_wallet_intended_use_card) { click_button "Ajouter #{attestation}" } : click_button("Ajouter #{attestation}")
+  click_button "Ajouter #{attestation}"
   expect(page).to have_css('.usage-card .att-acc', text: attestation)
 end
 
@@ -295,6 +312,10 @@ Alors('l’aperçu montre l’utilisation {string} et {string}') do |name, purpo
   expect(page).to have_select('Utilisation prévue affichée', selected: name)
   expect(page).to have_css('.wallet-preview', visible: :visible, count: 1)
   expect(find('.wallet-preview', visible: :visible)).to have_text(purpose)
+end
+
+Alors('l’aperçu affiche {string}') do |text|
+  expect(find('.wallet-preview', visible: :visible)).to have_text(text)
 end
 
 Quand('je confirme {string} dans la dernière utilisation') do |label|

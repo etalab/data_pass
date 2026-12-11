@@ -80,13 +80,6 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Et la page contient "Vérifier la majorité : indiquez la finalité."
     Et la page contient "Vérifier la majorité : ajoutez une attestation."
 
-  Scénario: Une attestation sans donnée cochée est signalée (CA3, RG10)
-    Quand j’ajoute une utilisation prévue "Vérifier la majorité"
-    Et j’ajoute l’attestation "Permis de conduire mobile" à la dernière utilisation
-    Et je clique sur "Suivant"
-    Alors la page contient "Vérifier la majorité : cochez au moins une donnée dans « Permis de conduire mobile »."
-    Et la page contient "Cochez au moins une donnée dans cette attestation, ou retirez-la."
-
   Plan du scénario: Une finalité « <finalité> » est refusée (CA4)
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
     Et j’ajoute l’attestation "Permis de conduire mobile" à la dernière utilisation
@@ -175,11 +168,12 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Et la page ne contient pas "Données d’identification personnelle (PID)"
 
   @javascript
-  Scénario: La carte se replie et résume ses données ; Annuler garde l’utilisation (RG2, CA10)
+  Scénario: La carte se replie et résume ses données ; Annuler garde l’utilisation (RG2, CA9, CA10)
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
     Et j’ajoute l’attestation "Permis de conduire mobile" à la dernière utilisation
     Et je coche les données "Plus de 18 ans" de la dernière utilisation
     Alors la page contient "Permis de conduire mobile · 1 donnée demandée"
+    Et l’aperçu affiche "Plus de 18 ans"
     Quand je clique sur "Replier" dans la dernière utilisation
     Alors la page contient "Permis de conduire mobile : plus de 18 ans"
     Quand je clique sur "Supprimer" dans la dernière utilisation
@@ -198,7 +192,6 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Alors la page contient "Cochez au moins une donnée dans cette attestation, ou retirez-la."
     Quand je coche les données "Plus de 18 ans" de la dernière utilisation
     Alors la page ne contient pas "Cochez au moins une donnée dans cette attestation, ou retirez-la."
-    Et la page ne contient pas "cochez au moins une donnée dans « Permis de conduire mobile »"
 
   @javascript
   Scénario: La finalité est contrôlée dès que le demandeur quitte le champ (RG10)

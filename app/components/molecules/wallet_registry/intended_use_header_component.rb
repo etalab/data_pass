@@ -10,11 +10,4 @@ class Molecules::WalletRegistry::IntendedUseHeaderComponent < ApplicationCompone
   private
 
   attr_reader :use, :title_id, :body_id
-
-  def summarized_attestations
-    use.attestations.filter_map do |attestation|
-      claims = wallet_selected_claims(attestation)
-      [attestation.name, claims.map { |claim| claim.label.downcase }.join(', ')] if claims.any?
-    end
-  end
 end

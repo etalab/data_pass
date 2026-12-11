@@ -27,7 +27,7 @@ class Molecules::WalletRegistry::IdentityStatusComponent < ApplicationComponent
   end
 
   def insee_correction_hint?
-    %i[sirene non_diffusible].include?(state)
+    authorization_request.identity_retrieved?
   end
 
   def state

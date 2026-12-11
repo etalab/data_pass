@@ -1,0 +1,5 @@
+<%= tag.ul class: 'att-summary', id: self.class.dom_id(use) do %>
+  <% use.attestations_with_claims.each do |attestation, claims| %>
+    <li><strong><%= attestation.name %></strong> : <%= claim_labels(claims) %></li>
+  <% end %>
+<% end %>

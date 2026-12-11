@@ -1,15 +1,15 @@
 class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequestFormsController
   before_action :extract_authorization_request, only: :create
 
-  rate_limit to: 5, within: 1.minute, only: :create, with: -> { redirect_back_or_to root_path }
+  rate_limit to: 5, within: 1.minute, only: :create, with: :refuse_too_many_attempts
 
   def create
     authorize @authorization_request, :refresh_identity?
 
-    identity_state_before = @authorization_request.try(:identity_state)
+    identity_situation_before = identity_situation
     @identity_refreshed = refresh_identity.success?
 
-    if @authorization_request.try(:identity_state) == identity_state_before
+    if identity_situation == identity_situation_before
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_with_refresh_result }
@@ -20,6 +20,16 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
   end
 
   private
+
+  def refuse_too_many_attempts
+    warning_message(title: t('authorization_request_forms.identity_refreshes.create.too_many_attempts.title'), description: t('authorization_request_forms.identity_refreshes.create.too_many_attempts.description'))
+
+    redirect_back_or_to root_path, status: :see_other
+  end
+
+  def identity_situation
+    [@authorization_request.identity_state, @authorization_request.identity_address.present?]
+  end
 
   def refresh_identity
     RefreshAuthorizationRequestIdentity.call(authorization_request: @authorization_request.object)

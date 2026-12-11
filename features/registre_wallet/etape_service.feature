@@ -38,14 +38,14 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Et la page contient "Étape 2/4"
     Et la page contient "Quel service demandera des données au wallet ?"
     Et la page contient "51/50 caractères"
-    Et la page contient "Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus : il s’affiche dans le wallet."
+    Et la page contient "Le nom du service compte 51 caractères. Raccourcissez-le à 50 caractères au plus."
 
   Scénario: Un identifiant déjà utilisé par un service en cours de vérification est refusé (CA3)
     Sachant qu'un autre service de mon organisation, "en cours de vérification", utilise l’identifiant "libre-service"
     Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Alors la page contient "Un point à corriger avant de continuer"
-    Et la page contient "Un autre service de votre organisation utilise déjà cet identifiant. Choisissez-en un autre."
+    Et la page contient "Un service d’un établissement de votre organisation utilise déjà cet identifiant. Ajoutez un mot pour le distinguer, par exemple libre-service-velo."
 
   Scénario: Un identifiant porté par le brouillon d’une autre personne ne bloque pas (CA9)
     Sachant qu'un autre service de mon organisation, "en brouillon", utilise l’identifiant "libre-service"
@@ -59,14 +59,14 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Et je remplis "Description du service" avec "test"
     Et je clique sur "Suivant"
     Alors la page contient "Un point à corriger avant de continuer"
-    Et la page contient "Description du service : trop courte."
+    Et la page contient "Description du service : 15 caractères au moins, avec des mots"
 
   Scénario: Un nom absent du répertoire Sirene demande un justificatif
     Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service" sans justificatif
     Et je clique sur "Suivant"
     Alors la page contient "Un point à corriger avant de continuer"
-    Et la page contient "Justificatif du nom du service : joignez un document."
-    Et la page contient "Joignez un justificatif du nom du service : le registre en a besoin pour le vérifier."
+    Et la page contient "Justificatif du nom du service : joignez un document"
+    Et la page contient "Joignez un document qui montre que votre organisation utilise ce nom."
     Et la page contient "Ce nom ne correspond à aucun nom de votre organisation dans le répertoire Sirene"
 
   Scénario: Un nom du répertoire Sirene dispense du justificatif
@@ -111,7 +111,31 @@ Fonctionnalité: Registre wallet, étape « Le service »
   Scénario: Le format de l’identifiant est contrôlé dès que le demandeur quitte le champ (RG6)
     Quand je saisis "Libre_Service" dans "Identifiant du service"
     Et je quitte le champ "Identifiant du service"
-    Alors la page contient "L’identifiant ne peut contenir que des lettres minuscules sans accent, des chiffres et des tirets"
+    Alors la page contient "L’identifiant n’accepte que des lettres minuscules sans accent et des chiffres, avec un seul tiret entre les mots"
+
+  @javascript
+  Scénario: L’erreur posée en quittant un champ est annoncée au lecteur d’écran, avec le nom du champ (CA5)
+    Quand je saisis "Libre_Service" dans "Identifiant du service"
+    Et je quitte le champ "Identifiant du service"
+    Alors le lecteur d’écran annonce "Identifiant du service : L’identifiant n’accepte que des lettres minuscules"
+
+  @javascript
+  Scénario: Le message d’erreur du serveur disparaît dès que le demandeur corrige le champ (RG6)
+    Quand je décris le service "Vélocité Libre-service de la métropole de Lyon 2026" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Alors la page contient "Le nom du service compte 51 caractères"
+    Quand je saisis "Vélocité Libre-service" dans "Nom du service"
+    Et je quitte le champ "Nom du service"
+    Alors le champ "Nom du service" n’a plus de message d’erreur
+
+  @javascript
+  Scénario: Le message d’erreur du serveur reste quand le demandeur traverse le champ sans le changer (RG6)
+    Sachant qu'un autre service de mon organisation, "en cours de vérification", utilise l’identifiant "libre-service"
+    Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Alors la page contient "utilise déjà cet identifiant"
+    Quand je quitte le champ "Identifiant du service"
+    Alors le champ "Identifiant du service" a pour message d’erreur "utilise déjà cet identifiant"
 
   @javascript
   Scénario: Le justificatif du nom suit la saisie du nom
@@ -122,3 +146,26 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Quand je saisis "Portail famille de Clamart" dans "Nom du service"
     Alors la page contient "Justificatif du nom du service"
     Et la page ne contient pas "Ce nom correspond"
+
+  @javascript
+  Scénario: Le justificatif choisi reste joint quand le nom change encore (RG7)
+    Quand je saisis "Portail des seniors" dans "Nom du service"
+    Et je remplis "Justificatif du nom du service" avec le fichier "spec/fixtures/dummy.pdf"
+    Et je saisis "Portail des aînés" dans "Nom du service"
+    Alors le champ "Identifiant du service" contient "portail-des-aines"
+    Quand je saisis "Inscriptions aux activités des aînés de Clamart." dans "Description du service"
+    Et je clique sur "Suivant"
+    Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Alors la page ne contient pas "à corriger avant de continuer"
+    Et la page contient "Portail des aînés"
+    Et la page contient "dummy.pdf (non publié)"
+
+  Scénario: Quand le répertoire Sirene ne répond pas, le justificatif le dit (RG7)
+    Sachant que j’ai un brouillon du registre wallet dont l’identité n’a pas pu être récupérée
+    Quand je reprends mon brouillon du registre wallet
+    Et je remplis l’étape « L’organisation » du registre wallet
+    Et je décris le service "Mairie" avec l’identifiant "mairie" sans justificatif
+    Et je clique sur "Suivant"
+    Alors la page contient "Justificatif du nom du service : joignez un document"
+    Et la page contient "Le répertoire Sirene ne répond pas : nous ne pouvons pas comparer ce nom à ceux de votre organisation."
+    Et la page ne contient pas "Ce nom ne correspond à aucun nom de votre organisation"

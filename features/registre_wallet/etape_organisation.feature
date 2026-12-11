@@ -241,6 +241,19 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et je remplis "Site internet de l’organisation" avec "https://www.clamart.fr", je quitte le champ et le brouillon s’enregistre
     Alors le brouillon du registre wallet a pour site "https://www.clamart.fr"
 
+  @javascript
+  Scénario: Le demandeur est prévenu quand le brouillon n’a pas pu s’enregistrer (CA8)
+    Sachant que je suis un demandeur de la commune de Clamart
+    Et que je me connecte
+    Quand je démarre une demande au registre wallet
+    Et je clique sur "Enregistrer"
+    Et la page contient "Brouillon enregistré à"
+    Et ma demande du registre wallet ne peut plus être modifiée
+    Et je remplis "Site internet de l’organisation" avec "https://www.clamart.fr"
+    Et je quitte le champ "Site internet de l’organisation"
+    Alors la page contient "Votre brouillon n’a pas pu être enregistré."
+    Et la page ne contient pas "Brouillon enregistré à"
+
   Scénario: Supprimer le brouillon le archive et revient à l’introduction (CA9)
     Sachant que je suis un demandeur de la commune de Clamart
     Et que je me connecte

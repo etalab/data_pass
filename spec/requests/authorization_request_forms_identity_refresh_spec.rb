@@ -67,6 +67,34 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
     end
   end
 
+  context 'when the refresh brings the address that was missing, through Turbo' do
+    subject(:refresh_identity) do
+      post authorization_request_form_identity_refresh_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id), as: :turbo_stream
+
+      response
+    end
+
+    let(:organization) { create(:organization, siret: '12345678900015', insee_payload: without_address_payload) }
+    let(:without_address_payload) { JSON.parse(Rails.root.join('spec/fixtures/insee/12345678900015.json').read) }
+    let(:with_address_payload) do
+      known_address = JSON.parse(Rails.root.join('spec/fixtures/insee/12345678900023.json').read).dig('etablissement', 'adresseEtablissement')
+
+      without_address_payload.deep_merge('etablissement' => { 'adresseEtablissement' => known_address })
+    end
+
+    before do
+      authorization_request
+      mock_insee_authentication
+      stub_request(:get, %r{^https://api.insee.fr/api-sirene/prive/3.11/siret/}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: with_address_payload.to_json)
+    end
+
+    it 'reloads the step, whose alert about the missing address is gone' do
+      expect(authorization_request.wallet_identity_address_missing?).to be(true)
+      expect(refresh_identity).to have_http_status(:see_other)
+      expect(authorization_request.reload.wallet_identity_address_missing?).to be(false)
+    end
+  end
+
   context 'when Sirene does not answer' do
     before do
       authorization_request
@@ -131,6 +159,18 @@ RSpec.describe 'Refresh of the identity of the organization in a request' do
       refresh_identity
 
       expect(authorization_request.reload.identity_state).to eq('sirene')
+    end
+  end
+
+  context 'when the applicant tried too many times in a minute' do
+    before do
+      mock_insee_sirene_api_etablissement_valid(siret: '21920023500014', full: true)
+      5.times { post authorization_request_form_identity_refresh_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id) }
+    end
+
+    it 'tells them to wait before trying again' do
+      expect(refresh_identity).to have_http_status(:see_other)
+      expect(flash[:warning]['title']).to eq('Vous avez relancé la récupération plusieurs fois de suite')
     end
   end
 

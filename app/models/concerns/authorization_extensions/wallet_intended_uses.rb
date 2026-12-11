@@ -6,10 +6,6 @@ module AuthorizationExtensions::WalletIntendedUses
     :id, :name, :purpose, :privacy_policy_url, :start_date, :end_date,
     { requested_attestations_attributes: [:id, { selected_claim_ids: [] }] }
   ].freeze
-  RULEBOOK_PRELOADS = {
-    summary: { rulebook: :claims },
-    form: { rulebook: [:formats, { claims: :paths }] }
-  }.freeze
 
   included do
     has_many :wallet_intended_uses,
@@ -34,9 +30,9 @@ module AuthorizationExtensions::WalletIntendedUses
     wallet_intended_uses.reject(&:marked_for_destruction?)
   end
 
-  def wallet_intended_uses_loaded_for(usage)
+  def wallet_intended_uses_with_rulebooks
     active_wallet_intended_uses.tap do |uses|
-      ActiveRecord::Associations::Preloader.new(records: uses.flat_map(&:attestations), associations: RULEBOOK_PRELOADS.fetch(usage)).call
+      ActiveRecord::Associations::Preloader.new(records: uses.flat_map(&:attestations), associations: { rulebook: :claims }).call
     end
   end
 

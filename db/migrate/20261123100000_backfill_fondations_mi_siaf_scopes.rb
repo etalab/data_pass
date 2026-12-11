@@ -3,7 +3,6 @@ class BackfillFondationsMiSiafScopes < ActiveRecord::Migration[8.1]
     api-entreprise-socle-de-base
     api-entreprise-marches-publics
     api-entreprise-aides-publiques
-    api-entreprise-subventions-associations
     api-entreprise-detection-fraude
   ].freeze
 

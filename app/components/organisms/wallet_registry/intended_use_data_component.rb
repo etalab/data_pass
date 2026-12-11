@@ -33,11 +33,15 @@ class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
     wallet_intended_use_dom_id(index, 'attestations')
   end
 
+  def catalog_url
+    authorization_request_form_wallet_rulebooks_path(form_uid: use.authorization_request.form_uid, authorization_request_id: use.authorization_request_id, intended_use_id: use.id)
+  end
+
   def add_button_attributes
     {
       id: add_button_id,
-      aria: { controls: "wallet-catalog-#{use.id}", describedby: ("#{add_button_id}-messages" if attestations_error) },
-      data: { fr_opened: 'false' },
+      aria: { controls: 'main-modal', describedby: ("#{add_button_id}-messages" if attestations_error) },
+      data: { fr_opened: 'false', turbo_frame: 'main-modal-content' },
       autofocus: focus?('add_attestation')
     }
   end

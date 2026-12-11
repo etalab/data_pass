@@ -10,7 +10,7 @@
   <% if already_added? %>
     <button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary" disabled><%= wallet_intended_uses_t('catalog.already_added') %><span class="fr-sr-only"> <%= rulebook.name %></span></button>
   <% elsif embedded %>
-    <%= wallet_intended_use_command_button(authorization_request, command, add_label, class: 'fr-btn fr-btn--sm fr-btn--secondary', data: { turbo_frame: '_top' }) %>
+    <%= wallet_intended_use_command_button(authorization_request, command, add_label, form: dom_id(authorization_request), class: 'fr-btn fr-btn--sm fr-btn--secondary', data: { turbo_frame: '_top' }) %>
   <% else %>
     <%= button_to wallet_intended_uses_command_url(authorization_request), method: :patch, params: { wallet_command: command }, class: 'fr-btn fr-btn--sm fr-btn--secondary', form_class: 'fr-mb-0' do %>
       <%= add_label %>

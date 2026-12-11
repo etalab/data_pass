@@ -1,14 +1,23 @@
-class WalletRegistry::RulebookFormat < ApplicationRecord
+class WalletRegistry::RulebookFormat
   SD_JWT = 'dc+sd-jwt'.freeze
   MDOC = 'mso_mdoc'.freeze
   LABELS = { SD_JWT => 'SD-JWT VC', MDOC => 'mdoc' }.freeze
+  FORMATS = { sd_jwt: SD_JWT, mdoc: MDOC }.freeze
 
-  belongs_to :rulebook, class_name: 'WalletRegistry::Rulebook', inverse_of: :formats
-  has_many :claim_paths, class_name: 'WalletRegistry::RulebookClaimPath', inverse_of: :rulebook_format, dependent: :destroy
+  attr_reader :format, :type_identifier
 
-  validates :format, inclusion: { in: LABELS.keys }, uniqueness: { scope: :rulebook_id }
-  validates :vct, presence: true, if: :sd_jwt?
-  validates :doctype, presence: true, if: :mdoc?
+  def self.for(kind, type_identifier)
+    return WalletRegistry::RulebookFormat::Missing.new if type_identifier.blank?
+
+    new(FORMATS.fetch(kind), type_identifier)
+  end
+
+  def initialize(format, type_identifier)
+    @format = format
+    @type_identifier = type_identifier
+  end
+
+  def offered? = true
 
   def label
     LABELS.fetch(format)
@@ -23,14 +32,18 @@ class WalletRegistry::RulebookFormat < ApplicationRecord
   end
 
   def meta
-    sd_jwt? ? { 'vct_values' => [vct] } : { 'doctype_value' => doctype }
+    sd_jwt? ? { 'vct_values' => [type_identifier] } : { 'doctype_value' => type_identifier }
+  end
+
+  def path_of(rulebook_claim)
+    sd_jwt? ? rulebook_claim.sd_jwt_path : rulebook_claim.mdoc_path
   end
 
   def credential_for(rulebook_claims)
     {
       'format' => format,
       'meta' => meta,
-      'claims' => rulebook_claims.filter_map { |claim| claim.path_for(self) }.map { |path| { 'path' => path } }
+      'claims' => rulebook_claims.filter_map { |claim| path_of(claim) }.map { |path| { 'path' => path } }
     }
   end
 end

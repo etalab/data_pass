@@ -12,7 +12,7 @@
       <% info_id = "wallet-contact-#{contact_type}-info" %>
 
       <div class="fr-col-12 fr-col-lg-6">
-        <%= tag.div class: 'wx-panel wx-panel--fill', id: dom_id(@authorization_request, contact_type), data: { wallet_contacts_target: 'block', contact_type: } do %>
+        <%= tag.div class: 'wx-panel wx-panel--fill fr-background-default--grey fr-px-2w fr-py-5v fr-p-md-4w', id: dom_id(@authorization_request, contact_type), data: { wallet_contacts_target: 'block', contact_type: } do %>
           <div class="wx-card-head fr-mb-1w">
             <h3 class="fr-h5 fr-mb-0" id="<%= title_id %>"><%= f.wording_for("#{contact_type}.title") %></h3>
             <%= tag.button type: 'button',

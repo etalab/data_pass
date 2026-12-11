@@ -4,7 +4,7 @@
   <div class="wx-identity-refresh">
     <% if authorization_request.identity_retrieved? %>
       <% retrieved_at = Time.zone.parse(authorization_request.identity_retrieved_at) %>
-      <p class="fr-text--sm fr-mb-0 wx-muted">
+      <p class="fr-text--sm fr-mb-0 fr-text-mention--grey">
         <%= t("#{scope}.retrieved_at", date: retrieved_at.strftime('%d/%m/%Y'), time: retrieved_at.strftime('%H:%M')) %>
       </p>
     <% end %>

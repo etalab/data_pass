@@ -9,10 +9,6 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
 
   attr_reader :authorization_request
 
-  def sirene_available?
-    %i[sirene non_diffusible].include?(authorization_request.wallet_identity_state)
-  end
-
   def legal_name
     authorization_request.identity_legal_name.presence || missing_identity_value
   end
@@ -23,10 +19,6 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
 
   def address_withheld_from_public?
     authorization_request.identity_address.present? && authorization_request.wallet_publishable_address.nil?
-  end
-
-  def missing_identity_value
-    authorization_request.identity_pending? ? t('.loading') : t('.not_filled')
   end
 
   def support_channels

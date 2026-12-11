@@ -1,4 +1,6 @@
 RSpec.describe WalletRegistry::Rulebook do
+  before { WalletRegistry::RulebookSources::ManualReading.import! }
+
   let(:pid) { described_class.find_by!(identifier: 'pid') }
   let(:mdl) { described_class.find_by!(identifier: 'mdl') }
 
@@ -11,6 +13,24 @@ RSpec.describe WalletRegistry::Rulebook do
       [['pid', 'eu_catalog', true], ['mdl', 'eu_catalog', true]]
     )
     expect(pid.source_details).to include('method' => 'manual', 'commit' => '36f8adcf91', 'read_on' => '2026-11-17')
+  end
+
+  describe '#formats' do
+    it 'derives the formats from the type identifiers the rulebook carries' do
+      expect(pid.formats.map { |format| [format.label, format.meta] }).to eq(
+        [['SD-JWT VC', { 'vct_values' => ['urn:eudi:pid:1'] }], ['mdoc', { 'doctype_value' => 'eu.europa.ec.eudi.pid.1' }]]
+      )
+      expect(mdl.formats.map(&:format)).to eq(['mso_mdoc'])
+      expect(mdl.sd_jwt_format).not_to be_offered
+      expect(mdl.sd_jwt_format.credential_for(mdl.claims)).to be_nil
+    end
+
+    it 'gives no format nor path to a rulebook still being written' do
+      draft = described_class.new(claims: [WalletRegistry::RulebookClaim.new(sd_jwt_path: ['family_name'])])
+
+      expect(draft.formats).to be_empty
+      expect(draft.claims.first.path_for(draft.sd_jwt_format)).to be_nil
+    end
   end
 
   describe 'RulebookFormat#credential_for' do

@@ -20,7 +20,6 @@ class ApplyWalletIntendedUseCommand < ApplicationInteractor
     when 'remove_use' then remove_use(use)
     when 'add_attestation' then add_attestation(use, rulebook_id)
     when 'remove_attestation' then remove_attestation(use, rulebook_id)
-    when 'open_catalog' then context.catalog_use = use
     else fail_with_error(:unknown_wallet_intended_use_command)
     end
   end

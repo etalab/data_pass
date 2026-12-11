@@ -5,7 +5,7 @@ class Molecules::WalletRegistry::PanelComponent < ApplicationComponent
   end
 
   def call
-    tag.div(class: 'wx-panel', id: @id) do
+    tag.div(class: 'wx-panel fr-background-default--grey fr-px-2w fr-py-5v fr-p-md-4w fr-mb-3w', id: @id) do
       safe_join([title_tag, content].compact)
     end
   end

@@ -1,3 +1,0 @@
-class RefreshOrganizationINSEEPayload < ApplicationOrganizer
-  organize SaveOrganizationINSEEPayload
-end

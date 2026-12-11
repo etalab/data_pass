@@ -29,7 +29,7 @@ If the user is NOT using Docker, you can use these commands directly:
 
 ## Code Style Guidelines
 
-- Ruby version: 3.4.1
+- Ruby version: see `.ruby-version`
 - Uses Ruby on Rails conventions
 - String literals: single quotes preferred (`'string'`)
 - Maximum method length: 15 lines

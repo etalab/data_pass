@@ -6,14 +6,13 @@
 <%= tag.div class: ['fr-upload-group', 'fr-mb-3w', ('fr-upload-group--error' if errors.any?)] do %>
   <%= f.label attribute, safe_join([
     tag.span(safe_join([f.label_value(attribute), tag.span('*', class: 'fr-ml-1w fr-text-error')])),
-    tag.span(f.hint_for(attribute), class: 'fr-hint-text'),
+    tag.span(f.wording_for("#{attribute}.#{f.object.wallet_service_name_proof_reason}.hint"), class: 'fr-hint-text'),
   ]), class: 'fr-label' %>
   <%= f.file_field attribute,
     name: "#{f.object_name}[#{attribute}][]",
     class: ['fr-upload', ('fr-input--error' if errors.any?)],
     autocomplete: 'off',
-    required: attached_file.nil?,
-    aria: { describedby: (messages_id if errors.any?) } %>
+    aria: { required: attached_file.nil?, describedby: (messages_id if errors.any?) } %>
   <% if errors.any? %>
     <p class="fr-error-text" id="<%= messages_id %>"><%= errors.to_sentence %></p>
   <% end %>

@@ -7,7 +7,7 @@ class Molecules::WalletRegistry::PanelComponentPreview < ApplicationPreview
   # @label 1. Avec un titre
   def with_title
     render Molecules::WalletRegistry::PanelComponent.new(title: 'Ce que le registre publie') do
-      tag.p('Politique de confidentialité, site de l’organisation, assistance aux usagers.', class: 'fr-text--sm wx-muted')
+      tag.p('Politique de confidentialité, site de l’organisation, assistance aux usagers.', class: 'fr-text--sm fr-text-mention--grey')
     end
   end
 

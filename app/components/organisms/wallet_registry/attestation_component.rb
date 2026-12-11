@@ -59,7 +59,6 @@ class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
   end
 
   def claim_format_label(claim)
-    format_ids = claim.paths.map(&:rulebook_format_id)
-    attestation.formats.find { |format| format_ids.include?(format.id) }&.label
+    attestation.formats.find { |format| claim.path_for(format).present? }&.label
   end
 end

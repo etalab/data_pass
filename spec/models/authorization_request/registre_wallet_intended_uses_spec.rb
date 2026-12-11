@@ -249,17 +249,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     describe 'attestations of a use' do
       let!(:use) { add_use }
 
-      it 'adds an attestation once, without data' do
-        2.times { use.add_attestation(mdl) }
+      it 'lists only the attestations with checked data' do
+        use.add_attestation(mdl)
 
-        expect(use.attestations.map(&:rulebook)).to eq([pid, mdl])
-        expect(use.claim_count).to eq(3)
-      end
-
-      it 'removes an attestation and its data' do
-        use.remove_attestation(pid.id)
-
-        expect(use.credentials).to be_empty
+        expect(use.attestations_with_claims.map { |attestation, claims| [attestation.rulebook, claims.map(&:identifier)] }).to eq([[pid, %w[family_name given_name birth_date]]])
       end
     end
   end

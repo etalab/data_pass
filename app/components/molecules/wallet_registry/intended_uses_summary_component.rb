@@ -22,7 +22,12 @@ class Molecules::WalletRegistry::IntendedUsesSummaryComponent < ApplicationCompo
     use.own_privacy_policy_url || wallet_intended_uses_t('summary.privacy_policy_inherited')
   end
 
-  def selected_attestations(use)
-    use.attestations.map { |attestation| [attestation, wallet_selected_claims(attestation)] }.reject { |_, claims| claims.empty? }
+  def period(use)
+    return wallet_intended_uses_t('summary.period_missing') if use.start_date.blank?
+
+    start = l(use.start_date)
+    return wallet_intended_uses_t('summary.period_open', start:) if use.end_date.blank?
+
+    wallet_intended_uses_t('summary.period_from_to', start:, end: l(use.end_date))
   end
 end

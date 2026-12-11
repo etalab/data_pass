@@ -30,11 +30,11 @@ module Molecules::WalletRegistry::IdentityFormatting
     case authorization_request.identity_public_sector
     when 'true' then I18n.t('molecules.wallet_registry.organization_identity_component.public_sector.yes', legal_form: short_legal_form)
     when 'false' then I18n.t('molecules.wallet_registry.organization_identity_component.public_sector.no', legal_form: short_legal_form)
-    else unknown_public_sector_label
+    else missing_identity_value
     end
   end
 
-  def unknown_public_sector_label
+  def missing_identity_value
     if authorization_request.identity_pending?
       I18n.t('molecules.wallet_registry.organization_summary_component.loading')
     else
