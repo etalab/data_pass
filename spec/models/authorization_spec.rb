@@ -36,6 +36,12 @@ RSpec.describe Authorization do
     let(:authorization) { create(:authorization) }
 
     it { is_expected.to eq("H#{authorization.id}") }
+
+    context 'when the authorization is a wallet registration' do
+      let(:authorization) { create(:authorization, request: create(:authorization_request, :registre_wallet, :submitted)) }
+
+      it { is_expected.to eq("E#{authorization.id}") }
+    end
   end
 
   describe '.find' do
