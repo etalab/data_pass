@@ -1,7 +1,7 @@
 <div class="wx-card-head fr-mb-2w">
   <div>
     <h3 class="fr-h5 fr-mb-0 wx-card-title" id="<%= title_id %>" data-wallet-intended-uses-target="title"><%= use.display_name %></h3>
-    <p class="fr-text--sm fr-mb-0 wx-muted" data-wallet-intended-uses-target="totals"><%= wallet_intended_use_totals(use) %></p>
+    <p class="fr-text--sm fr-mb-0 fr-text-mention--grey" data-wallet-intended-uses-target="totals"><%= wallet_intended_use_totals(use) %></p>
     <%= render Molecules::WalletRegistry::AttestationsSummaryComponent.new(use:) %>
   </div>
   <div class="wx-card-actions">
