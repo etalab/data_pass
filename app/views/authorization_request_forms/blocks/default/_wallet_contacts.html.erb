@@ -22,7 +22,7 @@
               <%= f.wording_for('wallet_contacts.its_me') %><span class="fr-sr-only"> : <%= f.wording_for("#{contact_type}.its_me_target") %></span>
             <% end %>
           </div>
-          <p class="fr-text--sm wx-muted" id="<%= info_id %>"><%= f.wording_for("#{contact_type}.info") %></p>
+          <p class="fr-text--sm fr-text-mention--grey" id="<%= info_id %>"><%= f.wording_for("#{contact_type}.info") %></p>
 
           <fieldset class="fr-fieldset fr-mb-3w" aria-labelledby="<%= title_id %>" aria-describedby="<%= info_id %>">
             <% AuthorizationExtensions::WalletContacts::CONTACT_FIELDS.each do |attribute| %>
