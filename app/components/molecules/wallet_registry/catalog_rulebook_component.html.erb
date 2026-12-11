@@ -5,7 +5,7 @@
       <span class="fr-badge fr-badge--sm fr-badge--success fr-badge--no-icon"><%= wallet_intended_uses_t('attestation.badge') %></span>
       <a class="fr-link fr-link--sm" href="<%= rulebook.documentation_url %>" target="_blank" rel="noopener" title="<%= wallet_intended_uses_t('attestation.documentation_title') %>"><%= wallet_intended_uses_t('catalog.see_documentation') %><span class="fr-sr-only"><%= wallet_intended_uses_t('catalog.documentation_sr', name: rulebook.name) %><%= wallet_intended_uses_t('new_window') %></span></a>
     </div>
-    <p class="wx-muted"><%= wallet_intended_uses_t('catalog.claims', count: rulebook.claims.length) %> · <%= wallet_attestation_technical_line(rulebook) %></p>
+    <p class="fr-text-mention--grey"><%= wallet_intended_uses_t('catalog.claims', count: rulebook.claims.length) %> · <%= wallet_attestation_technical_line(rulebook) %></p>
   </div>
   <% if already_added? %>
     <button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary" disabled><%= wallet_intended_uses_t('catalog.already_added') %><span class="fr-sr-only"> <%= rulebook.name %></span></button>

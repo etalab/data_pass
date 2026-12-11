@@ -34,7 +34,7 @@ RSpec.describe Molecules::WalletRegistry::WalletPreviewComponent, type: :compone
     end
 
     it 'says when a use has no data nor purpose yet' do
-      expect(rendered).to have_css("[data-use-id='#{account.id}'] .wx-muted", text: 'Aucune donnée')
+      expect(rendered).to have_css("[data-use-id='#{account.id}'] .fr-text-mention--grey", text: 'Aucune donnée')
       expect(rendered).to have_css("[data-use-id='#{account.id}'] em", text: 'Finalité à rédiger')
     end
   end

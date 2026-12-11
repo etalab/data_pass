@@ -10,7 +10,7 @@
       <ul class="fr-text--sm fr-mb-0"><% claims.each do |claim| %><li><%= claim.label %></li><% end %></ul>
     <% end %>
   <% else %>
-    <p class="fr-text--sm fr-mb-0 wx-muted"><%= wallet_intended_uses_t('preview.no_data') %></p>
+    <p class="fr-text--sm fr-mb-0 fr-text-mention--grey"><%= wallet_intended_uses_t('preview.no_data') %></p>
   <% end %>
   <p class="wallet-preview__label"><%= wallet_intended_uses_t('preview.why') %></p>
   <p class="fr-text--sm fr-mb-0"><%= use.purpose.presence || tag.em(wallet_intended_uses_t('preview.no_purpose')) %></p>
