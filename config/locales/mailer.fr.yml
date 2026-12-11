@@ -234,6 +234,21 @@ fr:
       service: "Service : %{service_name}"
       due_date: "Date limite de réponse : %{due_date}"
       dashboard: "Voir les demandes à vérifier : %{dashboard_url}"
+    registration:
+      subject: "Votre organisation est inscrite au registre des parties utilisatrices du portefeuille européen"
+      hello: "Bonjour %{applicant_name},"
+      registered: "Votre demande d’enregistrement %{authorization_request_id} est acceptée. L’organisation %{organization_name} est inscrite au registre des parties utilisatrices du portefeuille européen pour son service « %{service_name} »."
+      certificates: "Vos certificats ne sont pas encore disponibles : vous les obtiendrez dans un second temps, depuis votre enregistrement sur DataPass. Nous vous écrirons quand vous pourrez déposer la demande de certificat d’accès (CSR) de votre service."
+      link: "Consulter votre enregistrement : %{authorization_request_url}"
+      support: "Pour toute question, écrivez au support du registre : %{support_email}."
+      signature: "L’équipe DataPass"
+    registration_to_data_protection_officer:
+      subject: "Vous êtes DPO d’un service inscrit au registre des parties utilisatrices du portefeuille européen"
+      hello: "Bonjour %{officer_name},"
+      registered: "L’organisation %{organization_name} est inscrite au registre des parties utilisatrices du portefeuille européen pour son service « %{service_name} » (demande %{authorization_request_id})."
+      declared: "%{applicant_name} (%{applicant_email}) a soumis cette demande pour le compte de l’organisation et a indiqué vos coordonnées comme celles du délégué à la protection des données (DPO) de ce service. Vos coordonnées ne sont pas publiées."
+      nothing_to_do: "Vous n’avez rien à faire. Si vous n’êtes pas le DPO de ce service, écrivez au support du registre : %{support_email}."
+      signature: "L’équipe DataPass"
   hubee_mailer:
     formulaire_qf_validation:
       subject: "[DataPass] Habilitation FQF %{authorization_id} délivrée — %{organization_name}"

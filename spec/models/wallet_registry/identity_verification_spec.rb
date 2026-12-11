@@ -89,6 +89,51 @@ RSpec.describe WalletRegistry::IdentityVerification do
     end
   end
 
+  describe '#registrable?' do
+    def check_all(except: [])
+      (WalletRegistry::IdentityCheck::POINTS - except).each do |point|
+        authorization_request.wallet_identity_checks.create!(user: verifier, point:, result: 'conforming')
+      end
+    end
+
+    it 'refuses while a point is to verify' do
+      check_all(except: %w[website])
+
+      expect(verification).not_to be_registrable
+    end
+
+    it 'refuses while a point is non conforming' do
+      check_all(except: %w[website])
+      authorization_request.wallet_identity_checks.create!(user: verifier, point: 'website', result: 'non_conforming', reason: 'Site injoignable')
+
+      expect(verification).not_to be_registrable
+    end
+
+    it 'accepts once every point is conforming' do
+      check_all
+
+      expect(verification).to be_registrable
+    end
+
+    context 'when a decision was made' do
+      before do
+        check_all
+        authorization_request.update!(state: 'validated')
+      end
+
+      it { expect(verification).not_to be_registrable }
+    end
+  end
+
+  describe '#remaining_points' do
+    it 'lists the points that are not conforming yet, in annex order' do
+      authorization_request.wallet_identity_checks.create!(user: verifier, point: 'legal_name', result: 'conforming')
+      authorization_request.wallet_identity_checks.create!(user: verifier, point: 'website', result: 'non_conforming', reason: 'Site injoignable')
+
+      expect(verification.remaining_points.map(&:key)).to eq(%i[service_name siren address website country_code public_sector entitlement])
+    end
+  end
+
   describe '#editable?' do
     it { expect(verification).to be_editable }
 

@@ -6,4 +6,8 @@ class Verification::WalletRegistryPolicy < ApplicationPolicy
   def check_identity?
     user.verifier?
   end
+
+  def register?
+    user.verifier?
+  end
 end

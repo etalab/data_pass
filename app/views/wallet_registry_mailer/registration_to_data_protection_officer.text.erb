@@ -1,0 +1,9 @@
+<%= t('.hello', officer_name: "#{@authorization_request.wallet_data_protection_officer_given_name} #{@authorization_request.wallet_data_protection_officer_family_name}") %>
+
+<%= t('.registered', organization_name: @authorization_request.organization.name, service_name: @authorization_request.name, authorization_request_id: @authorization_request.formatted_id) %>
+
+<%= t('.declared', applicant_name: @authorization_request.applicant.full_name, applicant_email: @authorization_request.applicant.email) %>
+
+<%= t('.nothing_to_do', support_email: @support_email) %>
+
+<%= t('.signature') %>

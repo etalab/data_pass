@@ -1,0 +1,27 @@
+class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComponent
+  DOM_ID = 'wallet-registration-decision'.freeze
+  MODAL_ID = 'wallet-registration-modal'.freeze
+  REMAINING_POINTS_ID = 'wallet-registration-remaining-points'.freeze
+
+  def initialize(verification:)
+    @verification = verification
+  end
+
+  def render?
+    verification.editable?
+  end
+
+  private
+
+  attr_reader :verification
+
+  delegate :authorization_request, :registrable?, :remaining_points, to: :verification
+
+  def remaining_point_text(point)
+    t(
+      '.remaining_point',
+      label: t("molecules.wallet_registry.identity_point_component.labels.#{point.key}"),
+      state: t(".states.#{point.state}")
+    )
+  end
+end

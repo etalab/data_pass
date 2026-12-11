@@ -24,6 +24,14 @@ class WalletRegistry::IdentityVerification
     authorization_request.submitted?
   end
 
+  def remaining_points
+    points.reject { |identity_point| identity_point.state == :conforming }
+  end
+
+  def registrable?
+    editable? && remaining_points.empty?
+  end
+
   def siret
     authorization_request.identity_siret.presence || organization&.siret
   end
