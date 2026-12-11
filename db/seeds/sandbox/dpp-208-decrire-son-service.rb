@@ -48,6 +48,14 @@ declare_an_intended_use = lambda do |request|
   use.add_attestation(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 end
 
+applicant_as_every_contact = lambda do |applicant|
+  AuthorizationExtensions::WalletContacts::CONTACT_TYPES.each_with_object({}) do |contact_type, contacts|
+    AuthorizationExtensions::WalletContacts::CONTACT_FIELDS.each do |attribute|
+      contacts[:"#{contact_type}_#{attribute}"] = applicant.public_send(attribute)
+    end
+  end
+end
+
 create_wallet_request = lambda do |applicant, service, under_verification:|
   request = AuthorizationRequest::RegistreWallet.create!(
     form_uid: 'registre-wallet',
@@ -61,7 +69,7 @@ create_wallet_request = lambda do |applicant, service, under_verification:|
   request.wallet_service_name_proof.attach(name_proof.call)
   declare_an_intended_use.call(request)
   AuthorizationRequestIdentity.new(request).copy_from_organization
-  request.update!(state: 'submitted', last_submitted_at: Time.zone.now)
+  request.update!(**applicant_as_every_contact.call(applicant), state: 'submitted', last_submitted_at: Time.zone.now)
   request
 end
 
