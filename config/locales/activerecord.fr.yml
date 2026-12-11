@@ -387,6 +387,10 @@ fr:
         authorization_request/api_impot_particulier: *api_impot_particulier_errors
         authorization_request/api_sfip_sandbox: *api_impot_particulier_errors
         authorization_request/api_sfip: *api_impot_particulier_errors
+        wallet_registry/rulebook:
+          attributes:
+            base:
+              without_format: Le rulebook doit proposer au moins un format, SD-JWT VC ou mdoc
         message_template:
           max_templates_reached: "Vous ne pouvez pas créer plus de %{count} modèles."
           attributes:
