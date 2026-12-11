@@ -1,6 +1,9 @@
 class Authorization < ApplicationRecord
   include DemandesHabilitationsSearchable
 
+  HABILITATION_ID_PREFIX = 'H'.freeze
+  WALLET_REGISTRATION_ID_PREFIX = 'E'.freeze
+
   validates :data, presence: true
 
   belongs_to :applicant,
@@ -60,7 +63,11 @@ class Authorization < ApplicationRecord
   end
 
   def formatted_id
-    "H#{id}"
+    "#{id_prefix}#{id}"
+  end
+
+  def id_prefix
+    request.is_a?(AuthorizationRequest::RegistreWallet) ? WALLET_REGISTRATION_ID_PREFIX : HABILITATION_ID_PREFIX
   end
 
   before_create do
