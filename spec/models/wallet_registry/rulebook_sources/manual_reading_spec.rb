@@ -1,4 +1,6 @@
 RSpec.describe WalletRegistry::RulebookSources::ManualReading do
+  before { WalletRegistry::Rulebook.delete_all }
+
   let(:reading) { YAML.safe_load_file(described_class::PATH) }
   let(:pid) { reading['rulebooks'].find { |entry| entry['identifier'] == 'pid' } }
 

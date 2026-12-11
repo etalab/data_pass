@@ -22,13 +22,39 @@ export default class extends Controller {
     const value = this.normalize(kind, input.value)
     const valid = value === '' || this.respects(kind, input, value, rule)
 
-    this.display(input, valid ? null : rule.message.replace('__count__', input.value.length))
+    this.display(input, valid ? null : this.message(kind, input, value, rule))
   }
 
   respects (kind, input, value, rule) {
     if (kind === 'max_length') return input.value.length <= Number(input.dataset.fieldFormatMaxLength)
+    if (kind === 'purpose') return !this.tooLong(input, value) && new RegExp(rule.pattern, rule.flags).test(value)
+    if (kind === 'date_not_past') return value >= this.today()
+    if (kind === 'date_after') return this.afterStart(input, value)
 
     return new RegExp(rule.pattern, rule.flags).test(value)
+  }
+
+  message (kind, input, value, rule) {
+    if (kind === 'purpose') return (this.tooLong(input, value) ? rule.too_long_message : rule.message).replace('__count__', value.length)
+
+    return rule.message.replace('__count__', input.value.length)
+  }
+
+  tooLong (input, value) {
+    return value.length > Number(input.dataset.maxLength)
+  }
+
+  afterStart (input, value) {
+    const start = document.getElementById(input.dataset.fieldFormatAfter)
+
+    return !start || start.value === '' || value > start.value
+  }
+
+  today () {
+    const now = new Date()
+    const pad = (number) => String(number).padStart(2, '0')
+
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
   }
 
   normalize (kind, value) {

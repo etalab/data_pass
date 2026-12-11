@@ -1,0 +1,5 @@
+<% uses = authorization_request.wallet_intended_uses_with_rulebooks %>
+
+<%= render layout: 'authorization_requests/shared/blocks/summary_block', locals: { authorization_request:, title: f.wording_for('steps.wallet_intended_uses'), block_id: :wallet_intended_uses, f:, editable: } do %>
+  <%= render Molecules::WalletRegistry::IntendedUsesSummaryComponent.new(authorization_request:, uses:) %>
+<% end %>

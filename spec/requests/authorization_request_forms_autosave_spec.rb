@@ -100,6 +100,19 @@ RSpec.describe 'Autosave of an authorization request draft' do
       end
     end
 
+    context 'when saved from the intended uses step' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user, fill_all_attributes: true) }
+      let(:use) { authorization_request.wallet_intended_uses.first }
+      let(:attributes) { { wallet_intended_uses_attributes: { '0' => { id: use.id, purpose: 'Vérifier l’âge avant de louer un vélo.' } } } }
+      let(:step) { 'wallet_intended_uses' }
+
+      it 'refreshes the summary of each card' do
+        autosave
+
+        expect(response.body).to include(%(turbo-stream action="replace" target="wallet-card-summary-#{use.id}"))
+      end
+    end
+
     it 'creates no event' do
       expect { autosave }.not_to change(AuthorizationRequestEvent, :count)
     end

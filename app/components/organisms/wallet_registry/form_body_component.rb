@@ -1,5 +1,6 @@
 class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   FORMAT_MESSAGES_SCOPE = 'activerecord.errors.models.authorization_request/registre_wallet.attributes'.freeze
+  INTENDED_USE_FORMAT_MESSAGES_SCOPE = 'activerecord.errors.models.wallet_registry/intended_use.attributes'.freeze
 
   def initialize(authorization_request:, form:, current_step:, wizard_step:, autosave:)
     @authorization_request = authorization_request
@@ -52,7 +53,12 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
   end
 
   def error_field_ids
-    { wallet_support: form.field_id(:wallet_support_url), identity_state: 'wallet-identity-refresh', identity_address: 'wallet-identity-refresh' }
+    {
+      wallet_support: form.field_id(:wallet_support_url),
+      identity_state: 'wallet-identity-refresh',
+      identity_address: 'wallet-identity-refresh',
+      wallet_intended_uses: 'wallet-add-intended-use'
+    }
   end
 
   def field_format_rules
@@ -63,6 +69,9 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       max_length: { message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__') },
       service_identifier: field_format_rule([Wallet::ServiceIdentifier::FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),
       service_description: service_description_rule,
+      purpose: purpose_rule,
+      date_not_past: { message: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.start_date.past") },
+      date_after: { message: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.end_date.before_start_date") },
     }.to_json
   end
 
@@ -75,6 +84,17 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
     letter_or_digit = AuthorizationExtensions::Wallet::Service::LETTER_OR_DIGIT.source
 
     { pattern: "^(?=[\\s\\S]{#{minimum_length},})[\\s\\S]*#{letter_or_digit}", flags: 'u', message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_description.wallet_service_description_too_short") }
+  end
+
+  def purpose_rule
+    minimum_length = WalletRegistry::IntendedUse::PURPOSE_MIN_LENGTH
+    letter_or_digit = WalletRegistry::IntendedUse::LETTER_OR_DIGIT.source
+
+    {
+      pattern: "^(?=[\\s\\S]{#{minimum_length},})[\\s\\S]*#{letter_or_digit}", flags: 'u',
+      message: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.purpose.too_short"),
+      too_long_message: t("#{INTENDED_USE_FORMAT_MESSAGES_SCOPE}.purpose.too_long", count: '__count__')
+    }
   end
 
   def javascript_source(format)

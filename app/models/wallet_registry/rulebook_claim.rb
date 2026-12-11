@@ -7,6 +7,10 @@ class WalletRegistry::RulebookClaim < ApplicationRecord
   validates :label, :group_name, :position, presence: true
   validates :requirement, inclusion: { in: REQUIREMENTS }
 
+  def may_be_missing?
+    requirement != 'mandatory'
+  end
+
   def path_for(rulebook_format)
     rulebook_format.path_of(self)
   end

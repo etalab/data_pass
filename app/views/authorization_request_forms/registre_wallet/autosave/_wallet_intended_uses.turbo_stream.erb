@@ -1,0 +1,5 @@
+<% authorization_request.wallet_intended_uses.each do |use| %>
+  <%= turbo_stream.replace Molecules::WalletRegistry::AttestationsSummaryComponent.dom_id(use) do %>
+    <%= render Molecules::WalletRegistry::AttestationsSummaryComponent.new(use:) %>
+  <% end %>
+<% end %>

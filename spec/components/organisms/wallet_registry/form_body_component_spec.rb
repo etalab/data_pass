@@ -14,7 +14,7 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
   end
 
   it 'situates the step within the form' do
-    expect(rendered).to have_css('.wx-kicker .fr-sr-only', text: 'Étape 1 sur 2')
+    expect(rendered).to have_css('.wx-kicker .fr-sr-only', text: 'Étape 1 sur 3')
   end
 
   it 'saves the draft automatically once it exists' do
