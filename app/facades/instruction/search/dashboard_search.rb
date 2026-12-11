@@ -21,7 +21,7 @@ class Instruction::Search::DashboardSearch
 
     return false if main_search_input.blank?
 
-    /^\s*[DH]?\d{1,10}\s*$/i.match?(main_search_input)
+    /^\s*[DHE]?\d{1,10}\s*$/i.match?(main_search_input)
   end
 
   def self.extract_id_from_search_terms(params, expected_prefix:)
@@ -30,7 +30,7 @@ class Instruction::Search::DashboardSearch
     input = params[:search_query][key].to_s.strip
     return input.to_i if input.match?(/^\d+$/)
 
-    match = input.match(/^#{Regexp.escape(expected_prefix)}(\d+)$/i)
+    match = input.match(/^(?:#{Array(expected_prefix).map { |prefix| Regexp.escape(prefix) }.join('|')})(\d+)$/i)
     match[1].to_i if match
   end
 
