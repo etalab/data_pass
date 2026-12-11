@@ -156,6 +156,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Quand je saisis "Inscriptions aux activités des aînés de Clamart." dans "Description du service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Et je remplis l’étape « Les contacts » du registre wallet
     Alors la page ne contient pas "à corriger avant de continuer"
     Et la page contient "Portail des aînés"
     Et la page contient "dummy.pdf (non publié)"
