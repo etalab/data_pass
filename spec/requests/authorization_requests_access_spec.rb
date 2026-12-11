@@ -54,6 +54,30 @@ RSpec.describe 'Authorization requests access' do
         end
       end
     end
+
+    ended_states = %i[refused revoked]
+
+    {
+      'hubee-cert-dc' => :portail_hubee_demarche_certdc,
+      'hubee-impayes-loyer' => :hubee_impayes_loyer
+    }.each do |form_uid, factory_trait|
+      ended_states.each do |ended_state|
+        context "with the #{form_uid} form when the only authorization request is #{ended_state}" do
+          let(:authorization_request_form) { AuthorizationRequestForm.find(form_uid) }
+          let(:request_class) { authorization_request_form.authorization_request_class }
+
+          before do
+            create(:authorization_request, factory_trait, ended_state, organization: user.current_organization)
+          end
+
+          it { is_expected.to have_http_status(:found) }
+
+          it 'creates a new authorization request instead of failing on the database unicity index' do
+            expect { new_authorization_request }.to change { request_class.where(organization: user.current_organization).count }.by(1)
+          end
+        end
+      end
+    end
   end
 
   describe 'show' do
