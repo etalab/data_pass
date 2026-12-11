@@ -1433,7 +1433,7 @@ fr:
         hint: "Le nom que l’usager verra dans son wallet à chaque demande de données. Il figure dans tous vos certificats. 50 caractères au plus :"
       wallet_service_identifier:
         label: Identifiant du service
-        hint: Proposé à partir du nom du service, vous pouvez le modifier. Lettres minuscules sans accent, chiffres et tirets. Unique dans votre organisation, il sera figé à l’inscription.
+        hint: Proposé à partir du nom du service, vous pouvez le modifier. Lettres minuscules sans accent, chiffres et tirets. Unique pour tous les établissements de votre organisation, il sera figé à l’inscription.
       wallet_service_description:
         label: Description du service
         hint: En français, en une ou deux phrases, 15 caractères au moins. Elle est publiée au registre.
