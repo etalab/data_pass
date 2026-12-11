@@ -56,24 +56,40 @@ RSpec.describe 'Authorization requests access' do
     end
 
     ended_states = %i[refused revoked]
+    active_states = %i[draft submitted changes_requested validated]
 
     {
-      'hubee-cert-dc' => :portail_hubee_demarche_certdc,
-      'hubee-impayes-loyer' => :hubee_impayes_loyer
-    }.each do |form_uid, factory_trait|
-      ended_states.each do |ended_state|
-        context "with the #{form_uid} form when the only authorization request is #{ended_state}" do
-          let(:authorization_request_form) { AuthorizationRequestForm.find(form_uid) }
-          let(:request_class) { authorization_request_form.authorization_request_class }
+      'hubee-cert-dc' => [:portail_hubee_demarche_certdc, 'hubee_cert_dc'],
+      'hubee-impayes-loyer' => [:hubee_impayes_loyer, 'hubee_impayes_loyer']
+    }.each do |form_uid, (factory_trait, definition_id)|
+      context "with the #{form_uid} form" do
+        let(:authorization_request_form) { AuthorizationRequestForm.find(form_uid) }
+        let(:request_class) { authorization_request_form.authorization_request_class }
 
-          before do
-            create(:authorization_request, factory_trait, ended_state, organization: user.current_organization)
+        active_states.each do |active_state|
+          context "when the previous authorization request is #{active_state}" do
+            before do
+              create(:authorization_request, factory_trait, active_state, organization: user.current_organization)
+            end
+
+            it 'sends the applicant back to the definition page without creating a new request' do
+              expect { new_authorization_request }.not_to(change { request_class.where(organization: user.current_organization).count })
+              expect(new_authorization_request).to redirect_to(new_authorization_request_path(definition_id:))
+            end
           end
+        end
 
-          it { is_expected.to have_http_status(:found) }
+        ended_states.each do |ended_state|
+          context "when the only authorization request is #{ended_state}" do
+            before do
+              create(:authorization_request, factory_trait, ended_state, organization: user.current_organization)
+            end
 
-          it 'creates a new authorization request instead of failing on the database unicity index' do
-            expect { new_authorization_request }.to change { request_class.where(organization: user.current_organization).count }.by(1)
+            it { is_expected.to have_http_status(:found) }
+
+            it 'creates a new authorization request instead of failing on the database unicity index' do
+              expect { new_authorization_request }.to change { request_class.where(organization: user.current_organization).count }.by(1)
+            end
           end
         end
       end
