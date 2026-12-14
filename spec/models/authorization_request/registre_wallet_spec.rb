@@ -537,4 +537,111 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
     end
   end
+
+  describe 'step « Les contacts »' do
+    subject(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, applicant:, fill_all_attributes: true) }
+
+    let(:organization) { create(:organization, siret: '21920023500014') }
+    let(:applicant) { create(:user, given_name: 'Camille', family_name: 'Martin', email: 'camille.martin@clamart.fr').tap { |user| user.add_to_organization(organization, current: true) } }
+
+    def validate_step(**contact_attributes)
+      authorization_request.assign_attributes(contact_attributes)
+      authorization_request.validate(:submit)
+    end
+
+    def error_types_for(attribute)
+      authorization_request.errors.where(attribute).map(&:type)
+    end
+
+    it 'asks for three contacts, without job title' do
+      expect(described_class.contact_types).to eq(%i[wallet_application_manager contact_technique delegue_protection_donnees])
+    end
+
+    it 'lets the applicant fill every contact, the DPO included (RG7)' do
+      expect(described_class.contacts).to all(have_attributes(fill_data_with_applicant_data?: true))
+    end
+
+    it 'does not ask whether the DPO was informed at submission, like the prototype' do
+      expect(authorization_request.required_consents).not_to include(:data_protection_officer_informed)
+    end
+
+    it 'is valid with the three contacts filled' do
+      validate_step
+
+      expect(authorization_request.errors).to be_empty
+    end
+
+    it 'requires every field of every contact (RG1)' do
+      validate_step(**described_class.contact_types.product(%w[family_name given_name email phone_number]).to_h { |type, attribute| [:"#{type}_#{attribute}", ''] })
+
+      expect(authorization_request.errors.count).to eq(12)
+    end
+
+    it 'says which field is missing' do
+      validate_step(contact_technique_given_name: '')
+
+      expect(authorization_request.errors.messages_for(:contact_technique_given_name)).to eq(['Indiquez le prénom du contact technique.'])
+    end
+
+    ['---', ' . , ', '…'].each do |name|
+      it "treats « #{name} » as an empty name (RG6)" do
+        validate_step(wallet_application_manager_family_name: name)
+
+        expect(error_types_for(:wallet_application_manager_family_name)).to eq([:blank])
+      end
+    end
+
+    ['camille.martin@', 'camille@clamart.f', 'camille martin@clamart.fr', 'camille@clamart'].each do |email|
+      it "refuses the email « #{email} » with one message (RG6)" do
+        validate_step(delegue_protection_donnees_email: email)
+
+        expect(authorization_request.errors.messages_for(:delegue_protection_donnees_email)).to eq(['Indiquez une adresse électronique valide, par exemple nom@domaine.fr'])
+      end
+    end
+
+    ['04 72 00 00 00', '04.72.00.00.00', '04-72-00-00-00', '+33 (0)4 72 00 00 00', '+1 202-555-0143', '0472000000'].each do |phone|
+      it "accepts the phone number « #{phone} » (RG6)" do
+        validate_step(contact_technique_phone_number: phone)
+
+        expect(error_types_for(:contact_technique_phone_number)).to be_empty
+      end
+    end
+
+    it 'accepts a phone number typed with non-breaking spaces and keeps it with ordinary spaces (RG6)' do
+      validate_step(contact_technique_phone_number: "04\u00A072\u202F00 00\u00A000")
+
+      expect([error_types_for(:contact_technique_phone_number), authorization_request.contact_technique_phone_number]).to eq([[], '04 72 00 00 00'])
+    end
+
+    ['04 72', '04 72 00 00 0a', '33+ 4 72 00 00 00', '04 72 00 00 00 poste 12'].each do |phone|
+      it "refuses the phone number « #{phone} » (RG6)" do
+        validate_step(contact_technique_phone_number: phone)
+
+        expect(authorization_request.errors.messages_for(:contact_technique_phone_number)).to eq(['Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00'])
+      end
+    end
+
+    describe 'saving a draft' do
+      subject(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, applicant:) }
+
+      it 'keeps an incomplete draft valid (RG8)' do
+        authorization_request.contact_technique_family_name = 'Lefèvre'
+
+        expect(authorization_request.save(context: :save_within_wizard)).to be true
+      end
+
+      it 'keeps a badly formatted phone number as typed, to be fixed later' do
+        authorization_request.contact_technique_phone_number = '04 72'
+        authorization_request.save(context: :save_within_wizard)
+
+        expect(authorization_request.reload.contact_technique_phone_number).to eq('04 72')
+      end
+    end
+
+    it 'mentions a contact who is a DataPass user (CA6, existing mention)' do
+      authorization_request.delegue_protection_donnees_email = 'camille.martin@clamart.fr'
+
+      expect(authorization_request.contact_types_for(applicant)).to include('delegue_protection_donnees')
+    end
+  end
 end
