@@ -1,0 +1,15 @@
+<% set_title! wallet_intended_uses_t('catalog.page_title', name: @intended_use.display_name) %>
+
+<% content_for :skip_links do %>
+  <%= skip_link(wallet_intended_uses_t('catalog.title'), 'content') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<div class="fr-grid-row fr-grid-row--center wx-body">
+  <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+    <%= turbo_frame_tag 'main-modal-content' do %>
+      <%= render Organisms::WalletRegistry::CatalogComponent.new(authorization_request: @authorization_request, use: @intended_use, rulebooks: @rulebooks, query: @query, embedded: turbo_frame_request?) %>
+    <% end %>
+  </div>
+</div>

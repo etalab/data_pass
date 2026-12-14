@@ -1,0 +1,33 @@
+<%= tag.div class: 'fr-modal__content', data: { modal_size: 'large', controller: ('wallet-catalog' if embedded) } do %>
+  <h1 id="fr-modal-title-main-modal" class="fr-modal__title"><%= wallet_intended_uses_t('catalog.title') %></h1>
+  <p class="fr-text--sm"><%= wallet_intended_uses_t('catalog.for_html', name: use.display_name) %></p>
+
+  <%= form_with url: catalog_url, method: :get, class: 'fr-search-bar', role: 'search', id: 'wallet-catalog-search', data: search_form_data do %>
+    <label class="fr-label" for="wallet-catalog-query"><%= wallet_intended_uses_t('catalog.search_label') %></label>
+    <input class="fr-input" type="search" id="wallet-catalog-query" name="q" value="<%= query %>" placeholder="<%= wallet_intended_uses_t('catalog.search_placeholder') %>" data-action="input->wallet-catalog#search">
+    <button type="submit" class="fr-btn" title="<%= wallet_intended_uses_t('catalog.search_button') %>"><%= wallet_intended_uses_t('catalog.search_button') %></button>
+  <% end %>
+
+  <p class="cat-count" aria-live="polite" data-wallet-catalog-target="count"><%= count_text %></p>
+  <%= turbo_frame_tag RESULTS_FRAME_ID, data: { action: 'turbo:frame-load->wallet-catalog#frameLoaded' } do %>
+    <%= tag.div hidden: true, data: { count_text: } %>
+    <% if rulebooks.any? %>
+      <ul class="cat-list">
+        <% rulebooks.each do |rulebook| %>
+          <%= render Molecules::WalletRegistry::CatalogRulebookComponent.new(authorization_request:, use:, rulebook:, embedded:) %>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="fr-alert fr-alert--info fr-alert--sm fr-mt-2w">
+        <p><%= wallet_intended_uses_t('catalog.no_result') %></p>
+      </div>
+    <% end %>
+  <% end %>
+
+  <h2 class="fr-h6 fr-mt-3w"><%= wallet_intended_uses_t('catalog.missing.title') %></h2>
+  <p class="fr-text--sm"><%= wallet_intended_uses_t('catalog.missing.description_html', support_email: authorization_request.definition.support_email) %></p>
+
+  <% unless embedded %>
+    <%= link_to wallet_intended_uses_t('catalog.back'), back_url, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+  <% end %>
+<% end %>
