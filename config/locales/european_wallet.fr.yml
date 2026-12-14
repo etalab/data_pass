@@ -8,7 +8,7 @@ fr:
         title: "Le portefeuille européen et son registre"
         paragraphs:
           - "Le portefeuille européen d’identité numérique est une application mobile, gratuite et facultative, où chacun conserve ses attestations : identité, permis de conduire, diplôme, droits. En France, France Titres (ANTS) le développe à partir de France Identité."
-          - "Avant de demander des données à un usager via son portefeuille, une organisation s’enregistre au registre des parties utilisatrices. La DINUM tient ce registre dans DataPass et publie la fiche de chaque organisation enregistrée."
+          - "Avant de demander des données à un usager via son portefeuille, une organisation s’enregistre au registre des parties utilisatrices. La DINUM tient ce registre dans DataPass et y publiera la fiche de chaque organisation enregistrée."
         opening_date: "Le registre ouvre le 24 décembre 2026."
       actions:
         register: "Enregistrer mon organisation"
@@ -26,7 +26,7 @@ fr:
           text: "Partie utilisatrice. Elle demande les données utiles à son service, dans la limite de ce qu’elle a déclaré."
         registry:
           title: "Registre des parties utilisatrices"
-          text: "Tenu par la DINUM dans DataPass, il vérifie votre organisation et publie ce qu’elle demandera et pourquoi. Votre organisation y récupère ensuite les certificats qui permettent au portefeuille de la reconnaître."
+          text: "Tenu par la DINUM dans DataPass, il vérifie votre organisation et publiera ce qu’elle demande et pourquoi. Votre organisation y récupère ensuite les certificats qui permettent au portefeuille de la reconnaître."
           mobile_text: "Le portefeuille vérifie que votre organisation y est enregistrée."
         labels:
           issue: "délivrent les attestations"
@@ -59,43 +59,43 @@ fr:
           intermediaries_hint: "Vous passez par un éditeur de logiciel ou un prestataire pour demander ces données ? Lisez aussi l’onglet « Intermédiaires »."
         data:
           title: "Ce que vous pourrez demander"
-          text: "À l’ouverture, vous pourrez demander les données d’identité de la personne et celles de son permis de conduire. D’autres attestations s’ajouteront dans une version suivante."
+          text: "À l’ouverture, vous pourrez demander les données de l’attestation d’identité de la personne. Les autres attestations, comme le permis de conduire, s’ajouteront quand elles seront disponibles."
           callout: "Si un texte impose une autorisation pour accéder à une source de données de l’administration, vous demandez toujours l’habilitation correspondante."
         published:
           title: "Ce que le registre publie"
           paragraphs:
             - "Le registre vérifie que votre organisation existe et que vous avez le pouvoir de la représenter. Il ne juge ni les données que vous demandez ni vos finalités."
-            - "Votre fiche publique indique le nom et l’identifiant de votre organisation, vos services, leurs usages, les données demandées, leurs finalités et un contact générique. L’adresse de votre établissement et vos autres contacts restent privés."
-            - "Votre fiche apparaît dès l’inscription, avec la mention « certificats en cours d’émission » jusqu’à leur délivrance. Le registre est aussi publié en open data sur data.gouv.fr."
+            - "Votre fiche publique indiquera le nom, l’identifiant et l’adresse de votre organisation, vos services, les données demandées et leurs finalités, et un contact générique. Vos autres contacts resteront privés. L’adresse ne sera pas publiée pour une entreprise individuelle ni pour une organisation dont les informations ne sont pas diffusibles."
+            - "Le registre public publiera les fiches des organisations enregistrées."
           entry:
             kicker: "Registre des parties utilisatrices · fiche publique"
-            name: "Exemple Vélos"
+            name: "Exemple Vélos Libre-service"
             fields:
               - label: "Nom officiel"
                 value: "EXEMPLE VÉLOS SAS"
               - label: "SIREN"
                 value: "123 456 789"
-              - label: "Service"
-                value: "Exemple Vélos Libre-service"
+              - label: "Adresse"
+                value: "12 rue de l’Exemple, 69003 Lyon"
               - label: "Contact"
                 value: "assistance@exemple-velos.example"
             status_label: "Statut"
-            status: "Enregistrée"
+            status: "Enregistré"
             uses:
-              - title: "Usage 1 : ouvrir un compte client"
+              - title: "Ouvrir un compte client"
                 text: "Données demandées : nom, prénoms, date de naissance. Finalité : créer votre compte client et établir le contrat de location à votre nom."
-              - title: "Usage 2 : livrer un vélo à domicile"
+              - title: "Livrer un vélo à domicile"
                 text: "Données demandées : nom, prénoms, adresse de résidence. Finalité : livrer le vélo réservé à votre domicile."
-            caption: "Exemple fictif de fiche publique : une demande porte sur un service, qui déclare un ou plusieurs usages. Chaque usage reçoit son certificat d’enregistrement."
+            caption: "Exemple fictif de fiche publique : une demande porte sur un service, qui déclare une ou plusieurs utilisations prévues. Chaque utilisation prévue reçoit son certificat d’enregistrement."
         steps:
           title: "Les étapes"
           items:
             - title: "S’identifier avec ProConnect"
               description: "Votre organisation est retrouvée à partir de votre connexion."
-            - title: "Déclarer votre service et vos usages"
+            - title: "Déclarer votre service et ses utilisations prévues"
               description: "Un aperçu vous montre ce que lira l’usager dans son portefeuille."
             - title: "Être vérifié par le registre"
-              description: "Le registre vérifie votre organisation. Vos usages ne sont pas examinés."
+              description: "Le registre vérifie votre organisation. Vos utilisations prévues ne sont pas examinées."
           after: "Ensuite, déclarez sans délai tout changement de vos informations."
       intermediaries:
         kicker: "Intermédiaires et éditeurs"
@@ -103,7 +103,7 @@ fr:
         paragraphs:
           - "Vous êtes intermédiaire si vous demandez des données au portefeuille pour le compte d’une autre organisation, votre client. Par exemple, un éditeur dont le portail périscolaire, utilisé par une mairie, demande l’identité des parents, ou un prestataire de vérification d’identité qui travaille pour une banque."
           - "Le règlement européen vous considère comme une partie utilisatrice : vous vous enregistrez vous aussi. Vous ne gardez aucune donnée sur le contenu des échanges que vous relayez."
-          - "Votre client reste celui qui demande les données. Son enregistrement décrit ses usages et indique qu’il passe par vous."
+          - "Votre client reste celui qui demande les données. Son enregistrement décrit ses utilisations prévues et indique qu’il passe par vous."
           - "Les modalités de votre inscription, et la façon d’y rattacher vos clients, sont en cours de définition avec les acteurs du marché."
         own_service_hint: "Vous demandez des données pour votre propre service ? Lisez l’onglet « Organisations »."
         roles:
@@ -157,7 +157,7 @@ fr:
         rights:
           registered:
             title: "L’organisation doit être enregistrée"
-            text: "Pour vous demander des données via votre portefeuille, une organisation doit s’enregistrer. En France, la DINUM tient ce registre dans DataPass, la vérifie et publie ce qu’elle demandera et pourquoi."
+            text: "Pour vous demander des données via votre portefeuille, une organisation doit s’enregistrer. En France, la DINUM tient ce registre dans DataPass, la vérifie et publiera ce qu’elle demande et pourquoi."
           choice:
             title: "Vous choisissez ce que vous partagez"
             text: "Votre portefeuille vous montre qui demande quoi et pourquoi. Vous choisissez ce que vous partagez, ou vous refusez. Vos données vont de votre téléphone à l’organisation, sans passer par DataPass."
@@ -201,15 +201,15 @@ fr:
           - question: "Où sont conservées les données de mes usagers ?"
             answer: "Sur leur téléphone, dans leur portefeuille, et non sur un serveur central. Chaque attestation porte une signature qui permet d’en vérifier l’origine, l’intégrité et la validité."
           - question: "Le registre peut-il refuser les données que je demande ?"
-            answer: "Le registre vérifie votre organisation et votre pouvoir de la représenter. Il publie les données que vous demandez et vos finalités, sans les soumettre à autorisation. Il peut suspendre votre enregistrement si vous demandez à un usager plus de données que vous n’en avez déclaré."
+            answer: "Le registre vérifie votre organisation et votre pouvoir de la représenter. Il publiera les données que vous demandez et vos finalités, sans les soumettre à autorisation. Il peut suspendre votre enregistrement si vous demandez à un usager plus de données que vous n’en avez déclaré."
           - question: "Quelle différence entre certificat d’accès et certificat d’enregistrement ?"
-            answer: "Le certificat d’accès identifie votre organisation auprès du portefeuille européen ; vous le récupérez dans DataPass après votre enregistrement. Le certificat d’enregistrement décrit un usage, les données demandées et leur finalité : le portefeuille s’en sert pour vérifier que votre demande reste dans ce que vous avez déclaré. Vous recevez un certificat d’enregistrement par usage."
+            answer: "Le certificat d’accès identifie votre organisation auprès du portefeuille européen ; vous le récupérez dans DataPass après votre enregistrement. Le certificat d’enregistrement décrit une utilisation prévue, les données demandées et leur finalité : le portefeuille s’en sert pour vérifier que votre demande reste dans ce que vous avez déclaré. Vous recevez un certificat d’enregistrement par utilisation prévue."
           - question: "Comment tester avant l’ouverture ?"
             answer: 'La Commission européenne propose un service de test qui délivre des certificats de test : <a href="https://registry.serviceproviders.eudiw.dev/" target="_blank" rel="noopener" title="registry.serviceproviders.eudiw.dev - nouvelle fenêtre">registry.serviceproviders.eudiw.dev<span class="fr-sr-only"> - nouvelle fenêtre</span></a>.'
           - question: "Que se passe-t-il si mes informations changent, ou si mon enregistrement est suspendu ?"
-            answer: "Vous déclarez tout changement sans délai depuis DataPass. Si vous ne modifiez que vos usages, le registre ne vous vérifie pas à nouveau. Si l’identité de votre organisation change (SIRET, nom, adresse), vous demandez la suppression de votre enregistrement, puis vous déposez une nouvelle demande."
+            answer: 'Vous signalez tout changement sans délai au support du registre, à <a href="mailto:registre.portefeuille@data.gouv.fr">registre.portefeuille@data.gouv.fr</a>. Si vous ne modifiez que vos utilisations prévues, le registre ne vous vérifie pas à nouveau. Si l’identité de votre organisation change (SIRET, nom, adresse), vous demandez la suppression de votre enregistrement, puis vous déposez une nouvelle demande.'
           - question: "Que se passe-t-il si ma demande est rejetée ?"
-            answer: "Vous pouvez créer une nouvelle demande, préremplie à partir de la demande rejetée."
+            answer: "Vous recevez un courriel qui donne le motif du rejet et les voies de recours."
         partners_title: "Intermédiaires et fournisseurs d’attestations"
         partners:
           - question: "Je développe un logiciel pour des organisations qui demanderont des données : dois-je m’enregistrer ?"
@@ -227,6 +227,6 @@ fr:
           - question: "DataPass voit-il mes données ?"
             answer: "Non. DataPass tient le registre des organisations ; les données que vous partagez vont de votre portefeuille à l’organisation."
           - question: "Comment savoir si une organisation est enregistrée ?"
-            answer: "Une organisation enregistrée figure au registre des parties utilisatrices, que la DINUM tient dans DataPass. Le registre publie, pour chaque organisation, les données qu’elle demande et pourquoi."
+            answer: "Le registre public publiera les organisations enregistrées : vous pourrez l’y chercher par son nom ou son SIREN."
           - question: "Une organisation me demande des données qu’elle n’a pas déclarées : que faire ?"
             answer: "Refusez le partage. Depuis votre portefeuille, vous pouvez la signaler à la CNIL."
