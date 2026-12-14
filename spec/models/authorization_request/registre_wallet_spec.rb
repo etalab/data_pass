@@ -706,10 +706,6 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       expect(authorization_request.required_consents).to eq(%i[wallet_registration_policy_accepted wallet_information_certified])
     end
 
-    it 'does not ask to have informed the data protection officer' do
-      expect(authorization_request.skip_data_protection_officer_informed_check_box?).to be true
-    end
-
     context 'when one of the two boxes is not checked' do
       let(:attributes) { complete_attributes.merge(wallet_information_certified: false) }
 

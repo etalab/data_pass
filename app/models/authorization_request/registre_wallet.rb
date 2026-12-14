@@ -25,10 +25,6 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     super && step.to_s == current_build_step
   end
 
-  def skip_data_protection_officer_informed_check_box?
-    true
-  end
-
   def wallet_submission_rules
     WalletRegistry::SubmissionRules.new(self)
   end
@@ -63,7 +59,7 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     case attribute.to_s
     when /\Awallet_service_/ then 'wallet_service'
     when /\Awallet_intended_use/ then 'wallet_intended_uses'
-    when /\A(#{AuthorizationExtensions::WalletContacts::CONTACT_TYPES.join('|')})_/ then 'wallet_contacts'
+    when /\A(#{AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.join('|')})_/ then 'wallet_contacts'
     else 'wallet_organization'
     end
   end
