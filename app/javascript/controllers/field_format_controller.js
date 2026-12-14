@@ -35,6 +35,7 @@ export default class extends Controller {
   }
 
   message (kind, input, value, rule) {
+    if (input.dataset.fieldFormatMessage) return input.dataset.fieldFormatMessage
     if (kind === 'purpose') return (this.tooLong(input, value) ? rule.too_long_message : rule.message).replace('__count__', value.length)
 
     return rule.message.replace('__count__', input.value.length)
@@ -84,7 +85,7 @@ export default class extends Controller {
     paragraph.className = 'fr-message fr-message--error'
     paragraph.textContent = message
     input.insertAdjacentElement('afterend', paragraph)
-    this.announce(`${this.labelText(input)} : ${message}`)
+    this.announce(`${this.fieldName(input)} : ${message}`)
   }
 
   announce (text) {
@@ -92,6 +93,13 @@ export default class extends Controller {
 
     this.announcerTarget.textContent = ''
     window.setTimeout(() => { this.announcerTarget.textContent = text }, 100)
+  }
+
+  fieldName (input) {
+    const context = input.closest('[data-field-format-context]')
+    const label = this.labelText(input)
+
+    return context ? `${context.dataset.fieldFormatContext}, ${label}` : label
   }
 
   labelText (input) {

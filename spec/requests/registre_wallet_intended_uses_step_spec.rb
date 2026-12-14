@@ -280,8 +280,12 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   describe 'clicking « Suivant » with a complete use (CA1)' do
     before { patch step_path, params: { next: '', param_key => { wallet_intended_uses_attributes: use_params } } }
 
-    it 'goes to the summary, which repeats the counter' do
-      follow_redirect! while response.redirect?
+    it 'goes on to the contacts step' do
+      expect(response).to redirect_to(authorization_request_form_build_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, id: 'contacts-de-l-organisation'))
+    end
+
+    it 'shows the use in the summary, which repeats the counter' do
+      get summary_authorization_request_form_path(form_uid: 'registre-wallet', id: authorization_request.id)
       expect(response.body).to include('Les utilisations prévues des données', 'Vérifier la majorité', 'Plus de 18 ans', '1 certificat d’enregistrement')
       expect(response.body).to include('<dt class="contact-card__attribute-label">Période</dt><dd class="contact-card__attribute-value')
       expect(response.body).to include('<dt class="contact-card__attribute-label">Politique de confidentialité</dt>')
