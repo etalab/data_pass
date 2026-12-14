@@ -6,7 +6,7 @@ class Instruction::Search::DashboardHabilitationsSearch < Instruction::Search::D
   end
 
   def id_search_prefix
-    [Authorization::HABILITATION_ID_PREFIX, Authorization::WALLET_REGISTRATION_ID_PREFIX]
+    [Habilitation::ID_PREFIX, WalletRegistration::ID_PREFIX]
   end
 
   def default_sort
