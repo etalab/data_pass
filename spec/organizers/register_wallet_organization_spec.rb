@@ -31,6 +31,12 @@ RSpec.describe RegisterWalletOrganization do
 
       it_behaves_like 'creates an event', event_name: :approve, entity_type: :authorization
 
+      it 'records the authorization as a wallet registration' do
+        register
+
+        expect(authorization_request.reload.latest_authorization).to be_a(WalletRegistration)
+      end
+
       it 'traces the verifier who registered the organization' do
         register
 
