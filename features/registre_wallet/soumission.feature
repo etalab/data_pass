@@ -53,21 +53,24 @@ Fonctionnalité: Registre wallet, relire et soumettre sa demande d’enregistrem
     Quand je clique sur "Corriger l’étape 2 : le service"
     Alors la page contient "Étape 2/4"
 
-  Scénario: Depuis le récapitulatif, le demandeur relance le chargement des informations de l’organisation (R10)
+  Scénario: Tant que Sirene ne renvoie pas l’identité de l’organisation, la soumission attend (RG9, CA12)
     Sachant que je suis un demandeur de la commune de Clamart
     Et que je me connecte
     Quand j’arrive au récapitulatif du registre wallet
-    Et les informations de l’organisation de mon brouillon du registre wallet sont en cours de chargement
-    Et je coche les deux engagements du registre wallet
+    Et Sirene ne renvoie pas les informations de l’organisation de mon brouillon du registre wallet
+    Et je recharge la page
+    Alors la page contient "Les informations officielles de votre organisation n’ont pas encore pu être récupérées."
+    Quand je coche les deux engagements du registre wallet
     Et je clique sur "Soumettre la demande d’enregistrement"
-    Alors la page contient "Des étapes sont incomplètes"
-    Et la liste des étapes incomplètes précède le récapitulatif
-    Quand je clique sur "Corriger l’étape 1 : l’organisation"
-    Alors la page contient "Informations en cours de chargement"
-    Quand je clique sur "Mettre à jour les informations de l’organisation"
-    Alors la page contient "Les informations de votre organisation sont à jour."
-    Et la page contient "COMMUNE DE CLAMART"
-    Et la page ne contient pas "Informations en cours de chargement"
+    Alors la page contient "Les informations officielles de votre organisation n’ont pas encore pu être récupérées."
+    Et la page ne contient pas "Des étapes sont incomplètes"
+    Et la demande du registre wallet est toujours un brouillon
+    Quand DataPass récupère les informations de l’organisation de mon brouillon du registre wallet
+    Et je rouvre le récapitulatif de mon brouillon du registre wallet
+    Alors la page ne contient pas "Les informations officielles de votre organisation n’ont pas encore pu être récupérées."
+    Quand je coche les deux engagements du registre wallet
+    Et je clique sur "Soumettre la demande d’enregistrement"
+    Alors la demande du registre wallet est en cours de vérification
 
   @javascript
   Scénario: La mise à jour des informations de l’organisation reste active quand le bloc est modifié depuis le récapitulatif (R10)

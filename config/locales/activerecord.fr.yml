@@ -385,12 +385,11 @@ fr:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
         authorization_request/registre_wallet:
           attributes:
+            base:
+              wallet_official_identity_awaited: "Les informations officielles de votre organisation n’ont pas encore pu être récupérées. DataPass réessaie automatiquement : vous pourrez soumettre votre demande dès qu’elles seront disponibles. Votre brouillon est conservé."
             identity_state:
               format: "%{message}"
-              wallet_identity_pending: Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.
-            identity_address:
-              format: "%{message}"
-              wallet_identity_address_missing: Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.
+              wallet_organization_closed: Votre organisation est fermée dans le répertoire Sirene. Elle ne peut pas être inscrite au registre.
             identity_public_sector:
               wallet_public_sector_unknown: Nous n’avons pas encore pu récupérer les informations de votre organisation. Relancez la récupération depuis l’étape « L’organisation », puis soumettez de nouveau.
             wallet_privacy_policy_url:
