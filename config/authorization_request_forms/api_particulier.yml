@@ -3286,6 +3286,47 @@ api-particulier-daycare-app-petite-enfance:
     modalities:
       - params
 
+api-particulier-mami-petite-enfance:
+  name: Ninio
+  description: Tarification PSU dans les établissements d’accueil du jeune enfant
+  authorization_request: APIParticulier
+  use_case: tarification_eaje
+  service_provider_id: mami
+  introduction: *api_particulier_introduction_editor_with_fixed_scopes
+  steps: *api_particulier_editor_steps_with_fixed_scopes
+  static_blocks: *api_particulier_editor_static_blocks_with_fixed_scopes
+  scopes_config:
+    disabled:
+      - cnav_participation_familiale_eaje_allocataires
+      - cnav_participation_familiale_eaje_enfants
+      - cnav_participation_familiale_eaje_adresse
+      - cnav_participation_familiale_eaje_parametres_calcul
+      - cnav_participation_familiale_eaje_dossier_allocataire
+    displayed:
+      - cnav_participation_familiale_eaje_allocataires
+      - cnav_participation_familiale_eaje_enfants
+      - cnav_participation_familiale_eaje_adresse
+      - cnav_participation_familiale_eaje_parametres_calcul
+      - cnav_participation_familiale_eaje_dossier_allocataire
+  initialize_with:
+    intitule: Tarification d’accueil du jeune enfant par un EAJE bénéficiant de la PSU
+    description: |
+      Gestion de la tarification des établissements d’accueil du jeune enfant en backoffice par des agents habilités
+    cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
+    scopes:
+      - cnav_participation_familiale_eaje_allocataires
+      - cnav_participation_familiale_eaje_enfants
+      - cnav_participation_familiale_eaje_adresse
+      - cnav_participation_familiale_eaje_parametres_calcul
+      - cnav_participation_familiale_eaje_dossier_allocataire
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_mami_petite_enfance_contact_technique_email, placeholder: 'tech-mami@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_mami_petite_enfance_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_mami_petite_enfance_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_mami_petite_enfance_contact_technique_phone_number, placeholder: '0836656565') %>"
+    contact_technique_job_title: Chargé du développement informatique
+    modalities:
+      - params
+
 api-particulier-clartec-petite-enfance:
   name: Manua Petite enfance
   description: Tarification PSU dans les établissements d’accueil du jeune enfant
