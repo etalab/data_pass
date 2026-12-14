@@ -496,12 +496,19 @@ Quand('les informations de l’organisation de mon brouillon du registre wallet 
   authorization_request.organization.update!(insee_payload: nil)
 end
 
-Alors('la liste des étapes incomplètes précède le récapitulatif') do
-  html = Nokogiri::HTML(page.html)
-  ordered_ids = html.css('#wallet-incomplete-steps, .summary-block, #wallet-consents').map { |node| node['id'] || 'block' }
+Quand('Sirene ne renvoie pas les informations de l’organisation de mon brouillon du registre wallet') do
+  organization = AuthorizationRequest::RegistreWallet.last.organization
+  @wallet_insee_payload = organization.insee_payload
 
-  expect(ordered_ids.first).to eq('wallet-incomplete-steps')
-  expect(html.at_css('#wallet-incomplete-steps[autofocus]')).to be_present
+  organization.update!(insee_payload: nil, insee_consecutive_failures: 1, last_insee_payload_updated_at: 1.hour.ago)
+end
+
+Quand('je rouvre le récapitulatif de mon brouillon du registre wallet') do
+  visit summary_authorization_request_form_path(form_uid: 'registre-wallet', id: AuthorizationRequest::RegistreWallet.last.id)
+end
+
+Quand('DataPass récupère les informations de l’organisation de mon brouillon du registre wallet') do
+  AuthorizationRequest::RegistreWallet.last.organization.update!(insee_payload: @wallet_insee_payload, insee_consecutive_failures: 0, last_insee_payload_updated_at: Time.current)
 end
 
 Quand('je modifie le bloc « L’organisation » de mon brouillon du registre wallet') do

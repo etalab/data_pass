@@ -27,9 +27,6 @@ module AuthorizationExtensions::Wallet::Organization
       validate :wallet_support_channel_present
       validates :wallet_not_registered_elsewhere, acceptance: { accept: [true, 'true', '1'] }
     end
-
-    validate :wallet_identity_loaded, on: :submit
-    validate :wallet_identity_address_present, on: :submit
   end
 
   def wallet_identity_state
@@ -104,14 +101,6 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   private
-
-  def wallet_identity_loaded
-    errors.add(:identity_state, :wallet_identity_pending) if identity_pending?
-  end
-
-  def wallet_identity_address_present
-    errors.add(:identity_address, :wallet_identity_address_missing) if wallet_identity_address_missing?
-  end
 
   def wallet_support_channel_present
     return if wallet_support.any?

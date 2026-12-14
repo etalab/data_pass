@@ -1,0 +1,7 @@
+<%# locals: (authorization_request:) -%>
+<% if authorization_request.wallet_submission_rules.official_identity_awaited? %>
+  <% focused = authorization_request.wallet_summary_focus == :identity_awaited %>
+  <%= tag.div class: 'fr-alert fr-alert--warning fr-alert--sm fr-mb-6w', id: 'wallet-identity-awaited', tabindex: -1, autofocus: focused, data: { controller: ('scroll-into-view' if focused) } do %>
+    <p><%= t('authorization_request_forms.registre_wallet.summary.identity_awaited') %></p>
+  <% end %>
+<% end %>

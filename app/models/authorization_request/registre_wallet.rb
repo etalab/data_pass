@@ -10,6 +10,8 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   add_checkbox :wallet_information_certified
 
   SUBMISSION_ERRORS = {
+    official_identity_awaited: %i[base wallet_official_identity_awaited],
+    organization_closed: %i[identity_state wallet_organization_closed],
     public_sector_unknown: %i[identity_public_sector wallet_public_sector_unknown],
   }.freeze
 
@@ -42,7 +44,9 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   end
 
   def wallet_summary_focus(refusal: nil)
-    if wallet_incomplete_steps.any?
+    if errors.added?(:base, :wallet_official_identity_awaited)
+      :identity_awaited
+    elsif wallet_incomplete_steps.any?
       :incomplete_steps
     elsif errors.added?(:base, :all_terms_not_accepted)
       :consents
