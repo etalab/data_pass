@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -175,8 +175,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
     t.index ["form_uid"], name: "index_authorization_requests_on_form_uid"
     t.index ["organization_id"], name: "index_authorization_requests_on_organization_id"
     t.index ["public_id"], name: "index_authorization_requests_on_public_id"
-    t.index ["type", "organization_id"], name: "index_authorization_requests_on_type_and_organization_id", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEECertDC'::text) AND ((state)::text <> 'archived'::text))"
-    t.index ["type", "organization_id"], name: "index_authorization_requests_unicity_hubee_impayes_loyer", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEEImpayesLoyer'::text) AND ((state)::text <> 'archived'::text))"
+    t.index ["type", "organization_id"], name: "index_authorization_requests_on_type_and_organization_id", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEECertDC'::text) AND ((state)::text <> ALL (ARRAY[('refused'::character varying)::text, ('revoked'::character varying)::text, ('archived'::character varying)::text])))"
+    t.index ["type", "organization_id"], name: "index_authorization_requests_unicity_hubee_impayes_loyer", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEEImpayesLoyer'::text) AND ((state)::text <> ALL (ARRAY[('refused'::character varying)::text, ('revoked'::character varying)::text, ('archived'::character varying)::text])))"
     t.index ["type"], name: "index_authorization_requests_on_type"
   end
 
