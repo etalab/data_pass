@@ -18,11 +18,23 @@ class BrevoAPIClient
 
   def error_without_request_details(faraday_error)
     case faraday_error
-    when Faraday::BadRequestError then RejectedEmailError.new("Brevo a refusé la demande (400, #{brevo_error_code(faraday_error)})")
+    when Faraday::BadRequestError then bad_request_error(faraday_error)
     when Faraday::TimeoutError then Error.new('Brevo n’a pas répondu dans le délai')
     when Faraday::ConnectionFailed then Error.new('Connexion à Brevo impossible')
     else Error.new("Brevo a échoué (#{faraday_error.response_status || faraday_error.class.name.demodulize})")
     end
+  end
+
+  def bad_request_error(faraday_error)
+    error_class = rejected_email?(faraday_error) ? RejectedEmailError : Error
+
+    error_class.new("Brevo a refusé la demande (400, #{brevo_error_code(faraday_error)})")
+  end
+
+  def rejected_email?(faraday_error)
+    body = faraday_error.response_body
+
+    body.is_a?(Hash) && body['code'] == 'invalid_parameter' && body['message'].to_s.match?(/\bemail\b/i)
   end
 
   def brevo_error_code(faraday_error)

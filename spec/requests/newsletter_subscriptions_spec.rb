@@ -92,6 +92,24 @@ RSpec.describe 'Lettre d’information de DataPass' do
       it_behaves_like 'an unavailable Brevo'
     end
 
+    context 'when Brevo refuses our settings' do
+      before do
+        stub_request(:post, brevo_url).to_return(
+          status: 400,
+          headers: { 'Content-Type' => 'application/json' },
+          body: { code: 'invalid_parameter', message: 'templateId is not valid' }.to_json,
+        )
+      end
+
+      it_behaves_like 'an unavailable Brevo'
+    end
+
+    context 'when Brevo answers 400 without an error body' do
+      before { stub_request(:post, brevo_url).to_return(status: 400) }
+
+      it_behaves_like 'an unavailable Brevo'
+    end
+
     context 'when Brevo fails' do
       before { stub_request(:post, brevo_url).to_return(status: 500) }
 
