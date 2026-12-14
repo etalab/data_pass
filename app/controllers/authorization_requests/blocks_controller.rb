@@ -28,6 +28,10 @@ class AuthorizationRequests::BlocksController < AuthenticatedUserController
 
   private
 
+  def definition
+    @authorization_request&.definition
+  end
+
   def authorization_request_params
     params.require(@authorization_request.object.class.model_name.singular)
   end

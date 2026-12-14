@@ -1,0 +1,30 @@
+<% if retry_reason %>
+  <div class="fr-alert fr-alert--warning fr-mb-3w" id="wallet-identity-retry">
+    <h3 class="fr-alert__title"><%= wording("#{retry_reason}.title") %></h3>
+    <p><%= wording("#{retry_reason}.description_html") %></p>
+    <% if retry_button? %>
+      <p class="fr-mt-2w fr-mb-0">
+        <%= tag.button wording('retry'), type: 'submit', form: 'wallet-identity-refresh-form', id: 'wallet-identity-refresh', class: %w[fr-btn fr-btn--secondary fr-btn--sm fr-btn--icon-left fr-icon-refresh-line] %>
+      </p>
+    <% end %>
+  </div>
+<% end %>
+
+<%= render Molecules::WalletRegistry::PanelComponent.new(title: panel_title) do %>
+  <%= content %>
+  <div id="wallet-identity-status" role="status"></div>
+
+  <% if non_diffusible_notice? %>
+    <div class="fr-notice fr-notice--info fr-mb-2w" id="wallet-non-diffusible">
+      <div class="fr-container fr-px-2w">
+        <div class="fr-notice__body">
+          <p class="fr-notice__title"><%= wording('non_diffusible') %></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <% if insee_correction_hint? %>
+    <p class="fr-text--sm fr-mb-0 fr-text-mention--grey"><%= wording('insee_correction_html') %></p>
+  <% end %>
+<% end %>

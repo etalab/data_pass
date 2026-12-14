@@ -31,6 +31,17 @@ class AuthorizationRequestPolicy < ApplicationPolicy
       record.editable_by_applicant?
   end
 
+  def autosave?
+    update? &&
+      feature_enabled?(:autosave)
+  end
+
+  def refresh_identity?
+    update? &&
+      record.is_a?(AuthorizationExtensions::OrganizationIdentity) &&
+      record.identity_read_from_organization?
+  end
+
   def submit?
     same_user_and_organization? &&
       record.persisted? &&

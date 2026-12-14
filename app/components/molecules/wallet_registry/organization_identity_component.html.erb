@@ -1,0 +1,36 @@
+<% if identity_retrieved? %>
+  <div class="wx-org__head">
+    <span class="wx-org__icon fr-icon-building-line" aria-hidden="true"></span>
+    <div>
+      <p class="wx-org__name"><%= identity_legal_name %></p>
+      <p class="fr-text--sm fr-mb-0 fr-text-mention--grey"><%= legal_summary %></p>
+    </div>
+    <%= capacity_badge %>
+  </div>
+
+  <% if executive_verification_required? %>
+    <div class="fr-notice fr-notice--warning fr-mb-3w" id="wallet-executive-verification">
+      <div class="fr-container fr-px-2w">
+        <div class="fr-notice__body">
+          <p class="fr-notice__title"><%= t('.executive_verification.description') %></p>
+        </div>
+      </div>
+    </div>
+    <p class="fr-mb-3w">
+      <%= button_tag t('.executive_verification.button'), type: 'submit', form: EXECUTIVE_VERIFICATION_FORM_ID, class: %w[fr-btn fr-btn--secondary fr-btn--sm], id: 'wallet-verify-executive' %>
+    </p>
+  <% end %>
+<% end %>
+
+<div class="fr-container-fluid wx-facts">
+  <dl class="fr-grid-row fr-grid-row--gutters fr-pl-0 fr-my-0">
+    <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: siret_label, value: formatted_siret) %>
+    <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
+    <% if identity_retrieved? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector.label'), value: public_sector_label) %>
+    <% end %>
+    <% if address_known? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: formatted_address, width: :full) %>
+    <% end %>
+  </dl>
+</div>

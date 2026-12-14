@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
 
   helper ActiveLinks
 
-  helper_method :namespace?, :displayed_on_a_public_page?, :search_engines_indexing_forbidden?, :impersonating?
+  helper_method :namespace?, :displayed_on_a_public_page?, :search_engines_indexing_forbidden?, :impersonating?, :displayed_definition
 
   rescue_from BannedUserError, with: :reject_banned_user
 
@@ -19,6 +19,10 @@ class ApplicationController < ActionController::Base
 
   def namespace?(namespace)
     current_namespace.underscore == namespace.to_s
+  end
+
+  def displayed_definition
+    definition
   end
 
   def displayed_on_a_public_page?
@@ -62,6 +66,8 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  def definition; end
 
   def reject_banned_user
     sign_out if user_signed_in?

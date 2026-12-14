@@ -3,12 +3,12 @@
 
   <div class="fr-mt-2w">
     <%= render partial: "authorization_request_forms/shared/block_titles", locals: { f: f, block_name: :basic_infos } %>
-    <%= render_custom_form_or_default(@authorization_request, "basic_infos", { f: }) %>
+    <%= render partial: form_block_partial(@authorization_request, "basic_infos"), locals: { f: } %>
   </div>
 
   <div class="fr-mt-4w">
     <%= render partial: "authorization_request_forms/shared/block_titles", locals: { f: f, block_name: :contacts } %>
-    <%= render_custom_form_or_default(@authorization_request, "contacts", { f: }) %>
+    <%= render partial: form_block_partial(@authorization_request, "contacts"), locals: { f: } %>
   </div>
 
   <%= render partial: 'authorization_request_forms/shared/submit_buttons', locals: { f: f } %>

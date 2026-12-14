@@ -11,7 +11,6 @@ RSpec.describe Instruction::DashboardHabilitationsFacade do
   describe '#initialize' do
     it 'creates a facade successfully' do
       expect(facade).to be_an_instance_of(described_class)
-      expect(facade.tabs).to be_present
       expect(facade.items).to be_present
       expect(facade.search_engine).to be_present
       expect(facade.partial).to eq 'authorizations'

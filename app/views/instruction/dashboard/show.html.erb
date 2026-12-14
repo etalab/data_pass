@@ -2,47 +2,7 @@
 
 <%= render 'shared/dashboard_skip_links' %>
 
-<div class="fr-grid-row fr-grid-row--gutters">
-  <h1 class="fr-h2 fr-mt-5w"><%= t('.title') %></h1>
+<h1 class="fr-h2 fr-mt-5w"><%= instruction_dashboard_title %></h1>
 
-  <turbo-frame id="tabs">
-    <div class="fr-tabs fr-pt-5w fr-mb-8w" data-controller="auto-height">
-      <ul class="fr-tabs__list" role="tablist" aria-label="Menu secondaire">
-        <% @facade.tabs.each do |tab| %>
-          <li role="presentation">
-            <%=
-              link_to t(".tabs.#{tab.id}.title"),
-                tab.path,
-                class: [
-                  'fr-tabs__tab',
-                ],
-                role: 'tab',
-                id: "tab-#{tab.id}",
-                tabindex: current_page?(tab.path) ? '0' : '-1',
-                data: {
-                  turbo_frame: "tab-#{tab.id}-panel",
-                },
-                aria: {
-                  selected: current_page?(tab.path),
-                  controls: "tab-#{tab.id}-panel"
-                }
-            %>
-          </li>
-        <% end %>
-      </ul>
-
-      <% @facade.tabs.each do |tab| %>
-        <turbo-frame id="tab-<%= tab.id %>-panel" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel" aria-labelledby="tab-<%= tab.id %>" tabindex="0" data-turbo-action="advance">
-          <% if current_page?(tab.path) %>
-            <div data-auto-height-target="source">
-              <%= render @facade.partial, items: @facade.items, search_engine: @facade.search_engine, unread_from_applicant_count_by_id: @facade.unread_from_applicant_count_by_id %>
-            </div>
-          <% else %>
-            <div data-auto-height-target="destination">
-            </div>
-          <% end %>
-        </turbo-frame>
-      <% end %>
-    </div>
-  </turbo-frame>
-</div>
+<%= render 'shared/instruction_dashboard_tabs',
+  content: render(@facade.partial, items: @facade.items, search_engine: @facade.search_engine, unread_from_applicant_count_by_id: @facade.unread_from_applicant_count_by_id) %>

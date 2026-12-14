@@ -15,7 +15,7 @@ module ProConnectDirigeantJourney
   end
 
   def start_dirigeant_verification(organization)
-    return redirect_to dirigeant_verification_path(return_to: dirigeant_return_to) unless dirigeant_verification_allowed?(organization)
+    return redirect_to(local_return_path(dirigeant_return_to) || dirigeant_verification_path) unless dirigeant_verification_allowed?(organization)
 
     session[OmniAuth::Strategies::ProconnectDirigeant::CHAINED_REQUEST_SESSION_KEY] = Time.now.to_i
     chained_params = { siret_hint: organization.siret, return_to: dirigeant_return_to }.compact_blank

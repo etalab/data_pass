@@ -1,4 +1,10 @@
 RSpec.describe AuthorizationRequestForm do
+  describe '#introduction' do
+    it 'writes the support email of the definition' do
+      expect(described_class.find('registre-wallet').introduction).to include('href="mailto:registre.portefeuille@data.gouv.fr"')
+    end
+  end
+
   describe '.all' do
     it 'returns a list of all authorizations forms' do
       expect(described_class.all).to be_all { |a| a.is_a? AuthorizationRequestForm }

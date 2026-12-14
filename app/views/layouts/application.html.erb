@@ -45,7 +45,12 @@
     <%= render partial: 'shared/impersonation_warning' %>
     <%= render partial: 'shared/announcement_banner' %>
 
-    <%= render partial: 'layouts/header' %>
+    <%= render Organisms::HeaderComponent.new(
+      signed_in: user_signed_in?,
+      subdomain: registered_subdomain,
+      definition: displayed_definition,
+      provider_logo_requested: @display_provider_logo_in_header
+    ) %>
 
     <main id="content">
       <% if content_for?(:body) %>

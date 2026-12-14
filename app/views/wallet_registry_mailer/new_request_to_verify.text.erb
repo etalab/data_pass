@@ -1,0 +1,8 @@
+<%= t('mailer.shared.header.hello') %>
+
+<%= t('.description') %>
+- <%= t('.organization', organization_name: @authorization_request.organization.name) %>
+- <%= t('.service', service_name: @authorization_request.name) %>
+- <%= t('.due_date', due_date: l(@due_date, format: :long).strip) %>
+
+<%= t('.dashboard', dashboard_url: verification_wallet_registry_url) %>

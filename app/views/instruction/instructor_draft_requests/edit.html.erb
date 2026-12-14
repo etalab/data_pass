@@ -42,7 +42,7 @@
     <%= render 'shared/alerts' %>
 
     <% @authorization_request.definition.blocks.each do |block| %>
-      <%= render_custom_editable_block_or_default(@authorization_request, block[:name], { f: }) %>
+      <%= render partial: editable_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f: } %>
     <% end %>
   </div>
 

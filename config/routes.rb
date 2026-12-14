@@ -80,9 +80,11 @@ Rails.application.routes.draw do
     post '/demandes/:authorization_request_id/annuler-prochaine-etape', to: 'cancel_next_authorization_request_stage#create'
 
     scope(path: 'formulaires/:form_uid') do
-      resources :authorization_request_forms, only: %w[new create show update], path: 'demande' do
+      get 'demande/nouveau', to: 'authorization_request_forms/introductions#show', as: :authorization_request_form_introduction
+
+      resources :authorization_request_forms, only: %w[create show update], path: 'demande' do
         collection do
-          get :start, path: 'commencer'
+          get :new, path: 'commencer', as: :start
         end
 
         member do
@@ -92,6 +94,8 @@ Rails.application.routes.draw do
 
       scope 'demande/:authorization_request_id' do
         resources :build, controller: 'authorization_request_forms/build', only: %w[show update], path: 'etapes', as: 'authorization_request_form_build'
+        resource :autosave, controller: 'authorization_request_forms/autosaves', only: %w[update], path: 'enregistrement-automatique', as: 'authorization_request_form_autosave'
+        resource :identity_refresh, controller: 'authorization_request_forms/identity_refreshes', only: %w[create], path: 'identite', as: 'authorization_request_form_identity_refresh'
       end
 
       resources :authorization_request_from_templates, only: %i[index create], path: 'templates'
@@ -122,6 +126,10 @@ Rails.application.routes.draw do
 
   get '/instruction', to: redirect('/instruction/tableau-de-bord/demandes')
   get '/instruction/demandes', to: redirect('/instruction/tableau-de-bord/demandes')
+
+  namespace :verification do
+    get 'registre-wallet', to: 'wallet_registry#show', as: :wallet_registry
+  end
 
   namespace :instruction do
     get '/tableau-de-bord/:id', to: 'dashboard#show', as: :dashboard_show

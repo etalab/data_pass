@@ -169,12 +169,11 @@ api-entreprise-subventions-associations:
     - name: "personal_data"
     - name: "contacts"
   scopes_config:
-    disabled:
-      - fondations_mi_siaf
-      - fondations_mi_siaf_comptes
     hide:
       - beneficiaires_effectifs_inpi
+      - fondations_mi_siaf
       - fondations_mi_siaf_beneficiaires_effectifs
+      - fondations_mi_siaf_comptes
       - fondations_mi_siaf_controle
       - mandataires_sociaux_infogreffe
       - chiffre_affaires_dgfip
@@ -191,8 +190,6 @@ api-entreprise-subventions-associations:
       - bilans_bdf
       - liasses_fiscales_dgfip
       - liens_capitalistiques_dgfip
-      - fondations_mi_siaf
-      - fondations_mi_siaf_comptes
 
 api-entreprise-detection-fraude:
   name: "Détection de la fraude"

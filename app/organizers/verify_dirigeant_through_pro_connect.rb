@@ -1,6 +1,7 @@
 class VerifyDirigeantThroughProConnect < ApplicationOrganizer
-  organize CheckProConnectDirigeantACR,
-    CheckProConnectDirigeantIdentity,
+  organize CheckProConnectDirigeantIdentity,
     CheckProConnectDirigeantSiret,
-    AssignProConnectDirigeantVerification
+    CheckProConnectDirigeantACR,
+    AssignProConnectDirigeantVerification,
+    RecordProConnectDirigeantCertification
 end

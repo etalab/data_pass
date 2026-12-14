@@ -689,7 +689,7 @@ api-particulier-waigeo-myperischool:
     scopes:
       - cnaf_quotient_familial
     # contact_technique_editable: false
-    contact_technique_email: dev@waigeo.fr
+    contact_technique_email: technique@waigeo.fr
     contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_waigeo_contact_technique_phone_number, placeholder: '0970805210') %>"
     contact_technique_type: organization
     modalities:

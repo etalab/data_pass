@@ -1,0 +1,63 @@
+import { Controller } from '@hotwired/stimulus'
+
+export default class extends Controller {
+  static values = { rules: Object }
+
+  connect () {
+    this.check = this.check.bind(this)
+    this.element.addEventListener('focusout', this.check)
+  }
+
+  disconnect () {
+    this.element.removeEventListener('focusout', this.check)
+  }
+
+  check (event) {
+    const input = event.target
+    const kind = input.dataset && input.dataset.fieldFormatKind
+    if (!kind) return
+
+    const rule = this.rulesValue[kind]
+    const value = this.normalize(kind, input.value)
+    const valid = value === '' || new RegExp(rule.pattern).test(value)
+
+    this.display(input, valid ? null : rule.message)
+  }
+
+  normalize (kind, value) {
+    const trimmed = value.trim()
+    if (kind !== 'phone') return trimmed
+
+    return trimmed.replace(/(\+\d{1,3})\s*\(\s*0\s*\)/, '$1 ').replace(/[()]/g, '').replace(/\s+/g, ' ').trim()
+  }
+
+  display (input, message) {
+    const group = input.closest('.fr-input-group')
+    const messageId = `${input.id}-format-message`
+    const existing = document.getElementById(messageId)
+
+    if (existing) existing.remove()
+    group.classList.toggle('fr-input-group--error', Boolean(message))
+    input.classList.toggle('fr-input--error', Boolean(message))
+    this.describe(input, messageId, Boolean(message))
+
+    if (!message) return
+
+    const paragraph = document.createElement('p')
+    paragraph.id = messageId
+    paragraph.className = 'fr-message fr-message--error'
+    paragraph.textContent = message
+    input.insertAdjacentElement('afterend', paragraph)
+  }
+
+  describe (input, messageId, add) {
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== messageId)
+    if (add) ids.push(messageId)
+
+    if (ids.length) {
+      input.setAttribute('aria-describedby', ids.join(' '))
+    } else {
+      input.removeAttribute('aria-describedby')
+    }
+  }
+}

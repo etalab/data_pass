@@ -6,7 +6,7 @@
   margin: 2rem 0;
 }
 
-.step {
+.intro-stepper .step {
   display: flex;
   flex-direction: column;
   flex: 1;

@@ -52,7 +52,7 @@
       <%= render Atoms::DefinitionBlockComponent.new(
             title: f.wording_for("steps.#{step[:name]}"),
             static_block: @form.static_blocks.any? { |b| b[:name].to_s == step[:name].to_s }) do %>
-        <%= render_custom_form_or_default(@authorization_request, step[:name], { f: }) %>
+        <%= render partial: form_block_partial(@authorization_request, step[:name]), locals: { f: } %>
       <% end %>
     <% end %>
   <% end %>
