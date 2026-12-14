@@ -10,12 +10,28 @@ RSpec.describe WalletRegistry::SubmissionRules do
       it { expect(rules.violations).to be_empty }
     end
 
-    context 'when Sirene did not answer yet' do
+    context 'when Sirene did not answer yet (RG9)' do
       let(:organization) { create(:organization, siret:).tap { |org| org.update!(insee_payload: nil) } }
 
-      it 'does not blame the sector, unknown for the same cause' do
-        expect(rules.violations).to be_empty
+      it 'only waits for the identity, the unknown sector having the same cause' do
+        expect(rules.violations).to eq([:official_identity_awaited])
       end
+    end
+
+    context 'when Sirene withholds the address of a non diffusible establishment (RG9)' do
+      let(:siret) { '12345678900015' }
+
+      it { expect(rules.violations).to eq([:official_identity_awaited]) }
+    end
+
+    context 'when the organization is closed' do
+      before do
+        payload = organization.insee_payload.deep_dup
+        payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+        organization.insee_payload = payload
+      end
+
+      it { expect(rules.violations).to eq([:organization_closed]) }
     end
 
     context 'when the public sector of the organization is unknown' do
