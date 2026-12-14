@@ -108,7 +108,7 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
   describe 'submit with an incomplete step' do
     before do
-      authorization_request.update_columns(data: authorization_request.data.merge('wallet_service_description' => '', 'wallet_technical_contact_email' => ''))
+      authorization_request.update_columns(data: authorization_request.data.merge('wallet_service_description' => '', 'contact_technique_email' => ''))
       submit(both_consents)
     end
 

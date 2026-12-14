@@ -25,10 +25,6 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     super && step.to_s == current_build_step
   end
 
-  def skip_data_protection_officer_informed_check_box?
-    true
-  end
-
   def wallet_submission_rules
     WalletRegistry::SubmissionRules.new(self)
   end
