@@ -13,6 +13,14 @@ RSpec.describe SubmitAuthorizationRequest, '.call' do
         expect { submit_request }.to change { authorization_request.reload.state }.from('draft').to('submitted')
       end
 
+      it 'sends the receipt to the applicant and the request to verify to the registry, none of the generic authorization emails' do
+        create(:user, :instructor, authorization_request_types: %w[registre_wallet])
+
+        expect { submit_request }.to have_enqueued_mail.exactly(:twice)
+          .and have_enqueued_mail(WalletRegistryMailer, :request_received)
+          .and have_enqueued_mail(WalletRegistryMailer, :new_request_to_verify)
+      end
+
       it 'records the submission in the history' do
         expect { submit_request }.to change { AuthorizationRequestEvent.where(name: 'submit', authorization_request:).count }.by(1)
       end

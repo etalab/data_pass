@@ -132,6 +132,10 @@ class User < ApplicationRecord
     "#{family_name.upcase} #{formatted_given_name}"
   end
 
+  def name_in_reading_order
+    [given_name, family_name].compact_blank.map { |name| name.gsub(/[[:alpha:]]+/) { |word| word.downcase.capitalize } }.join(' ').presence || email
+  end
+
   def self.ransackable_attributes(_auth_object = nil)
     %w[
       family_name
