@@ -26,13 +26,11 @@ fr:
       registre_wallet:
         start:
           page_title: Enregistrer votre organisation au registre des parties utilisatrices du wallet
-          sub_title_html: Vous souhaitez enregistrer votre organisation au <strong>registre des parties utilisatrices du wallet</strong>.<br>Votre enregistrement va se dérouler en 4 étapes
+          sub_title_html: Vous souhaitez enregistrer votre organisation au <strong>registre des parties utilisatrices du wallet</strong>.<br>Votre enregistrement va se dérouler en 3 étapes
           steps:
             identification: S’identifier avec ProConnect
             declaration: Déclarer votre service et ses utilisations prévues
             verification: Être vérifié par le registre
-            certificates: Recevoir vos certificats
-          verification_delay: 5 jours ouvrés
   organisms:
     wallet_registry:
       sign_in_component:

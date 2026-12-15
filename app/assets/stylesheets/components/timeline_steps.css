@@ -33,6 +33,11 @@
     position: relative;
 }
 
+.steps-timeline--three-steps .next-steps > div,
+.steps-timeline--three-steps .timeline > div {
+    width: calc(100% / 3);
+}
+
 .timeline > div > .time-indication {
     font-style: italic;
     position: absolute;
