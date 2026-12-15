@@ -57,6 +57,33 @@ Fonctionnalité: Page publique Portefeuille européen
     Alors l’onglet « Particuliers » est sélectionné
     Et la page contient "Qui peut vous demander accès à vos données ?"
 
+  Scénario: Avant l’ouverture, l’onglet Organisations dit ce que le registre publiera
+    Quand je me rends sur le chemin "/portefeuille-europeen"
+    Alors la page contient "À l’ouverture, vous pourrez demander les données de l’attestation d’identité de la personne. Les autres attestations, comme le permis de conduire, s’ajouteront quand elles seront disponibles."
+    Et la page contient "Vous recevez un courriel qui donne le motif du rejet et les voies de recours."
+    Et l’exemple de fiche publique « Exemple Vélos Libre-service » présente dans l’ordre :
+      | Nom officiel | EXEMPLE VÉLOS SAS                |
+      | SIREN        | 123 456 789                      |
+      | Adresse      | 12 rue de l’Exemple, 69003 Lyon  |
+      | Contact      | assistance@exemple-velos.example |
+      | Statut       | Enregistré                       |
+    Et l’exemple de fiche publique déclare « Ouvrir un compte client » puis « Livrer un vélo à domicile »
+
+  @registre_ouvert
+  Scénario: À l’ouverture, l’onglet Organisations garde les mêmes textes
+    Sachant que le registre du portefeuille européen est ouvert
+    Quand je me rends sur le chemin "/portefeuille-europeen"
+    Alors la page contient un lien "Enregistrer mon organisation" vers "/connexion"
+    Et la page contient "À l’ouverture, vous pourrez demander les données de l’attestation d’identité de la personne. Les autres attestations, comme le permis de conduire, s’ajouteront quand elles seront disponibles."
+    Et la page contient "Vous recevez un courriel qui donne le motif du rejet et les voies de recours."
+    Et l’exemple de fiche publique « Exemple Vélos Libre-service » présente dans l’ordre :
+      | Nom officiel | EXEMPLE VÉLOS SAS                |
+      | SIREN        | 123 456 789                      |
+      | Adresse      | 12 rue de l’Exemple, 69003 Lyon  |
+      | Contact      | assistance@exemple-velos.example |
+      | Statut       | Enregistré                       |
+    Et l’exemple de fiche publique déclare « Ouvrir un compte client » puis « Livrer un vélo à domicile »
+
   Scénario: La page ne renvoie pas vers les pages pas encore livrées
     Quand je me rends sur le chemin "/portefeuille-europeen"
     Alors la page ne contient pas de lien "Consulter le registre public"

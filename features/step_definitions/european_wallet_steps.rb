@@ -61,6 +61,22 @@ Alors('l’onglet « {} » est sélectionné') do |label|
   expect(page).to have_css('.fr-tabs__tab[aria-selected="true"]', text: label)
 end
 
+Alors('l’exemple de fiche publique « {} » présente dans l’ordre :') do |name, table|
+  within('#tab-organisations-panel .lp-entry') do
+    expect(page).to have_css('.lp-entry__name', exact_text: name)
+
+    lines = page.all('dl dt').map(&:text).zip(page.all('dl dd').map(&:text))
+
+    expect(lines).to eq(table.raw)
+  end
+end
+
+Alors('l’exemple de fiche publique déclare « {} » puis « {} »') do |first_use, second_use|
+  within('#tab-organisations-panel .lp-entry') do
+    expect(page.all('.lp-entry__use strong').map(&:text)).to eq([first_use, second_use])
+  end
+end
+
 Alors('{int} liens « {} » mènent au bloc de la lettre d’information') do |count, label|
   expect(page).to have_link(label, exact: true, href: '#etre-prevenu', count:)
 end
