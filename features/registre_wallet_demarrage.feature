@@ -36,9 +36,11 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Quand je me rends sur la page de démarrage du registre wallet en répondant "un agent public"
     Et que je clique sur "S’identifier avec ProConnect"
     Alors la page contient "Si votre service passe par un intermédiaire, vous ne pouvez pas encore l’enregistrer"
-    Et la page contient "vous la déposerez après la soumission de la demande, pour obtenir vos certificats"
+    Et la page ne contient pas "CSR"
+    Et la page ne contient pas "pour obtenir vos certificats"
     Et la page ne contient pas "Le certificat d’accès du service"
-    Et la page contient "Une fois votre demande soumise, le registre la vérifie sous 5 jours ouvrés."
+    Et la page contient "Une fois votre demande soumise, le registre la vérifie dans les meilleurs délais."
+    Et la page ne contient pas "5 jours ouvrés"
     Quand je clique sur "Débuter ma demande"
     Alors la page contient "Quelle organisation enregistrez-vous ?"
 

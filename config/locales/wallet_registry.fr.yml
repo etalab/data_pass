@@ -8,8 +8,7 @@ fr:
         preparation_title: Avant de commencer, préparez
         preparation:
           - "au moins un moyen d’assistance pour vos usagers : site, adresse électronique ou téléphone ;"
-          - le responsable de l’application, un contact technique et votre délégué à la protection des données (DPO), qui ne seront pas publiés ;
-          - "la demande de certificat d’accès (CSR) de votre service, que votre équipe technique génère : vous la déposerez après la soumission de la demande, pour obtenir vos certificats."
+          - le responsable de l’application, un contact technique et votre délégué à la protection des données (DPO), qui ne seront pas publiés.
         capacity:
           executive: "Vous n’avez pas à prouver que vous êtes dirigeant : ProConnect l’a vérifié à votre connexion et le vérifiera de nouveau quand vous soumettrez la demande."
           sector_pending: "Nous n’avons pas encore pu lire la catégorie juridique de votre organisation dans le répertoire Sirene. Vous pouvez commencer votre demande : nous vérifierons, avant que vous la soumettiez, qu’un agent public ou un dirigeant certifié par ProConnect la porte."
@@ -19,7 +18,7 @@ fr:
           - Le service
           - Les utilisations prévues des données
           - Les contacts de l’organisation
-        verification_delay: Une fois votre demande soumise, le registre la vérifie sous 5 jours ouvrés.
+        verification_delay: Une fois votre demande soumise, le registre la vérifie dans les meilleurs délais.
         start: Débuter ma demande
   authorization_requests:
     unauthenticated_start:
