@@ -22,7 +22,7 @@ class Organisms::WalletRegistry::CatalogComponent < ApplicationComponent
   end
 
   def back_url
-    authorization_request_form_build_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id, id: t('wicked.wallet_intended_uses'), ouverte: use.id, focus: 'add_attestation', anchor: 'wallet-intended-uses')
+    authorization_request_form_build_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id, id: t('wicked.wallet_intended_uses'), anchor: 'wallet-intended-uses')
   end
 
   def search_form_data

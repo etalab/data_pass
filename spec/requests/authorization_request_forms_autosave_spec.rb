@@ -113,6 +113,35 @@ RSpec.describe 'Autosave of an authorization request draft' do
         expect(preview.at_css('template').inner_html).to include('Vérifier l’âge avant de louer un vélo.', 'Plus de 18 ans')
         expect(response.body).to include(%(turbo-stream action="replace" target="wallet-card-summary-#{use.id}"))
       end
+
+      context 'with several uses carrying attestations' do
+        let!(:other_use) do
+          authorization_request.wallet_intended_uses.build(name: 'Ouvrir un compte client').tap do |draft_use|
+            draft_use.add_rulebook(WalletRegistry::Rulebook.available.find_by!(identifier: 'pid'))
+            draft_use.save!(validate: false)
+          end
+        end
+
+        it 'renders every use without N+1 queries on their attestations' do
+          expect(autosave).to have_http_status(:ok)
+          expect(response.body).to include("wallet-preview-#{use.id}", "wallet-preview-#{other_use.id}")
+        end
+      end
+
+      it 'renders the name of the use, its totals and the counts of checked data' do
+        autosave
+
+        streams = Nokogiri::HTML5.fragment(response.body).css('turbo-stream[action="update"]').to_h { |stream| [stream['target'], stream.at_css('template').text.strip] }
+        attestation = use.rulebooks.first
+        expect(streams).to include(
+          "usage-#{use.id}-title" => 'Vérifier la majorité',
+          "wallet-preview-use-#{use.id}" => 'Vérifier la majorité',
+          "usage-#{use.id}-totals" => '1 attestation, 1 donnée demandée',
+          "usage-#{use.id}-data-totals" => '1 attestation, 1 donnée demandée',
+          "attestation-#{attestation.id}-count" => '1 donnée demandée'
+        )
+        expect(streams.values_at(*attestation.groups.each_index.map { |index| "attestation-#{attestation.id}-group-#{index}-count" })).to include('1 donnée cochée')
+      end
     end
 
     it 'creates no event' do

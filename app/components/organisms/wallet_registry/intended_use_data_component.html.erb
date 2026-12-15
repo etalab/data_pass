@@ -1,7 +1,7 @@
 <div class="fr-fieldset__element" id="<%= form.field_id(:data) %>">
-  <div class="wx-data-head">
-    <h4 class="fr-h6 fr-mb-0"><%= t('.title') %><span class="fr-ml-1w fr-text-error">*</span></h4>
-    <p class="fr-text--sm fr-mb-0 fr-text-mention--grey" aria-live="polite" data-wallet-intended-uses-target="totals"><%= use.decorate.totals %></p>
+  <div class="fr-grid-row fr-grid-row--middle fr-mt-1w fr-mb-1v">
+    <h4 class="fr-col fr-h6 fr-mb-0"><%= t('.title') %><span class="fr-ml-1w fr-text-error">*</span></h4>
+    <p class="fr-text--sm fr-mb-0 fr-text-mention--grey" aria-live="polite" id="<%= self.class.totals_dom_id(use) %>"><%= use.decorate.totals %></p>
   </div>
   <p class="fr-text--sm"><%= t('.intro') %></p>
 
@@ -12,7 +12,7 @@
   <% end %>
 
   <% if use.rulebooks.any? %>
-    <p class="d-help fr-text-mention--grey"><%= t('.help') %></p>
+    <p class="fr-text--sm fr-text-mention--grey fr-mb-3w"><%= t('.help') %></p>
     <div class="fr-accordions-group att-d-group">
       <% use.rulebooks.each do |attestation| %>
         <%= form.fields_for :requested_rulebooks, attestation, child_index: attestation.id do |rulebook_form| %>

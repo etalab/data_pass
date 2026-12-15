@@ -1,14 +1,14 @@
-<%= tag.div class: "#{Molecules::WalletRegistry::PanelComponent::CLASSES} usage-card", id: "usage-#{use.id}", data: { wallet_intended_uses_target: 'card', use_id: use.id, open: } do %>
-  <%= render Molecules::WalletRegistry::IntendedUseHeaderComponent.new(use:, title_id:, body_id:) %>
+<%= tag.div class: "#{Molecules::WalletRegistry::PanelComponent::CLASSES} usage-card", id: "usage-#{use.id}" do %>
+  <%= render Molecules::WalletRegistry::IntendedUseHeaderComponent.new(use:, title_id:, body_id:, open:) %>
 
-  <fieldset class="fr-fieldset fr-mb-0" aria-labelledby="<%= title_id %>" id="<%= body_id %>">
+  <%= tag.fieldset class: ['fr-fieldset fr-mb-0 fr-collapse', ('fr-collapse--expanded' if open)], aria: { labelledby: title_id }, id: body_id do %>
     <div class="fr-fieldset__element"><h4 class="fr-h6 fr-mb-1w"><%= t('.sections.purpose') %></h4></div>
     <div class="fr-fieldset__element">
-      <%= form.dsfr_text_field :name, required: true, hint_text: t('.fields.name.hint'), autofocus: focus == 'name', data: { action: 'input->wallet-intended-uses#nameChanged' } %>
+      <%= form.dsfr_text_field :name, required: true, hint_text: t('.fields.name.hint'), autofocus: focus == 'name' %>
     </div>
     <div class="fr-fieldset__element">
       <%= form.dsfr_text_area :purpose, required: true, rows: 3, hint_text: purpose_hint,
-        data: { field_format_kind: 'purpose', action: 'input->wallet-intended-uses#purposeChanged', max_length: purpose_max_length } %>
+        data: { field_format_kind: 'purpose', action: 'input->wallet-intended-uses#purposeChanged', max_length: purpose_max_length, counter_id: purpose_counter_id } %>
     </div>
     <div class="fr-fieldset__element">
       <%= form.dsfr_url_field :privacy_policy_url, required: true, value: use.effective_privacy_policy_url, hint_text: t('.fields.privacy_policy_url.hint'), data: { field_format_kind: 'https_url' } %>
@@ -29,7 +29,7 @@
         </div>
       </div>
     </div>
-  </fieldset>
+  <% end %>
 
   <%= render Molecules::WalletRegistry::ConfirmationModalComponent.delete_use(use:) %>
 <% end %>

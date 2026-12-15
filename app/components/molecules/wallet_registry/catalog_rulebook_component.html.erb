@@ -1,19 +1,29 @@
-<li class="cat-item">
-  <div>
-    <h2><%= rulebook.name %></h2>
-    <div class="cat-badges">
-      <span class="fr-badge fr-badge--sm fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span>
-      <a class="fr-link fr-link--sm" href="<%= rulebook.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.see_documentation') %><span class="fr-sr-only"><%= t('.documentation_sr', name: rulebook.name) %><%= t('.new_window') %></span></a>
+<li class="fr-mb-2w">
+  <div class="fr-card fr-card--sm fr-card--no-arrow">
+    <div class="fr-card__body">
+      <div class="fr-card__content">
+        <h2 class="fr-card__title"><%= rulebook.name %></h2>
+        <p class="fr-card__desc"><%= t('.claims', count: rulebook.claims.length) %> · <%= rulebook.decorate.technical_line %></p>
+        <div class="fr-card__start">
+          <ul class="fr-badges-group fr-badges-group--sm">
+            <li><span class="fr-badge fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span></li>
+          </ul>
+        </div>
+        <div class="fr-card__end">
+          <p class="fr-card__detail"><a class="fr-link fr-link--sm" href="<%= rulebook.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.see_documentation') %><span class="fr-sr-only"><%= t('.documentation_sr', name: rulebook.name) %><%= t('.new_window') %></span></a></p>
+        </div>
+      </div>
+      <div class="fr-card__footer">
+        <% if already_added? %>
+          <button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary" disabled><%= t('.already_added') %><span class="fr-sr-only"> <%= rulebook.name %></span></button>
+        <% elsif embedded %>
+          <%= render Atoms::WalletRegistry::StepActionButtonComponent.new(url: use.decorate.rulebooks_path(rulebook_id: rulebook.id), verb: :post, label: add_label, form: dom_id(authorization_request), class: 'fr-btn fr-btn--sm fr-btn--secondary', data: { turbo_frame: '_top' }) %>
+        <% else %>
+          <%= button_to use.decorate.rulebooks_path, params: { rulebook_id: rulebook.id }, class: 'fr-btn fr-btn--sm fr-btn--secondary', form_class: 'fr-mb-0' do %>
+            <%= add_label %>
+          <% end %>
+        <% end %>
+      </div>
     </div>
-    <p class="fr-text-mention--grey"><%= t('.claims', count: rulebook.claims.length) %> · <%= rulebook.decorate.technical_line %></p>
   </div>
-  <% if already_added? %>
-    <button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary" disabled><%= t('.already_added') %><span class="fr-sr-only"> <%= rulebook.name %></span></button>
-  <% elsif embedded %>
-    <%= render Atoms::WalletRegistry::StepActionButtonComponent.new(url: use.decorate.rulebooks_path(rulebook_id: rulebook.id), verb: :post, label: add_label, form: dom_id(authorization_request), class: 'fr-btn fr-btn--sm fr-btn--secondary', data: { turbo_frame: '_top' }) %>
-  <% else %>
-    <%= button_to use.decorate.rulebooks_path, params: { rulebook_id: rulebook.id }, class: 'fr-btn fr-btn--sm fr-btn--secondary', form_class: 'fr-mb-0' do %>
-      <%= add_label %>
-    <% end %>
-  <% end %>
 </li>

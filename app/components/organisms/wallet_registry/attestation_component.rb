@@ -1,4 +1,7 @@
 class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
+  def self.count_dom_id(attestation) = "attestation-#{attestation.id}-count"
+  def self.group_count_dom_id(attestation, group_index) = "attestation-#{attestation.id}-group-#{group_index}-count"
+
   def initialize(form:, open:, focused: false)
     @form = form
     @open = open
@@ -36,10 +39,6 @@ class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
 
   def claims_field_name
     form.field_name(:selected_claim_ids, multiple: true)
-  end
-
-  def checked_count(group)
-    group[:claims].count { |claim| claim_ids.include?(claim.id) }
   end
 
   def checkbox_id(claim)

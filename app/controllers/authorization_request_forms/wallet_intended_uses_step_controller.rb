@@ -10,16 +10,19 @@ class AuthorizationRequestForms::WalletIntendedUsesStepController < Authorizatio
     organizer = organizer_class.call(authorization_request: @authorization_request, authorization_request_params:, user: current_user, **)
 
     flash[:error] = { 'title' => t('authorization_request_forms.wallet_intended_uses.failure.title') } unless organizer.success?
-    redirect_to step_path(opened_use_id: organizer.opened_use&.id, focus: organizer.focus), status: :see_other
+    come_back_to_step(opened_use_id: organizer.opened_use&.id, focus: organizer.focus)
+    redirect_to step_path, status: :see_other
   end
 
-  def step_path(opened_use_id:, focus:)
+  def come_back_to_step(opened_use_id:, focus:)
+    flash[:wallet_step] = { 'opened_use_id' => opened_use_id, 'focus' => focus }
+  end
+
+  def step_path
     authorization_request_form_build_path(
       form_uid: @authorization_request.form_uid,
       authorization_request_id: @authorization_request.id,
       id: I18n.t('wicked.wallet_intended_uses'),
-      ouverte: opened_use_id,
-      focus:,
       anchor: 'wallet-intended-uses'
     )
   end

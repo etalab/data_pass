@@ -12,8 +12,8 @@ RSpec.describe Organisms::WalletRegistry::IntendedUsesComponent, type: :componen
 
   it 'counts the certificates, draws one card per use, the last one opened, and previews it' do
     expect(rendered).to have_text('soit 2')
-    expect(rendered).to have_css(".usage-card#usage-#{first_use.id}[data-open='false']")
-    expect(rendered).to have_css(".usage-card#usage-#{last_use.id}[data-open='true']")
+    expect(rendered).to have_css(".usage-card#usage-#{first_use.id} fieldset.fr-collapse:not(.fr-collapse--expanded)")
+    expect(rendered).to have_css(".usage-card#usage-#{last_use.id} fieldset.fr-collapse--expanded")
     expect(rendered).to have_css('#wallet-preview-use option[selected]', text: 'Ouvrir un compte client')
   end
 
@@ -26,8 +26,8 @@ RSpec.describe Organisms::WalletRegistry::IntendedUsesComponent, type: :componen
     let(:focused_field) { 'name' }
 
     it 'opens that use only, focuses the field and previews the use' do
-      expect(rendered).to have_css(".usage-card#usage-#{first_use.id}[data-open='true'] input[name$='[name]'][autofocus]")
-      expect(rendered).to have_css(".usage-card#usage-#{last_use.id}[data-open='false']")
+      expect(rendered).to have_css(".usage-card#usage-#{first_use.id} fieldset.fr-collapse--expanded input[name$='[name]'][autofocus]")
+      expect(rendered).to have_css(".usage-card#usage-#{last_use.id} fieldset.fr-collapse:not(.fr-collapse--expanded)")
       expect(rendered).to have_css('#wallet-preview-use option[selected]', text: 'Vérifier la majorité')
     end
   end

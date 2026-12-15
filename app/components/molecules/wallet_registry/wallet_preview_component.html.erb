@@ -8,7 +8,7 @@
       </label>
       <select class="fr-select" id="wallet-preview-use" data-wallet-intended-uses-target="previewSelect" data-action="wallet-intended-uses#previewChanged">
         <% uses.each do |use| %>
-          <%= tag.option use.display_name, value: use.id, selected: use == previewed_use %>
+          <%= tag.option use.display_name, value: use.id, selected: use == previewed_use, id: self.class.option_dom_id(use) %>
         <% end %>
       </select>
     </div>

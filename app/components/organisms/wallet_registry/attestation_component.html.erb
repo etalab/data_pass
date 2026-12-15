@@ -3,50 +3,50 @@
     <%= tag.button type: 'button', class: 'fr-accordion__btn', id: button_id,
       aria: { expanded: open, controls: collapse_id, describedby: (message_id if claim_error) },
       autofocus: focused do %>
-      <span><%= attestation.name %> · <span data-wallet-intended-uses-target="claimsCount"><%= t('.claims_count', count: claim_ids.size) %></span></span>
+      <span><%= attestation.name %> · <span id="<%= self.class.count_dom_id(attestation) %>"><%= t('.claims_count', count: claim_ids.size) %></span></span>
     <% end %>
   </h5>
   <div class="fr-collapse<%= ' fr-collapse--expanded' if open %>" id="<%= collapse_id %>">
-    <div class="att-meta fr-mb-0">
-      <span class="fr-badge fr-badge--sm fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span>
+    <ul class="fr-badges-group fr-badges-group--sm">
+      <li><span class="fr-badge fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span></li>
       <% if attestation.provisional_note %>
-        <span class="fr-badge fr-badge--sm fr-badge--warning fr-badge--no-icon" title="<%= attestation.provisional_note %>"><%= t('.provisional') %></span>
+        <li><span class="fr-badge fr-badge--warning fr-badge--no-icon" title="<%= attestation.provisional_note %>"><%= t('.provisional') %></span></li>
       <% end %>
-    </div>
+    </ul>
 
-    <div class="att-d__tech">
-      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="true" aria-controls="<%= collapse_id %>-tech" data-action="wallet-intended-uses#toggleSection" data-wallet-intended-uses-target="sectionToggle">
+    <div class="fr-mt-1w">
+      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="<%= collapse_id %>-tech">
         <%= t('.technical_details') %><span class="fr-sr-only"><%= t('.technical_details_sr', name: attestation.name) %></span>
       </button>
-      <div class="att-d__tech-body" id="<%= collapse_id %>-tech">
-        <p><%= attestation.rulebook.decorate.technical_line %></p>
-        <p><%= t('.formats_registered', count: attestation.formats.size, formats: attestation.format_labels.join(', ')) %></p>
-        <% if attestation.provisional_note %><p><%= attestation.provisional_note %></p><% end %>
-        <p><a class="fr-link fr-link--sm" href="<%= attestation.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.documentation') %><span class="fr-sr-only"><%= t('.new_window') %></span></a></p>
+      <div class="fr-collapse" id="<%= collapse_id %>-tech">
+        <p class="fr-text--xs fr-text-mention--grey fr-mt-1w fr-mb-1v"><%= attestation.rulebook.decorate.technical_line %></p>
+        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= t('.formats_registered', count: attestation.formats.size, formats: attestation.format_labels.join(', ')) %></p>
+        <% if attestation.provisional_note %><p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= attestation.provisional_note %></p><% end %>
+        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><a class="fr-link fr-link--sm" href="<%= attestation.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.documentation') %><span class="fr-sr-only"><%= t('.new_window') %></span></a></p>
       </div>
     </div>
 
     <%= hidden_field_tag claims_field_name, '', id: nil %>
 
     <% if claim_error %>
-      <div class="fr-messages-group" id="<%= message_id %>" data-wallet-intended-uses-target="claimError">
+      <div class="fr-messages-group" id="<%= message_id %>" data-claim-error>
         <p class="fr-message fr-message--error"><%= claim_error.message %></p>
       </div>
     <% end %>
 
     <% attestation.groups.each_with_index do |group, group_index| %>
       <% group_id = "#{collapse_id}-group-#{group_index}" %>
-      <div class="grp" data-wallet-intended-uses-target="group">
+      <div class="grp">
         <div class="grp__head">
           <div>
             <p class="grp__title" id="<%= group_id %>-title"><%= group[:name] %></p>
-            <p class="grp__sum" data-wallet-intended-uses-target="groupCount"><%= t('.group_count', count: checked_count(group)) %></p>
+            <p class="grp__sum" id="<%= self.class.group_count_dom_id(attestation, group_index) %>"><%= t('.group_count', count: attestation.checked_count(group[:claims])) %></p>
           </div>
-          <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-up-s-line" aria-expanded="true" aria-controls="<%= group_id %>" data-action="wallet-intended-uses#toggleGroup" data-wallet-intended-uses-target="groupToggle">
-            <%= t('.hide_claims') %><span class="fr-sr-only"><%= t('.group_sr', group: group[:name]) %></span>
+          <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="<%= group_id %>">
+            <span class="wx-when-collapsed"><%= t('.show_claims') %></span><span class="wx-when-expanded"><%= t('.hide_claims') %></span><span class="fr-sr-only"><%= t('.group_sr', group: group[:name]) %></span>
           </button>
         </div>
-        <div class="grp__body" id="<%= group_id %>">
+        <div class="grp__body fr-collapse" id="<%= group_id %>">
           <fieldset class="fr-fieldset fr-mb-0" aria-labelledby="<%= group_id %>-title">
             <% group[:claims].each do |claim| %>
               <% mentions = claim_mentions(claim) %>
@@ -68,7 +68,8 @@
       </div>
     <% end %>
 
-    <div class="att-d__foot">
+    <hr class="fr-hr fr-mt-2w fr-pb-1w">
+    <div>
       <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-attestation-<%= intended_use.id %>-<%= attestation.rulebook_id %>" data-fr-opened="false">
         <%= t('.remove') %><span class="fr-sr-only"><%= t('.remove_sr', name: attestation.name) %></span>
       </button>

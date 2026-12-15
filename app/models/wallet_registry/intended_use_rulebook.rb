@@ -30,6 +30,11 @@ class WalletRegistry::IntendedUseRulebook < ApplicationRecord
     rulebook.claims.select { |claim| ids.include?(claim.id) }
   end
 
+  def checked_count(claims)
+    ids = selected_claim_ids
+    claims.count { |claim| ids.include?(claim.id) }
+  end
+
   def claim_count
     selected_claim_ids.size
   end

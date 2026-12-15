@@ -1,4 +1,6 @@
 class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
+  def self.totals_dom_id(use) = "usage-#{use.id}-data-totals"
+
   def initialize(form:, focus_key: nil)
     @form = form
     @focus_key = focus_key

@@ -1,1 +1,1 @@
-<%= render Organisms::WalletRegistry::IntendedUsesComponent.new(authorization_request: @authorization_request, form: f, opened_use_id: params[:ouverte], focus: params[:focus]) %>
+<%= render Organisms::WalletRegistry::IntendedUsesComponent.new(authorization_request: @authorization_request, form: f, opened_use_id: flash[:wallet_step]&.fetch('opened_use_id'), focus: flash[:wallet_step]&.fetch('focus')) %>

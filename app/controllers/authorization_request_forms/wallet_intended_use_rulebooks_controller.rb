@@ -3,6 +3,7 @@ class AuthorizationRequestForms::WalletIntendedUseRulebooksController < Authoriz
     @intended_use = @authorization_request.find_wallet_intended_use(params.expect(:intended_use_id))
     @query = params[:q].to_s.strip
     @rulebooks = WalletRegistry::Rulebook.for_catalog.search(@query).to_a
+    come_back_to_step(opened_use_id: @intended_use.id, focus: 'add_attestation') unless turbo_frame_request?
   end
 
   def create

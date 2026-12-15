@@ -1,4 +1,6 @@
 class Molecules::WalletRegistry::WalletPreviewComponent < ApplicationComponent
+  def self.option_dom_id(use) = "wallet-preview-use-#{use.id}"
+
   def initialize(authorization_request:, uses:, previewed_use: nil)
     @authorization_request = authorization_request
     @uses = uses

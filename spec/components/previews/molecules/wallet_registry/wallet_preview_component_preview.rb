@@ -2,7 +2,7 @@
 #
 # Ce que l’usager verra dans son wallet pour une utilisation prévue : le service, les données demandées par
 # attestation, la finalité et la politique de confidentialité. À partir de deux utilisations, une liste déroulante
-# choisit l’utilisation affichée ; sur la page, l’aperçu suit aussi l’utilisation ouverte ou parcourue.
+# choisit l’utilisation affichée.
 #
 # **Où** : registre wallet, étape 3, colonne de droite.
 class Molecules::WalletRegistry::WalletPreviewComponentPreview < ApplicationPreview

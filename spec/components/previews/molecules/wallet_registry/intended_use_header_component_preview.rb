@@ -28,6 +28,6 @@ class Molecules::WalletRegistry::IntendedUseHeaderComponentPreview < Application
   private
 
   def render_header(use)
-    render Molecules::WalletRegistry::IntendedUseHeaderComponent.new(use:, title_id: 'usage-title', body_id: 'usage-body')
+    render Molecules::WalletRegistry::IntendedUseHeaderComponent.new(use:, title_id: 'usage-title', body_id: 'usage-body', open: true)
   end
 end

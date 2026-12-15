@@ -14,7 +14,7 @@ RSpec.describe Organisms::WalletRegistry::CatalogComponent, type: :component do
   it 'searches as the applicant types, in the results frame, and announces the count out of it' do
     expect(rendered).to have_css("[data-controller='wallet-catalog'] form[data-turbo-frame='wallet-catalog-results'] input[name='q']")
     expect(rendered).to have_css("p[aria-live='polite']", text: '2 attestations dans le catalogue de la Commission')
-    expect(rendered).to have_css('turbo-frame#wallet-catalog-results li.cat-item', count: 2)
+    expect(rendered).to have_css('turbo-frame#wallet-catalog-results li .fr-card', count: 2)
     expect(rendered).to have_no_link('Revenir à l’utilisation prévue')
   end
 

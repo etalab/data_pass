@@ -75,7 +75,11 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       new_use = stored_uses.last
       expect(stored_uses.map(&:name)).to eq(['Majorité', nil])
       expect(response).to have_http_status(:see_other)
-      expect(response).to redirect_to(/utilisations-prevues\?focus=name&ouverte=#{new_use.id}#wallet-intended-uses/)
+      expect(response).to redirect_to("#{step_path}#wallet-intended-uses")
+      expect(flash[:wallet_step]).to eq('opened_use_id' => new_use.id, 'focus' => 'name')
+
+      follow_redirect!
+      expect(response.parsed_body.at("##{param_key}_wallet_intended_uses_attributes_#{new_use.id}_name")['autofocus']).to eq('autofocus')
     end
 
     it 'removes a use and its rows' do
@@ -84,7 +88,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       expect(stored_uses).to be_empty
       expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
       expect(response).to have_http_status(:see_other)
-      expect(response).to redirect_to(/focus=add_use/)
+      expect(flash[:wallet_step]).to eq('opened_use_id' => nil, 'focus' => 'add_use')
     end
 
     it 'adds an attestation, keeps the data checked in the other ones, and focuses it' do
@@ -95,7 +99,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
       expect(stored_uses.first.rulebooks.first.selected_claim_ids).to contain_exactly(age_over_18.id, family_name.id)
-      expect(response).to redirect_to(/focus=attestation_#{pid.id}&ouverte=#{use.id}/)
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => "attestation_#{pid.id}")
     end
 
     it 'removes an attestation and its data, and focuses the button to add one' do
@@ -103,7 +107,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       expect(stored_uses.first.credentials).to be_empty
       expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
-      expect(response).to redirect_to(/focus=add_attestation&ouverte=#{use.id}/)
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_attestation')
     end
 
     it 'adds an attestation without the fields of the form, from the catalog page' do
@@ -214,6 +218,18 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       expect(response.body).to include('<html', 'Ajouter une attestation à l’utilisation prévue « Vérifier la majorité »', 'Revenir à l’utilisation prévue')
       expect(response.body).to include("action=\"#{rulebooks_path}\"", "name=\"rulebook_id\" value=\"#{pid.id}\"")
+    end
+
+    it 'leads back to the use, with the focus on the button to add an attestation' do
+      get catalog_path
+
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_attestation')
+    end
+
+    it 'leaves the step untouched when shown in the modal' do
+      get catalog_path, headers: { 'Turbo-Frame' => 'main-modal-content' }
+
+      expect(flash[:wallet_step]).to be_nil
     end
 
     it 'hides the retired rulebooks' do

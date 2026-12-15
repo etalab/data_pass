@@ -8,11 +8,11 @@
     <button type="submit" class="fr-btn" title="<%= t('.search_button') %>"><%= t('.search_button') %></button>
   <% end %>
 
-  <p class="cat-count" aria-live="polite" data-wallet-catalog-target="count"><%= count_text %></p>
+  <p class="fr-text--sm fr-text-mention--grey fr-my-2w" aria-live="polite" data-wallet-catalog-target="count"><%= count_text %></p>
   <%= helpers.turbo_frame_tag RESULTS_FRAME_ID, data: { action: 'turbo:frame-load->wallet-catalog#frameLoaded' } do %>
     <%= tag.div hidden: true, data: { count_text: } %>
     <% if rulebooks.any? %>
-      <ul class="cat-list">
+      <ul class="fr-raw-list">
         <% rulebooks.each do |rulebook| %>
           <%= render Molecules::WalletRegistry::CatalogRulebookComponent.new(authorization_request:, use:, rulebook:, embedded:) %>
         <% end %>

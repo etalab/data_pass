@@ -9,14 +9,14 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseComponent, type: :component
   let(:focused_field) { nil }
 
   it 'draws the use like the other panels of the request, titled by its name' do
-    expect(rendered).to have_css("div.#{Molecules::WalletRegistry::PanelComponent::CLASSES.split.join('.')}.usage-card#usage-#{use.id}[data-open='true']")
-    expect(rendered).to have_css("h3##{field_prefix}_title", text: 'Vérifier la majorité')
-    expect(rendered).to have_css("fieldset##{field_prefix}_body[aria-labelledby='#{field_prefix}_title']")
+    expect(rendered).to have_css("div.#{Molecules::WalletRegistry::PanelComponent::CLASSES.split.join('.')}.usage-card#usage-#{use.id} fieldset.fr-collapse--expanded")
+    expect(rendered).to have_css("h3#usage-#{use.id}-title", text: 'Vérifier la majorité')
+    expect(rendered).to have_css("fieldset##{field_prefix}_body[aria-labelledby='usage-#{use.id}-title']")
   end
 
   it 'names its fields after the use, and counts the characters of the purpose' do
     expect(rendered).to have_field('authorization_request_registre_wallet[wallet_intended_uses_attributes][0][name]', with: 'Vérifier la majorité')
-    expect(rendered).to have_css("[data-wallet-intended-uses-target='purposeCounter']", text: "#{use.purpose.length}/300 caractères")
+    expect(rendered).to have_css("##{field_prefix}_purpose_counter", text: "#{use.purpose.length}/300 caractères")
     expect(rendered).to have_css("input##{field_prefix}_end_date[data-field-format-after='#{field_prefix}_start_date']")
   end
 
@@ -29,7 +29,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseComponent, type: :component
     let(:focused_field) { 'name' }
 
     it 'says so to the script, and focuses the name' do
-      expect(rendered).to have_css("#usage-#{use.id}[data-open='false']")
+      expect(rendered).to have_css("#usage-#{use.id} fieldset.fr-collapse:not(.fr-collapse--expanded)")
       expect(rendered).to have_css("input##{field_prefix}_name[autofocus]")
     end
   end

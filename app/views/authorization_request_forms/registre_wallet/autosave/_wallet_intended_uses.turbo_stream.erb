@@ -1,4 +1,14 @@
-<% authorization_request.wallet_intended_uses.each do |use| %>
+<% authorization_request.wallet_intended_uses_with_rulebooks.each do |use| %>
+  <%= turbo_stream.update Molecules::WalletRegistry::IntendedUseHeaderComponent.title_dom_id(use), use.display_name %>
+  <%= turbo_stream.update Molecules::WalletRegistry::WalletPreviewComponent.option_dom_id(use), use.display_name %>
+  <%= turbo_stream.update Molecules::WalletRegistry::IntendedUseHeaderComponent.totals_dom_id(use), use.decorate.totals %>
+  <%= turbo_stream.update Organisms::WalletRegistry::IntendedUseDataComponent.totals_dom_id(use), use.decorate.totals %>
+  <% use.rulebooks.each do |attestation| %>
+    <%= turbo_stream.update Organisms::WalletRegistry::AttestationComponent.count_dom_id(attestation), t('organisms.wallet_registry.attestation_component.claims_count', count: attestation.claim_count) %>
+    <% attestation.groups.each_with_index do |group, group_index| %>
+      <%= turbo_stream.update Organisms::WalletRegistry::AttestationComponent.group_count_dom_id(attestation, group_index), t('organisms.wallet_registry.attestation_component.group_count', count: attestation.checked_count(group[:claims])) %>
+    <% end %>
+  <% end %>
   <%= turbo_stream.update "wallet-preview-#{use.id}" do %>
     <%= render Molecules::WalletRegistry::WalletPreviewScreenComponent.new(authorization_request:, use:) %>
   <% end %>
