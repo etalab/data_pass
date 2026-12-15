@@ -1,6 +1,4 @@
 class Molecules::WalletRegistry::WalletPreviewScreenComponent < ApplicationComponent
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
   def initialize(authorization_request:, use:)
     @authorization_request = authorization_request
     @use = use
@@ -15,12 +13,12 @@ class Molecules::WalletRegistry::WalletPreviewScreenComponent < ApplicationCompo
   end
 
   def privacy_policy
-    label = wallet_intended_uses_t('preview.privacy_policy')
+    label = t('.privacy_policy')
     url = use.effective_privacy_policy_url
     return label unless url.present? && WalletRegistry::IntendedUse::HTTPS_URL_FORMAT.match?(url)
 
-    link_to(url, target: '_blank', rel: 'noopener', title: wallet_intended_uses_t('preview.privacy_policy_title')) do
-      safe_join([label, tag.span(wallet_intended_uses_t('new_window'), class: 'fr-sr-only')])
+    link_to(url, target: '_blank', rel: 'noopener', title: t('.privacy_policy_title')) do
+      safe_join([label, tag.span(t('.new_window'), class: 'fr-sr-only')])
     end
   end
 end

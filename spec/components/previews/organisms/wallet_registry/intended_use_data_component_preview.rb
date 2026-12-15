@@ -37,6 +37,6 @@ class Organisms::WalletRegistry::IntendedUseDataComponentPreview < ApplicationPr
 
   def render_data(use, focus_key: nil)
     render_with_template(template: 'organisms/wallet_registry/intended_use_data_component_preview/in_fieldset',
-      locals: { component: Organisms::WalletRegistry::IntendedUseDataComponent.new(use:, index: 0, focus_key:) })
+      locals: { component: Organisms::WalletRegistry::IntendedUseDataComponent.new(form: use_form(use), focus_key:) })
   end
 end

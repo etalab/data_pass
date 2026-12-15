@@ -1,8 +1,6 @@
 class Organisms::WalletRegistry::CatalogComponent < ApplicationComponent
   RESULTS_FRAME_ID = 'wallet-catalog-results'.freeze
 
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
   def initialize(authorization_request:, use:, rulebooks:, query:, embedded:)
     @authorization_request = authorization_request
     @use = use
@@ -16,7 +14,7 @@ class Organisms::WalletRegistry::CatalogComponent < ApplicationComponent
   attr_reader :authorization_request, :use, :rulebooks, :query, :embedded
 
   def count_text
-    wallet_intended_uses_t('catalog.count', count: rulebooks.size)
+    t('.count', count: rulebooks.size)
   end
 
   def catalog_url

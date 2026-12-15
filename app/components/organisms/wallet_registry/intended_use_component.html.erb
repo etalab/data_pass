@@ -1,0 +1,35 @@
+<%= tag.div class: "#{Molecules::WalletRegistry::PanelComponent::CLASSES} usage-card", id: "usage-#{use.id}", data: { wallet_intended_uses_target: 'card', use_id: use.id, open: } do %>
+  <%= render Molecules::WalletRegistry::IntendedUseHeaderComponent.new(use:, title_id:, body_id:) %>
+
+  <fieldset class="fr-fieldset fr-mb-0" aria-labelledby="<%= title_id %>" id="<%= body_id %>">
+    <div class="fr-fieldset__element"><h4 class="fr-h6 fr-mb-1w"><%= t('.sections.purpose') %></h4></div>
+    <div class="fr-fieldset__element">
+      <%= form.dsfr_text_field :name, required: true, hint_text: t('.fields.name.hint'), autofocus: focus == 'name', data: { action: 'input->wallet-intended-uses#nameChanged' } %>
+    </div>
+    <div class="fr-fieldset__element">
+      <%= form.dsfr_text_area :purpose, required: true, rows: 3, hint_text: purpose_hint,
+        data: { field_format_kind: 'purpose', action: 'input->wallet-intended-uses#purposeChanged', max_length: purpose_max_length } %>
+    </div>
+    <div class="fr-fieldset__element">
+      <%= form.dsfr_url_field :privacy_policy_url, required: true, value: use.effective_privacy_policy_url, hint_text: t('.fields.privacy_policy_url.hint'), data: { field_format_kind: 'https_url' } %>
+    </div>
+
+    <div class="fr-fieldset__element fr-mb-0"><hr class="fr-hr"></div>
+    <%= render Organisms::WalletRegistry::IntendedUseDataComponent.new(form:, focus_key: focus) %>
+
+    <div class="fr-fieldset__element fr-mb-0"><hr class="fr-hr"></div>
+    <div class="fr-fieldset__element"><h4 class="fr-h6 fr-mb-1w"><%= t('.sections.period') %></h4></div>
+    <div class="fr-fieldset__element">
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-6">
+          <%= form.dsfr_date_field :start_date, required: true, min: Date.current.iso8601, hint_text: t('.fields.start_date.hint'), data: { field_format_kind: 'date_not_past' } %>
+        </div>
+        <div class="fr-col-12 fr-col-md-6">
+          <%= form.dsfr_date_field :end_date, required: false, hint_text: t('.fields.end_date.hint'), data: { field_format_kind: 'date_after', field_format_after: form.field_id(:start_date) } %>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.delete_use(authorization_request:, use:) %>
+<% end %>

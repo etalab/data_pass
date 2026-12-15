@@ -1,6 +1,4 @@
 class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationComponent
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
   def self.delete_use(authorization_request:, use:)
     new(
       authorization_request:,
@@ -34,6 +32,6 @@ class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationCompone
   attr_reader :authorization_request, :modal_id, :command
 
   def wording(key)
-    wallet_intended_uses_t("#{@wording_key}.#{key}", **@interpolations.fetch(key, {}))
+    t(".#{@wording_key}.#{key}", **@interpolations.fetch(key, {}))
   end
 end

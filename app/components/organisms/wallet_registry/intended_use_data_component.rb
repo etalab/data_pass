@@ -1,15 +1,16 @@
 class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
-  def initialize(use:, index:, focus_key: nil)
-    @use = use
-    @index = index
+  def initialize(form:, focus_key: nil)
+    @form = form
     @focus_key = focus_key
   end
 
   private
 
-  attr_reader :use, :index
+  attr_reader :form
+
+  def use
+    form.object
+  end
 
   def focus?(key)
     @focus_key.present? && @focus_key == key
@@ -30,7 +31,11 @@ class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
   end
 
   def add_button_id
-    wallet_intended_use_dom_id(index, 'rulebooks')
+    form.field_id(:rulebooks)
+  end
+
+  def attestation_button_id(attestation)
+    form.field_id(:attestation, attestation.rulebook_id)
   end
 
   def catalog_url

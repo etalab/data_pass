@@ -1,26 +1,20 @@
 class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
-  def initialize(use:, index:, attestation:, open:, focused: false)
-    @use = use
-    @index = index
-    @attestation = attestation
+  def initialize(form:, button_id:, open:, focused: false)
+    @form = form
+    @button_id = button_id
     @open = open
     @focused = focused
   end
 
   private
 
-  attr_reader :use, :index, :attestation, :open, :focused
+  attr_reader :form, :button_id, :open, :focused
 
-  delegate :authorization_request, to: :use
+  delegate :intended_use, to: :attestation
+  delegate :authorization_request, to: :intended_use
 
-  def attestation_index
-    use.rulebooks.index(attestation)
-  end
-
-  def button_id
-    wallet_intended_use_dom_id(index, "attestation_#{attestation.rulebook_id}")
+  def attestation
+    form.object
   end
 
   def collapse_id
@@ -36,11 +30,11 @@ class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
   end
 
   def claim_error
-    @claim_error ||= use.claim_error_for(attestation)
+    @claim_error ||= intended_use.claim_error_for(attestation)
   end
 
-  def claims_param
-    "#{wallet_attestation_param(index, attestation_index, 'selected_claim_ids')}[]"
+  def claims_field_name
+    form.field_name(:selected_claim_ids, multiple: true)
   end
 
   def checked_count(group)
@@ -48,13 +42,13 @@ class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
   end
 
   def checkbox_id(claim)
-    wallet_intended_use_dom_id(index, "claim_#{attestation.rulebook_id}_#{claim.identifier}")
+    form.field_id(:claim, claim.identifier)
   end
 
   def claim_mentions(claim)
     mentions = []
-    mentions << wallet_intended_uses_t("attestation.presence.#{claim.requirement}") if claim.may_be_missing?
-    mentions << wallet_intended_uses_t('attestation.single_format', format_name: claim_format_label(claim)) if attestation.formats.size > claim.format_count
+    mentions << t(".presence.#{claim.requirement}") if claim.may_be_missing?
+    mentions << t('.single_format', format_name: claim_format_label(claim)) if attestation.formats.size > claim.format_count
     mentions
   end
 

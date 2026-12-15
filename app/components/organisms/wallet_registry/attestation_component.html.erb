@@ -3,31 +3,30 @@
     <%= tag.button type: 'button', class: 'fr-accordion__btn', id: button_id,
       aria: { expanded: open, controls: collapse_id, describedby: (message_id if claim_error) },
       autofocus: focused do %>
-      <span><%= attestation.name %> · <span data-wallet-intended-uses-target="claimsCount"><%= wallet_intended_uses_t('attestation.claims_count', count: claim_ids.size) %></span></span>
+      <span><%= attestation.name %> · <span data-wallet-intended-uses-target="claimsCount"><%= t('.claims_count', count: claim_ids.size) %></span></span>
     <% end %>
   </h5>
   <div class="fr-collapse<%= ' fr-collapse--expanded' if open %>" id="<%= collapse_id %>">
     <div class="att-meta fr-mb-0">
-      <span class="fr-badge fr-badge--sm fr-badge--success fr-badge--no-icon"><%= wallet_intended_uses_t('attestation.badge') %></span>
+      <span class="fr-badge fr-badge--sm fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span>
       <% if attestation.provisional_note %>
-        <span class="fr-badge fr-badge--sm fr-badge--warning fr-badge--no-icon" title="<%= attestation.provisional_note %>"><%= wallet_intended_uses_t('attestation.provisional') %></span>
+        <span class="fr-badge fr-badge--sm fr-badge--warning fr-badge--no-icon" title="<%= attestation.provisional_note %>"><%= t('.provisional') %></span>
       <% end %>
     </div>
 
     <div class="att-d__tech">
       <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="true" aria-controls="<%= collapse_id %>-tech" data-action="wallet-intended-uses#toggleSection" data-wallet-intended-uses-target="sectionToggle">
-        <%= wallet_intended_uses_t('attestation.technical_details') %><span class="fr-sr-only"><%= wallet_intended_uses_t('attestation.technical_details_sr', name: attestation.name) %></span>
+        <%= t('.technical_details') %><span class="fr-sr-only"><%= t('.technical_details_sr', name: attestation.name) %></span>
       </button>
       <div class="att-d__tech-body" id="<%= collapse_id %>-tech">
-        <p><%= wallet_attestation_technical_line(attestation) %></p>
-        <p><%= wallet_intended_uses_t('attestation.formats_registered', count: attestation.formats.size, formats: attestation.format_labels.join(', ')) %></p>
+        <p><%= attestation.rulebook.decorate.technical_line %></p>
+        <p><%= t('.formats_registered', count: attestation.formats.size, formats: attestation.format_labels.join(', ')) %></p>
         <% if attestation.provisional_note %><p><%= attestation.provisional_note %></p><% end %>
-        <p><a class="fr-link fr-link--sm" href="<%= attestation.documentation_url %>" target="_blank" rel="noopener" title="<%= wallet_intended_uses_t('attestation.documentation_title') %>"><%= wallet_intended_uses_t('attestation.documentation') %><span class="fr-sr-only"><%= wallet_intended_uses_t('new_window') %></span></a></p>
+        <p><a class="fr-link fr-link--sm" href="<%= attestation.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.documentation') %><span class="fr-sr-only"><%= t('.new_window') %></span></a></p>
       </div>
     </div>
 
-    <%= hidden_field_tag wallet_attestation_param(index, attestation_index, 'id'), attestation.id, id: nil %>
-    <%= hidden_field_tag claims_param, '', id: nil %>
+    <%= hidden_field_tag claims_field_name, '', id: nil %>
 
     <% if claim_error %>
       <div class="fr-messages-group" id="<%= message_id %>" data-wallet-intended-uses-target="claimError">
@@ -41,10 +40,10 @@
         <div class="grp__head">
           <div>
             <p class="grp__title" id="<%= group_id %>-title"><%= group[:name] %></p>
-            <p class="grp__sum" data-wallet-intended-uses-target="groupCount"><%= wallet_intended_uses_t('attestation.group_count', count: checked_count(group)) %></p>
+            <p class="grp__sum" data-wallet-intended-uses-target="groupCount"><%= t('.group_count', count: checked_count(group)) %></p>
           </div>
           <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-up-s-line" aria-expanded="true" aria-controls="<%= group_id %>" data-action="wallet-intended-uses#toggleGroup" data-wallet-intended-uses-target="groupToggle">
-            <%= wallet_intended_uses_t('attestation.hide_claims') %><span class="fr-sr-only"><%= wallet_intended_uses_t('attestation.group_sr', group: group[:name]) %></span>
+            <%= t('.hide_claims') %><span class="fr-sr-only"><%= t('.group_sr', group: group[:name]) %></span>
           </button>
         </div>
         <div class="grp__body" id="<%= group_id %>">
@@ -53,7 +52,7 @@
               <% mentions = claim_mentions(claim) %>
               <div class="fr-fieldset__element">
                 <div class="fr-checkbox-group fr-checkbox-group--sm">
-                  <%= check_box_tag claims_param, claim.id, claim_ids.include?(claim.id),
+                  <%= check_box_tag claims_field_name, claim.id, claim_ids.include?(claim.id),
                     id: checkbox_id(claim), data: { action: 'change->wallet-intended-uses#claimChanged', claim_label: claim.label, attestation_name: attestation.name } %>
                   <label class="fr-label" for="<%= checkbox_id(claim) %>">
                     <%= claim.label %>
@@ -70,10 +69,10 @@
     <% end %>
 
     <div class="att-d__foot">
-      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-attestation-<%= use.id %>-<%= attestation.rulebook_id %>" data-fr-opened="false">
-        <%= wallet_intended_uses_t('attestation.remove') %><span class="fr-sr-only"><%= wallet_intended_uses_t('attestation.remove_sr', name: attestation.name) %></span>
+      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-attestation-<%= intended_use.id %>-<%= attestation.rulebook_id %>" data-fr-opened="false">
+        <%= t('.remove') %><span class="fr-sr-only"><%= t('.remove_sr', name: attestation.name) %></span>
       </button>
     </div>
   </div>
-  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(authorization_request:, use:, attestation:, claim_count: claim_ids.size) %>
+  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(authorization_request:, use: intended_use, attestation:, claim_count: claim_ids.size) %>
 <% end %>

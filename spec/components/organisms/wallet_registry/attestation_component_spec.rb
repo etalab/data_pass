@@ -1,16 +1,18 @@
 RSpec.describe Organisms::WalletRegistry::AttestationComponent, type: :component do
-  subject(:rendered) { render_inline(described_class.new(use:, index: 0, attestation:, open:, focused:)) }
+  subject(:rendered) { render_inline(described_class.new(form:, button_id:, open:, focused:)) }
 
   let(:authorization_request) { create(:authorization_request, :registre_wallet, fill_all_attributes: true) }
   let(:use) { authorization_request.wallet_intended_uses.first }
   let(:attestation) { use.rulebooks.first }
   let(:open) { true }
   let(:focused) { false }
+  let(:form) { DsfrFormBuilder.new('authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][0]', attestation, vc_test_controller.view_context, {}) }
+  let(:button_id) { "authorization_request_registre_wallet_wallet_intended_uses_attributes_0_attestation_#{attestation.rulebook_id}" }
   let(:age_over_18) { attestation.rulebook.claims.find_by!(identifier: 'age_over_18') }
 
   it 'counts the checked data in the accordion title, and checks them' do
     expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"]', text: 'Permis de conduire mobile · 1 donnée demandée')
-    expect(rendered).to have_checked_field(id: "authorization_request_registre_wallet_wallet_intended_uses_attributes_0_claim_#{attestation.rulebook_id}_age_over_18")
+    expect(rendered).to have_checked_field(id: 'authorization_request_registre_wallet_wallet_intended_uses_attributes_0_requested_rulebooks_attributes_0_claim_age_over_18')
     expect(rendered).to have_css("input[type='checkbox'][value='#{age_over_18.id}'][name='authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][0][selected_claim_ids][]']")
   end
 
@@ -41,7 +43,7 @@ RSpec.describe Organisms::WalletRegistry::AttestationComponent, type: :component
     end
 
     it 'shows the error and links it to the accordion button' do
-      message_id = "authorization_request_registre_wallet_wallet_intended_uses_attributes_0_attestation_#{attestation.rulebook_id}-messages"
+      message_id = "#{button_id}-messages"
 
       expect(rendered).to have_css("##{message_id} .fr-message--error")
       expect(rendered).to have_css("button.fr-accordion__btn[aria-describedby='#{message_id}']")

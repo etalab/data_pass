@@ -1,7 +1,7 @@
-<% set_title! wallet_intended_uses_t('catalog.page_title', name: @intended_use.display_name) %>
+<% set_title! t('.page_title', name: @intended_use.display_name) %>
 
 <% content_for :skip_links do %>
-  <%= skip_link(wallet_intended_uses_t('catalog.title'), 'content') %>
+  <%= skip_link(t('.title'), 'content') %>
   <%= skip_link('Menu', 'header') %>
   <%= skip_link('Pied de page', 'footer') %>
 <% end %>

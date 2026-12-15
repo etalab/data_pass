@@ -1,6 +1,4 @@
 class Molecules::WalletRegistry::WalletPreviewComponent < ApplicationComponent
-  include Molecules::WalletRegistry::IntendedUsesHelpers
-
   def initialize(authorization_request:, uses:, previewed_use: nil)
     @authorization_request = authorization_request
     @uses = uses

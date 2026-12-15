@@ -46,4 +46,16 @@ module Molecules::WalletRegistry::IntendedUsesPreviewData
   def rulebook(identifier)
     WalletRegistry::Rulebook.available.find_by!(identifier:)
   end
+
+  def request_form(authorization_request)
+    DsfrFormBuilder.new(:authorization_request_registre_wallet, authorization_request, ActionView::Base.empty, {})
+  end
+
+  def use_form(use, index: 0)
+    DsfrFormBuilder.new("authorization_request_registre_wallet[wallet_intended_uses_attributes][#{index}]", use, ActionView::Base.empty, {})
+  end
+
+  def attestation_form(attestation, index: 0)
+    DsfrFormBuilder.new("#{use_form(attestation.intended_use).object_name}[requested_rulebooks_attributes][#{index}]", attestation, ActionView::Base.empty, {})
+  end
 end

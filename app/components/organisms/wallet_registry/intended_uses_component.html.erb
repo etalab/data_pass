@@ -1,0 +1,32 @@
+<%= tag.div id: 'wallet-intended-uses', data: { controller: 'wallet-intended-uses', action: 'focusin->wallet-intended-uses#followFocus scroll@window->wallet-intended-uses#followScroll:passive', wallet_intended_uses_wordings_value: client_wordings } do %>
+  <div class="wx-counter fr-mb-3w">
+    <span class="fr-icon-award-line fr-icon--sm" aria-hidden="true"></span>
+    <p class="fr-text--sm fr-mb-0"><%= t('.certificates_html', count: authorization_request.wallet_registration_certificates_count) %></p>
+  </div>
+
+  <div class="fr-grid-row fr-grid-row--gutters">
+    <div class="fr-col-12 fr-col-lg-8">
+      <% if uses.empty? %>
+        <%= tag.div class: Molecules::WalletRegistry::PanelComponent::CLASSES, id: 'wallet-intended-uses-empty' do %>
+          <p class="fr-text--bold fr-mb-1w"><%= t('.empty.title') %></p>
+          <p class="fr-mb-0"><%= t('.empty.description') %></p>
+        <% end %>
+      <% end %>
+
+      <% uses.each_with_index do |use, index| %>
+        <%= form.fields_for :wallet_intended_uses, use, child_index: index, builder: DsfrFormBuilder do |use_form| %>
+          <%= render Organisms::WalletRegistry::IntendedUseComponent.new(form: use_form, open: open?(use), focus: focus_for(use)) %>
+        <% end %>
+      <% end %>
+
+      <%= render Atoms::WalletRegistry::StepActionButtonComponent.new(
+        authorization_request:, command: 'add_use', label: t('.add_use'),
+        id: 'wallet-add-intended-use', class: 'fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-add-line fr-mt-3w', autofocus: add_use_focused?
+      ) %>
+    </div>
+
+    <div class="fr-col-12 fr-col-lg-4">
+      <%= render Molecules::WalletRegistry::WalletPreviewComponent.new(authorization_request:, uses:, previewed_use:) %>
+    </div>
+  </div>
+<% end %>

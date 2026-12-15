@@ -1,14 +1,16 @@
 RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :component do
-  subject(:rendered) { render_inline(described_class.new(use:, index: 0, focus_key:)) }
+  subject(:rendered) { render_inline(described_class.new(form:, focus_key:)) }
 
   let(:authorization_request) { create(:authorization_request, :registre_wallet, fill_all_attributes: true) }
   let(:use) { authorization_request.wallet_intended_uses.first }
+  let(:form) { DsfrFormBuilder.new('authorization_request_registre_wallet[wallet_intended_uses_attributes][0]', use, vc_test_controller.view_context, {}) }
   let(:focus_key) { nil }
   let(:pid) { WalletRegistry::Rulebook.available.find_by!(identifier: 'pid') }
   let(:add_button_id) { 'authorization_request_registre_wallet_wallet_intended_uses_attributes_0_rulebooks' }
 
   it 'lists the attestations, the first one opened, and offers the catalog' do
     expect(rendered).to have_css('.att-d', count: 1)
+    expect(rendered).to have_field('authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][0][id]', type: :hidden, with: use.rulebooks.first.id.to_s)
     expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"]', text: 'Permis de conduire mobile')
     catalog_path = "/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations"
 
