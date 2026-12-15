@@ -190,6 +190,10 @@ fr:
         wallet_support_email: Adresse électronique d’assistance
         wallet_support_phone: Téléphone d’assistance
         wallet_not_registered_elsewhere: Déclaration de non-enregistrement dans un autre État de l’Union
+        wallet_service_name: Nom du service
+        wallet_service_identifier: Identifiant du service
+        wallet_service_description: Description du service
+        wallet_service_name_proof: Justificatif du nom du service
 
       authorization:
         message: Message complémentaire (optionnel)
@@ -357,6 +361,22 @@ fr:
             wallet_not_registered_elsewhere:
               format: "%{message}"
               accepted: Cochez cette case pour continuer.
+            wallet_service_name:
+              format: "%{message}"
+              blank: Indiquez le nom que l’usager verra dans son wallet, par exemple Libre-service Lyon.
+              wallet_service_name_too_long: Le nom du service compte %{count} caractères. Raccourcissez-le à 50 caractères au plus.
+            wallet_service_identifier:
+              format: "%{message}"
+              blank: Indiquez un identifiant, par exemple libre-service-lyon. Il vous sera proposé si vous remplissez d’abord le nom du service.
+              wallet_service_identifier_format: L’identifiant n’accepte que des lettres minuscules sans accent et des chiffres, avec un seul tiret entre les mots, par exemple libre-service-lyon.
+              wallet_service_identifier_taken: Un service d’un établissement de votre organisation utilise déjà cet identifiant. Ajoutez un mot pour le distinguer, par exemple libre-service-velo.
+            wallet_service_description:
+              format: "%{message}"
+              blank: Décrivez le service en une ou deux phrases, 15 caractères au moins.
+              wallet_service_description_too_short: Décrivez le service en une ou deux phrases, 15 caractères au moins, avec des mots.
+            wallet_service_name_proof:
+              format: "%{message}"
+              wallet_service_name_proof_missing: Joignez un document qui montre que votre organisation utilise ce nom.
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
             scopes:

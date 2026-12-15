@@ -1,5 +1,6 @@
 class UpdateAuthorizationRequestModel < ApplicationOrganizer
-  organize AssignParamsToAuthorizationRequest,
+  organize ProposeWalletServiceIdentifier,
+    AssignParamsToAuthorizationRequest,
     AssignFranceConnectDefaults,
     SaveAuthorizationRequest
 end
