@@ -9,7 +9,8 @@ class AuthorizationRequestForms::WalletIntendedUsesStepController < Authorizatio
   def act_on_step(organizer_class, **)
     organizer = organizer_class.call(authorization_request: @authorization_request, authorization_request_params:, user: current_user, **)
 
-    flash[:error] = { 'title' => t('authorization_request_forms.wallet_intended_uses.failure.title') } unless organizer.success?
+    error_title = organizer.success? ? organizer.error_title : t('authorization_request_forms.wallet_intended_uses.failure.title')
+    flash[:error] = { 'title' => error_title } if error_title
     come_back_to_step(opened_use_id: organizer.opened_use&.id, focus: organizer.focus)
     redirect_to step_path, status: :see_other
   end

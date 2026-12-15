@@ -114,6 +114,23 @@ RSpec.describe 'Autosave of an authorization request draft' do
         expect(response.body).to include(%(turbo-stream action="replace" target="wallet-card-summary-#{use.id}"))
       end
 
+      context 'when another tab removed a use or an attestation in the meantime' do
+        let(:attributes) do
+          {
+            wallet_intended_uses_attributes: {
+              '0' => { id: use.id, purpose: 'Vérifier l’âge avant de louer un vélo.', requested_rulebooks_attributes: { '0' => { id: 0, selected_claim_ids: [] } } },
+              '1' => { id: 0, name: 'Supprimée dans un autre onglet' }
+            }
+          }
+        end
+
+        it 'saves the rest, and ignores what no longer exists' do
+          expect(autosave).to have_http_status(:ok)
+          expect(use.reload.purpose).to eq('Vérifier l’âge avant de louer un vélo.')
+          expect(authorization_request.wallet_intended_uses.reload.map(&:name)).not_to include('Supprimée dans un autre onglet')
+        end
+      end
+
       context 'with several uses carrying attestations' do
         let!(:other_use) do
           authorization_request.wallet_intended_uses.build(name: 'Ouvrir un compte client').tap do |draft_use|

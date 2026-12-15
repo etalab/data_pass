@@ -1,6 +1,10 @@
 class WalletRegistry::IntendedUse < ApplicationRecord
   PURPOSE_MIN_LENGTH = 15
   PURPOSE_MAX_LENGTH = 300
+  MAX_PER_AUTHORIZATION_REQUEST = 30
+  NAME_STORAGE_LIMIT = 255
+  PURPOSE_STORAGE_LIMIT = 2_000
+  URL_STORAGE_LIMIT = 2_000
   LETTER_OR_DIGIT = AuthorizationExtensions::Wallet::Service::LETTER_OR_DIGIT
   HTTPS_URL_FORMAT = AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT
 
@@ -21,16 +25,20 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     AuthorizationCore::Attributes.sanitize_html(value)&.strip.presence
   end
 
+  def requested_rulebooks_attributes=(attributes)
+    super(WalletRegistry::ExistingNestedAttributes.keep(attributes, requested_rulebooks))
+  end
+
   def name=(value)
-    super(self.class.sanitize(value))
+    super(self.class.sanitize(value)&.first(NAME_STORAGE_LIMIT))
   end
 
   def purpose=(value)
-    super(self.class.sanitize(value))
+    super(self.class.sanitize(value.to_s.gsub(/\r\n?/, "\n").presence)&.first(PURPOSE_STORAGE_LIMIT))
   end
 
   def privacy_policy_url=(value)
-    super(value.to_s.strip.presence)
+    super(value.to_s.strip.first(URL_STORAGE_LIMIT).presence)
   end
 
   def position
@@ -39,6 +47,10 @@ class WalletRegistry::IntendedUse < ApplicationRecord
 
   def display_name
     name.presence || I18n.t('wallet_registry.intended_use.unnamed', position:)
+  end
+
+  def untouched?
+    name.blank? && purpose.blank? && rulebooks.empty?
   end
 
   def default_privacy_policy_url

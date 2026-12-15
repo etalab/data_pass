@@ -150,6 +150,8 @@ fr:
     wallet_intended_uses:
       failure:
         title: Votre saisie n’a pas pu être enregistrée. Réessayez dans quelques instants.
+      too_many:
+        title: "Une demande compte au plus %{count} utilisations prévues : celle-ci n’a pas été ajoutée."
     wallet_intended_use_rulebooks:
       index:
         page_title: Ajouter une attestation à l’utilisation prévue « %{name} »

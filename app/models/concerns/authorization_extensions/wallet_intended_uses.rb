@@ -19,6 +19,10 @@ module AuthorizationExtensions::WalletIntendedUses
 
     extra_nested_attributes[:wallet_intended_uses_attributes] = INTENDED_USE_FORM_KEYS
 
+    def wallet_intended_uses_attributes=(attributes)
+      super(WalletRegistry::ExistingNestedAttributes.keep(attributes, wallet_intended_uses))
+    end
+
     with_options if: -> { need_complete_validation?(:wallet_intended_uses) } do
       validate :wallet_intended_use_present
       validate :wallet_intended_uses_valid

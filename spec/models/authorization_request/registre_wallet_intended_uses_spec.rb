@@ -117,6 +117,12 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
         expect([stored.name, stored.purpose]).to eq(['Vérifier l’âge', 'Vérifier l’âge & rien d’autre.'])
       end
+
+      it 'bounds what a draft stores, whatever the browser sends' do
+        stored = submit(name: 'n' * 300, purpose: 'p' * 3_000, privacy_policy_url: "https://#{'u' * 3_000}")
+
+        expect([stored.name.length, stored.purpose.length, stored.privacy_policy_url.length]).to eq([255, 2_000, 2_000])
+      end
     end
 
     describe 'certificates counter (CA2)' do
@@ -191,6 +197,22 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         validate_step
 
         expect(use.errors[:purpose]).to eq(['La finalité compte 301 caractères. Raccourcissez-la à 300 caractères au plus : l’usager la lit dans son wallet.'])
+      end
+
+      it 'counts a line break sent by the browser as one character' do
+        lines = ['a' * 59] * 5
+        add_use(purpose: lines.join("\r\n"))
+        validate_step
+
+        expect(authorization_request.errors).to be_empty
+        expect(authorization_request.wallet_intended_uses.first.purpose).to eq(lines.join("\n"))
+      end
+
+      it 'counts an accented letter and an emoji as one character each' do
+        use = add_use(purpose: "#{'a' * 298}é😀")
+        validate_step
+
+        expect(use.errors[:purpose]).to be_empty
       end
 
       it 'accepts a purpose of 300 characters' do
