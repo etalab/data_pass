@@ -10,7 +10,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
 
   it 'lists the attestations, the first one opened, and offers the catalog' do
     expect(rendered).to have_css('.att-d', count: 1)
-    expect(rendered).to have_field('authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][0][id]', type: :hidden, with: use.rulebooks.first.id.to_s)
+    expect(rendered).to have_field("authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][#{use.rulebooks.first.id}][id]", type: :hidden, with: use.rulebooks.first.id.to_s)
     expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"]', text: 'Permis de conduire mobile')
     catalog_path = "/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations"
 

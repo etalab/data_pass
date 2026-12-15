@@ -7,7 +7,9 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   let(:mdl) { WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl') }
   let(:param_key) { authorization_request.model_name.param_key }
   let(:step_path) { authorization_request_form_build_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, id: 'utilisations-prevues') }
-  let(:command_path) { authorization_request_form_wallet_intended_uses_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id) }
+  let(:uses_path) { authorization_request_form_wallet_intended_uses_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id) }
+  let(:use_path) { authorization_request_form_wallet_intended_use_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, id: use.id) }
+  let(:rulebooks_path) { authorization_request_form_wallet_intended_use_rulebooks_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: use.id) }
 
   before { sign_in(user) }
 
@@ -27,8 +29,12 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     { '0' => fields.merge('requested_rulebooks_attributes' => attestation_params(claim_ids)).merge(attributes) }
   end
 
-  def run_command(command, uses_params = use_params)
-    patch command_path, params: { wallet_command: command, param_key => { wallet_intended_uses_attributes: uses_params } }
+  def form_params(uses_params = use_params)
+    { param_key => { wallet_intended_uses_attributes: uses_params } }
+  end
+
+  def rulebook_path(rulebook)
+    authorization_request_form_wallet_intended_use_rulebook_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: use.id, id: rulebook.id)
   end
 
   describe 'GET the step with one use' do
@@ -62,79 +68,107 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     end
   end
 
-  describe 'commands' do
+  describe 'the actions of the step' do
     it 'adds a use, keeps what was typed, opens the new use and focuses its name' do
-      run_command('add_use', use_params({ 'name' => 'Majorité' }))
+      post uses_path, params: form_params(use_params({ 'name' => 'Majorité' }))
 
       new_use = stored_uses.last
       expect(stored_uses.map(&:name)).to eq(['Majorité', nil])
+      expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(/utilisations-prevues\?focus=name&ouverte=#{new_use.id}#wallet-intended-uses/)
     end
 
     it 'removes a use and its rows' do
-      run_command("remove_use:#{use.id}")
+      delete use_path, params: form_params
 
       expect(stored_uses).to be_empty
       expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
+      expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(/focus=add_use/)
     end
 
-    it 'adds an attestation, and focuses it' do
-      run_command("add_attestation:#{use.id}:#{pid.id}")
+    it 'adds an attestation, keeps the data checked in the other ones, and focuses it' do
+      age_over_18 = mdl.claims.find_by!(identifier: 'age_over_18')
+      family_name = mdl.claims.find_by!(identifier: 'family_name')
+
+      post rulebooks_path, params: { rulebook_id: pid.id }.merge(form_params(use_params(claim_ids: ['', age_over_18.id.to_s, family_name.id.to_s])))
 
       expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
+      expect(stored_uses.first.rulebooks.first.selected_claim_ids).to contain_exactly(age_over_18.id, family_name.id)
       expect(response).to redirect_to(/focus=attestation_#{pid.id}&ouverte=#{use.id}/)
     end
 
-    it 'reloads the step without error when another tab has just added the same attestation' do
-      WalletRegistry::IntendedUseRulebook.create!(intended_use: use, rulebook: pid)
-      allow_any_instance_of(WalletRegistry::IntendedUse).to receive(:rulebook_for).and_return(nil) # rubocop:disable RSpec/AnyInstance
-
-      run_command("add_attestation:#{use.id}:#{pid.id}")
-
-      expect(response).to redirect_to(/ouverte=#{use.id}#wallet-intended-uses/)
-      expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
-    end
-
     it 'removes an attestation and its data, and focuses the button to add one' do
-      run_command("remove_attestation:#{use.id}:#{mdl.id}")
+      delete rulebook_path(mdl), params: form_params
 
       expect(stored_uses.first.credentials).to be_empty
       expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
       expect(response).to redirect_to(/focus=add_attestation&ouverte=#{use.id}/)
     end
 
-    it 'runs without the fields of the form, from the catalog page' do
-      patch command_path, params: { wallet_command: "add_attestation:#{use.id}:#{pid.id}" }
+    it 'adds an attestation without the fields of the form, from the catalog page' do
+      post rulebooks_path, params: { rulebook_id: pid.id }
 
       expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
     end
 
     it 'records no event' do
-      expect { run_command('add_use') }.not_to change(AuthorizationRequestEvent, :count)
+      expect { post uses_path, params: form_params }.not_to change(AuthorizationRequestEvent, :count)
     end
 
-    it 'refuses an unknown command' do
-      run_command("drop_everything:#{use.id}")
+    it 'finds no use of another request' do
+      other_use = create(:authorization_request, :registre_wallet, applicant: user, organization:, fill_all_attributes: true).wallet_intended_uses.first
 
-      expect(response).to have_http_status(:unprocessable_content)
+      delete authorization_request_form_wallet_intended_use_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, id: other_use.id)
+
+      expect(response).to have_http_status(:not_found)
+      expect(WalletRegistry::IntendedUse.exists?(other_use.id)).to be(true)
     end
 
-    it 'refuses a command on an unknown use' do
-      run_command('remove_use:0')
+    it 'finds no retired rulebook' do
+      pid.update!(retired_at: Time.current)
 
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(stored_uses.size).to eq(1)
+      post rulebooks_path, params: { rulebook_id: pid.id }
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it 'comes back to the step with an error when the draft cannot be saved' do
+      allow_any_instance_of(AuthorizationRequest::RegistreWallet).to receive(:save).and_return(false) # rubocop:disable RSpec/AnyInstance
+
+      post uses_path, params: form_params
+
+      expect(response).to redirect_to(/utilisations-prevues/)
+      expect(flash[:error]).to eq('title' => 'Votre saisie n’a pas pu être enregistrée. Réessayez dans quelques instants.')
     end
 
     context 'when the request belongs to someone else' do
       let(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, fill_all_attributes: true) }
 
-      it 'refuses the command without a flash' do
-        patch command_path, params: { wallet_command: 'add_use' }
+      it 'refuses the action without a flash' do
+        post uses_path
 
         expect(response).to have_http_status(:forbidden)
         expect(flash[:error]).to be_nil
+      end
+    end
+
+    context 'with the CSRF protection of the browser' do
+      around do |example|
+        ActionController::Base.allow_forgery_protection = true
+        example.run
+      ensure
+        ActionController::Base.allow_forgery_protection = false
+      end
+
+      it 'accepts the token of the page in the header, as Turbo sends it from a formaction button' do
+        get step_path
+        token = response.parsed_body.at('meta[name="csrf-token"]')['content']
+
+        post uses_path, params: form_params, headers: { 'X-CSRF-Token' => token }
+
+        expect(response).to have_http_status(:see_other)
+        expect(stored_uses.size).to eq(2)
       end
     end
   end
@@ -142,8 +176,8 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   describe 'a request of another form' do
     let(:other_request) { create(:authorization_request, :api_entreprise, applicant: user, organization:) }
 
-    it 'has no step command nor catalog' do
-      patch "/formulaires/api-entreprise/demande/#{other_request.id}/utilisations-prevues", params: { wallet_command: 'add_use' }
+    it 'has no step action nor catalog' do
+      post "/formulaires/api-entreprise/demande/#{other_request.id}/utilisations-prevues"
       expect(response).to have_http_status(:not_found)
 
       get "/formulaires/api-entreprise/demande/#{other_request.id}/utilisations-prevues/1/attestations"
@@ -152,13 +186,13 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
   end
 
   describe 'the catalog' do
-    let(:catalog_path) { authorization_request_form_wallet_rulebooks_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: use.id) }
+    let(:catalog_path) { rulebooks_path }
 
     it 'fills the main window, with add buttons tied to the form of the step' do
       get catalog_path, headers: { 'Turbo-Frame' => 'main-modal-content' }
 
       expect(response.body).to include('<turbo-frame id="main-modal-content">', '2 attestations dans le catalogue de la Commission', 'Déjà ajoutée')
-      expect(response.body).to include("value=\"add_attestation:#{use.id}:#{pid.id}\"", "form=\"#{ActionView::RecordIdentifier.dom_id(authorization_request)}\"", 'formaction=')
+      expect(response.body).to include("formaction=\"#{rulebooks_path}?rulebook_id=#{pid.id}\"", "form=\"#{ActionView::RecordIdentifier.dom_id(authorization_request)}\"")
       expect(response.body).not_to include('<footer')
     end
 
@@ -179,7 +213,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       get catalog_path
 
       expect(response.body).to include('<html', 'Ajouter une attestation à l’utilisation prévue « Vérifier la majorité »', 'Revenir à l’utilisation prévue')
-      expect(response.body).to include("name=\"wallet_command\" value=\"add_attestation:#{use.id}:#{pid.id}\"")
+      expect(response.body).to include("action=\"#{rulebooks_path}\"", "name=\"rulebook_id\" value=\"#{pid.id}\"")
     end
 
     it 'hides the retired rulebooks' do
@@ -191,7 +225,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
     it 'refuses a use of another request' do
       other_use = create(:authorization_request, :registre_wallet, applicant: user, organization:, fill_all_attributes: true).wallet_intended_uses.first
-      get authorization_request_form_wallet_rulebooks_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: other_use.id)
+      get authorization_request_form_wallet_intended_use_rulebooks_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, intended_use_id: other_use.id)
 
       expect(response).to have_http_status(:not_found)
     end
@@ -212,15 +246,17 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       patch step_path, params: { next: '', param_key => { wallet_intended_uses_attributes: use_params({ 'purpose' => 'ok' }, claim_ids: ['']) } }
     end
 
+    let(:field_prefix) { "#{param_key}_wallet_intended_uses_attributes_#{use.id}_requested_rulebooks_attributes_#{use.rulebooks.first.id}" }
+
     it 'stays on the step, with a summary linked to the fields' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('2 points à corriger avant de continuer')
-      expect(response.body).to include('Vérifier la majorité : la finalité est trop courte.', "href=\"##{param_key}_wallet_intended_uses_attributes_0_purpose\"")
-      expect(response.body).to include('Vérifier la majorité : cochez au moins une donnée dans « Permis de conduire mobile ».', "href=\"##{param_key}_wallet_intended_uses_attributes_0_attestation_#{mdl.id}\"")
+      expect(response.body).to include('Vérifier la majorité : la finalité est trop courte.', "href=\"##{param_key}_wallet_intended_uses_attributes_#{use.id}_purpose\"")
+      expect(response.body).to include('Vérifier la majorité : cochez au moins une donnée dans « Permis de conduire mobile ».', "href=\"##{field_prefix}_requested_claims\"", "id=\"#{field_prefix}_requested_claims\"")
     end
 
     it 'shows the message under the field, and keeps the unchecked box unchecked' do
-      expect(response.body).to include("id=\"#{param_key}_wallet_intended_uses_attributes_0_purpose\"", 'Expliquez à l’usager pourquoi vous demandez ces données, en 15 caractères au moins')
+      expect(response.body).to include("id=\"#{param_key}_wallet_intended_uses_attributes_#{use.id}_purpose\"", 'Expliquez à l’usager pourquoi vous demandez ces données, en 15 caractères au moins')
       expect(response.body).to include('0 donnée demandée')
     end
   end

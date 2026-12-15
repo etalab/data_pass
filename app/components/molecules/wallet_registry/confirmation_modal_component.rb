@@ -1,35 +1,32 @@
 class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationComponent
-  def self.delete_use(authorization_request:, use:)
+  def self.delete_use(use:)
     new(
-      authorization_request:,
       modal_id: "wallet-delete-use-#{use.id}",
-      command: "remove_use:#{use.id}",
+      url: use.decorate.path,
       wording_key: 'delete_use_modal',
       interpolations: { title: { name: use.display_name }, detail: { count: use.claim_count } }
     )
   end
 
-  def self.remove_attestation(authorization_request:, use:, attestation:, claim_count:)
+  def self.remove_attestation(use:, attestation:, claim_count:)
     new(
-      authorization_request:,
       modal_id: "wallet-remove-attestation-#{use.id}-#{attestation.rulebook_id}",
-      command: "remove_attestation:#{use.id}:#{attestation.rulebook_id}",
+      url: use.decorate.rulebook_path(attestation.rulebook_id),
       wording_key: 'remove_attestation_modal',
       interpolations: { title: { name: attestation.name }, detail: { count: claim_count, use_name: use.display_name } }
     )
   end
 
-  def initialize(authorization_request:, modal_id:, command:, wording_key:, interpolations: {})
-    @authorization_request = authorization_request
+  def initialize(modal_id:, url:, wording_key:, interpolations: {})
     @modal_id = modal_id
-    @command = command
+    @url = url
     @wording_key = wording_key
     @interpolations = interpolations
   end
 
   private
 
-  attr_reader :authorization_request, :modal_id, :command
+  attr_reader :modal_id, :url
 
   def wording(key)
     t(".#{@wording_key}.#{key}", **@interpolations.fetch(key, {}))

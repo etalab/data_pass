@@ -41,6 +41,6 @@ class Organisms::WalletRegistry::AttestationComponentPreview < ApplicationPrevie
   def render_attestation(use, open:)
     attestation = use.rulebooks.first
 
-    render Organisms::WalletRegistry::AttestationComponent.new(form: attestation_form(attestation), button_id: "wallet-attestation-#{attestation.rulebook_id}", open:)
+    render Organisms::WalletRegistry::AttestationComponent.new(form: attestation_form(attestation), open:)
   end
 end

@@ -1,9 +1,9 @@
-class UpdateWalletIntendedUses < ApplicationOrganizer
+class AddWalletIntendedUseRulebook < ApplicationOrganizer
   before do
     context.save_context = :save_within_wizard
   end
 
   organize AssignParamsToAuthorizationRequest,
-    ApplyWalletIntendedUseCommand,
+    AddRulebookToWalletIntendedUse,
     SaveAuthorizationRequest
 end

@@ -299,6 +299,11 @@ fr:
     errors:
       messages: *active_record_messages_errors
       models:
+        wallet_registry/intended_use_rulebook:
+          format: "%{message}"
+          attributes:
+            requested_claims:
+              blank: Cochez au moins une donnée dans cette attestation, ou retirez-la.
         wallet_registry/intended_use:
           format: "%{message}"
           attributes:
@@ -313,7 +318,6 @@ fr:
               https_format: Indiquez une adresse qui commence par https://, par exemple https://www.exemple.fr
             rulebooks:
               blank: Ajoutez au moins une attestation, puis cochez les données que votre service demandera.
-              no_claim: Cochez au moins une donnée dans cette attestation, ou retirez-la.
             start_date:
               blank: Indiquez la date de début.
               past: "La date de début ne peut pas être passée : indiquez aujourd’hui ou une date à venir."

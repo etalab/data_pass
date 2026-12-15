@@ -84,10 +84,6 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     end
   end
 
-  def claim_error_for(requested_rulebook)
-    errors.where(:rulebooks, :no_claim).find { |error| error.options[:rulebook_id] == requested_rulebook.rulebook_id }
-  end
-
   private
 
   def follow_organization_privacy_policy
@@ -112,8 +108,8 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   def data_requested
     return errors.add(:rulebooks, :blank) if rulebooks.empty?
 
-    rulebooks.select { |requested_rulebook| requested_rulebook.claim_count.zero? }.each do |requested_rulebook|
-      errors.add(:rulebooks, :no_claim, rulebook_id: requested_rulebook.rulebook_id, rulebook_name: requested_rulebook.name)
+    rulebooks.filter_map(&:missing_claims_error).each do |error|
+      errors.import(error, attribute: :'requested_rulebooks.requested_claims')
     end
   end
 

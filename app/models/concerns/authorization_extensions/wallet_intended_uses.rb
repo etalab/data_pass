@@ -1,7 +1,6 @@
 module AuthorizationExtensions::WalletIntendedUses
   extend ActiveSupport::Concern
 
-  INTENDED_USE_ERROR_ATTRIBUTE = /\Awallet_intended_uses_attributes_\d+_/
   INTENDED_USE_FORM_KEYS = [
     :id, :name, :purpose, :privacy_policy_url, :start_date, :end_date,
     { requested_rulebooks_attributes: [:id, { selected_claim_ids: [] }] }
@@ -36,12 +35,8 @@ module AuthorizationExtensions::WalletIntendedUses
     end
   end
 
-  def read_attribute_for_validation(attribute)
-    INTENDED_USE_ERROR_ATTRIBUTE.match?(attribute.to_s) ? nil : super
-  end
-
-  def wallet_intended_use(id)
-    active_wallet_intended_uses.find { |use| use.id.to_s == id.to_s }
+  def find_wallet_intended_use(id)
+    active_wallet_intended_uses.find { |use| use.id.to_s == id.to_s } || raise(ActiveRecord::RecordNotFound)
   end
 
   def wallet_registration_certificates_count
@@ -55,20 +50,8 @@ module AuthorizationExtensions::WalletIntendedUses
   end
 
   def wallet_intended_uses_valid
-    active_wallet_intended_uses.each_with_index do |use, index|
-      next if use.valid?
-
-      use.errors.each { |error| add_wallet_intended_use_error(use, index, error) }
+    active_wallet_intended_uses.reject(&:valid?).each do |use|
+      use.errors.each { |error| errors.import(error, attribute: :"wallet_intended_uses.#{error.attribute}") }
     end
-  end
-
-  def add_wallet_intended_use_error(use, index, error)
-    field = error.options[:rulebook_id] ? "attestation_#{error.options[:rulebook_id]}" : error.attribute
-
-    errors.add(
-      :"wallet_intended_uses_attributes_#{index}_#{field}",
-      :"wallet_intended_use_#{error.attribute}_#{error.type}",
-      **error.options, message: error.message, use_name: use.display_name
-    )
   end
 end

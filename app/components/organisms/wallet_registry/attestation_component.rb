@@ -1,20 +1,21 @@
 class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
-  def initialize(form:, button_id:, open:, focused: false)
+  def initialize(form:, open:, focused: false)
     @form = form
-    @button_id = button_id
     @open = open
     @focused = focused
   end
 
   private
 
-  attr_reader :form, :button_id, :open, :focused
+  attr_reader :form, :open, :focused
 
   delegate :intended_use, to: :attestation
-  delegate :authorization_request, to: :intended_use
-
   def attestation
     form.object
+  end
+
+  def button_id
+    form.field_id(:requested_claims)
   end
 
   def collapse_id
@@ -30,7 +31,7 @@ class Organisms::WalletRegistry::AttestationComponent < ApplicationComponent
   end
 
   def claim_error
-    @claim_error ||= intended_use.claim_error_for(attestation)
+    @claim_error ||= attestation.errors.where(:requested_claims, :blank).first
   end
 
   def claims_field_name

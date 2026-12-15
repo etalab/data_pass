@@ -48,25 +48,35 @@ RSpec.describe Molecules::FormErrorSummaryComponent, type: :component do
     it { expect(rendered.to_html).to be_empty }
   end
 
-  context 'with an error on a nested intended use' do
+  context 'with an error on an intended use' do
+    let(:use) { authorization_request.wallet_intended_uses.build(id: 42, name: 'Vérifier la majorité', purpose: 'ok') }
+
     before do
       authorization_request.errors.clear
-      authorization_request.errors.add(:wallet_intended_uses_attributes_0_purpose, :wallet_intended_use_purpose_too_short, use_name: 'Vérifier la majorité', message: 'trop courte')
+      use.validate
+      authorization_request.errors.import(use.errors.where(:purpose).first, attribute: :'wallet_intended_uses.purpose')
     end
 
     it 'names the use in the summary wording and links to its field' do
-      expect(rendered).to have_link('Vérifier la majorité : la finalité est trop courte.', href: '#authorization_request_registre_wallet_wallet_intended_uses_attributes_0_purpose')
+      expect(rendered).to have_link('Vérifier la majorité : la finalité est trop courte.', href: '#authorization_request_registre_wallet_wallet_intended_uses_attributes_42_purpose')
     end
   end
 
-  context 'with an error carrying I18n lookup options' do
+  context 'with an error on an attestation of an intended use' do
+    let(:use) { authorization_request.wallet_intended_uses.build(id: 42, name: 'Vérifier la majorité') }
+    let(:attestation) { use.requested_rulebooks.build(id: 7, rulebook: WalletRegistry::Rulebook.find_by!(identifier: 'mdl')) }
+
     before do
       authorization_request.errors.clear
-      authorization_request.errors.add(:wallet_intended_uses_attributes_0_purpose, :wallet_intended_use_purpose_too_short, use_name: 'Vérifier la majorité', scope: 'unknown', default: 'ignored', message: 'trop courte')
+      use.errors.import(attestation.missing_claims_error, attribute: :'requested_rulebooks.requested_claims')
+      authorization_request.errors.import(use.errors.first, attribute: :'wallet_intended_uses.requested_rulebooks.requested_claims')
     end
 
-    it 'only passes the interpolated options to the summary wording' do
-      expect(rendered).to have_link('Vérifier la majorité : la finalité est trop courte.')
+    it 'names the use and the attestation, and links to the attestation' do
+      expect(rendered).to have_link(
+        'Vérifier la majorité : cochez au moins une donnée dans « Permis de conduire mobile ».',
+        href: '#authorization_request_registre_wallet_wallet_intended_uses_attributes_42_requested_rulebooks_attributes_7_requested_claims'
+      )
     end
   end
 end

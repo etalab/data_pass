@@ -29,6 +29,10 @@ class Organisms::WalletRegistry::IntendedUsesComponent < ApplicationComponent
     focus == 'add_use'
   end
 
+  def add_use_path
+    authorization_request_form_wallet_intended_uses_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id)
+  end
+
   def previewed_use
     uses.find { |use| open?(use) } || uses.first
   end

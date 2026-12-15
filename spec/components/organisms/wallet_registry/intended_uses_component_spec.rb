@@ -18,7 +18,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUsesComponent, type: :componen
   end
 
   it 'offers to add a use' do
-    expect(rendered).to have_css("button#wallet-add-intended-use[value='add_use']:not([autofocus])", text: 'Ajouter une utilisation prévue')
+    expect(rendered).to have_css("button#wallet-add-intended-use[formaction='/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues'][value='post']:not([autofocus])", text: 'Ajouter une utilisation prévue')
   end
 
   context 'when the applicant comes back to a use, on one of its fields' do

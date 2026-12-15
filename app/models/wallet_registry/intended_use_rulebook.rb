@@ -5,6 +5,15 @@ class WalletRegistry::IntendedUseRulebook < ApplicationRecord
 
   delegate :name, :groups, :formats, :format_labels, :category, :version_label, :documentation_url, :provisional_note, to: :rulebook
 
+  def display_name
+    name
+  end
+
+  def missing_claims_error
+    errors.delete(:requested_claims, :blank)
+    errors.add(:requested_claims, :blank) if claim_count.zero?
+  end
+
   def selected_claim_ids
     requested_claims.reject(&:marked_for_destruction?).map(&:rulebook_claim_id)
   end

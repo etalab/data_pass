@@ -22,7 +22,7 @@ class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
 
   def open_attestation
     @open_attestation ||= use.rulebooks.find { |attestation| focus?(attestation_focus_key(attestation)) } ||
-                          use.rulebooks.find { |attestation| use.claim_error_for(attestation) } ||
+                          use.rulebooks.find { |attestation| attestation.errors.any? } ||
                           use.rulebooks.first
   end
 
@@ -34,12 +34,8 @@ class Organisms::WalletRegistry::IntendedUseDataComponent < ApplicationComponent
     form.field_id(:rulebooks)
   end
 
-  def attestation_button_id(attestation)
-    form.field_id(:attestation, attestation.rulebook_id)
-  end
-
   def catalog_url
-    authorization_request_form_wallet_rulebooks_path(form_uid: use.authorization_request.form_uid, authorization_request_id: use.authorization_request_id, intended_use_id: use.id)
+    use.decorate.rulebooks_path
   end
 
   def add_button_attributes

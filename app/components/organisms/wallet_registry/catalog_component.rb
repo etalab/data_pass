@@ -18,7 +18,7 @@ class Organisms::WalletRegistry::CatalogComponent < ApplicationComponent
   end
 
   def catalog_url
-    authorization_request_form_wallet_rulebooks_path(form_uid: authorization_request.form_uid, authorization_request_id: authorization_request.id, intended_use_id: use.id)
+    use.decorate.rulebooks_path
   end
 
   def back_url

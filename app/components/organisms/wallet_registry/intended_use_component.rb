@@ -9,8 +9,6 @@ class Organisms::WalletRegistry::IntendedUseComponent < ApplicationComponent
 
   attr_reader :form, :open, :focus
 
-  delegate :authorization_request, to: :use
-
   def use
     form.object
   end

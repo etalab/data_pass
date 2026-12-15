@@ -13,14 +13,14 @@
         <% end %>
       <% end %>
 
-      <% uses.each_with_index do |use, index| %>
-        <%= form.fields_for :wallet_intended_uses, use, child_index: index, builder: DsfrFormBuilder do |use_form| %>
+      <% uses.each do |use| %>
+        <%= form.fields_for :wallet_intended_uses, use, child_index: use.id, builder: DsfrFormBuilder do |use_form| %>
           <%= render Organisms::WalletRegistry::IntendedUseComponent.new(form: use_form, open: open?(use), focus: focus_for(use)) %>
         <% end %>
       <% end %>
 
       <%= render Atoms::WalletRegistry::StepActionButtonComponent.new(
-        authorization_request:, command: 'add_use', label: t('.add_use'),
+        url: add_use_path, verb: :post, label: t('.add_use'),
         id: 'wallet-add-intended-use', class: 'fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-add-line fr-mt-3w', autofocus: add_use_focused?
       ) %>
     </div>

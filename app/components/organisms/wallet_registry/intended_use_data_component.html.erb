@@ -14,10 +14,10 @@
   <% if use.rulebooks.any? %>
     <p class="d-help fr-text-mention--grey"><%= t('.help') %></p>
     <div class="fr-accordions-group att-d-group">
-      <% use.rulebooks.each_with_index do |attestation, index| %>
-        <%= form.fields_for :requested_rulebooks, attestation, child_index: index do |rulebook_form| %>
+      <% use.rulebooks.each do |attestation| %>
+        <%= form.fields_for :requested_rulebooks, attestation, child_index: attestation.id do |rulebook_form| %>
           <%= render Organisms::WalletRegistry::AttestationComponent.new(
-            form: rulebook_form, button_id: attestation_button_id(attestation), open: attestation == open_attestation, focused: focus?(attestation_focus_key(attestation))
+            form: rulebook_form, open: attestation == open_attestation, focused: focus?(attestation_focus_key(attestation))
           ) %>
         <% end %>
       <% end %>

@@ -1,5 +1,5 @@
 RSpec.describe Organisms::WalletRegistry::AttestationComponent, type: :component do
-  subject(:rendered) { render_inline(described_class.new(form:, button_id:, open:, focused:)) }
+  subject(:rendered) { render_inline(described_class.new(form:, open:, focused:)) }
 
   let(:authorization_request) { create(:authorization_request, :registre_wallet, fill_all_attributes: true) }
   let(:use) { authorization_request.wallet_intended_uses.first }
@@ -7,7 +7,7 @@ RSpec.describe Organisms::WalletRegistry::AttestationComponent, type: :component
   let(:open) { true }
   let(:focused) { false }
   let(:form) { DsfrFormBuilder.new('authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][0]', attestation, vc_test_controller.view_context, {}) }
-  let(:button_id) { "authorization_request_registre_wallet_wallet_intended_uses_attributes_0_attestation_#{attestation.rulebook_id}" }
+  let(:button_id) { 'authorization_request_registre_wallet_wallet_intended_uses_attributes_0_requested_rulebooks_attributes_0_requested_claims' }
   let(:age_over_18) { attestation.rulebook.claims.find_by!(identifier: 'age_over_18') }
 
   it 'counts the checked data in the accordion title, and checks them' do
@@ -39,7 +39,7 @@ RSpec.describe Organisms::WalletRegistry::AttestationComponent, type: :component
   context 'when no data is checked after « Suivant »' do
     before do
       attestation.selected_claim_ids = []
-      use.validate
+      attestation.missing_claims_error
     end
 
     it 'shows the error and links it to the accordion button' do

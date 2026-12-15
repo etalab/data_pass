@@ -74,5 +74,5 @@
       </button>
     </div>
   </div>
-  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(authorization_request:, use: intended_use, attestation:, claim_count: claim_ids.size) %>
+  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(use: intended_use, attestation:, claim_count: claim_ids.size) %>
 <% end %>

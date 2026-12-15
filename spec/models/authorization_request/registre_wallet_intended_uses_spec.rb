@@ -169,10 +169,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         validate_step
 
         expect(summary_errors).to contain_exactly(
-          %i[wallet_intended_uses_attributes_0_name wallet_intended_use_name_blank],
-          %i[wallet_intended_uses_attributes_0_purpose wallet_intended_use_purpose_blank],
-          %i[wallet_intended_uses_attributes_0_rulebooks wallet_intended_use_rulebooks_blank],
-          %i[wallet_intended_uses_attributes_0_start_date wallet_intended_use_start_date_blank]
+          %i[wallet_intended_uses.name blank],
+          %i[wallet_intended_uses.purpose blank],
+          %i[wallet_intended_uses.rulebooks blank],
+          %i[wallet_intended_uses.start_date blank]
         )
       end
 
@@ -181,7 +181,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
           use = add_use(purpose:)
           validate_step
 
-          expect(summary_errors).to eq([%i[wallet_intended_uses_attributes_0_purpose wallet_intended_use_purpose_too_short]])
+          expect(summary_errors).to eq([%i[wallet_intended_uses.purpose too_short]])
           expect(use.errors[:purpose]).to include(a_string_starting_with('Expliquez à l’usager'))
         end
       end
@@ -204,7 +204,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         add_use(privacy_policy_url: 'http://velocite.example')
         validate_step
 
-        expect(summary_errors).to eq([%i[wallet_intended_uses_attributes_0_privacy_policy_url wallet_intended_use_privacy_policy_url_https_format]])
+        expect(summary_errors).to eq([%i[wallet_intended_uses.privacy_policy_url https_format]])
       end
 
       it 'refuses an attestation without checked data, and names it' do
@@ -212,7 +212,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         validate_step
 
         error = authorization_request.errors.first
-        expect([error.attribute, error.type, error.options[:rulebook_name]]).to eq([:"wallet_intended_uses_attributes_0_attestation_#{mdl.id}", :wallet_intended_use_rulebooks_no_claim, 'Permis de conduire mobile'])
+        expect([error.attribute, error.inner_error.attribute, error.type]).to eq(%i[wallet_intended_uses.requested_rulebooks.requested_claims requested_rulebooks.requested_claims blank])
+        expect(error.inner_error.inner_error.base.name).to eq('Permis de conduire mobile')
       end
 
       it 'refuses a start date in the past, but accepts today' do
@@ -220,21 +221,21 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         add_use(start_date: '2026-11-17')
         validate_step
 
-        expect(summary_errors).to eq([%i[wallet_intended_uses_attributes_0_start_date wallet_intended_use_start_date_past]])
+        expect(summary_errors).to eq([%i[wallet_intended_uses.start_date past]])
       end
 
       it 'refuses an end date before or on the start date' do
         add_use(end_date: '2027-01-04')
         validate_step
 
-        expect(summary_errors).to eq([%i[wallet_intended_uses_attributes_0_end_date wallet_intended_use_end_date_before_start_date]])
+        expect(summary_errors).to eq([%i[wallet_intended_uses.end_date before_start_date]])
       end
 
-      it 'names the use in the summary message' do
-        add_use(purpose: 'ok')
+      it 'keeps the use that carries the error' do
+        use = add_use(purpose: 'ok')
         validate_step
 
-        expect(authorization_request.errors.first.options[:use_name]).to eq('Vérifier la majorité')
+        expect(authorization_request.errors.first.inner_error.base).to eq(use)
       end
 
       it 'ignores a use about to be removed' do
@@ -252,6 +253,26 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
         expect(authorization_request.save(context: :save_within_wizard)).to be true
         expect(WalletRegistry::IntendedUse.where(authorization_request_id: authorization_request.id).count).to eq(1)
+      end
+    end
+
+    describe 'an invalid use saved in a previous visit' do
+      def saved_request
+        add_use(purpose: 'ok')
+        authorization_request.save!(context: :save_within_wizard)
+        AuthorizationRequest.find(authorization_request.id)
+      end
+
+      it 'blocks « Suivant », though the use is unchanged' do
+        request = saved_request
+        request.current_build_step = 'wallet_intended_uses'
+
+        expect(request.valid?(:update)).to be false
+        expect(request.errors.map(&:attribute)).to eq([:'wallet_intended_uses.purpose'])
+      end
+
+      it 'blocks the submission' do
+        expect(saved_request.valid?(:submit)).to be false
       end
     end
 
