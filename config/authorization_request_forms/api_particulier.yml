@@ -3449,16 +3449,18 @@ api-particulier-edhec:
   steps: *api_particulier_editor_steps_with_editable_scopes
   static_blocks: *api_particulier_editor_static_blocks_with_editable_scopes
   scopes_config:
-    displayed: &api_particulier_edhec_scopes
+    displayed:
       - cnous_statut_boursier
       - cnous_echelon_bourse
       - cnous_identite
+      - mesri_identite
+      - mesri_admissions
+      - mesri_admission_inscrit
   initialize_with:
     intitule: Gestion de la vie étudiante
     description: |
       Logiciel à destination d’utilisateurs habilités en back office (service des bourses) pour mettre à jour les échelons de bourses des étudiants afin de leur offrir des tarifications adaptées à leurs situations (frais de scolarité, cantine…)
     cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
-    scopes: *api_particulier_edhec_scopes
     contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_email, placeholder: 'tech-edhec@yopmail.com') %>"
     contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_given_name, placeholder: 'Jean') %>"
     contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_edhec_contact_technique_family_name, placeholder: 'Dupont') %>"
