@@ -1,8 +1,9 @@
-<%= t('mailer.shared.header.hello') %>
+<%= t('.hello') %>
 
-<%= t('.description') %>
-- <%= t('.organization', organization_name: @authorization_request.organization.name) %>
-- <%= t('.service', service_name: @authorization_request.name) %>
-- <%= t('.due_date', due_date: l(@due_date, format: :long).strip) %>
+<%= t('.submitted', applicant_name: @authorization_request.applicant.name_in_reading_order, applicant_email: @authorization_request.applicant.email, submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id, organization_name: @authorization_request.wallet_organization_name, siren: @authorization_request.wallet_siren, service_name: @authorization_request.name) %>
 
-<%= t('.dashboard', dashboard_url: verification_wallet_registry_url) %>
+<%= t('.due_date', due_date: l(@due_date, format: :long).strip) %>
+
+<%= t('.verify', verification_url: verification_wallet_registry_url) %>
+
+<%= t('.signature') %>
