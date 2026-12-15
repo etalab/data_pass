@@ -28,10 +28,10 @@ class CreateWalletRegistryIntendedUses < ActiveRecord::Migration[8.1]
 
   def create_intended_use_claims
     create_table :wallet_registry_intended_use_claims do |t|
-      t.references :intended_use, null: false, foreign_key: { to_table: :wallet_registry_intended_uses, on_delete: :cascade }
+      t.references :intended_use_rulebook, null: false, index: false, foreign_key: { to_table: :wallet_registry_intended_use_rulebooks, on_delete: :cascade }
       t.references :rulebook_claim, null: false, foreign_key: { to_table: :wallet_registry_rulebook_claims }
       t.timestamps
     end
-    add_index :wallet_registry_intended_use_claims, %i[intended_use_id rulebook_claim_id], unique: true, name: 'index_wallet_registry_intended_use_claims_unicity'
+    add_index :wallet_registry_intended_use_claims, %i[intended_use_rulebook_id rulebook_claim_id], unique: true, name: 'index_wallet_registry_intended_use_claims_unicity'
   end
 end

@@ -10,7 +10,7 @@ RSpec.describe WalletRegistry::IntendedUseDecorator, type: :decorator do
     end
 
     context 'without any attestation' do
-      before { use.requested_rulebooks.each(&:withdraw) }
+      before { use.requested_rulebooks.each(&:mark_for_destruction) }
 
       it 'says that no attestation is chosen' do
         expect(totals).to eq('Aucune attestation choisie')

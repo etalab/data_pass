@@ -745,12 +745,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_100000) do
   end
 
   create_table "wallet_registry_intended_use_claims", force: :cascade do |t|
-    t.bigint "intended_use_id", null: false
+    t.bigint "intended_use_rulebook_id", null: false
     t.bigint "rulebook_claim_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["intended_use_id", "rulebook_claim_id"], name: "index_wallet_registry_intended_use_claims_unicity", unique: true
-    t.index ["intended_use_id"], name: "index_wallet_registry_intended_use_claims_on_intended_use_id"
+    t.index ["intended_use_rulebook_id", "rulebook_claim_id"], name: "index_wallet_registry_intended_use_claims_unicity", unique: true
     t.index ["rulebook_claim_id"], name: "index_wallet_registry_intended_use_claims_on_rulebook_claim_id"
   end
 
@@ -885,7 +884,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_100000) do
   add_foreign_key "rails_pulse_requests", "rails_pulse_routes", column: "route_id"
   add_foreign_key "revocation_of_authorizations", "authorization_requests"
   add_foreign_key "revocation_of_authorizations", "authorizations"
-  add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_intended_uses", column: "intended_use_id", on_delete: :cascade
+  add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_intended_use_rulebooks", column: "intended_use_rulebook_id", on_delete: :cascade
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_rulebook_claims", column: "rulebook_claim_id"
   add_foreign_key "wallet_registry_intended_use_rulebooks", "wallet_registry_intended_uses", column: "intended_use_id", on_delete: :cascade
   add_foreign_key "wallet_registry_intended_use_rulebooks", "wallet_registry_rulebooks", column: "rulebook_id"

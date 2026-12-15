@@ -9,7 +9,7 @@ module AuthorizationExtensions::WalletIntendedUses
 
   included do
     has_many :wallet_intended_uses,
-      -> { order(:id).includes(:requested_claims, :requested_rulebooks) },
+      -> { order(:id).includes(requested_rulebooks: :requested_claims) },
       class_name: 'WalletRegistry::IntendedUse',
       foreign_key: :authorization_request_id,
       inverse_of: :authorization_request,

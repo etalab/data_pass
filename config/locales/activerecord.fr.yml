@@ -319,6 +319,10 @@ fr:
               past: "La date de début ne peut pas être passée : indiquez aujourd’hui ou une date à venir."
             end_date:
               before_start_date: La date de fin doit être postérieure à la date de début.
+        wallet_registry/intended_use_claim:
+          attributes:
+            rulebook_claim:
+              other_rulebook: n’appartient pas à cette attestation.
         api_access_grant:
           attributes:
             base:

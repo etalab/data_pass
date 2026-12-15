@@ -6,7 +6,6 @@ class WalletRegistry::IntendedUse < ApplicationRecord
 
   belongs_to :authorization_request, class_name: 'AuthorizationRequest::RegistreWallet', inverse_of: :wallet_intended_uses
   has_many :requested_rulebooks, -> { order(:id) }, class_name: 'WalletRegistry::IntendedUseRulebook', inverse_of: :intended_use, dependent: :destroy
-  has_many :requested_claims, class_name: 'WalletRegistry::IntendedUseClaim', inverse_of: :intended_use, dependent: :destroy, autosave: true
 
   accepts_nested_attributes_for :requested_rulebooks
 
@@ -58,10 +57,6 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     requested_rulebooks.reject(&:marked_for_destruction?)
   end
 
-  def active_requested_claims
-    requested_claims.reject(&:marked_for_destruction?)
-  end
-
   def rulebook_for(rulebook_id)
     rulebooks.find { |requested_rulebook| requested_rulebook.rulebook_id.to_s == rulebook_id.to_s }
   end
@@ -71,7 +66,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def remove_rulebook(rulebook_id)
-    rulebook_for(rulebook_id)&.withdraw
+    rulebook_for(rulebook_id)&.mark_for_destruction
   end
 
   def credentials
@@ -79,7 +74,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def claim_count
-    active_requested_claims.size
+    rulebooks.sum(&:claim_count)
   end
 
   def rulebooks_with_claims
