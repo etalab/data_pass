@@ -17,3 +17,6 @@ api-particulier-demarche-numerique:
     - name: contacts
   static_blocks:
     - name: modalities
+  scopes_config:
+    hide:
+      - mesri_admission_formation
