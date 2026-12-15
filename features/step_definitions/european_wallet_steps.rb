@@ -76,3 +76,7 @@ Alors('l’exemple de fiche publique déclare « {} » puis « {} »') do |first
     expect(page.all('.lp-entry__use strong').map(&:text)).to eq([first_use, second_use])
   end
 end
+
+Alors('{int} liens « {} » mènent au bloc de la lettre d’information') do |count, label|
+  expect(page).to have_link(label, exact: true, href: '#etre-prevenu', count:)
+end

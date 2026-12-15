@@ -1,0 +1,23 @@
+Le cadre légal permettant à Unifiedpost d’utiliser Franceconnect est celui relatif à la lutte contre le blanchiment des capitaux et le financement du terrorisme (LBFT) et à la 2ième directive sur les services de paiement (DSP2) et en particulier à la mise en œuvre des exigences règlementaires en matière d’authentification forte (SCA – strong customer authentication).
+Pour plus de clarté, je précise les URL des textes légaux à ce niveau également :
+1.	LCB-FT :
+  a.	  Au niveau européen :
+    i.    	Directive UE 2015/849 (dite « 4ème Directive ») : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32015L0849
+    ii.	Directive UE 2018/843 (dite « 5ème Directive ») : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=celex:32018L0843
+  b.	  Au niveau français :
+    i . 	Transposition de la Directive UE 2015/849 :
+      1.	   Ordonnance n°2016-1635 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000033511344&categorieLien=id
+      2.	   Décret n°2018-284 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036819435&categorieLien=id
+    ii.	Transposition de la Directive UE 2018/843 :
+     1.	  Ordonnance n°2020-115 du 12 Février 2020 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000041566891&categorieLien=id
+     2.	  Décret n°2020-118 du 12 Février 2020 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000041566943&categorieLien=id
+     3.	  Décret n°2020-119 du 12 Février 2020 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000041567199&categorieLien=id
+
+2.	DSP2 :
+  a.	  Au niveau européen :
+    i.         Directive UE 2015/2366 (dite « DSP2 ») : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32015L2366
+    ii.	Règlement délégué UE 2018/389 (API / authentification forte) : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32018R0389
+  b.	  Au niveau français :
+    i.	        Transposition de la Directive UE 2015/2366 :
+         1.	   Ordonnance n°2017-1252 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000035394629&categorieLien=id
+         2.	   Décret n°2017-1314 : https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000035488740&categorieLien=id

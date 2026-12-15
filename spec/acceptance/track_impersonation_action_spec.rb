@@ -16,6 +16,7 @@ RSpec.describe 'Track impersonation actions', type: :acceptance do
   let(:skipped_controllers) do
     [
       DGFIP::ExportController,
+      NewsletterSubscriptionsController,
       SessionsController,
     ]
   end

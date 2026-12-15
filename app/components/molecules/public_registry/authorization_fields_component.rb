@@ -20,12 +20,18 @@ class Molecules::PublicRegistry::AuthorizationFieldsComponent < ApplicationCompo
   end
 
   def displayed_value(field)
-    field.value.presence || tag.span(t('public_registry.not_provided'), class: 'fr-text-mention--grey')
+    return render(Molecules::PublicRegistry::LegalBasisComponent.new(text: field.value)) if field.key == :legal_basis
+
+    field.value.presence || not_provided
   end
 
   private
 
   attr_reader :entry
+
+  def not_provided
+    tag.span(t('public_registry.not_provided'), class: 'fr-text-mention--grey')
+  end
 
   def formatted_value(key)
     case key

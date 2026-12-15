@@ -7,27 +7,19 @@ class Molecules::PublicRegistry::AuthorizationTileComponent < ApplicationCompone
     @origin = Molecules::PublicRegistry::Origin.new(origin)
   end
 
-  def call
-    render(tile) do |component|
-      component.with_badge(status: :success, size: :sm) { t('public_registry.status.active') }
-      component.with_badge(size: :sm, html_attributes: { class: origin.badge_classes }) { origin.label }
-    end
+  attr_reader :url
+
+  def status_badge
+    DsfrComponent::BadgeComponent.new(status: :success, size: :sm).with_content(t('public_registry.status.active'))
+  end
+
+  def origin_badge
+    DsfrComponent::BadgeComponent.new(size: :sm, html_attributes: { class: origin.badge_classes }).with_content(origin.label)
   end
 
   private
 
-  attr_reader :url, :entry, :origin
-
-  def tile
-    DsfrComponent::TileComponent.new(
-      title:,
-      url:,
-      description:,
-      orientation: :horizontal,
-      heading_level: 2,
-      html_attributes: { class: 'r-code' },
-    )
-  end
+  attr_reader :entry, :origin
 
   def title
     safe_join([displayed_denomination, screen_reader_only("#{SEPARATOR}#{entry.service}")])
