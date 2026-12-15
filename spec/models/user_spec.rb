@@ -174,6 +174,22 @@ RSpec.describe User do
     end
   end
 
+  describe '#name_in_reading_order' do
+    subject { user.name_in_reading_order }
+
+    context 'when both names are known' do
+      let(:user) { build(:user, given_name: 'JEAN-MICHEL', family_name: 'de la fontaine') }
+
+      it { is_expected.to eq('Jean-Michel De La Fontaine') }
+    end
+
+    context 'when no name is known' do
+      let(:user) { build(:user, given_name: nil, family_name: nil, email: 'jean@exemple.fr') }
+
+      it { is_expected.to eq('jean@exemple.fr') }
+    end
+  end
+
   describe '#add_to_organization' do
     let(:user) { create(:user) }
     let(:organization) { create(:organization) }
