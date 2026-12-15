@@ -48,7 +48,7 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
     it 'asks to check the request before submitting it, within the registry delay (R1)' do
       expect(page.at_css('h2').text).to eq('Vérifiez votre demande avant de la soumettre')
-      expect(response.body).to include('Le registre vérifie ensuite votre organisation sous 5 jours ouvrés.')
+      expect(response.body).to include('Le registre vérifie ensuite votre organisation dans les meilleurs délais.')
       expect(page.css('.fr-alert--warning')).to be_empty
     end
 
@@ -174,7 +174,7 @@ RSpec.describe 'Wallet registry, summary and submission' do
 
       follow_redirect! while response.redirect?
 
-      expect(response.body).to include("La demande d’enregistrement de #{authorization_request.wallet_service_name} a été soumise avec succès", 'Le registre la vérifie sous 5 jours ouvrés.')
+      expect(response.body).to include("La demande d’enregistrement de #{authorization_request.wallet_service_name} a été soumise avec succès", 'Le registre la vérifie dans les meilleurs délais.')
     end
 
     it 'lists it among the requests being verified, never « instruites » (Z35)' do
