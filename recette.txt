@@ -1,0 +1,3 @@
+
+2026-12-15 13:12 — ajout (conflit 405/441 résolu à la main : textes intermédiaire + steps, les deux côtés gardés)
+  DPP-441    #1930   f41e33852  feature/dpp-441-us-corriger-les-textes-de-la-page
