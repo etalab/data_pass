@@ -5,27 +5,27 @@
 # puis « Retirer l’attestation », qui ouvre une confirmation.
 #
 # **Où** : registre wallet, étape 3, dans la section « Données demandées » de chaque utilisation.
-class Organisms::WalletRegistry::AttestationComponentPreview < ApplicationPreview
+class Organisms::WalletRegistry::RequestedRulebookComponentPreview < ApplicationPreview
   include Molecules::WalletRegistry::IntendedUsesPreviewData
 
   # @label 1. Ouverte, une donnée cochée, attestation provisoire (permis de conduire)
   def open_provisional
-    render_attestation(majority_use, open: true)
+    render_rulebook(majority_use, open: true)
   end
 
   # @label 2. Fermée
   def closed
-    render_attestation(majority_use, open: false)
+    render_rulebook(majority_use, open: false)
   end
 
   # @label 3. Plusieurs données cochées, mentions par format (PID)
   def pid_with_mentions
-    render_attestation(account_use, open: true)
+    render_rulebook(account_use, open: true)
   end
 
   # @label 4. Aucune donnée cochée
   def no_claim
-    render_attestation(account_use(claims: []), open: true)
+    render_rulebook(account_use(claims: []), open: true)
   end
 
   # @label 5. Erreur « au moins une donnée » après « Suivant »
@@ -33,14 +33,14 @@ class Organisms::WalletRegistry::AttestationComponentPreview < ApplicationPrevie
     use = account_use(claims: [])
     use.validate
 
-    render_attestation(use, open: true)
+    render_rulebook(use, open: true)
   end
 
   private
 
-  def render_attestation(use, open:)
-    attestation = use.rulebooks.first
+  def render_rulebook(use, open:)
+    requested_rulebook = use.active_requested_rulebooks.first
 
-    render Organisms::WalletRegistry::AttestationComponent.new(form: attestation_form(attestation), open:)
+    render Organisms::WalletRegistry::RequestedRulebookComponent.new(form: rulebook_form(requested_rulebook), open:)
   end
 end

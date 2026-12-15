@@ -3,16 +3,16 @@
   <%= turbo_stream.update Molecules::WalletRegistry::WalletPreviewComponent.option_dom_id(use), use.display_name %>
   <%= turbo_stream.update Molecules::WalletRegistry::IntendedUseHeaderComponent.totals_dom_id(use), use.decorate.totals %>
   <%= turbo_stream.update Organisms::WalletRegistry::IntendedUseDataComponent.totals_dom_id(use), use.decorate.totals %>
-  <% use.rulebooks.each do |attestation| %>
-    <%= turbo_stream.update Organisms::WalletRegistry::AttestationComponent.count_dom_id(attestation), t('organisms.wallet_registry.attestation_component.claims_count', count: attestation.claim_count) %>
-    <% attestation.groups.each_with_index do |group, group_index| %>
-      <%= turbo_stream.update Organisms::WalletRegistry::AttestationComponent.group_count_dom_id(attestation, group_index), t('organisms.wallet_registry.attestation_component.group_count', count: attestation.checked_count(group[:claims])) %>
+  <% use.active_requested_rulebooks.each do |requested_rulebook| %>
+    <%= turbo_stream.update Organisms::WalletRegistry::RequestedRulebookComponent.count_dom_id(requested_rulebook), t('organisms.wallet_registry.requested_rulebook_component.claims_count', count: requested_rulebook.claim_count) %>
+    <% requested_rulebook.groups.each_with_index do |group, group_index| %>
+      <%= turbo_stream.update Organisms::WalletRegistry::RequestedRulebookComponent.group_count_dom_id(requested_rulebook, group_index), t('organisms.wallet_registry.requested_rulebook_component.group_count', count: requested_rulebook.checked_count(group[:claims])) %>
     <% end %>
   <% end %>
   <%= turbo_stream.update "wallet-preview-#{use.id}" do %>
     <%= render Molecules::WalletRegistry::WalletPreviewScreenComponent.new(authorization_request:, use:) %>
   <% end %>
-  <%= turbo_stream.replace Molecules::WalletRegistry::AttestationsSummaryComponent.dom_id(use) do %>
-    <%= render Molecules::WalletRegistry::AttestationsSummaryComponent.new(use:) %>
+  <%= turbo_stream.replace Molecules::WalletRegistry::RequestedRulebooksSummaryComponent.dom_id(use) do %>
+    <%= render Molecules::WalletRegistry::RequestedRulebooksSummaryComponent.new(use:) %>
   <% end %>
 <% end %>

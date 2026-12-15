@@ -3,7 +3,7 @@ module AuthorizationExtensions::WalletIntendedUses
 
   INTENDED_USE_FORM_KEYS = [
     :id, :name, :purpose, :privacy_policy_url, :start_date, :end_date,
-    { requested_rulebooks_attributes: [:id, { selected_claim_ids: [] }] }
+    { requested_rulebooks_attributes: [:id, { claim_ids: [] }] }
   ].freeze
 
   included do
@@ -35,7 +35,7 @@ module AuthorizationExtensions::WalletIntendedUses
 
   def wallet_intended_uses_with_rulebooks
     active_wallet_intended_uses.tap do |uses|
-      ActiveRecord::Associations::Preloader.new(records: uses.flat_map(&:rulebooks), associations: { rulebook: :claims }).call
+      ActiveRecord::Associations::Preloader.new(records: uses.flat_map(&:active_requested_rulebooks), associations: { rulebook: :claims }).call
     end
   end
 

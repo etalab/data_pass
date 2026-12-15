@@ -1750,7 +1750,7 @@ FactoryBot.define do
               purpose: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.',
               start_date: Date.current
             )
-            use.add_rulebook(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
+            use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
           end
           authorization_request.wallet_service_name_proof.attach(
             io: Rails.root.join('spec/fixtures/dummy.pdf').open,

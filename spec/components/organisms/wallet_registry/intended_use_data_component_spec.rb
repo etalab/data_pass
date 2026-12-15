@@ -6,11 +6,11 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
   let(:form) { DsfrFormBuilder.new('authorization_request_registre_wallet[wallet_intended_uses_attributes][0]', use, vc_test_controller.view_context, {}) }
   let(:focus_key) { nil }
   let(:pid) { WalletRegistry::Rulebook.available.find_by!(identifier: 'pid') }
-  let(:add_button_id) { 'authorization_request_registre_wallet_wallet_intended_uses_attributes_0_rulebooks' }
+  let(:add_button_id) { 'authorization_request_registre_wallet_wallet_intended_uses_attributes_0_requested_rulebooks' }
 
   it 'lists the attestations, the first one opened, and offers the catalog' do
     expect(rendered).to have_css('.att-d', count: 1)
-    expect(rendered).to have_field("authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][#{use.rulebooks.first.id}][id]", type: :hidden, with: use.rulebooks.first.id.to_s)
+    expect(rendered).to have_field("authorization_request_registre_wallet[wallet_intended_uses_attributes][0][requested_rulebooks_attributes][#{use.active_requested_rulebooks.first.id}][id]", type: :hidden, with: use.active_requested_rulebooks.first.id.to_s)
     expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"]', text: 'Permis de conduire mobile')
     catalog_path = "/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations"
 
@@ -18,7 +18,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
   end
 
   context 'when the applicant comes back from the catalog with a new attestation' do
-    let(:focus_key) { "attestation_#{pid.id}" }
+    let(:focus_key) { "rulebook_#{pid.id}" }
 
     before { use.add_rulebook(pid) }
 
@@ -42,7 +42,7 @@ RSpec.describe Organisms::WalletRegistry::IntendedUseDataComponent, type: :compo
   end
 
   context 'when the add button has the focus' do
-    let(:focus_key) { 'add_attestation' }
+    let(:focus_key) { 'add_rulebook' }
 
     it 'focuses it' do
       expect(rendered).to have_css("a##{add_button_id}[autofocus]")

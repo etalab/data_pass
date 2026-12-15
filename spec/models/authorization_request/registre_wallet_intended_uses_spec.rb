@@ -27,9 +27,9 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       rulebook.claims.where(identifier: identifiers).order(:position).ids
     end
 
-    def add_use(attributes = {}, attestations = { pid => %w[family_name given_name birth_date] })
+    def add_use(attributes = {}, requested_rulebooks = { pid => %w[family_name given_name birth_date] })
       use = authorization_request.wallet_intended_uses.build(majority_attributes.merge(attributes))
-      attestations.each { |rulebook, identifiers| use.add_rulebook(rulebook).selected_claim_ids = claim_ids(rulebook, *identifiers) }
+      requested_rulebooks.each { |rulebook, identifiers| use.add_rulebook(rulebook).claim_ids = claim_ids(rulebook, *identifiers) }
       use
     end
 
@@ -73,7 +73,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
         stored = described_class.find(authorization_request.id).wallet_intended_uses.sole
         expect(stored).to have_attributes(name: 'Vérifier la majorité', start_date: Date.new(2027, 1, 4), claim_count: 3)
-        expect(stored.rulebooks.map(&:rulebook)).to eq([pid])
+        expect(stored.active_requested_rulebooks.map(&:rulebook)).to eq([pid])
         expect(authorization_request.data).not_to have_key('wallet_intended_uses')
       end
     end
@@ -90,15 +90,15 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
 
       it 'replaces the checked data of an attestation' do
-        attestation = use.rulebooks.sole
-        stored = submit(requested_rulebooks_attributes: { '0' => { id: attestation.id, selected_claim_ids: ['', *claim_ids(pid, 'portrait')] } })
+        requested_rulebook = use.active_requested_rulebooks.sole
+        stored = submit(requested_rulebooks_attributes: { '0' => { id: requested_rulebook.id, claim_ids: ['', *claim_ids(pid, 'portrait')] } })
 
-        expect(stored.rulebooks.sole.selected_claims.map(&:identifier)).to eq(%w[portrait])
+        expect(stored.active_requested_rulebooks.sole.claims.map(&:identifier)).to eq(%w[portrait])
       end
 
       it 'leaves out data of another rulebook' do
-        attestation = use.rulebooks.sole
-        stored = submit(requested_rulebooks_attributes: { '0' => { id: attestation.id, selected_claim_ids: claim_ids(mdl, 'age_over_18') } })
+        requested_rulebook = use.active_requested_rulebooks.sole
+        stored = submit(requested_rulebooks_attributes: { '0' => { id: requested_rulebook.id, claim_ids: claim_ids(mdl, 'age_over_18') } })
 
         expect(stored.claim_count).to eq(0)
       end
@@ -107,9 +107,9 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         use.add_rulebook(mdl)
         authorization_request.save!
         mdl_rulebook = use.rulebook_for(mdl.id)
-        stored = submit(requested_rulebooks_attributes: { '0' => { id: mdl_rulebook.id, selected_claim_ids: [''] } })
+        stored = submit(requested_rulebooks_attributes: { '0' => { id: mdl_rulebook.id, claim_ids: [''] } })
 
-        expect(stored.rulebooks.map { |requested_rulebook| [requested_rulebook.rulebook, requested_rulebook.claim_count] }).to eq([[pid, 3], [mdl, 0]])
+        expect(stored.active_requested_rulebooks.map { |requested_rulebook| [requested_rulebook.rulebook, requested_rulebook.claim_count] }).to eq([[pid, 3], [mdl, 0]])
       end
 
       it 'cleans the name and the purpose' do
@@ -177,7 +177,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(summary_errors).to contain_exactly(
           %i[wallet_intended_uses.name blank],
           %i[wallet_intended_uses.purpose blank],
-          %i[wallet_intended_uses.rulebooks blank],
+          %i[wallet_intended_uses.requested_rulebooks blank],
           %i[wallet_intended_uses.start_date blank]
         )
       end
@@ -304,7 +304,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       it 'lists only the attestations with checked data' do
         use.add_rulebook(mdl)
 
-        expect(use.rulebooks_with_claims.map { |attestation, claims| [attestation.rulebook, claims.map(&:identifier)] }).to eq([[pid, %w[family_name given_name birth_date]]])
+        expect(use.rulebooks_with_claims.map { |requested_rulebook, claims| [requested_rulebook.rulebook, claims.map(&:identifier)] }).to eq([[pid, %w[family_name given_name birth_date]]])
       end
     end
   end

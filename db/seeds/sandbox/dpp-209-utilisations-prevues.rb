@@ -56,7 +56,7 @@ end
 dpp209_add_use = lambda do |request, attributes, selection|
   use = request.wallet_intended_uses.build(attributes)
   selection.each do |rulebook, identifiers|
-    use.add_rulebook(rulebook).selected_claim_ids = rulebook.claims.where(identifier: identifiers).ids
+    use.add_rulebook(rulebook).claim_ids = rulebook.claims.where(identifier: identifiers).ids
   end
 end
 

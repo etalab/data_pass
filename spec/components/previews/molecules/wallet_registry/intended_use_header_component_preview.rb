@@ -13,14 +13,14 @@ class Molecules::WalletRegistry::IntendedUseHeaderComponentPreview < Application
   end
 
   # @label 2. Une attestation sans donnée cochée
-  def attestation_without_claim
+  def rulebook_without_claim
     render_header(account_use(claims: []))
   end
 
   # @label 3. Deux attestations cochées
-  def two_attestations
+  def two_rulebooks
     use = account_use
-    add_attestation(use, 'mdl', claims: %w[age_over_18], id: 3)
+    add_rulebook(use, 'mdl', claims: %w[age_over_18], id: 3)
 
     render_header(use)
   end

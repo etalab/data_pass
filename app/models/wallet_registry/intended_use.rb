@@ -50,7 +50,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def untouched?
-    name.blank? && purpose.blank? && rulebooks.empty?
+    name.blank? && purpose.blank? && active_requested_rulebooks.empty?
   end
 
   def default_privacy_policy_url
@@ -65,12 +65,12 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     own_privacy_policy_url || default_privacy_policy_url
   end
 
-  def rulebooks
+  def active_requested_rulebooks
     requested_rulebooks.reject(&:marked_for_destruction?)
   end
 
   def rulebook_for(rulebook_id)
-    rulebooks.find { |requested_rulebook| requested_rulebook.rulebook_id.to_s == rulebook_id.to_s }
+    active_requested_rulebooks.find { |requested_rulebook| requested_rulebook.rulebook_id.to_s == rulebook_id.to_s }
   end
 
   def add_rulebook(rulebook)
@@ -82,16 +82,16 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def credentials
-    rulebooks.flat_map(&:credentials)
+    active_requested_rulebooks.flat_map(&:credentials)
   end
 
   def claim_count
-    rulebooks.sum(&:claim_count)
+    active_requested_rulebooks.sum(&:claim_count)
   end
 
   def rulebooks_with_claims
-    rulebooks.filter_map do |requested_rulebook|
-      claims = requested_rulebook.selected_claims
+    active_requested_rulebooks.filter_map do |requested_rulebook|
+      claims = requested_rulebook.claims
       [requested_rulebook, claims] if claims.any?
     end
   end
@@ -118,9 +118,9 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def data_requested
-    return errors.add(:rulebooks, :blank) if rulebooks.empty?
+    return errors.add(:requested_rulebooks, :blank) if active_requested_rulebooks.empty?
 
-    rulebooks.filter_map(&:missing_claims_error).each do |error|
+    active_requested_rulebooks.filter_map(&:missing_claims_error).each do |error|
       errors.import(error, attribute: :'requested_rulebooks.requested_claims')
     end
   end

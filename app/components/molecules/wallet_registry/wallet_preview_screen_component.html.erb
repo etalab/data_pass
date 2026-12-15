@@ -5,8 +5,8 @@
   <p class="wallet-preview__label"><%= t('.what') %></p>
   <% selected = use.rulebooks_with_claims %>
   <% if selected.any? %>
-    <% selected.each do |attestation, claims| %>
-      <p class="fr-text--sm fr-text--bold fr-mb-0"><%= attestation.name %></p>
+    <% selected.each do |requested_rulebook, claims| %>
+      <p class="fr-text--sm fr-text--bold fr-mb-0"><%= requested_rulebook.name %></p>
       <ul class="fr-text--sm fr-mb-0"><% claims.each do |claim| %><li><%= claim.label %></li><% end %></ul>
     <% end %>
   <% else %>

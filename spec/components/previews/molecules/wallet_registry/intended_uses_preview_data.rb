@@ -16,14 +16,14 @@ module Molecules::WalletRegistry::IntendedUsesPreviewData
 
   def majority_use(authorization_request = draft_request, claims: %w[age_over_18])
     build_use(authorization_request, id: 1, name: 'Vérifier la majorité', purpose: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.').tap do |use|
-      add_attestation(use, 'mdl', claims:, id: 1)
+      add_rulebook(use, 'mdl', claims:, id: 1)
     end
   end
 
   def account_use(authorization_request = draft_request, claims: %w[family_name given_name nationality])
     build_use(authorization_request, id: 2, name: 'Ouvrir un compte client', purpose: 'Ouvrir votre compte client sans retaper vos informations.',
       end_date: Date.current + 365, privacy_policy_url: 'https://www.clamart.fr/compte-client').tap do |use|
-      add_attestation(use, 'pid', claims:, id: 2)
+      add_rulebook(use, 'pid', claims:, id: 2)
     end
   end
 
@@ -35,11 +35,11 @@ module Molecules::WalletRegistry::IntendedUsesPreviewData
     authorization_request.wallet_intended_uses.build(id:, start_date:, **)
   end
 
-  def add_attestation(use, identifier, claims:, id:)
+  def add_rulebook(use, identifier, claims:, id:)
     rulebook = rulebook(identifier)
-    use.add_rulebook(rulebook).tap do |attestation|
-      attestation.id = id
-      attestation.selected_claim_ids = rulebook.claims.where(identifier: claims).ids
+    use.add_rulebook(rulebook).tap do |requested_rulebook|
+      requested_rulebook.id = id
+      requested_rulebook.claim_ids = rulebook.claims.where(identifier: claims).ids
     end
   end
 
@@ -55,7 +55,7 @@ module Molecules::WalletRegistry::IntendedUsesPreviewData
     DsfrFormBuilder.new("authorization_request_registre_wallet[wallet_intended_uses_attributes][#{index}]", use, ActionView::Base.empty, {})
   end
 
-  def attestation_form(attestation, index: 0)
-    DsfrFormBuilder.new("#{use_form(attestation.intended_use).object_name}[requested_rulebooks_attributes][#{index}]", attestation, ActionView::Base.empty, {})
+  def rulebook_form(requested_rulebook, index: 0)
+    DsfrFormBuilder.new("#{use_form(requested_rulebook.intended_use).object_name}[requested_rulebooks_attributes][#{index}]", requested_rulebook, ActionView::Base.empty, {})
   end
 end

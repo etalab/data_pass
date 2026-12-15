@@ -2,7 +2,7 @@
   <div>
     <h3 class="fr-h5 fr-mb-0 wx-card-title" id="<%= title_id %>"><%= use.display_name %></h3>
     <p class="fr-text--sm fr-mb-0 fr-text-mention--grey" id="<%= self.class.totals_dom_id(use) %>"><%= use.decorate.totals %></p>
-    <%= render Molecules::WalletRegistry::AttestationsSummaryComponent.new(use:) %>
+    <%= render Molecules::WalletRegistry::RequestedRulebooksSummaryComponent.new(use:) %>
   </div>
   <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm fr-btns-group--right fr-btns-group--icon-left">
     <li><button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary-no-outline fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-delete-use-<%= use.id %>" data-fr-opened="false">

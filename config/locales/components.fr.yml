@@ -42,7 +42,7 @@ fr:
           wallet_intended_use_purpose_too_long: "%{intended_use_name} : raccourcissez la finalité."
           wallet_intended_use_privacy_policy_url_blank: "%{intended_use_name} : indiquez la politique de confidentialité."
           wallet_intended_use_privacy_policy_url_https_format: "%{intended_use_name} : corrigez l’adresse de la politique de confidentialité."
-          wallet_intended_use_rulebooks_blank: "%{intended_use_name} : ajoutez une attestation."
+          wallet_intended_use_requested_rulebooks_blank: "%{intended_use_name} : ajoutez une attestation."
           wallet_intended_use_requested_claims_blank: "%{intended_use_name} : cochez au moins une donnée dans « %{intended_use_rulebook_name} »."
           wallet_intended_use_start_date_blank: "%{intended_use_name} : indiquez la date de début."
           wallet_intended_use_start_date_past: "%{intended_use_name} : la date de début est passée."

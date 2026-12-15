@@ -27,9 +27,9 @@ fr:
         title: Quelles données demandez-vous ?
         intro: 'Ajoutez les attestations que votre service demandera, puis cochez les données utiles dans chacune. Ne demandez que le nécessaire : le wallet prévient l’usager si une demande dépasse ce que vous déclarez ici.'
         help: Une donnée sans mention est toujours présente dans l’attestation. Si une donnée peut manquer, votre service doit pouvoir s’en passer.
-        no_attestation: Aucune attestation pour cette utilisation. Ajoutez celle que votre service demandera.
-        add_attestation: Ajouter une attestation
-      attestation_component:
+        no_rulebook: Aucune attestation pour cette utilisation. Ajoutez celle que votre service demandera.
+        add_rulebook: Ajouter une attestation
+      requested_rulebook_component:
         claims_count:
           zero: Aucune donnée demandée
           one: '%{count} donnée demandée'
@@ -90,7 +90,7 @@ fr:
           confirm: Supprimer l’utilisation
           cancel: Annuler
           close: Fermer
-        remove_attestation_modal:
+        remove_rulebook_modal:
           title: Retirer l’attestation « %{name} » ?
           detail:
             zero: Aucune donnée n’est cochée dans cette attestation.

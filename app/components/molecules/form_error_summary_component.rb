@@ -32,17 +32,17 @@ class Molecules::FormErrorSummaryComponent < ApplicationComponent
 
   def own_summary_for(error)
     attribute = error.base.class.human_attribute_name(error.attribute)
-    attribute_key = "#{messages_scope}.#{error.attribute}.#{error_key(error)}"
+    key = error_key(error)
 
-    if I18n.exists?(attribute_key)
-      I18n.t(attribute_key, attribute:, **error.options.slice(:count))
+    if I18n.exists?("molecules.form_error_summary_component.messages.#{model_key}.#{error.attribute}.#{key}")
+      I18n.t("molecules.form_error_summary_component.messages.#{model_key}.#{error.attribute}.#{key}", attribute:, **error.options.slice(:count))
     else
-      I18n.t("#{messages_scope}.#{error_key(error)}", attribute:, default: error.full_message)
+      I18n.t("molecules.form_error_summary_component.messages.#{model_key}.#{key}", attribute:, default: error.full_message)
     end
   end
 
-  def messages_scope
-    "molecules.form_error_summary_component.messages.#{record.model_name.element}"
+  def model_key
+    record.model_name.element
   end
 
   def nested_summary_for(error)
@@ -50,7 +50,7 @@ class Molecules::FormErrorSummaryComponent < ApplicationComponent
     association = nested_levels(error).first.first.singularize
 
     I18n.t(
-      "#{messages_scope}.#{association}_#{innermost.attribute}_#{error_key(innermost)}",
+      "molecules.form_error_summary_component.messages.#{model_key}.#{association}_#{innermost.attribute}_#{error_key(innermost)}",
       **nested_record_names(error), **innermost.options.slice(:count), default: innermost.full_message
     )
   end

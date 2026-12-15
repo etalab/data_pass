@@ -16,8 +16,8 @@
       <% if selected.empty? %>
         <p class="fr-mb-0"><%= t('.no_data') %></p>
       <% end %>
-      <% selected.each do |attestation, claims| %>
-        <p class="sum-usage__att"><%= attestation.name %></p>
+      <% selected.each do |requested_rulebook, claims| %>
+        <p class="sum-usage__att"><%= requested_rulebook.name %></p>
         <ul class="fr-tags-group">
           <% claims.each do |claim| %>
             <li><p class="fr-tag fr-tag--sm"><%= claim.label %></p></li>

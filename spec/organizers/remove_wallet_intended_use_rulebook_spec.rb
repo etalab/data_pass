@@ -7,9 +7,9 @@ RSpec.describe RemoveWalletIntendedUseRulebook do
 
   it 'removes the attestation and its checked data, and focuses the button to add one' do
     expect(result).to be_success
-    expect(use.reload.rulebooks).to be_empty
+    expect(use.reload.active_requested_rulebooks).to be_empty
     expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
-    expect(result.focus).to eq('add_attestation')
+    expect(result.focus).to eq('add_rulebook')
   end
 
   context 'with a rulebook the use does not have' do

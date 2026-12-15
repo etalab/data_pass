@@ -118,7 +118,7 @@ RSpec.describe 'Autosave of an authorization request draft' do
         let(:attributes) do
           {
             wallet_intended_uses_attributes: {
-              '0' => { id: use.id, purpose: 'Vérifier l’âge avant de louer un vélo.', requested_rulebooks_attributes: { '0' => { id: 0, selected_claim_ids: [] } } },
+              '0' => { id: use.id, purpose: 'Vérifier l’âge avant de louer un vélo.', requested_rulebooks_attributes: { '0' => { id: 0, claim_ids: [] } } },
               '1' => { id: 0, name: 'Supprimée dans un autre onglet' }
             }
           }
@@ -149,15 +149,15 @@ RSpec.describe 'Autosave of an authorization request draft' do
         autosave
 
         streams = Nokogiri::HTML5.fragment(response.body).css('turbo-stream[action="update"]').to_h { |stream| [stream['target'], stream.at_css('template').text.strip] }
-        attestation = use.rulebooks.first
+        requested_rulebook = use.active_requested_rulebooks.first
         expect(streams).to include(
           "usage-#{use.id}-title" => 'Vérifier la majorité',
           "wallet-preview-use-#{use.id}" => 'Vérifier la majorité',
           "usage-#{use.id}-totals" => '1 attestation, 1 donnée demandée',
           "usage-#{use.id}-data-totals" => '1 attestation, 1 donnée demandée',
-          "attestation-#{attestation.id}-count" => '1 donnée demandée'
+          "rulebook-#{requested_rulebook.id}-count" => '1 donnée demandée'
         )
-        expect(streams.values_at(*attestation.groups.each_index.map { |index| "attestation-#{attestation.id}-group-#{index}-count" })).to include('1 donnée cochée')
+        expect(streams.values_at(*requested_rulebook.groups.each_index.map { |index| "rulebook-#{requested_rulebook.id}-group-#{index}-count" })).to include('1 donnée cochée')
       end
     end
 

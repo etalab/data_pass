@@ -45,7 +45,7 @@ declare_an_intended_use = lambda do |request|
     purpose: 'Vérifier que vous avez plus de 18 ans avant de vous louer un vélo.',
     start_date: Date.current + 30
   )
-  use.add_rulebook(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
+  use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 end
 
 create_wallet_request = lambda do |applicant, service, under_verification:|

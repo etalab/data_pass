@@ -36,7 +36,7 @@ fr:
         name: Nom de l’utilisation prévue
         purpose: Pourquoi demandez-vous ces données ?
         privacy_policy_url: Politique de confidentialité de cette utilisation
-        rulebooks: Données demandées
+        requested_rulebooks: Données demandées
         start_date: Date de début
         end_date: Date de fin
       api_access_grant:
@@ -316,7 +316,7 @@ fr:
             privacy_policy_url:
               blank: Indiquez l’adresse de la politique de confidentialité. Elle commence par https://
               https_format: Indiquez une adresse qui commence par https://, par exemple https://www.exemple.fr
-            rulebooks:
+            requested_rulebooks:
               blank: Ajoutez au moins une attestation, puis cochez les données que votre service demandera.
             start_date:
               blank: Indiquez la date de début.

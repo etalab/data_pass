@@ -24,7 +24,7 @@ RSpec.describe Molecules::WalletRegistry::IntendedUseHeaderComponent, type: :com
   end
 
   context 'when no data is checked' do
-    before { use.rulebooks.first.selected_claim_ids = [] }
+    before { use.active_requested_rulebooks.first.claim_ids = [] }
 
     it 'leaves the summary empty' do
       expect(rendered).to have_no_css('.att-summary li')

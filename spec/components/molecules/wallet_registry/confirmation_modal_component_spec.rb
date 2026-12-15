@@ -1,7 +1,7 @@
 RSpec.describe Molecules::WalletRegistry::ConfirmationModalComponent, type: :component do
   let(:authorization_request) { create(:authorization_request, :registre_wallet, fill_all_attributes: true) }
   let(:use) { authorization_request.wallet_intended_uses.first }
-  let(:attestation) { use.rulebooks.first }
+  let(:requested_rulebook) { use.active_requested_rulebooks.first }
 
   describe '.delete_use' do
     subject(:rendered) { render_inline(described_class.delete_use(use:)) }
@@ -17,13 +17,13 @@ RSpec.describe Molecules::WalletRegistry::ConfirmationModalComponent, type: :com
     end
   end
 
-  describe '.remove_attestation' do
-    subject(:rendered) { render_inline(described_class.remove_attestation(use:, attestation:, claim_count: 1)) }
+  describe '.remove_rulebook' do
+    subject(:rendered) { render_inline(described_class.remove_rulebook(use:, requested_rulebook:, claim_count: 1)) }
 
     it 'names the attestation and the use, and counts the data that will be removed' do
       expect(rendered).to have_css('h1', text: 'Retirer l’attestation « Permis de conduire mobile » ?')
       expect(rendered).to have_text('La donnée cochée dans cette attestation sera aussi retirée de l’utilisation « Vérifier la majorité ».')
-      expect(rendered).to have_css("button[formaction='/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations/#{attestation.rulebook_id}'][value='delete']")
+      expect(rendered).to have_css("button[formaction='/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}/attestations/#{requested_rulebook.rulebook_id}'][value='delete']")
     end
   end
 end

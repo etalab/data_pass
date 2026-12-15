@@ -1,28 +1,28 @@
-<%= tag.section class: 'fr-accordion att-acc att-d', data: { wallet_intended_uses_target: 'attestation', attestation_name: attestation.name } do %>
+<%= tag.section class: 'fr-accordion att-acc att-d', data: { wallet_intended_uses_target: 'rulebook', rulebook_name: requested_rulebook.name } do %>
   <h5 class="fr-accordion__title">
     <%= tag.button type: 'button', class: 'fr-accordion__btn', id: button_id,
       aria: { expanded: open, controls: collapse_id, describedby: (message_id if claim_error) },
       autofocus: focused do %>
-      <span><%= attestation.name %> · <span id="<%= self.class.count_dom_id(attestation) %>"><%= t('.claims_count', count: claim_ids.size) %></span></span>
+      <span><%= requested_rulebook.name %> · <span id="<%= self.class.count_dom_id(requested_rulebook) %>"><%= t('.claims_count', count: claim_ids.size) %></span></span>
     <% end %>
   </h5>
   <div class="fr-collapse<%= ' fr-collapse--expanded' if open %>" id="<%= collapse_id %>">
     <ul class="fr-badges-group fr-badges-group--sm">
       <li><span class="fr-badge fr-badge--success fr-badge--no-icon"><%= t('.badge') %></span></li>
-      <% if attestation.provisional_note %>
-        <li><span class="fr-badge fr-badge--warning fr-badge--no-icon" title="<%= attestation.provisional_note %>"><%= t('.provisional') %></span></li>
+      <% if requested_rulebook.provisional_note %>
+        <li><span class="fr-badge fr-badge--warning fr-badge--no-icon" title="<%= requested_rulebook.provisional_note %>"><%= t('.provisional') %></span></li>
       <% end %>
     </ul>
 
     <div class="fr-mt-1w">
       <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="<%= collapse_id %>-tech">
-        <%= t('.technical_details') %><span class="fr-sr-only"><%= t('.technical_details_sr', name: attestation.name) %></span>
+        <%= t('.technical_details') %><span class="fr-sr-only"><%= t('.technical_details_sr', name: requested_rulebook.name) %></span>
       </button>
       <div class="fr-collapse" id="<%= collapse_id %>-tech">
-        <p class="fr-text--xs fr-text-mention--grey fr-mt-1w fr-mb-1v"><%= attestation.rulebook.decorate.technical_line %></p>
-        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= t('.formats_registered', count: attestation.formats.size, formats: attestation.format_labels.join(', ')) %></p>
-        <% if attestation.provisional_note %><p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= attestation.provisional_note %></p><% end %>
-        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><a class="fr-link fr-link--sm" href="<%= attestation.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.documentation') %><span class="fr-sr-only"><%= t('.new_window') %></span></a></p>
+        <p class="fr-text--xs fr-text-mention--grey fr-mt-1w fr-mb-1v"><%= requested_rulebook.rulebook.decorate.technical_line %></p>
+        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= t('.formats_registered', count: requested_rulebook.formats.size, formats: requested_rulebook.format_labels.join(', ')) %></p>
+        <% if requested_rulebook.provisional_note %><p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><%= requested_rulebook.provisional_note %></p><% end %>
+        <p class="fr-text--xs fr-text-mention--grey fr-mb-1v"><a class="fr-link fr-link--sm" href="<%= requested_rulebook.documentation_url %>" target="_blank" rel="noopener" title="<%= t('.documentation_title') %>"><%= t('.documentation') %><span class="fr-sr-only"><%= t('.new_window') %></span></a></p>
       </div>
     </div>
 
@@ -34,13 +34,13 @@
       </div>
     <% end %>
 
-    <% attestation.groups.each_with_index do |group, group_index| %>
+    <% requested_rulebook.groups.each_with_index do |group, group_index| %>
       <% group_id = "#{collapse_id}-group-#{group_index}" %>
       <div class="grp">
         <div class="grp__head">
           <div>
             <p class="grp__title" id="<%= group_id %>-title"><%= group[:name] %></p>
-            <p class="grp__sum" id="<%= self.class.group_count_dom_id(attestation, group_index) %>"><%= t('.group_count', count: attestation.checked_count(group[:claims])) %></p>
+            <p class="grp__sum" id="<%= self.class.group_count_dom_id(requested_rulebook, group_index) %>"><%= t('.group_count', count: requested_rulebook.checked_count(group[:claims])) %></p>
           </div>
           <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="<%= group_id %>">
             <span class="wx-when-collapsed"><%= t('.show_claims') %></span><span class="wx-when-expanded"><%= t('.hide_claims') %></span><span class="fr-sr-only"><%= t('.group_sr', group: group[:name]) %></span>
@@ -53,7 +53,7 @@
               <div class="fr-fieldset__element">
                 <div class="fr-checkbox-group fr-checkbox-group--sm">
                   <%= check_box_tag claims_field_name, claim.id, claim_ids.include?(claim.id),
-                    id: checkbox_id(claim), data: { action: 'change->wallet-intended-uses#claimChanged', claim_label: claim.label, attestation_name: attestation.name } %>
+                    id: checkbox_id(claim), data: { action: 'change->wallet-intended-uses#claimChanged', claim_label: claim.label, rulebook_name: requested_rulebook.name } %>
                   <label class="fr-label" for="<%= checkbox_id(claim) %>">
                     <%= claim.label %>
                     <% if mentions.any? %>
@@ -70,10 +70,10 @@
 
     <hr class="fr-hr fr-mt-2w fr-pb-1w">
     <div>
-      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-attestation-<%= intended_use.id %>-<%= attestation.rulebook_id %>" data-fr-opened="false">
-        <%= t('.remove') %><span class="fr-sr-only"><%= t('.remove_sr', name: attestation.name) %></span>
+      <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-rulebook-<%= intended_use.id %>-<%= requested_rulebook.rulebook_id %>" data-fr-opened="false">
+        <%= t('.remove') %><span class="fr-sr-only"><%= t('.remove_sr', name: requested_rulebook.name) %></span>
       </button>
     </div>
   </div>
-  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(use: intended_use, attestation:, claim_count: claim_ids.size) %>
+  <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_rulebook(use: intended_use, requested_rulebook:, claim_count: claim_ids.size) %>
 <% end %>

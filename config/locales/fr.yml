@@ -4,7 +4,7 @@ fr:
       unnamed: Utilisation %{position}
       totals:
         none: Aucune attestation choisie
-        attestations:
+        rulebooks:
           one: "%{count} attestation"
           other: "%{count} attestations"
         claims:

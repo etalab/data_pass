@@ -1,4 +1,4 @@
-class Molecules::WalletRegistry::AttestationsSummaryComponent < ApplicationComponent
+class Molecules::WalletRegistry::RequestedRulebooksSummaryComponent < ApplicationComponent
   def self.dom_id(use) = "wallet-card-summary-#{use.id}"
 
   def initialize(use:)

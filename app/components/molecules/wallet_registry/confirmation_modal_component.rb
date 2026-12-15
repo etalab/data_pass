@@ -8,12 +8,12 @@ class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationCompone
     )
   end
 
-  def self.remove_attestation(use:, attestation:, claim_count:)
+  def self.remove_rulebook(use:, requested_rulebook:, claim_count:)
     new(
-      modal_id: "wallet-remove-attestation-#{use.id}-#{attestation.rulebook_id}",
-      url: use.decorate.rulebook_path(attestation.rulebook_id),
-      wording_key: 'remove_attestation_modal',
-      interpolations: { title: { name: attestation.name }, detail: { count: claim_count, use_name: use.display_name } }
+      modal_id: "wallet-remove-rulebook-#{use.id}-#{requested_rulebook.rulebook_id}",
+      url: use.decorate.rulebook_path(requested_rulebook.rulebook_id),
+      wording_key: 'remove_rulebook_modal',
+      interpolations: { title: { name: requested_rulebook.name }, detail: { count: claim_count, use_name: use.display_name } }
     )
   end
 

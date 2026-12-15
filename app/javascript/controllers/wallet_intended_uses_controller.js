@@ -21,13 +21,13 @@ export default class extends Controller {
   }
 
   claimChanged (event) {
-    const attestation = event.target.closest('[data-wallet-intended-uses-target~="attestation"]')
-    const message = attestation.querySelector('[data-claim-error]')
+    const rulebook = event.target.closest('[data-wallet-intended-uses-target~="rulebook"]')
+    const message = rulebook.querySelector('[data-claim-error]')
 
-    if (!message || !attestation.querySelector('input[type="checkbox"]:checked')) return
+    if (!message || !rulebook.querySelector('input[type="checkbox"]:checked')) return
 
     message.remove()
-    attestation.querySelector('.fr-accordion__btn').removeAttribute('aria-describedby')
+    rulebook.querySelector('.fr-accordion__btn').removeAttribute('aria-describedby')
   }
 
   showPreview (useId) {

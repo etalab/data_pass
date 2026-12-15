@@ -8,12 +8,12 @@ class Organisms::WalletRegistry::IntendedUseDataComponentPreview < ApplicationPr
   include Molecules::WalletRegistry::IntendedUsesPreviewData
 
   # @label 1. Aucune attestation
-  def without_attestation
+  def without_rulebook
     render_data(blank_use)
   end
 
   # @label 2. Aucune attestation, erreur après « Suivant »
-  def without_attestation_error
+  def without_rulebook_error
     use = blank_use
     use.validate
 
@@ -21,16 +21,16 @@ class Organisms::WalletRegistry::IntendedUseDataComponentPreview < ApplicationPr
   end
 
   # @label 3. Une attestation
-  def one_attestation
+  def one_rulebook
     render_data(majority_use)
   end
 
   # @label 4. Deux attestations, la seconde ouverte depuis le catalogue
-  def two_attestations
+  def two_rulebooks
     use = majority_use
-    pid = add_attestation(use, 'pid', claims: %w[family_name given_name], id: 2)
+    pid = add_rulebook(use, 'pid', claims: %w[family_name given_name], id: 2)
 
-    render_data(use, focus_key: "attestation_#{pid.rulebook_id}")
+    render_data(use, focus_key: "rulebook_#{pid.rulebook_id}")
   end
 
   private

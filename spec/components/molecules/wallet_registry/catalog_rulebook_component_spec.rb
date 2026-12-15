@@ -27,7 +27,7 @@ RSpec.describe Molecules::WalletRegistry::CatalogRulebookComponent, type: :compo
   end
 
   context 'when the use already has the attestation' do
-    let(:rulebook) { use.rulebooks.first.rulebook }
+    let(:rulebook) { use.active_requested_rulebooks.first.rulebook }
 
     it 'disables the button' do
       expect(rendered).to have_button(disabled: true, text: 'Déjà ajoutée')

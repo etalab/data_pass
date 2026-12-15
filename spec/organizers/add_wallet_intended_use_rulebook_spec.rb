@@ -8,15 +8,15 @@ RSpec.describe AddWalletIntendedUseRulebook do
 
   it 'adds the rulebook to the use, opens the use and focuses the new attestation' do
     expect(result).to be_success
-    expect(use.reload.rulebooks.map(&:rulebook)).to eq([mdl, pid])
+    expect(use.reload.active_requested_rulebooks.map(&:rulebook)).to eq([mdl, pid])
     expect(result.opened_use).to eq(use)
-    expect(result.focus).to eq("attestation_#{pid.id}")
+    expect(result.focus).to eq("rulebook_#{pid.id}")
   end
 
   it 'keeps a single attestation when the rulebook is already there' do
     described_class.call(authorization_request:, authorization_request_params: ActionController::Parameters.new, intended_use_id: use.id.to_s, rulebook_id: mdl.id.to_s)
 
-    expect(use.reload.rulebooks.map(&:rulebook)).to eq([mdl])
+    expect(use.reload.active_requested_rulebooks.map(&:rulebook)).to eq([mdl])
   end
 
   context 'with a retired rulebook' do

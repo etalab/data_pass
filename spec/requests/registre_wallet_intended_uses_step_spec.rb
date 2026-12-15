@@ -17,16 +17,16 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     WalletRegistry::IntendedUse.where(authorization_request_id: authorization_request.id).order(:id).to_a
   end
 
-  def attestation_params(claim_ids)
-    attestation = use.rulebooks.first
+  def rulebook_params(claim_ids)
+    requested_rulebook = use.active_requested_rulebooks.first
 
-    { '0' => { 'id' => attestation.id.to_s, 'selected_claim_ids' => claim_ids || ['', *attestation.selected_claim_ids.map(&:to_s)] } }
+    { '0' => { 'id' => requested_rulebook.id.to_s, 'claim_ids' => claim_ids || ['', *requested_rulebook.claim_ids.map(&:to_s)] } }
   end
 
   def use_params(attributes = {}, claim_ids: nil)
     fields = { 'id' => use.id.to_s, 'name' => use.name, 'purpose' => use.purpose, 'start_date' => use.start_date.iso8601 }
 
-    { '0' => fields.merge('requested_rulebooks_attributes' => attestation_params(claim_ids)).merge(attributes) }
+    { '0' => fields.merge('requested_rulebooks_attributes' => rulebook_params(claim_ids)).merge(attributes) }
   end
 
   def form_params(uses_params = use_params)
@@ -97,9 +97,9 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       post rulebooks_path, params: { rulebook_id: pid.id }.merge(form_params(use_params(claim_ids: ['', age_over_18.id.to_s, family_name.id.to_s])))
 
-      expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
-      expect(stored_uses.first.rulebooks.first.selected_claim_ids).to contain_exactly(age_over_18.id, family_name.id)
-      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => "attestation_#{pid.id}")
+      expect(stored_uses.first.active_requested_rulebooks.map(&:rulebook)).to eq([mdl, pid])
+      expect(stored_uses.first.active_requested_rulebooks.first.claim_ids).to contain_exactly(age_over_18.id, family_name.id)
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => "rulebook_#{pid.id}")
     end
 
     it 'removes an attestation and its data, and focuses the button to add one' do
@@ -107,13 +107,13 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
 
       expect(stored_uses.first.credentials).to be_empty
       expect(WalletRegistry::IntendedUseClaim.count).to eq(0)
-      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_attestation')
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_rulebook')
     end
 
     it 'adds an attestation without the fields of the form, from the catalog page' do
       post rulebooks_path, params: { rulebook_id: pid.id }
 
-      expect(stored_uses.first.rulebooks.map(&:rulebook)).to eq([mdl, pid])
+      expect(stored_uses.first.active_requested_rulebooks.map(&:rulebook)).to eq([mdl, pid])
     end
 
     it 'records no event' do
@@ -223,7 +223,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
     it 'leads back to the use, with the focus on the button to add an attestation' do
       get catalog_path
 
-      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_attestation')
+      expect(flash[:wallet_step]).to eq('opened_use_id' => use.id, 'focus' => 'add_rulebook')
     end
 
     it 'leaves the step untouched when shown in the modal' do
@@ -262,7 +262,7 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       patch step_path, params: { next: '', param_key => { wallet_intended_uses_attributes: use_params({ 'purpose' => 'ok' }, claim_ids: ['']) } }
     end
 
-    let(:field_prefix) { "#{param_key}_wallet_intended_uses_attributes_#{use.id}_requested_rulebooks_attributes_#{use.rulebooks.first.id}" }
+    let(:field_prefix) { "#{param_key}_wallet_intended_uses_attributes_#{use.id}_requested_rulebooks_attributes_#{use.active_requested_rulebooks.first.id}" }
 
     it 'stays on the step, with a summary linked to the fields' do
       expect(response).to have_http_status(:unprocessable_content)

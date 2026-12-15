@@ -21,12 +21,12 @@ class Molecules::WalletRegistry::ConfirmationModalComponentPreview < Application
   end
 
   # @label 3. Retirer une attestation et ses données cochées
-  def remove_attestation
+  def remove_rulebook
     use = account_use
-    attestation = use.rulebooks.first
-    component = Molecules::WalletRegistry::ConfirmationModalComponent.remove_attestation(use:, attestation:, claim_count: attestation.claim_count)
+    requested_rulebook = use.active_requested_rulebooks.first
+    component = Molecules::WalletRegistry::ConfirmationModalComponent.remove_rulebook(use:, requested_rulebook:, claim_count: requested_rulebook.claim_count)
 
-    render_with_trigger component, "wallet-remove-attestation-#{use.id}-#{attestation.rulebook_id}"
+    render_with_trigger component, "wallet-remove-rulebook-#{use.id}-#{requested_rulebook.rulebook_id}"
   end
 
   private
