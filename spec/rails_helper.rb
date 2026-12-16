@@ -11,6 +11,8 @@ require 'rack_session_access/capybara'
 require 'view_component/test_helpers'
 require 'capybara/rspec'
 
+Rails.application.reload_routes_unless_loaded
+
 Rails.root.glob('spec/support/**/*.rb').each { |f| require f }
 
 # Add additional requires below this line. Rails is not loaded until this point!
