@@ -62,6 +62,26 @@ RSpec.describe LinkInEmailsInterceptor do
       end
     end
 
+    context 'when the html contains a plain email address in text' do
+      let(:mail) { build_mail('<p>Écrivez à registre@example.gouv.fr pour toute question.</p>') }
+
+      it 'wraps the address in a mailto link, opened in the mail client' do
+        process
+        html = mail.html_part.decoded
+        expect(html).to include('<a href="mailto:registre@example.gouv.fr">registre@example.gouv.fr</a>')
+        expect(html).to include('Écrivez à ', ' pour toute question.')
+      end
+    end
+
+    context 'when the email address is already inside a mailto link' do
+      let(:mail) { build_mail('<a href="mailto:registre@example.gouv.fr">registre@example.gouv.fr</a>') }
+
+      it 'does not double-linkify' do
+        process
+        expect(mail.html_part.decoded.scan('<a ').count).to eq(1)
+      end
+    end
+
     context 'when the URL is already inside an anchor tag' do
       let(:mail) { build_mail('<a href="https://example.com">https://example.com</a>') }
 
