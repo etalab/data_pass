@@ -109,7 +109,7 @@ RSpec.describe WalletRegistryMailer do
     let(:body) { mail.text_part&.decoded || mail.body.decoded }
 
     it 'goes to the data protection officer declared in the request' do
-      expect(mail.to).to eq([authorization_request.wallet_data_protection_officer_email])
+      expect(mail.to).to eq([authorization_request.delegue_protection_donnees_email])
     end
 
     it 'announces the role of the recipient in the subject' do
@@ -118,7 +118,7 @@ RSpec.describe WalletRegistryMailer do
 
     it 'greets the data protection officer and names the applicant' do
       expect(body).to include(
-        "Bonjour #{authorization_request.wallet_data_protection_officer_given_name} #{authorization_request.wallet_data_protection_officer_family_name},",
+        "Bonjour #{authorization_request.delegue_protection_donnees_given_name} #{authorization_request.delegue_protection_donnees_family_name},",
         "#{applicant.full_name} (#{applicant.email}) a soumis cette demande",
         'Vos coordonnées ne sont pas publiées.',
       )
