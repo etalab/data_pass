@@ -36,7 +36,7 @@
       <div class="fr-container fr-py-4w">
         <%= fields_for :authorization_request, @authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
           <% @authorization_request.blocks.each do |block| %>
-            <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: false } %>
+            <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: false, audience: :verifier } %>
           <% end %>
         <% end %>
       </div>

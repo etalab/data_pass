@@ -12,7 +12,7 @@
       <% if address_withheld_from_public? %>
         <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), width: :full) do %>
           <%= address %><br>
-          <%= t('.address_not_published') %>
+          <%= t(".address_not_published.#{audience}") %>
         <% end %>
       <% else %>
         <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: address, width: :full) %>
