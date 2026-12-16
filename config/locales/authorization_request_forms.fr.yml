@@ -1508,7 +1508,7 @@ fr:
       delegue_protection_donnees_email:
         label: Email
       delegue_protection_donnees_phone_number:
-        label: Téléphone
+        label: Téléphone (facultatif)
 
     resana:
       legal:

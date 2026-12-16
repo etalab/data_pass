@@ -25,7 +25,7 @@
           <fieldset class="fr-fieldset fr-mb-3w" aria-labelledby="<%= title_id %>" aria-describedby="<%= info_id %>" data-field-format-context="<%= f.wording_for("#{contact_type}.title") %>">
             <% AuthorizationExtensions::Wallet::Contacts::CONTACT_FIELDS.each do |attribute| %>
               <% field = :"#{contact_type}_#{attribute}" %>
-              <% options = { required: true, autocomplete: 'off', data: { wallet_contacts_field: attribute, action: 'input->wallet-contacts#refresh' } } %>
+              <% options = { autocomplete: 'off', data: { wallet_contacts_field: attribute, action: 'input->wallet-contacts#refresh' } } %>
 
               <div class="fr-fieldset__element">
                 <% case attribute %>
