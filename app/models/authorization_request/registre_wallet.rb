@@ -29,26 +29,8 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     WalletRegistry::SubmissionRules.new(self)
   end
 
-  def wallet_incomplete_steps
-    steps_with_errors = errors.attribute_names.excluding(:base).map { |attribute| wallet_step_of(attribute) }
-
-    steps_names & steps_with_errors
-  end
-
   def first_incomplete_step_before(step_reached)
     steps_names.take_while { |step_name| step_name != step_reached }.find { |step_name| step_incomplete?(step_name) }
-  end
-
-  def wallet_summary_focus(refusal: nil)
-    if errors.added?(:base, :wallet_official_identity_awaited)
-      :identity_awaited
-    elsif wallet_incomplete_steps.any?
-      :incomplete_steps
-    elsif errors.added?(:base, :all_terms_not_accepted)
-      :consents
-    elsif refusal
-      :refusal
-    end
   end
 
   private
@@ -64,15 +46,6 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   def wallet_submission_rules_respected
     wallet_submission_rules.violations.each do |violation|
       errors.add(*SUBMISSION_ERRORS.fetch(violation))
-    end
-  end
-
-  def wallet_step_of(attribute)
-    case attribute.to_s
-    when /\Awallet_service_/ then 'wallet_service'
-    when /\Awallet_intended_use/ then 'wallet_intended_uses'
-    when /\A(#{AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.join('|')})_/ then 'wallet_contacts'
-    else 'wallet_organization'
     end
   end
 end

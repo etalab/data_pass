@@ -11,6 +11,8 @@
       ) %>
     <% end %>
 
+    <% summary_alerts = WalletRegistry::SummaryAlerts.new(@authorization_request, refusal: @wallet_submission_refusal) %>
+
     <% if @authorization_request.draft? %>
       <div class="fr-mb-6w">
         <h2 class="fr-h3 fr-mb-1w"><%= f.wording_for('summary.title') %></h2>
@@ -19,8 +21,8 @@
         </div>
       </div>
 
-      <%= render partial: 'authorization_request_forms/registre_wallet/identity_awaited', locals: { authorization_request: @authorization_request } %>
-      <%= render partial: 'authorization_request_forms/registre_wallet/incomplete_steps', locals: { authorization_request: @authorization_request } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/identity_awaited', locals: { authorization_request: @authorization_request, summary_alerts: } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/incomplete_steps', locals: { authorization_request: @authorization_request, summary_alerts: } %>
     <% end %>
 
     <% @authorization_request.blocks.each do |block| %>
@@ -28,7 +30,7 @@
     <% end %>
 
     <% if @authorization_request.draft? %>
-      <%= render partial: 'authorization_request_forms/registre_wallet/consents', locals: { f:, authorization_request: @authorization_request } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/consents', locals: { f:, authorization_request: @authorization_request, summary_alerts: } %>
     <% else %>
       <%= render_accepted_tos_checkboxes(@authorization_request, f:, editable: false) %>
     <% end %>
@@ -36,7 +38,7 @@
 
   <% if policy(@authorization_request).submit_as_executive? || policy(@authorization_request).submit? %>
     <% content_for :sticky_bar do %>
-      <%= render partial: 'authorization_request_forms/registre_wallet/submit_actions', locals: { f:, authorization_request: @authorization_request, as_executive: policy(@authorization_request).submit_as_executive? } %>
+      <%= render partial: 'authorization_request_forms/registre_wallet/submit_actions', locals: { f:, authorization_request: @authorization_request, as_executive: policy(@authorization_request).submit_as_executive?, summary_alerts: } %>
     <% end %>
   <% end %>
 <% end %>
