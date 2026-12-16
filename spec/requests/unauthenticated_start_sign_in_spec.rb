@@ -135,7 +135,14 @@ RSpec.describe 'Sign in block of the unauthenticated starting page' do
     get agent_start_path
 
     expect(response.parsed_body.at_css('title').text).to eq('Enregistrer votre organisation au registre des parties utilisatrices du wallet - DataPass')
-    expect(response.parsed_body.css('#wallet_registry_steps_list li').map(&:text)).to include('Être vérifié par le registre (5 jours ouvrés)')
+    expect(response.parsed_body.css('#wallet_registry_steps_list li').map(&:text)).to eq(
+      [
+        'S’identifier avec ProConnect',
+        'Déclarer votre service et ses utilisations prévues',
+        'Être vérifié par le registre'
+      ]
+    )
+    expect(response.parsed_body.css('#wallet_registry_steps .time-indication')).to be_empty
     expect(response.parsed_body.at_css('#wallet_registry_steps')['aria-hidden']).to eq('true')
   end
 end
