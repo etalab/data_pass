@@ -6,4 +6,10 @@ class Verification::WalletRegistryController < AuthenticatedUserController
 
     @authorization_requests = AuthorizationRequest::RegistreWallet.awaiting_verification.includes(:organization).decorate
   end
+
+  private
+
+  def definition
+    AuthorizationDefinition.find('registre_wallet')
+  end
 end

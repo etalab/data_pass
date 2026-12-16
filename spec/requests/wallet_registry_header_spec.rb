@@ -31,6 +31,14 @@ RSpec.describe 'Header tagline on the wallet registry pages' do
     end
   end
 
+  it 'shows the tagline of the wallet registry on the list of the requests to verify' do
+    sign_in(create(:user, :wallet_verifier))
+
+    get '/verification/registre-wallet'
+
+    expect(tagline).to eq('Habilitations et registre du portefeuille européen')
+  end
+
   it 'keeps the usual tagline on the history of an authorization request' do
     applicant = create(:user)
     authorization_request = create(:authorization_request, :api_entreprise, :submitted, applicant:)
