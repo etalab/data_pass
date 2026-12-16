@@ -423,6 +423,14 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         it 'declares the service as a service provider' do
           expect(authorization_request.wallet_entitlement).to eq('Service_Provider')
         end
+
+        it 'gives the role as the ETSI URI expected in the registration' do
+          expect(authorization_request.wallet_entitlement_uri).to eq('https://uri.etsi.org/19475/Entitlement/Service_Provider')
+        end
+
+        it 'declares the service as acting on its own behalf, never as an intermediary' do
+          expect(authorization_request.wallet_intermediary?).to be(false)
+        end
       end
 
       context 'with nothing filled' do
