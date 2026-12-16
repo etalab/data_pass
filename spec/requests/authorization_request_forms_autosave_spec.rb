@@ -149,7 +149,7 @@ RSpec.describe 'Autosave of an authorization request draft' do
           remove_modal_id = "wallet-remove-rulebook-#{use.id}-#{requested_rulebook.rulebook_id}"
           expect(streams).to include(
             "wallet-delete-use-#{use.id}-title" => 'Supprimer l’utilisation prévue « Louer un vélo » ?',
-            "wallet-delete-use-#{use.id}-detail" => 'Elle demande 3 données, qui seront retirées avec elle.',
+            "wallet-delete-use-#{use.id}-detail" => '1 attestation, 3 données demandées. Sa finalité et sa politique de confidentialité seront aussi retirées de la demande.',
             "#{remove_modal_id}-detail" => 'Les 3 données cochées dans cette attestation seront aussi retirées de l’utilisation « Louer un vélo ».'
           )
         end
