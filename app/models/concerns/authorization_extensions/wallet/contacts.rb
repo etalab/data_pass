@@ -5,6 +5,7 @@ module AuthorizationExtensions::Wallet::Contacts
   APPLICANT_IDENTITY_ATTRIBUTES = %w[given_name family_name email].freeze
   NAME_ATTRIBUTES = %i[family_name given_name].freeze
   CONTACT_FIELDS = [*NAME_ATTRIBUTES, :email, :phone_number].freeze
+  OPTIONAL_FIELDS = { delegue_protection_donnees: %w[phone_number] }.freeze
   CONTACT_PHONE_FORMAT = /\A\+?(?:[\s.()-]*\d){10,}[\s.()-]*\z/
   WORD_CHARACTER = /[\p{L}\p{N}]/
 
@@ -12,7 +13,7 @@ module AuthorizationExtensions::Wallet::Contacts
     CONTACT_TYPES.each do |contact_type|
       contact contact_type,
         validation_condition: ->(record) { record.need_complete_validation?(:wallet_contacts) },
-        options: { except: %w[job_title], email_format: false, fillable_with_applicant_data: true }
+        options: { except: %w[job_title], optional: OPTIONAL_FIELDS.fetch(contact_type, []), email_format: false, fillable_with_applicant_data: true }
     end
 
     before_validation :normalize_wallet_contact_phone_numbers

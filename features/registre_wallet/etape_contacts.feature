@@ -33,15 +33,16 @@ Fonctionnalité: Registre wallet, étape « Les contacts »
 
   Scénario: Une étape vide garde le demandeur sur l’étape (CA3)
     Quand je clique sur "Suivant"
-    Alors la page contient "12 points à corriger avant de continuer"
+    Alors la page contient "11 points à corriger avant de continuer"
     Et la page contient "Indiquez le nom du responsable de l’application."
-    Et la page contient "Indiquez le téléphone du délégué à la protection des données."
+    Et la page contient "Indiquez le téléphone du contact technique."
+    Et la page ne contient pas "Indiquez le téléphone du délégué à la protection des données."
 
   Scénario: Le bandeau de l’étape ne liste que ses erreurs, même si les étapes précédentes sont incomplètes (RG8)
     Sachant que les étapes 1 à 3 de mon brouillon du registre wallet ont été vidées
     Quand je recharge la page
     Et je clique sur "Suivant"
-    Alors la page contient "12 points à corriger avant de continuer"
+    Alors la page contient "11 points à corriger avant de continuer"
     Et la page contient "Indiquez le nom du responsable de l’application."
     Et la page ne contient pas "Indiquez l’adresse de votre politique de confidentialité"
     Et la page ne contient pas "Indiquez le nom du service."

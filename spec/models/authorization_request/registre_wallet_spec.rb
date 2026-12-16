@@ -571,10 +571,16 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       expect(authorization_request.errors).to be_empty
     end
 
-    it 'requires every field of every contact (RG1)' do
+    it 'requires every field of every contact but the DPO phone (RG1)' do
       validate_step(**described_class.contact_types.product(%w[family_name given_name email phone_number]).to_h { |type, attribute| [:"#{type}_#{attribute}", ''] })
 
-      expect(authorization_request.errors.count).to eq(12)
+      expect([authorization_request.errors.count, authorization_request.errors.include?(:delegue_protection_donnees_phone_number)]).to eq([11, false])
+    end
+
+    it 'checks the DPO phone format when it is filled (CA8)' do
+      validate_step(delegue_protection_donnees_phone_number: '04 72')
+
+      expect(error_types_for(:delegue_protection_donnees_phone_number)).to eq([:wallet_contact_phone_format])
     end
 
     it 'says which field is missing' do

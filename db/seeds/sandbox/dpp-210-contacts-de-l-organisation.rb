@@ -5,7 +5,7 @@
 # mener jusqu’à l’étape 4 :
 #
 # - « Recette contacts vierges » : aucun contact, « C’est moi » dans les trois
-#   blocs, « Suivant » liste les douze champs à remplir.
+#   blocs, « Suivant » liste les onze champs à remplir.
 # - « Recette contacts remplis » : trois contacts au bon format, « Suivant »
 #   mène au récapitulatif, qui les affiche.
 # - « Recette contacts à corriger » : nom du responsable « --- », adresse du

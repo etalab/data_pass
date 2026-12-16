@@ -455,7 +455,6 @@ fr:
               blank: Indiquez l’adresse électronique du délégué à la protection des données.
               wallet_contact_email_format: *wallet_contact_email_format
             delegue_protection_donnees_phone_number:
-              blank: Indiquez le téléphone du délégué à la protection des données.
               wallet_contact_phone_format: *wallet_contact_phone_format
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
