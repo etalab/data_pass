@@ -13,6 +13,8 @@ class WalletRegistry::IntendedUse < ApplicationRecord
 
   accepts_nested_attributes_for :requested_rulebooks
 
+  attr_readonly :identifier
+
   validates :name, presence: true
   validate :purpose_well_written
   validate :privacy_policy_url_well_formed
