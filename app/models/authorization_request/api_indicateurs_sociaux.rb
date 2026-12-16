@@ -4,8 +4,6 @@ class AuthorizationRequest::APIIndicateursSociaux < AuthorizationRequest
   include AuthorizationExtensions::CadreJuridique
   include AuthorizationExtensions::GDPRContacts
 
-  add_documents :maquette_projet, content_type: ['application/pdf'], size: { less_than: 10.megabytes }
-
   add_attributes :date_prevue_mise_en_production,
     :volumetrie_approximative
 

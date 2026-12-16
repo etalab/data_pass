@@ -1514,6 +1514,11 @@ fr:
       delegue_protection_donnees_phone_number:
         label: Téléphone (facultatif)
 
+    api_indicateurs_sociaux:
+      description:
+        hint: Précisez si vous travaillez à l’échelle de l’entreprise (SIREN) ou de l’établissement (SIRET).
+        label: Description du projet (à quoi va-t-il servir (finalité) ? qui l’utilisera ?)
+
     resana:
       legal:
         title: Le cadre juridique

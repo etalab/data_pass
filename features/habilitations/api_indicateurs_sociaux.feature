@@ -12,6 +12,13 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page contient "L’accès est accordé pour 24 mois."
     Et la page ne contient pas "Ceci est une introduction à remplir"
 
+  Scénario: Je décris mon projet
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Alors la page contient "Description du projet (à quoi va-t-il servir (finalité) ? qui l’utilisera ?)"
+    Et la page contient "Précisez si vous travaillez à l’échelle de l’entreprise (SIREN) ou de l’établissement (SIRET)."
+    Et la page ne contient pas "Maquette du projet"
+    Et la page contient "Volumétrie approximative"
+
   Scénario: Je soumets une demande d'habilitation valide
     * je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     * je renseigne les infos de bases du projet
