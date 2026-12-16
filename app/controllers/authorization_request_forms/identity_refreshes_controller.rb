@@ -1,4 +1,6 @@
 class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequestFormsController
+  include AuthorizationRequestNestedRoute
+
   before_action :extract_authorization_request, only: :create
 
   rate_limit to: 5, within: 1.minute, only: :create, with: :refuse_too_many_attempts
@@ -43,9 +45,5 @@ class AuthorizationRequestForms::IdentityRefreshesController < AuthorizationRequ
     end
 
     redirect_back_or_to summary_authorization_request_form_path(form_uid: @authorization_request.form_uid, id: @authorization_request.id), status: :see_other
-  end
-
-  def extract_authorization_request
-    @authorization_request = authorization_request_class.find(params.expect(:authorization_request_id)).decorate
   end
 end

@@ -6,10 +6,13 @@ class WalletRegistry::RulebookFormat
   end
 
   def credential_for(rulebook_claims)
+    paths = rulebook_claims.filter_map { |claim| path_of(claim) }
+    return if paths.empty?
+
     {
       'format' => format,
       'meta' => meta,
-      'claims' => rulebook_claims.filter_map { |claim| path_of(claim) }.map { |path| { 'path' => path } }
+      'claims' => paths.map { |path| { 'path' => path } }
     }
   end
 end

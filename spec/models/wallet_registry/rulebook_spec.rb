@@ -44,11 +44,11 @@ RSpec.describe WalletRegistry::Rulebook do
       )
     end
 
-    it 'leaves out of a format the data it does not encode' do
+    it 'gives no Credential for a format that encodes none of the data' do
       sd_jwt, mdoc = pid.formats.map { |format| format.credential_for(claims_of(pid, 'resident_house_number')) }
 
       expect(sd_jwt['claims']).to eq([{ 'path' => %w[address house_number] }])
-      expect(mdoc['claims']).to be_empty
+      expect(mdoc).to be_nil
     end
 
     it 'gives a single mdoc Credential for the driving licence' do

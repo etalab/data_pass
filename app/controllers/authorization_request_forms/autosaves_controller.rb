@@ -1,4 +1,6 @@
 class AuthorizationRequestForms::AutosavesController < AuthorizationRequestFormsController
+  include AuthorizationRequestNestedRoute
+
   def update
     authorize @authorization_request, :autosave?
 
@@ -25,10 +27,6 @@ class AuthorizationRequestForms::AutosavesController < AuthorizationRequestForms
       user: current_user,
       save_context: :save_within_wizard
     )
-  end
-
-  def extract_authorization_request
-    @authorization_request = authorization_request_class.find(params.expect(:authorization_request_id)).decorate
   end
 
   def user_not_authorized

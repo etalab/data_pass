@@ -18,12 +18,21 @@ class WalletRegistry::Rulebook < ApplicationRecord
 
   scope :available, -> { where(retired_at: nil) }
   scope :search, ->(query) { where(SEARCH_CONDITION, pattern: "%#{sanitize_sql_like(query.squish)}%") if query.present? }
+  scope :for_catalog, -> { available.includes(:claims).order(:name) }
 
   def formats
     [
       (WalletRegistry::RulebookFormat::SdJwt.new(format_sd_jwt_vct) if format_sd_jwt_vct.present?),
       (WalletRegistry::RulebookFormat::Mdoc.new(format_mdoc_doctype) if format_mdoc_doctype.present?)
     ].compact
+  end
+
+  def format_labels
+    formats.map(&:label)
+  end
+
+  def groups
+    claims.group_by(&:group_name).map { |name, group_claims| { name:, claims: group_claims } }
   end
 
   private

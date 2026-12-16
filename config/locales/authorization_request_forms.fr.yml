@@ -25,6 +25,7 @@ fr:
         cnous_data_extraction_criteria: "Les conditions d’extraction CNOUS"
         wallet_organization: "L’organisation"
         wallet_service: "Le service"
+        wallet_intended_uses: "Les utilisations prévues des données"
         finish: "La synthèse"
       terms_of_service_accepted:
         label: J’ai pris connaissance des&nbsp;<a href="%{link}" target="_blank" rel="noopener">conditions générales d’utilisation</a>&nbsp;et je les valide.
@@ -1459,6 +1460,9 @@ fr:
           sigle: "Ce nom correspond au sigle de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
           usual_name: "Ce nom correspond à la dénomination usuelle de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
           enseigne: "Ce nom correspond à l’enseigne de votre organisation dans le répertoire Sirene : vous n’avez pas de justificatif à joindre."
+      wallet_intended_uses:
+        title: Pourquoi demandez-vous des données aux usagers ?
+        subtitle: "Décrivez chaque utilisation prévue : la finalité, puis les attestations que votre service demandera et, dans chacune, les données utiles. Ces informations sont publiques et l’usager les lira dans son wallet avant d’accepter."
 
     resana:
       legal:

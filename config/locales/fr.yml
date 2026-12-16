@@ -1,4 +1,21 @@
 fr:
+  wallet_registry:
+    intended_use:
+      unnamed: Utilisation %{position}
+      totals:
+        none: Aucune attestation choisie
+        rulebooks:
+          one: "%{count} attestation"
+          other: "%{count} attestations"
+        claims:
+          one: "%{count} donnée demandée"
+          other: "%{count} données demandées"
+    rulebook:
+      category: "Catégorie : %{category}"
+      category_unknown: Non indiquée dans le rulebook
+      formats:
+        one: "Format : %{formats}"
+        other: "Formats : %{formats}"
   support:
     array:
       words_connector: ", "
@@ -23,6 +40,7 @@ fr:
     france_connect: france-connect
     wallet_organization: organisation
     wallet_service: service
+    wallet_intended_uses: utilisations-prevues
 
   authorization:
     badge: habilitation %{formatted_id}
