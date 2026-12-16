@@ -400,6 +400,7 @@ fr:
       show_cta: Consulter
       access_link_cta: Récupérer mon accès
       description: Demande d'habilitation à %{definition_name} via le cas d’usage %{form_name}
+      wallet_registry_description: Demande d’enregistrement au registre des parties utilisatrices du wallet
     unauthenticated_start:
       sub_title:
         service: |
