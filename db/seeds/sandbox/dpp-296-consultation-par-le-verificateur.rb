@@ -25,14 +25,14 @@ rulebooks = WalletRegistry::Rulebook.available.index_by(&:identifier)
 add_intended_use = lambda do |request, rulebook_identifier, claim_identifiers, **use_attributes|
   rulebook = rulebooks.fetch(rulebook_identifier)
   use = request.wallet_intended_uses.build(start_date: Date.current, **use_attributes)
-  use.add_attestation(rulebook).selected_claim_ids = rulebook.claims.where(identifier: claim_identifiers).ids
+  use.add_rulebook(rulebook).claim_ids = rulebook.claims.where(identifier: claim_identifiers).ids
 end
 
 add_contacts = lambda do |request, domain, phone_prefix|
   {
     wallet_application_manager: %w[Camille Responsable camille.responsable],
-    wallet_technical_contact: %w[Noé Technique noe.technique],
-    wallet_data_protection_officer: %w[Inès Protection ines.protection],
+    contact_technique: %w[Noé Technique noe.technique],
+    delegue_protection_donnees: %w[Inès Protection ines.protection],
   }.each_with_index do |(contact_type, (given_name, family_name, email_local_part)), index|
     request.public_send(:"#{contact_type}_given_name=", given_name)
     request.public_send(:"#{contact_type}_family_name=", family_name)
