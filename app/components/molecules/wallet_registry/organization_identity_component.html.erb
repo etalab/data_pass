@@ -29,8 +29,8 @@
     <% if identity_retrieved? %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.public_sector.label'), value: public_sector_label) %>
     <% end %>
-    <% if address_known? %>
-      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: formatted_address, width: :full) %>
+    <% if address_known? || non_diffusible? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: address_value, width: :full) %>
     <% end %>
   </dl>
 </div>
