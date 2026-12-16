@@ -1166,7 +1166,7 @@ paths:
 
         L'instructeur est désigné par son adresse email (`instructeur.email`) : ce doit être un compte DataPass existant qui a le rôle d'instructeur pour le type de la demande. Sinon, la réponse est une erreur `422` « informations de l'instructeur manquantes ou invalides » et la demande ne change pas.
 
-        Exception du registre wallet : `instructeur.email` doit désigner une personne qui a le rôle de vérificateur du registre et un accès en consultation à celui-ci. Un rôle d'instructeur ou de manager ne suffit pas. Sinon, la réponse est une erreur `422` « Vérificateur invalide » et la demande ne change pas.
+        Exception du registre wallet : une demande au registre wallet ne peut pas être validée par API. L'inscription se fait dans DataPass, après le contrôle de chaque point d'identité par un vérificateur. La réponse est une erreur `422` et la demande ne change pas : « Vérificateur invalide » si `instructeur.email` ne désigne pas un vérificateur du registre avec un accès en consultation, « État non modifiable » sinon.
 
         Seules les demandes en état `submitted` peuvent être validées par API. Une demande `changes_requested`, `draft`, `refused` ou `validated` renvoie une erreur `422` et ne change pas. Le refus, la demande de modification et la révocation ne sont pas possibles par API : ils se font dans l'interface DataPass.
 
@@ -1225,7 +1225,7 @@ paths:
           $ref: "#/components/responses/NotFoundError"
         422:
           description: |
-            La demande n'a pas été validée : instructeur manquant ou invalide (ou sans rôle d'instructeur sur ce type), vérificateur manquant ou invalide pour le registre wallet, ou demande qui n'est pas en état `submitted` (titre « État non modifiable »).
+            La demande n'a pas été validée : instructeur manquant ou invalide (ou sans rôle d'instructeur sur ce type), demande au registre wallet, ou demande qui n'est pas en état `submitted` (titre « État non modifiable »).
           content:
             application/json:
               schema:

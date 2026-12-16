@@ -409,7 +409,7 @@ curl -X POST https://datapass.api.gouv.fr/api/v1/demandes/123/valider \
 ```
 
 - `instructeur.email` (obligatoire) : adresse d’un compte DataPass existant qui a le rôle d’instructeur sur le type de la demande.
-- **Registre wallet** : `instructeur.email` doit désigner une personne qui a le rôle de vérificateur du registre et un accès en consultation à celui-ci. Un rôle d’instructeur ou de manager ne suffit pas. Sinon, la réponse est une erreur `422` « Vérificateur invalide ».
+- **Registre wallet** : une demande au registre ne peut pas être validée par API. L’inscription se fait dans DataPass, après le contrôle de chaque point d’identité par un vérificateur. La réponse est une erreur `422` : « Vérificateur invalide » si `instructeur.email` ne désigne pas un vérificateur du registre avec un accès en consultation, « État non modifiable » sinon.
 - `message` (facultatif) : message de validation, comme dans l’interface.
 
 La validation produit **exactement les mêmes effets** qu’une validation dans l’interface : création de l’habilitation, passage des habilitations précédentes en « Obsolète » pour une mise à jour, passerelles, webhook `approve` et habilitation FranceConnect liée le cas échéant. La réponse `200` contient la demande à jour (état `validated`) avec l’habilitation active dans `habilitations`.
