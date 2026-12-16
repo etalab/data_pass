@@ -25,6 +25,7 @@ class Setting < ApplicationRecord
     proconnect_id_token_signature_check: { type: :enabled_unless_false, env: 'PROCONNECT_ID_TOKEN_SIGNATURE_CHECK', default: true },
     european_wallet_registry_open: { type: :enabled_if_true, env: 'EUROPEAN_WALLET_REGISTRY_OPEN', default: false },
     wallet_registry_notification_email: { type: :string, env: 'WALLET_REGISTRY_NOTIFICATION_EMAIL', default: 'datapass@api.gouv.fr' },
+    brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key] },
   }.freeze
 
   REDIS_CACHE_KEY = 'setting:cache_version'.freeze
