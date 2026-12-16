@@ -20,6 +20,7 @@ Fonctionnalité: Tableau de bord des demandes au registre wallet à vérifier
       | PHARMA’LIEN      | 19/10/2026 | 4 jours ouvrés restants   |
     Et la page contient "3 demandes"
     Et la page contient "En cours de vérification"
+    Et la page contient "Délai de 5 jours ouvrés à partir de la soumission, du lundi au vendredi hors jours fériés."
 
   Scénario: Le badge signale l’approche puis le dépassement du délai
     Sachant que l’organisation "VÉLOCITÉ URBAINE" a soumis une demande au registre wallet le "14/10/2026"
