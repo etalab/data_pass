@@ -45,7 +45,7 @@ RSpec.describe RegistreWalletNotifier do
 
       expect(ActionMailer::Base.deliveries.map(&:to)).to contain_exactly(
         [authorization_request.applicant.email],
-        [authorization_request.wallet_data_protection_officer_email]
+        [authorization_request.delegue_protection_donnees_email]
       )
     end
 
