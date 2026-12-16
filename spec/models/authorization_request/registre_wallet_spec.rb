@@ -193,7 +193,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         authorization_request.valid?(:submit)
 
         expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
-        expect(authorization_request.wallet_incomplete_steps).not_to include('wallet_organization')
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -213,7 +213,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         authorization_request.valid?(:submit)
 
         expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
-        expect(authorization_request.wallet_incomplete_steps).not_to include('wallet_organization')
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -744,7 +744,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       authorization_request.valid?(:submit)
 
       expect(authorization_request.errors.details[:identity_public_sector]).to include(error: :wallet_public_sector_unknown)
-      expect(authorization_request.wallet_incomplete_steps).to include('wallet_organization')
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
 
     it 'leaves the only message to the identity still loading, which has the same cause' do
@@ -777,7 +777,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       authorization_request.valid?(:submit)
 
       expect(authorization_request.errors.details[:identity_state]).to include(error: :wallet_organization_closed)
-      expect(authorization_request.wallet_incomplete_steps).to include('wallet_organization')
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
 end
