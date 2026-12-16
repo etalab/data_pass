@@ -27,11 +27,7 @@ module OmniAuth
       end
 
       extra do
-        {
-          raw_info: @userinfo,
-          acr: id_token_claims['acr'],
-          amr: id_token_claims['amr']
-        }
+        { raw_info: @userinfo, **id_token_claims.slice('acr', 'amr', 'sid', 'auth_time') }
       end
 
       def callback_phase
