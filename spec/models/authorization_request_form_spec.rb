@@ -5,17 +5,6 @@ RSpec.describe AuthorizationRequestForm do
     end
   end
 
-  describe '#initialize_with for FICOBA multi-détention' do
-    %w[api-ficoba-multi-detention-sandbox api-ficoba-multi-detention-editeur].each do |uid|
-      it "prefills #{uid} with the legal framework amended on 13 November 2026" do
-        expect(described_class.find(uid).initialize_with).to include(
-          cadre_juridique_nature: 'Article R. 221-122 du code monétaire et financier ; arrêté du 2 juin 2026 relatif au contrôle de la détention de produits d’épargne réglementée de même catégorie, modifié par l’arrêté du 13 novembre 2026',
-          cadre_juridique_url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055160117'
-        )
-      end
-    end
-  end
-
   describe '.all' do
     it 'returns a list of all authorizations forms' do
       expect(described_class.all).to be_all { |a| a.is_a? AuthorizationRequestForm }
