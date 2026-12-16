@@ -41,6 +41,12 @@ RSpec.describe SubmitAuthorizationRequest do
 
           expect([authorization_request.reload.state, authorization_request.identity_legal_name]).to eq(['submitted', 'COMMUNE DE CLAMART'])
         end
+
+        it 'stores the identifier of the organization in the registry' do
+          submit_authorization_request
+
+          expect(authorization_request.reload.wallet_organization_identifier).to eq("FR-SIREN.sandbox.#{authorization_request.organization.siret.first(9)}")
+        end
       end
 
       context 'with invalid params' do
