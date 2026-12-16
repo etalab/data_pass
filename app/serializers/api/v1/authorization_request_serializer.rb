@@ -21,6 +21,10 @@ class API::V1::AuthorizationRequestSerializer < ActiveModel::Serializer
   has_one :service_provider, serializer: API::V1::ServiceProviderSerializer
   has_many :events_without_bulk_update, serializer: API::V1::AuthorizationRequestEventSerializer, key: :events
 
+  def data
+    object.respond_to?(:identity_data) ? object.data.merge(object.identity_data) : object.data
+  end
+
   def reopening
     object.reopening?
   end

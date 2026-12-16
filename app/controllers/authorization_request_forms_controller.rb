@@ -71,6 +71,8 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     flash.keep if turbo_request?
 
     @summary_before_submit = @authorization_request.filling?
+
+    render summary_template
   rescue Pundit::NotAuthorizedError
     redirect_on_unauthorized_summary
   end
@@ -93,7 +95,6 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     end
   end
 
-  # rubocop:disable-next Metrics/AbcSize
   def create_for_multiple_steps
     organizer = organizer_for_creation
 
@@ -101,18 +102,26 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     if organizer.success?
       prefill.clear
-      success_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.create', tiny: true) unless next_submit?
+      creation_message
 
-      redirect_to authorization_request_form_build_path(
-        form_uid: @authorization_request.form_uid,
-        authorization_request_id: @authorization_request.id,
-        id: next_step_localized,
-      )
+      redirect_to path_after_creation
     else
       error_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.build.update')
 
       render view_path(@authorization_request.form.steps.first[:name]),
         status: :unprocessable_content
+    end
+  end
+
+  def creation_message
+    success_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.create', tiny: true) unless next_submit?
+  end
+
+  def path_after_creation
+    if next_submit? && authorization_request_steps_names.one?
+      summary_authorization_request_form_path(form_uid: @authorization_request.form_uid, id: @authorization_request.id)
+    else
+      authorization_request_form_build_path(form_uid: @authorization_request.form_uid, authorization_request_id: @authorization_request.id, id: next_step_localized)
     end
   end
 
@@ -278,6 +287,10 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
         format.html { render 'summary', status: :unprocessable_content }
       end
     end
+  end
+
+  def summary_template
+    helpers.summary_template(@authorization_request.definition)
   end
 
   def final_submit?

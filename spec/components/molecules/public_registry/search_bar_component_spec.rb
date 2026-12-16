@@ -7,6 +7,24 @@ RSpec.describe Molecules::PublicRegistry::SearchBarComponent, type: :component d
     expect(page_content).to have_css('form[role="search"][method="get"][action="/registre-public"] div.fr-search-bar')
   end
 
+  it 'renders the medium size with its own bottom margin by default' do
+    expect(page_content).to have_css('form.fr-mb-3w')
+    expect(page_content).to have_no_css('.fr-search-bar--lg')
+  end
+
+  context 'with the large size' do
+    let(:params) { { url: '/registre-public', size: :lg } }
+
+    it 'renders the large DSFR search bar without its own bottom margin' do
+      expect(page_content).to have_css('form:not([class]) div.fr-search-bar.fr-search-bar--lg')
+      expect(page_content).to have_css('p#public-registry-search-hint.fr-text--sm.fr-text-mention--grey')
+    end
+  end
+
+  it 'rejects an unknown size' do
+    expect { described_class.new(url: '/', size: :xl) }.to raise_error(ArgumentError, /size must be one of/)
+  end
+
   it 'labels the search field with the button text as placeholder' do
     expect(page_content).to have_css('label.fr-label[for="public-registry-search"]', text: 'Rechercher')
     expect(page_content).to have_field('Rechercher', type: 'search', placeholder: 'Rechercher', class: 'fr-input', name: 'q', id: 'public-registry-search')

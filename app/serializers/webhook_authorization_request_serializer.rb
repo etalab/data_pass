@@ -20,12 +20,18 @@ class WebhookAuthorizationRequestSerializer < ApplicationSerializer
   end
 
   def data
-    object.data.keys.index_with { |key|
+    (object.data.keys | identity_keys).index_with { |key|
       begin
         object.public_send(key)
       rescue NoMethodError
         nil
       end
     }.compact.symbolize_keys
+  end
+
+  private
+
+  def identity_keys
+    object.respond_to?(:identity_data) ? object.identity_data.keys : []
   end
 end

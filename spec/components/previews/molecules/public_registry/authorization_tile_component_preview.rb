@@ -1,9 +1,15 @@
 # @label Tuile d’une habilitation (registre public)
 #
-# Tuile horizontale du DSFR (`DsfrComponent::TileComponent`) qui présente une habilitation active
-# dans la liste du registre public : badge de statut « Active », badge d’origine, dénomination en
-# titre (lien vers la fiche), puis sur une ligne, sans libellé visible, l’API ou le service, le
-# fournisseur, la date de validation et le numéro d’habilitation.
+# Tuile horizontale du DSFR qui présente une habilitation active dans la liste du registre public :
+# badge de statut « Active », badge d’origine, dénomination en titre (lien vers la fiche), puis sur
+# une ligne, sans libellé visible, l’API ou le service, le fournisseur, la date de validation et le
+# numéro d’habilitation.
+#
+# Pictogramme : icône DSFR `fr-icon-award-fill` en bleu France, taille `fr-icon--lg` (32 px),
+# décorative (`aria-hidden`), dans `fr-tile__header` > `fr-tile__pictogram`. Le DSFR place cet
+# en-tête à gauche du texte dans une tuile horizontale. `DsfrComponent::TileComponent` de la gem
+# n’accepte qu’une image (`fr-tile__img`) : le composant écrit donc le balisage DSFR 1.15.4 de la
+# tuile lui-même.
 #
 # **Où** : page publique « Registre public », dans la liste des résultats
 # (`Organisms::PublicRegistry::ResultsListComponent`), une tuile par habilitation (DPP-223, RG3).
@@ -39,7 +45,7 @@ class Molecules::PublicRegistry::AuthorizationTileComponentPreview < Application
 
   # @label 3. Nom long
   #
-  # Dénomination longue, qui passe sur plusieurs lignes.
+  # Dénomination longue, qui passe sur plusieurs lignes ; le pictogramme reste en haut de la tuile.
   #
   # **Où** : page publique « Registre public », liste des résultats.
   def long_denomination

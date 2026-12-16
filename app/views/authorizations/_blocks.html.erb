@@ -1,5 +1,5 @@
 <% authorization_request.blocks.each do |block| %>
   <% next if block[:name].to_s == 'contacts' && displayed_on_a_public_page? %>
 
-  <%= render_custom_block_or_default(authorization_request, block[:name], editable: false, authorization: local_assigns[:authorization]) %>
+  <%= render partial: summary_block_partial(authorization_request, block[:name]), locals: { authorization_request:, f: build_form_builder(authorization_request), editable: false, authorization: local_assigns[:authorization] } %>
 <% end %>

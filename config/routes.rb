@@ -94,6 +94,8 @@ Rails.application.routes.draw do
 
       scope 'demande/:authorization_request_id' do
         resources :build, controller: 'authorization_request_forms/build', only: %w[show update], path: 'etapes', as: 'authorization_request_form_build'
+        resource :autosave, controller: 'authorization_request_forms/autosaves', only: %w[update], path: 'enregistrement-automatique', as: 'authorization_request_form_autosave'
+        resource :identity_refresh, controller: 'authorization_request_forms/identity_refreshes', only: %w[create], path: 'identite', as: 'authorization_request_form_identity_refresh'
       end
 
       resources :authorization_request_from_templates, only: %i[index create], path: 'templates'
@@ -101,6 +103,8 @@ Rails.application.routes.draw do
 
     get 'faq', to: 'pages#faq', as: :faq
     get 'portefeuille-europeen', to: 'pages#european_wallet', as: :european_wallet_page
+    post 'lettre-information', to: 'newsletter_subscriptions#create', as: :newsletter_subscriptions, format: false
+    get 'lettre-information/confirmation', to: 'newsletter_subscriptions#show', as: :newsletter_subscription_confirmation, format: false
     get 'accessibilite', to: 'pages#accessibilite', as: :accessibilite
     get 'plan_action_accessibilite', to: 'pages#plan_action_accessibilite', as: :plan_action_accessibilite
     get 'mentions-legales', to: 'pages#mentions_legales', as: :mentions_legales

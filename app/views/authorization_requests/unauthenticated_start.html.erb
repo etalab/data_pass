@@ -7,7 +7,7 @@
         <%= t('pages.home.title') %>
       </h1>
 
-      <%= render_custom_start_or_default(@authorization_definition) %>
+      <%= render partial: unauthenticated_start_partial(@authorization_definition) %>
     </div>
   </div>
 </div>

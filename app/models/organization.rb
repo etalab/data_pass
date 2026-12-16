@@ -9,6 +9,7 @@ class Organization < ApplicationRecord
   private_constant :LEGAL_CATEGORY_MAP
 
   INSEE_REFRESH_COOLDOWN = 24.hours
+  INSEE_WITHHELD_VALUE = '[ND]'.freeze
 
   validates :legal_entity_id, presence: true, uniqueness: { scope: :legal_entity_registry }
   validates :legal_entity_id, siret: true, if: -> { legal_entity_registry == 'insee_sirene' }
@@ -82,6 +83,16 @@ class Organization < ApplicationRecord
 
   def legal_category
     LEGAL_CATEGORY_MAP.fetch(unite_legale['categorieJuridiqueUniteLegale'], :other)
+  end
+
+  def legal_category_code
+    unite_legale['categorieJuridiqueUniteLegale']
+  end
+
+  def etablissement_diffusible?
+    diffusion_status = insee_payload.dig('etablissement', 'statutDiffusionEtablissement')
+
+    diffusion_status.blank? || diffusion_status == 'O'
   end
 
   def insee_payload

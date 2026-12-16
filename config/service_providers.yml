@@ -289,6 +289,10 @@ shared:
     type: editor
     name: Osmia Projects
     siret: "10901665900012"
+  mami:
+    type: editor
+    name: MAMI
+    siret: "44993588100143"
   achatpublic:
     type: editor
     name: "Achatpublic - achatpublic.com"

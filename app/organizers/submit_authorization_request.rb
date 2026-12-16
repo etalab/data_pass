@@ -10,6 +10,7 @@ class SubmitAuthorizationRequest < ApplicationOrganizer
   end
 
   organize AssignParamsToAuthorizationRequest,
+    AssignIdentityToAuthorizationRequest,
     CreateAuthorizationRequestChangelog,
     ExecuteAuthorizationRequestTransitionWithCallbacks,
     RunMalwareScanOnDocuments

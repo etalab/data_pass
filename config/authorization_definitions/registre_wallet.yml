@@ -9,7 +9,13 @@ registre_wallet:
   unique: false
   feature_flag: registre_wallet
   features:
+    autosave: true
+    return_to_introduction_after_archive: true
     reopening: false
     instructor_drafts: false
+    messaging: false
+    message_templates: false
+    transfer: false
   blocks:
     - name: "wallet_organization"
+    - name: "wallet_service"
