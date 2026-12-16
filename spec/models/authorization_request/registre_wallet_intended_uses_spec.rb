@@ -62,6 +62,20 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         )
       end
 
+      it 'leaves out a format that carries none of the chosen claims' do
+        house_number_use = add_use({}, { pid => %w[resident_house_number] })
+
+        expect(house_number_use.credentials).to eq(
+          [
+            {
+              'format' => 'dc+sd-jwt',
+              'meta' => { 'vct_values' => ['urn:eudi:pid:1'] },
+              'claims' => [{ 'path' => %w[address house_number] }]
+            }
+          ]
+        )
+      end
+
       it 'passes the step' do
         validate_step
 

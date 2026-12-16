@@ -48,11 +48,15 @@ class Organisms::WalletRegistry::RequestedRulebookComponent < ApplicationCompone
   def claim_mentions(claim)
     mentions = []
     mentions << t(".presence.#{claim.requirement}") if claim.may_be_missing?
-    mentions << t('.single_format', format_name: claim_format_label(claim)) if requested_rulebook.formats.size > claim.format_count
+    mentions << t('.single_format', format_name: claim_format_label(claim)) if requested_rulebook.formats.size > formats_of(claim).size
     mentions
   end
 
   def claim_format_label(claim)
-    requested_rulebook.formats.find { |format| claim.path_for(format).present? }&.label
+    formats_of(claim).first&.label
+  end
+
+  def formats_of(claim)
+    requested_rulebook.formats.select { |format| format.path_of(claim).present? }
   end
 end

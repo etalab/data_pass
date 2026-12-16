@@ -40,7 +40,7 @@ class WalletRegistry::IntendedUseRulebook < ApplicationRecord
   end
 
   def credentials
-    formats.map { |format| format.credential_for(claims) }
+    formats.filter_map { |format| format.credential_for(claims) }
   end
 
   private
