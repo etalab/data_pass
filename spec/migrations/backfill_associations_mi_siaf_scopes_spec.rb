@@ -1,5 +1,5 @@
 require 'rails_helper'
-require Rails.root.join('db/migrate/20261211100000_backfill_associations_mi_siaf_scopes.rb')
+require Rails.root.join('db/migrate/20261216100000_backfill_associations_mi_siaf_scopes.rb')
 
 RSpec.describe BackfillAssociationsMiSiafScopes do
   let(:socle_scope) { 'associations_mi_siaf' }
