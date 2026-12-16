@@ -109,6 +109,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
 
   def manual_transfer_from_instructor?
     !feature_enabled?(:transfer) &&
+      !authorization_definition.wallet_registry? &&
       common_transfer?
   end
 
