@@ -19,6 +19,11 @@ class AuthorizationRequest < ApplicationRecord
 
   belongs_to :organization
 
+  has_many :events_without_bulk_update,
+    class_name: 'AuthorizationRequestEvent',
+    inverse_of: :authorization_request,
+    dependent: :restrict_with_exception
+
   has_many :denials,
     class_name: 'DenialOfAuthorization',
     inverse_of: :authorization_request,
@@ -87,11 +92,6 @@ class AuthorizationRequest < ApplicationRecord
     dependent: :destroy
 
   has_many :messages,
-    dependent: :destroy
-
-  has_many :events_without_bulk_update,
-    class_name: 'AuthorizationRequestEvent',
-    inverse_of: :authorization_request,
     dependent: :destroy
 
   belongs_to :copied_from_request,
