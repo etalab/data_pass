@@ -25,4 +25,46 @@ RSpec.describe WalletRegistry::IntendedUse do
       expect { intended_use.update(identifier: SecureRandom.uuid) }.to raise_error(ActiveRecord::ReadonlyAttributeError)
     end
   end
+
+  describe '#revoke!' do
+    it 'keeps the intended use and dates its revocation, even once its start date has passed' do
+      intended_use.update_column(:start_date, 1.month.ago.to_date)
+
+      travel_to(Time.zone.local(2027, 3, 1, 10)) { intended_use.revoke! }
+
+      expect(described_class.find(intended_use.id).revoked_at).to eq(Time.zone.local(2027, 3, 1, 10))
+    end
+
+    it 'keeps the first revocation date' do
+      travel_to(Time.zone.local(2027, 3, 1)) { intended_use.revoke! }
+      travel_to(Time.zone.local(2027, 4, 1)) { intended_use.revoke! }
+
+      expect(intended_use.reload.revoked_at).to eq(Time.zone.local(2027, 3, 1))
+    end
+
+    it 'leaves the intended use out of the ones still valid' do
+      intended_use.revoke!
+
+      expect(described_class.not_revoked.where(authorization_request:)).to be_empty
+    end
+  end
+
+  describe '#validity_end_date' do
+    it 'is the planned end date while the intended use is not revoked' do
+      intended_use.end_date = Date.new(2027, 6, 30)
+
+      expect(intended_use.validity_end_date).to eq(Date.new(2027, 6, 30))
+    end
+
+    it 'is the revocation date once revoked, even before the planned end date' do
+      intended_use.update_column(:end_date, Date.new(2027, 6, 30))
+      travel_to(Time.zone.local(2027, 3, 1)) { intended_use.revoke! }
+
+      expect(intended_use.validity_end_date).to eq(Date.new(2027, 3, 1))
+    end
+
+    it 'is empty without end date nor revocation' do
+      expect(intended_use.validity_end_date).to be_nil
+    end
+  end
 end

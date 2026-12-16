@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -773,6 +773,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "identifier", default: -> { "gen_random_uuid()" }, null: false
+    t.datetime "revoked_at"
     t.index ["authorization_request_id"], name: "idx_on_authorization_request_id_7fce0ddac2"
     t.index ["identifier"], name: "index_wallet_registry_intended_uses_on_identifier", unique: true
   end
