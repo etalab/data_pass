@@ -93,6 +93,12 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
   .wx-card--compact .fr-card__content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "start" "end" "desc"; row-gap: .25rem; }
 }
 
+.wx-period { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 1.5rem; }
+@media (min-width: 48em) {
+  .wx-period { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wx-period > .fr-input-group { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+}
+
 @media (scripting: none) {
   .usage-card .fr-collapse:not(.fr-collapse--expanded) { max-height: none; visibility: visible; }
   .usage-card .fr-collapse:not(.fr-collapse--expanded)::before { margin-top: 0; }

@@ -5,6 +5,18 @@ export default class extends Controller {
 
   connect () {
     this.showPreview(this.hasPreviewSelectTarget ? this.previewSelectTarget.value : this.previewTargets[0]?.dataset.useId)
+    this.revealFocusedElement = this.revealFocusedElement.bind(this)
+    document.addEventListener('turbo:load', this.revealFocusedElement, { once: true })
+  }
+
+  disconnect () {
+    document.removeEventListener('turbo:load', this.revealFocusedElement)
+  }
+
+  revealFocusedElement () {
+    const focused = this.element.querySelector('[autofocus]')
+
+    if (focused && document.activeElement === focused) focused.scrollIntoView({ block: 'center' })
   }
 
   previewChanged () {

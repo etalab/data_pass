@@ -71,7 +71,7 @@ fr:
         no_result: Aucune attestation ne correspond à votre recherche. Vérifiez l’orthographe ou cherchez une donnée, par exemple « adresse ». Si l’attestation dont vous avez besoin n’existe pas dans le catalogue, voyez ci-dessous.
         missing:
           title: Mon attestation n’est pas dans la liste
-          description_html: 'Le catalogue appartient à la Commission européenne : DataPass ne peut pas l’enrichir. Pour l’instant, le registre ne propose que les attestations de ce catalogue. Si celle dont vous avez besoin n’y figure pas, écrivez à <a class="fr-link" href="mailto:%{support_email}" title="Écrire à l’équipe du registre : %{support_email}">l’équipe du registre</a>.'
+          description_html: 'Le catalogue appartient à la Commission européenne : DataPass ne peut pas l’enrichir. Pour l’instant, le registre ne propose que les attestations de ce catalogue. Si celle dont vous avez besoin n’y figure pas, écrivez à l’équipe du registre, à <a class="fr-link" href="mailto:%{support_email}">%{support_email}</a>.'
         back: Revenir à l’utilisation prévue
   molecules:
     wallet_registry:

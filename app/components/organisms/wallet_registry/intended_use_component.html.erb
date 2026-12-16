@@ -20,13 +20,9 @@
     <div class="fr-fieldset__element fr-mb-0"><hr class="fr-hr"></div>
     <div class="fr-fieldset__element"><h4 class="fr-h6 fr-mb-1w"><%= t('.sections.period') %></h4></div>
     <div class="fr-fieldset__element">
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div class="fr-col-12 fr-col-md-6">
-          <%= form.dsfr_date_field :start_date, required: true, min: Date.current.iso8601, hint_text: t('.fields.start_date.hint'), data: { field_format_kind: 'date_not_past' } %>
-        </div>
-        <div class="fr-col-12 fr-col-md-6">
-          <%= form.dsfr_date_field :end_date, required: false, hint_text: t('.fields.end_date.hint'), data: { field_format_kind: 'date_after', field_format_after: form.field_id(:start_date) } %>
-        </div>
+      <div class="wx-period">
+        <%= form.dsfr_date_field :start_date, required: true, min: Date.current.iso8601, hint_text: t('.fields.start_date.hint'), data: { field_format_kind: 'date_not_past' } %>
+        <%= form.dsfr_date_field :end_date, required: false, hint_text: t('.fields.end_date.hint'), data: { field_format_kind: 'date_after', field_format_after: form.field_id(:start_date) } %>
       </div>
     </div>
   <% end %>

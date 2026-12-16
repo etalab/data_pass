@@ -20,7 +20,9 @@ RSpec.describe Organisms::WalletRegistry::CatalogComponent, type: :component do
 
   it 'tells where to ask for a missing attestation' do
     expect(rendered).to have_css('h2', text: 'Mon attestation n’est pas dans la liste')
-    expect(rendered).to have_link('l’équipe du registre', href: "mailto:#{authorization_request.definition.support_email}")
+    support_email = authorization_request.definition.support_email
+
+    expect(rendered).to have_link(support_email, href: "mailto:#{support_email}")
   end
 
   context 'when shown on the full page' do
