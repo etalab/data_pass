@@ -4,7 +4,7 @@ class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationCompone
       modal_id: "wallet-delete-use-#{use.id}",
       url: use.decorate.path,
       wording_key: 'delete_use_modal',
-      interpolations: { title: { name: use.display_name }, detail: { count: use.claim_count } }
+      interpolations: { title: { name: use.display_name }, detail: { totals: use.decorate.totals } }
     )
   end
 
