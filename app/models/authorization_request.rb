@@ -129,6 +129,10 @@ class AuthorizationRequest < ApplicationRecord
     authorizations.where(authorization_request_class:).order(created_at: :desc).limit(1).first
   end
 
+  def retention_policy
+    RetentionPolicy::DEFAULT
+  end
+
   def events
     @events ||= AuthorizationRequestEventsQuery.new(self).perform
   end
