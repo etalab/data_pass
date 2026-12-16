@@ -5,6 +5,13 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Sachant que je suis un demandeur
     Et que je me connecte
 
+  Scénario: Je découvre le cas d’usage avant de démarrer ma demande
+    Quand je veux remplir une demande pour "API Indicateurs Sociaux Entreprises" via le formulaire "API Indicateurs Sociaux Entreprises"
+    Alors la page contient "pyramide des âges, turnover et rémunération"
+    Et la page contient "il crée votre compte sur le tableau de bord de l’API, où vous générez vos clés d’accès"
+    Et la page contient "L’accès est accordé pour 24 mois."
+    Et la page ne contient pas "Ceci est une introduction à remplir"
+
   Scénario: Je soumets une demande d'habilitation valide
     * je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     * je renseigne les infos de bases du projet

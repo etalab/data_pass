@@ -1,8 +1,9 @@
 api-indicateurs-sociaux:
-  name:
-  description: TODO
   introduction: |
-    Ceci est une introduction à remplir
+    <p>L’API Indicateurs Sociaux Entreprises, fournie par le GIP-MDS, met à disposition des <strong>indicateurs sociaux agrégés</strong> sur une entreprise (SIREN) ou un établissement (SIRET) : pyramide des âges, turnover et rémunération. Ils sont calculés chaque mois à partir de la déclaration sociale nominative (DSN), avec environ 2 mois de décalage.</p>
+    <p><strong>Qui peut faire une demande ?</strong> Les administrations et les collectivités qui disposent d’un cadre juridique pour accéder à ces données. Par exemple : France Travail, pour analyser les pratiques de recrutement d’un établissement, ou une collectivité, pour étudier l’emploi sur son bassin.</p>
+    <p><strong>Et après ?</strong> Le GIP-MDS étudie votre demande. Si elle est validée, il crée votre compte sur le tableau de bord de l’API, où vous générez vos clés d’accès. <strong>L’accès est accordé pour 24 mois.</strong></p>
+    <p class="fr-text--sm">Consultez la <a class="fr-link" href="%{definition_link}" target="_blank" rel="noopener">documentation de l’API sur data.gouv.fr<span class="fr-sr-only"> - nouvelle fenêtre</span></a> · Une question : <a class="fr-link" href="mailto:%{support_email}">%{support_email}</a></p>
   authorization_request: APIIndicateursSociaux
   steps:
     - name: basic_infos

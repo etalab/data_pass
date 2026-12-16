@@ -1,13 +1,13 @@
 api_indicateurs_sociaux:
   name: API Indicateurs Sociaux Entreprises
-  description: "FEEDME"
+  description: "Indicateurs sociaux agrégés d’une entreprise ou d’un établissement (pyramide des âges, turnover, rémunération), calculés chaque mois à partir de la DSN."
   provider: "dinum"
   kind: 'api'
-  link: "https://api-indicateurs-sociaux.gouv.fr/feedme-with-valid-url"
-  cgu_link: "https://api-indicateurs-sociaux.gouv.fr/cgu"
+  link: "https://docs.numerique.gouv.fr/docs/a14eab18-ae19-468e-afcb-c075e14f8db4/"
+  cgu_link: "https://data-dsn.beta.gouv.fr/documents/9/CGU_API_ISE.pdf"
   access_link: "https://api-indicateurs-sociaux.gouv.fr/tokens/%{external_provider_id}"
   public: true
-  support_email: "support@api-indicateurs-sociaux.gouv.fr"
+  support_email: "data-dsn@beta.gouv.fr"
   blocks:
     - name: "basic_infos"
     - name: "personal_data"
