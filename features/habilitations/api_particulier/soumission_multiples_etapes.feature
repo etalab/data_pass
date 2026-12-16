@@ -722,6 +722,7 @@ Plan du scénario: Je soumets une demande d’habilitation d’un éditeur avec 
     Exemples:
       | Nom du formulaire        | Nom de l'éditeur |
       | Gertrude                 | Studio 1247      |
+      | Millibase                | APIDEV           |
       | Hoptis Petite enfance    | Hoptis Software  |
       | Françoise Petite enfance | Respublicia      |
 

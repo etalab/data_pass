@@ -3637,6 +3637,37 @@ api-particulier-devolis:
     modalities:
       - params
 
+api-particulier-apidev-millibase:
+  name: Millibase
+  description: Tarification PSU dans les établissements d’accueil du jeune enfant
+  authorization_request: APIParticulier
+  use_case: tarification_eaje
+  service_provider_id: apidev
+  introduction: *api_particulier_introduction_editor_with_fixed_scopes
+  steps: *api_particulier_editor_steps_with_fixed_scopes
+  static_blocks: *api_particulier_editor_static_blocks_with_fixed_scopes
+  scopes_config:
+    disabled: &api_particulier_apidev_millibase_scopes
+      - cnav_participation_familiale_eaje_allocataires
+      - cnav_participation_familiale_eaje_enfants
+      - cnav_participation_familiale_eaje_adresse
+      - cnav_participation_familiale_eaje_parametres_calcul
+      - cnav_participation_familiale_eaje_dossier_allocataire
+    displayed: *api_particulier_apidev_millibase_scopes
+  initialize_with:
+    intitule: Tarification d’accueil du jeune enfant par un EAJE bénéficiant de la PSU
+    description: |
+      Gestion de la tarification des établissements d’accueil du jeune enfant pour les établissements qui ont une convention Prestation de service unique (PSU)
+    cadre_juridique_nature: *api_particulier_cadre_juridique_nature_socle_general
+    scopes: *api_particulier_apidev_millibase_scopes
+    contact_technique_email: "<%= FormPrefillCredential.fetch(:api_particulier_apidev_contact_technique_email, placeholder: 'tech-millibase@yopmail.com') %>"
+    contact_technique_given_name: "<%= FormPrefillCredential.fetch(:api_particulier_apidev_contact_technique_given_name, placeholder: 'Jean') %>"
+    contact_technique_family_name: "<%= FormPrefillCredential.fetch(:api_particulier_apidev_contact_technique_family_name, placeholder: 'Dupont') %>"
+    contact_technique_phone_number: "<%= FormPrefillCredential.fetch(:api_particulier_apidev_contact_technique_phone_number, placeholder: '0836656565') %>"
+    contact_technique_job_title: Chef d’entreprise
+    modalities:
+      - params
+
 api-particulier-jdm-apps-petite-enfance:
   name: Hugo
   description: Tarification PSU dans les établissements d’accueil du jeune enfant
