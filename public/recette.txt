@@ -5,3 +5,6 @@ Base : develop @ 0bced3f78
   DPP-444    #1926   2de98164c  feature/dpp-444-api-entreprise-ajouter-les-4-scopes-de-lapi
   DPP-449            e4f583f63  recette-support/dpp-449
   DPP-429            76ae2b90b  recette-support/dpp-429
+
+2026-12-16 09:13 — ajout
+  DPP-444    #1926   413b9066b  feature/dpp-444-api-entreprise-ajouter-les-4-scopes-de-lapi
