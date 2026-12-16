@@ -42,11 +42,11 @@
             <p class="grp__title" id="<%= group_id %>-title"><%= group[:name] %></p>
             <p class="grp__sum" id="<%= self.class.group_count_dom_id(requested_rulebook, group_index) %>"><%= t('.group_count', count: requested_rulebook.checked_count(group[:claims])) %></p>
           </div>
-          <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="<%= group_id %>">
+          <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="<%= just_added? %>" aria-controls="<%= group_id %>">
             <span class="wx-when-collapsed"><%= t('.show_claims') %></span><span class="wx-when-expanded"><%= t('.hide_claims') %></span><span class="fr-sr-only"><%= t('.group_sr', group: group[:name]) %></span>
           </button>
         </div>
-        <div class="grp__body fr-collapse" id="<%= group_id %>">
+        <div class="grp__body fr-collapse<%= ' fr-collapse--expanded' if just_added? %>" id="<%= group_id %>">
           <fieldset class="fr-fieldset fr-mb-0" aria-labelledby="<%= group_id %>-title">
             <% group[:claims].each do |claim| %>
               <% mentions = claim_mentions(claim) %>
