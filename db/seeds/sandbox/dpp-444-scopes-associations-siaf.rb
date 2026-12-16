@@ -12,7 +12,7 @@
 # Les formulaires eux-mêmes se recettent en démarrant une nouvelle demande sur
 # chaque formulaire API Entreprise : aucune donnée à préparer.
 
-require Rails.root.join('db/migrate/20261211100000_backfill_associations_mi_siaf_scopes.rb')
+require Rails.root.join('db/migrate/20261216100000_backfill_associations_mi_siaf_scopes.rb')
 
 dpp444_applicant = User.find_by!(email: 'dem-historique@yopmail.com')
 dpp444_requests = Seeds::AuthorizationRequestInState.new(nil)
