@@ -84,10 +84,7 @@ fr:
       confirmation_modal_component:
         delete_use_modal:
           title: Supprimer l’utilisation prévue « %{name} » ?
-          detail:
-            zero: Elle ne demande encore aucune donnée.
-            one: Elle demande %{count} donnée, qui sera retirée avec elle.
-            other: Elle demande %{count} données, qui seront retirées avec elle.
+          detail: "%{totals}. Sa finalité et sa politique de confidentialité seront aussi retirées de la demande."
           warning: Vous ne pourrez pas annuler cette suppression.
           confirm: Supprimer l’utilisation
           cancel: Annuler

@@ -11,6 +11,10 @@ RSpec.describe Molecules::WalletRegistry::ConfirmationModalComponent, type: :com
       expect(rendered).to have_css("h1#wallet-delete-use-#{use.id}-title", text: 'Supprimer l’utilisation prévue « Vérifier la majorité » ?')
     end
 
+    it 'counts the attestations and the data, and says the purpose and the privacy policy go with them' do
+      expect(rendered).to have_css("p#wallet-delete-use-#{use.id}-detail", exact_text: '1 attestation, 1 donnée demandée. Sa finalité et sa politique de confidentialité seront aussi retirées de la demande.')
+    end
+
     it 'deletes the use with the form of the step, and lets the applicant cancel' do
       expect(rendered).to have_css("button[type='submit'][formaction='/formulaires/registre-wallet/demande/#{authorization_request.id}/utilisations-prevues/#{use.id}'][name='_method'][value='delete'][formnovalidate]", text: 'Supprimer l’utilisation')
       expect(rendered).to have_css("button[type='button'][aria-controls='wallet-delete-use-#{use.id}']", text: 'Annuler')
