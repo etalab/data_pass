@@ -428,33 +428,45 @@ fr:
             wallet_intended_uses:
               wallet_intended_uses_missing: Ajoutez au moins une utilisation prévue.
             wallet_application_manager_family_name:
+              format: "%{message}"
               blank: Indiquez le nom du responsable de l’application.
             wallet_application_manager_given_name:
+              format: "%{message}"
               blank: Indiquez le prénom du responsable de l’application.
             wallet_application_manager_email:
+              format: "%{message}"
               blank: Indiquez l’adresse électronique du responsable de l’application.
               wallet_contact_email_format: &wallet_contact_email_format Indiquez une adresse électronique valide, par exemple nom@domaine.fr
             wallet_application_manager_phone_number:
+              format: "%{message}"
               blank: Indiquez le téléphone du responsable de l’application.
               wallet_contact_phone_format: &wallet_contact_phone_format Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00
             contact_technique_family_name:
+              format: "%{message}"
               blank: Indiquez le nom du contact technique.
             contact_technique_given_name:
+              format: "%{message}"
               blank: Indiquez le prénom du contact technique.
             contact_technique_email:
+              format: "%{message}"
               blank: Indiquez l’adresse électronique du contact technique.
               wallet_contact_email_format: *wallet_contact_email_format
             contact_technique_phone_number:
+              format: "%{message}"
               blank: Indiquez le téléphone du contact technique.
               wallet_contact_phone_format: *wallet_contact_phone_format
             delegue_protection_donnees_family_name:
+              format: "%{message}"
               blank: Indiquez le nom du délégué à la protection des données.
             delegue_protection_donnees_given_name:
+              format: "%{message}"
               blank: Indiquez le prénom du délégué à la protection des données.
             delegue_protection_donnees_email:
+              format: "%{message}"
               blank: Indiquez l’adresse électronique du délégué à la protection des données.
               wallet_contact_email_format: *wallet_contact_email_format
             delegue_protection_donnees_phone_number:
+              format: "%{message}"
               wallet_contact_phone_format: *wallet_contact_phone_format
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
