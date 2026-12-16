@@ -35,6 +35,21 @@ Aucun chemin de suppression de compte n’existe aujourd’hui. Celui qui sera
 écrit devra traiter les utilisateurs auteurs d’événements, qui ne peuvent plus
 être supprimés.
 
+## Certification du dirigeant
+
+Chaque vérification réussie par ProConnect Dirigeant écrit une ligne
+`WalletRegistry::ExecutiveCertification` : utilisateur, organisation, SIREN,
+SIRET, `sub`, `acr`, `amr`, identifiant de session ProConnect (`sid`),
+fournisseur d’identité (`idp_id`), heure d’authentification (`auth_time`) et
+heure de la vérification. Ces identifiants permettent de retrouver la connexion
+dans les journaux de ProConnect. La ligne ne dépend pas du rattachement de
+l’utilisateur à l’organisation : elle survit à son départ, et l’utilisateur
+comme l’organisation ne peuvent plus être supprimés tant qu’elle existe.
+
+L’événement `executive_certification` du journal d’une demande pointe vers la
+certification qui l’a rendue possible. La certification porte les mêmes colonnes
+de durée de vie que les événements, avec la règle `registre_wallet`.
+
 ## Durée de vie d’un événement
 
 Deux colonnes, posées à des moments différents :

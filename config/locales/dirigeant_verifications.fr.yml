@@ -2,7 +2,7 @@ fr:
   dirigeant_verifications:
     show:
       title: Vérifier mon statut de dirigeant
-      description: ProConnect rapproche votre identité FranceConnect de la liste des dirigeants de l’entreprise, tirée du répertoire Sirene et du registre national des entreprises. Cette vérification n’est pas enregistrée.
+      description: ProConnect rapproche votre identité FranceConnect de la liste des dirigeants de l’entreprise, tirée du répertoire Sirene et du registre national des entreprises. DataPass garde la trace de chaque vérification réussie.
       organization: "Organisation vérifiée : %{name} (SIRET %{siret})"
       submit: Vérifier avec ProConnect
       sign_in_description: Vous vous connectez d’abord avec ProConnect et la double authentification, puis ProConnect vérifie aussitôt que vous dirigez l’entreprise choisie.
