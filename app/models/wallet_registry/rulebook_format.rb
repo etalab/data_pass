@@ -1,6 +1,13 @@
 class WalletRegistry::RulebookFormat
   attr_reader :type_identifier
 
+  def self.offered(sd_jwt_vct:, mdoc_doctype:)
+    [
+      (WalletRegistry::RulebookFormat::SdJwt.new(sd_jwt_vct) if sd_jwt_vct.present?),
+      (WalletRegistry::RulebookFormat::Mdoc.new(mdoc_doctype) if mdoc_doctype.present?)
+    ].compact
+  end
+
   def initialize(type_identifier)
     @type_identifier = type_identifier
   end

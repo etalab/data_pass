@@ -21,10 +21,7 @@ class WalletRegistry::Rulebook < ApplicationRecord
   scope :for_catalog, -> { available.includes(:claims).order(:name) }
 
   def formats
-    [
-      (WalletRegistry::RulebookFormat::SdJwt.new(format_sd_jwt_vct) if format_sd_jwt_vct.present?),
-      (WalletRegistry::RulebookFormat::Mdoc.new(format_mdoc_doctype) if format_mdoc_doctype.present?)
-    ].compact
+    WalletRegistry::RulebookFormat.offered(sd_jwt_vct: format_sd_jwt_vct, mdoc_doctype: format_mdoc_doctype)
   end
 
   def format_labels

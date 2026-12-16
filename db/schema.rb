@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_100002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -772,6 +772,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
     t.bigint "rulebook_claim_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "sd_jwt_path", array: true
+    t.string "mdoc_path", array: true
     t.index ["intended_use_rulebook_id", "rulebook_claim_id"], name: "index_wallet_registry_intended_use_claims_unicity", unique: true
     t.index ["rulebook_claim_id"], name: "index_wallet_registry_intended_use_claims_on_rulebook_claim_id"
   end
@@ -781,6 +783,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
     t.bigint "rulebook_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "sd_jwt_vct"
+    t.string "mdoc_doctype"
+    t.datetime "formats_copied_at"
     t.index ["intended_use_id", "rulebook_id"], name: "index_wallet_registry_intended_use_rulebooks_unicity", unique: true
     t.index ["intended_use_id"], name: "idx_on_intended_use_id_2f2127cbf9"
     t.index ["rulebook_id"], name: "index_wallet_registry_intended_use_rulebooks_on_rulebook_id"
