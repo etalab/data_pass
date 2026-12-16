@@ -1,6 +1,6 @@
 <% attribute = :wallet_service_name_proof %>
 <% errors = f.object.errors.full_messages_for(attribute) %>
-<% attached_file = f.object.public_send(attribute).find(&:persisted?) %>
+<% attached_file = f.object.public_send(attribute).find { |file| file.persisted? || (file.blob.persisted? && errors.none?) } %>
 <% messages_id = "#{f.field_id(attribute)}-messages" %>
 
 <%= tag.div class: ['fr-upload-group', 'fr-mb-3w', ('fr-upload-group--error' if errors.any?)] do %>
@@ -15,6 +15,9 @@
     aria: { required: attached_file.nil?, describedby: (messages_id if errors.any?) } %>
   <% if errors.any? %>
     <p class="fr-error-text" id="<%= messages_id %>"><%= errors.to_sentence %></p>
+  <% end %>
+  <% if attached_file && !attached_file.persisted? %>
+    <%= hidden_field_tag "#{f.object_name}[#{attribute}][]", attached_file.blob.signed_id, id: nil %>
   <% end %>
   <% if attached_file %>
     <p class="fr-text--sm fr-mt-1w fr-mb-0"><%= f.wording_for('wallet_service_name_proof.attached', filename: attached_file.filename) %></p>
