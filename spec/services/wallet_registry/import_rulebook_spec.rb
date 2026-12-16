@@ -38,6 +38,18 @@ RSpec.describe WalletRegistry::ImportRulebook do
     expect(rulebook.claims.pluck(:identifier)).to eq(['last_name'])
   end
 
+  it 'refuses to delete a data requested by an intended use, and keeps the rulebook as it was' do
+    rulebook = described_class.call(payload)
+    use = create(:authorization_request, :registre_wallet, fill_all_attributes: true).wallet_intended_uses.first
+    use.add_rulebook(rulebook).claim_ids = rulebook.claims.ids
+    use.save!
+    renamed_claim = payload['claims'].first.merge('identifier' => 'last_name')
+
+    expect { described_class.call(payload.merge('name' => 'Carte étudiante', 'claims' => [renamed_claim])) }
+      .to raise_error(described_class::RequestedClaimRemoved, /carte_etudiant v1 : family_name/)
+    expect(rulebook.reload).to have_attributes(name: 'Carte d’étudiant', claims: [have_attributes(identifier: 'family_name')])
+  end
+
   it 'refuses a rulebook without any format' do
     expect { described_class.call(payload.except('format_sd_jwt_vct')) }.to raise_error(ActiveRecord::RecordInvalid, /au moins un format/)
   end
