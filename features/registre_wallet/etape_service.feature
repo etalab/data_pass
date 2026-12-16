@@ -167,6 +167,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Et la page contient "Fichier joint : dummy.pdf"
     Quand je remplis "Description du service" avec "Location de vélos en libre-service."
     Et je clique sur "Suivant"
+    Et je remplis l’étape « Les utilisations prévues » du registre wallet
     Alors la page ne contient pas "à corriger avant de continuer"
     Et la page contient "dummy.pdf (non publié)"
 
