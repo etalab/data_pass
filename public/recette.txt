@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-16-2
+Base : develop @ 9060fd3d4
+
+2026-12-16 13:17 — construction
+  DPP-209    #1932   ac8de460b  feature/dpp-209-us-declarer-les-utilisations-prevues-des
