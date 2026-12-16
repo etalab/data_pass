@@ -1,0 +1,290 @@
+# Relevé manuel du catalogue des rulebooks de la Commission (DPP-205), provisoire.
+# Chargé en base par : bin/rails wallet_registry:load_manual_reading
+# Mode opératoire : docs/technique/registre_wallet_referentiel_attestations.md
+# Une entrée par version en service. Une version absente du relevé est retirée du catalogue au chargement.
+# Les clés sont les colonnes des tables : une clé inconnue fait échouer l’import, une clé omise est vidée en base.
+source: eu_catalog
+provisional: true
+source_details:
+  method: manual
+  catalog_api: "Aucune adresse publique pour l’API du catalogue (TS11 §5.3) au 17/11/2026 : reprise manuelle des rulebooks."
+  repository: "https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog"
+  commit: "36f8adcf91"
+  last_change: "2026-07-20"
+  read_on: "2026-11-17"
+
+rulebooks:
+  - identifier: pid
+    version: "1.7"
+    name: "Données d’identification personnelle (PID)"
+    category: "PID"
+    version_label: "Rulebook v1.7 du 17/07/2026"
+    documentation_url: "https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md"
+    schema_uri: ~
+    keywords: "identité nom prénom naissance adresse nationalité photo email téléphone"
+    format_sd_jwt_vct: "urn:eudi:pid:1"
+    format_mdoc_doctype: "eu.europa.ec.eudi.pid.1"
+    groups:
+      - name: "Identité"
+        claims:
+          - identifier: family_name
+            label: "Nom"
+            description: "Nom de famille actuel de l’usager."
+            requirement: mandatory
+            sd_jwt_path: [family_name]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, family_name]
+          - identifier: given_name
+            label: "Prénoms"
+            description: "Prénoms actuels de l’usager."
+            requirement: mandatory
+            sd_jwt_path: [given_name]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, given_name]
+          - identifier: nationality
+            label: "Nationalité(s)"
+            description: "Une ou plusieurs nationalités, en codes pays à deux lettres."
+            requirement: mandatory
+            sd_jwt_path: [nationalities]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, nationality]
+          - identifier: portrait
+            label: "Photo du visage"
+            description: "Photo d’identité de face, sauf si l’usager a refusé de la fournir."
+            requirement: mandatory
+            sd_jwt_path: [picture]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, portrait]
+          - identifier: sex
+            label: "Sexe"
+            description: "Sexe de l’usager, sous forme de code numérique."
+            requirement: optional_by_country
+            sd_jwt_path: [sex]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, sex]
+          - identifier: family_name_birth
+            label: "Nom de naissance"
+            description: "Nom de famille de l’usager à sa naissance."
+            requirement: optional_by_country
+            sd_jwt_path: [birth_family_name]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, family_name_birth]
+          - identifier: given_name_birth
+            label: "Prénoms de naissance"
+            description: "Prénoms de l’usager à sa naissance."
+            requirement: optional_by_country
+            sd_jwt_path: [birth_given_name]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, given_name_birth]
+          - identifier: personal_administrative_number
+            label: "Numéro administratif personnel"
+            description: "Numéro unique attribué à l’usager par le fournisseur de l’attestation."
+            requirement: optional_by_country
+            sd_jwt_path: [personal_administrative_number]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, personal_administrative_number]
+      - name: "Naissance"
+        claims:
+          - identifier: birth_date
+            label: "Date de naissance"
+            description: "Jour, mois et année de naissance de l’usager."
+            requirement: mandatory
+            sd_jwt_path: [birthdate]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, birth_date]
+          - identifier: birth_place
+            label: "Lieu de naissance"
+            description: "Pays, région ou commune de naissance de l’usager."
+            requirement: mandatory
+            sd_jwt_path: [place_of_birth]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, place_of_birth]
+      - name: "Adresse"
+        claims:
+          - identifier: resident_address
+            label: "Adresse complète"
+            description: "Adresse complète où l’usager réside ou peut être joint."
+            requirement: optional_by_country
+            sd_jwt_path: [address, formatted]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_address]
+          - identifier: resident_street
+            label: "Rue et numéro"
+            description: "Nom de la rue, avec le numéro."
+            requirement: optional_by_country
+            sd_jwt_path: [address, street_address]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_street]
+          - identifier: resident_house_number
+            label: "Numéro dans la rue"
+            description: "Numéro dans la rue, seul."
+            requirement: optional_by_country
+            sd_jwt_path: [address, house_number]
+          - identifier: resident_postal_code
+            label: "Code postal"
+            description: "Code postal du lieu de résidence."
+            requirement: optional_by_country
+            sd_jwt_path: [address, postal_code]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_postal_code]
+          - identifier: resident_city
+            label: "Commune"
+            description: "Commune de résidence."
+            requirement: optional_by_country
+            sd_jwt_path: [address, locality]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_city]
+          - identifier: resident_state
+            label: "Région"
+            description: "Région, département ou province de résidence."
+            requirement: optional_by_country
+            sd_jwt_path: [address, region]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_state]
+          - identifier: resident_country
+            label: "Pays de résidence"
+            description: "Pays de résidence, en code pays à deux lettres."
+            requirement: optional_by_country
+            sd_jwt_path: [address, country]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, resident_country]
+      - name: "Contact"
+        claims:
+          - identifier: email_address
+            label: "Adresse électronique"
+            description: "Adresse électronique de l’usager."
+            requirement: optional_by_country
+            sd_jwt_path: [email]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, email_address]
+          - identifier: mobile_phone_number
+            label: "Téléphone mobile"
+            description: "Numéro de téléphone mobile, au format international."
+            requirement: optional_by_country
+            sd_jwt_path: [phone_number]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, mobile_phone_number]
+      - name: "Document"
+        claims:
+          - identifier: issuing_authority
+            label: "Autorité de délivrance"
+            description: "Administration qui a délivré l’attestation."
+            requirement: mandatory
+            sd_jwt_path: [issuing_authority]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, issuing_authority]
+          - identifier: issuing_country
+            label: "Pays de délivrance"
+            description: "Pays qui a délivré l’attestation."
+            requirement: mandatory
+            sd_jwt_path: [issuing_country]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, issuing_country]
+          - identifier: issuance_date
+            label: "Date de délivrance"
+            description: "Début de la validité administrative de l’attestation."
+            requirement: optional_by_country
+            sd_jwt_path: [date_of_issuance]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, issuance_date]
+          - identifier: expiry_date
+            label: "Date de fin de validité"
+            description: "Fin de la validité administrative de l’attestation."
+            requirement: optional_by_country
+            sd_jwt_path: [date_of_expiry]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, expiry_date]
+          - identifier: document_number
+            label: "Numéro du document"
+            description: "Numéro attribué à l’attestation par son fournisseur."
+            requirement: optional_by_country
+            sd_jwt_path: [document_number]
+            mdoc_path: [eu.europa.ec.eudi.pid.1, document_number]
+
+  - identifier: mdl
+    version: "ARF-3.02"
+    name: "Permis de conduire mobile"
+    category: ~
+    version_label: "Rulebook ARF 3.02, document de travail"
+    documentation_url: "https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/mdl/mdl-rulebook.md"
+    schema_uri: ~
+    provisional_note: "Le rulebook renvoie à l’ISO/IEC 18013-5 sans lister les données : liste reprise du prototype V1, à confirmer."
+    keywords: "permis conduire âge majeur majorité plus de 18 ans catégories adresse photo"
+    format_mdoc_doctype: "org.iso.18013.5.1.mDL"
+    groups:
+      - name: "Titulaire"
+        claims:
+          - identifier: family_name
+            label: "Nom"
+            description: "Nom de famille du titulaire du permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, family_name]
+          - identifier: given_name
+            label: "Prénoms"
+            description: "Prénoms du titulaire du permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, given_name]
+          - identifier: birth_date
+            label: "Date de naissance"
+            description: "Date de naissance du titulaire."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, birth_date]
+          - identifier: portrait
+            label: "Photo du visage"
+            description: "Photo du titulaire figurant sur le permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, portrait]
+          - identifier: birth_place
+            label: "Lieu de naissance"
+            description: "Lieu de naissance du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, birth_place]
+          - identifier: nationality
+            label: "Nationalité"
+            description: "Nationalité du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, nationality]
+          - identifier: sex
+            label: "Sexe"
+            description: "Sexe du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, sex]
+      - name: "Âge"
+        claims:
+          - identifier: age_over_18
+            label: "Plus de 18 ans"
+            description: "Indique seulement si le titulaire a plus de 18 ans, sans sa date de naissance."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, age_over_18]
+          - identifier: age_in_years
+            label: "Âge en années"
+            description: "Âge du titulaire, en années."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, age_in_years]
+          - identifier: age_birth_year
+            label: "Année de naissance"
+            description: "Année de naissance du titulaire, seule."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, age_birth_year]
+      - name: "Permis"
+        claims:
+          - identifier: driving_privileges
+            label: "Catégories de permis"
+            description: "Catégories de véhicules que le titulaire peut conduire."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, driving_privileges]
+          - identifier: document_number
+            label: "Numéro du permis"
+            description: "Numéro du permis de conduire."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, document_number]
+          - identifier: issue_date
+            label: "Date de délivrance"
+            description: "Date de délivrance du permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, issue_date]
+          - identifier: expiry_date
+            label: "Date de fin de validité"
+            description: "Date de fin de validité du permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, expiry_date]
+          - identifier: issuing_country
+            label: "Pays de délivrance"
+            description: "Pays qui a délivré le permis."
+            requirement: mandatory
+            mdoc_path: [org.iso.18013.5.1, issuing_country]
+      - name: "Adresse"
+        claims:
+          - identifier: resident_address
+            label: "Adresse"
+            description: "Adresse du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, resident_address]
+          - identifier: resident_city
+            label: "Commune"
+            description: "Commune de résidence du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, resident_city]
+          - identifier: resident_postal_code
+            label: "Code postal"
+            description: "Code postal du titulaire."
+            requirement: optional_by_issuer
+            mdoc_path: [org.iso.18013.5.1, resident_postal_code]
