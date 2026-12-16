@@ -183,11 +183,10 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Et le brouillon du registre wallet compte 1 utilisation prévue
 
   @javascript
-  Scénario: Les données d’une attestation ajoutée sont repliées, et l’erreur disparaît dès qu’on coche (CA3)
+  Scénario: Les données d’une attestation juste ajoutée sont ouvertes, et l’erreur disparaît dès qu’on coche (CA3, DPP-459)
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
     Et j’ajoute l’attestation "Permis de conduire mobile" à la dernière utilisation
-    Alors la page contient "Afficher les données"
-    Et la page ne contient pas "Masquer les données"
+    Alors la page contient "Masquer les données"
     Quand je clique sur "Suivant"
     Alors la page contient "Cochez au moins une donnée dans cette attestation, ou retirez-la."
     Quand je coche les données "Plus de 18 ans" de la dernière utilisation
