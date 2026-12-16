@@ -24,8 +24,8 @@ minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</T
 add_contacts = lambda do |request, suffix, phone_prefix|
   {
     wallet_application_manager: %w[Camille Responsable camille.responsable],
-    wallet_technical_contact: %w[Noé Technique noe.technique],
-    wallet_data_protection_officer: %w[Inès Protection ines.protection],
+    contact_technique: %w[Noé Technique noe.technique],
+    delegue_protection_donnees: %w[Inès Protection ines.protection],
   }.each_with_index do |(contact_type, (given_name, family_name, email_local_part)), index|
     request.public_send(:"#{contact_type}_given_name=", given_name)
     request.public_send(:"#{contact_type}_family_name=", family_name)
@@ -49,7 +49,7 @@ submitted_request = lambda do |email, contacts:, proof_filename:, **attributes|
   )
   AuthorizationRequestIdentity.new(request).copy_from_organization
   use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
-  use.add_attestation(driving_licence).selected_claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
+  use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
   add_contacts.call(request, *contacts)
   request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: proof_filename, content_type: 'application/pdf')
   request.save!(validate: false)

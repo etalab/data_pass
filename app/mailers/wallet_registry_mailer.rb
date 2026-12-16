@@ -27,7 +27,7 @@ class WalletRegistryMailer < ApplicationMailer
   def registration_to_data_protection_officer
     prepare_registration
 
-    mail(to: @authorization_request.wallet_data_protection_officer_email, subject: t('.subject'))
+    mail(to: @authorization_request.delegue_protection_donnees_email, subject: t('.subject'))
   end
 
   private
