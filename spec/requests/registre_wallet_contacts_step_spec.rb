@@ -63,6 +63,7 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('11 points à corriger avant de continuer', "href=\"##{param_key}_wallet_application_manager_family_name\"", 'Indiquez le téléphone du contact technique.')
       expect(response.body).not_to include("href=\"##{param_key}_delegue_protection_donnees_phone_number\"")
+      expect(response.parsed_body.at_css("##{param_key}_wallet_application_manager_family_name-messages").text.squish).to eq('Indiquez le nom du responsable de l’application.')
     end
   end
 
@@ -74,6 +75,12 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
       expect(response.body).to include('Contact technique : adresse électronique non valide', 'Délégué à la protection des données (DPO) : numéro de téléphone non valide')
       expect(response.body).to include('Indiquez une adresse électronique valide, par exemple nom@domaine.fr', 'Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00')
       expect(response.body).to include("#{param_key}_contact_technique_email-messages")
+    end
+
+    it 'does not put the field label before the message under the field (RG6)' do
+      messages = %w[contact_technique_email delegue_protection_donnees_phone_number].map { |field| response.parsed_body.at_css("##{param_key}_#{field}-messages").text.squish }
+
+      expect(messages).to eq(['Indiquez une adresse électronique valide, par exemple nom@domaine.fr', 'Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00'])
     end
   end
 
