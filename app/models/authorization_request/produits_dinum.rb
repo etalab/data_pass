@@ -11,5 +11,7 @@ class AuthorizationRequest::ProduitsDinum < AuthorizationRequest
       options: { except: %w[phone_number job_title] }
   end
 
+  add_attribute :precisions_nature_organisme
+
   add_checkbox :responsable_traitement_informed
 end
