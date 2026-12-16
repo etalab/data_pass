@@ -2,13 +2,14 @@ class Molecules::WalletRegistry::OrganizationSummaryComponent < ApplicationCompo
   include Molecules::WalletRegistry::IdentityFormatting
   include Molecules::WalletRegistry::PhoneFormatting
 
-  def initialize(authorization_request:)
+  def initialize(authorization_request:, audience: :applicant)
     @authorization_request = authorization_request
+    @audience = audience
   end
 
   private
 
-  attr_reader :authorization_request
+  attr_reader :authorization_request, :audience
 
   def legal_name
     authorization_request.identity_legal_name.presence || missing_identity_value
