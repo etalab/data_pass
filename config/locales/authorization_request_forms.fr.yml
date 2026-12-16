@@ -1515,6 +1515,13 @@ fr:
         label: Téléphone (facultatif)
 
     api_indicateurs_sociaux:
+      legal:
+        subtitle: Nous avons besoin de connaître le cadre juridique qui autorise votre organisation à accéder à ces données.
+      personal_data:
+        subtitle: "Les données ne peuvent être conservées indéfiniment : une durée de conservation doit être déterminée en fonction de l’objectif ayant conduit à la collecte de ces données."
+        title: Comment seront traitées ces données ?
+      steps:
+        personal_data: Le traitement des données
       description:
         hint: Précisez si vous travaillez à l’échelle de l’entreprise (SIREN) ou de l’établissement (SIRET).
         label: Description du projet (à quoi va-t-il servir (finalité) ? qui l’utilisera ?)

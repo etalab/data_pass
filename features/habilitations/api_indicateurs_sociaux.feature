@@ -35,6 +35,21 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page contient "c’est elle qui utilisera les indicateurs au quotidien"
     Et aucun bloc de contact "Contact technique" n'est affiché
 
+  Scénario: Je lis un formulaire qui parle de « données » et non de « données personnelles »
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Alors la page contient "Nous avons besoin de connaître le cadre juridique qui autorise votre organisation à accéder à ces données."
+    Et la page ne contient pas "données personnelles"
+    Quand je renseigne le cadre légal
+    Et je clique sur "Suivant"
+    Et je coche "Stock Turnover Rémunération"
+    Et je clique sur "Suivant"
+    Alors la page contient "Comment seront traitées ces données ?"
+    Et la page contient "Les données ne peuvent être conservées indéfiniment"
+    Et la page contient "Le traitement des données"
+    Et la page ne contient pas "données personnelles"
+
   Scénario: Je soumets une demande d'habilitation valide
     * je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     * je renseigne les infos de bases du projet
