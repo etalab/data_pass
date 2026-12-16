@@ -11,5 +11,5 @@ class AuthorizationRequest::APIIndicateursSociaux < AuthorizationRequest
     presence: true, if: -> { need_complete_validation?(:scopes) }
   })
 
-  contact :contact_technique, validation_condition: ->(record) { record.need_complete_validation?(:contacts) }
+  contact :contact_metier, validation_condition: ->(record) { record.need_complete_validation?(:contacts) }
 end

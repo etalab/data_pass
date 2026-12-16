@@ -19,6 +19,22 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page ne contient pas "Maquette du projet"
     Et la page contient "Volumétrie approximative"
 
+  Scénario: Je vois les personnes à renseigner pour ma demande
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Et je renseigne le cadre légal
+    Et je clique sur "Suivant"
+    Et je coche "Stock Turnover Rémunération"
+    Et je clique sur "Suivant"
+    Et je renseigne les infos concernant les données personnelles
+    Et je clique sur "Suivant"
+    Alors le bloc de contact "Responsable de traitement" est affiché
+    Et le bloc de contact "Délégué à la protection des données" est affiché
+    Et le bloc de contact "Contact métier" est affiché
+    Et la page contient "c’est elle qui utilisera les indicateurs au quotidien"
+    Et aucun bloc de contact "Contact technique" n'est affiché
+
   Scénario: Je soumets une demande d'habilitation valide
     * je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     * je renseigne les infos de bases du projet
@@ -34,7 +50,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     * je renseigne les infos concernant les données personnelles
     * je clique sur "Suivant"
     * je renseigne les informations des contacts RGPD
-    * je renseigne les informations du contact technique
+    * je renseigne les informations du contact métier
     * je clique sur "Suivant"
 
     * j'adhère aux conditions générales
