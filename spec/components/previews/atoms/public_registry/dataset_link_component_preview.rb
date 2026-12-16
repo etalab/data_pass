@@ -6,7 +6,7 @@
 #
 # **Où** : registre public, dans l’encart « Source » de la fiche
 # (`Molecules::PublicRegistry::SourceCalloutComponent`) et dans l’encart « Télécharger le
-# registre » du panneau latéral de la liste.
+# registre » en bas de la liste.
 class Atoms::PublicRegistry::DatasetLinkComponentPreview < ApplicationPreview
   # @label 1. Lien vers data.gouv.fr
   #

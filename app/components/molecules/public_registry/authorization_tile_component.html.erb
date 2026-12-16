@@ -1,0 +1,21 @@
+<div class="fr-tile fr-enlarge-link fr-tile--horizontal r-code">
+  <div class="fr-tile__body">
+    <div class="fr-tile__content">
+      <div class="fr-tile__start">
+        <ul class="fr-badges-group">
+          <li><%= render status_badge %></li>
+          <li><%= render origin_badge %></li>
+        </ul>
+      </div>
+      <h2 class="fr-tile__title">
+        <a class="fr-tile__link" href="<%= url %>"><%= title %></a>
+      </h2>
+      <p class="fr-tile__desc"><%= description %></p>
+    </div>
+  </div>
+  <div class="fr-tile__header fr-hidden fr-unhidden-sm">
+    <div class="fr-tile__pictogram">
+      <span class="fr-icon-award-fill fr-icon--lg fr-text-action-high--blue-france" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>

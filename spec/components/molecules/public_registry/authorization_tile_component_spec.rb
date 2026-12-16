@@ -17,13 +17,22 @@ RSpec.describe Molecules::PublicRegistry::AuthorizationTileComponent, type: :com
     expect(page_content).to have_css('div.fr-tile.fr-tile--horizontal.fr-enlarge-link.r-code h2.fr-tile__title a.fr-tile__link[href="/registre-public/H44120"]')
   end
 
+  it 'renders a decorative blue award pictogram in the tile header, after the body as in the DSFR markup' do
+    expect(page_content).to have_css('div.fr-tile > div.fr-tile__body + div.fr-tile__header > div.fr-tile__pictogram > span.fr-icon-award-fill.fr-icon--lg.fr-text-action-high--blue-france[aria-hidden="true"]', visible: :all)
+    expect(page_content).to have_no_css('img')
+  end
+
+  it 'hides the pictogram below the small breakpoint, to leave the full width to the text' do
+    expect(page_content).to have_css('div.fr-tile__header.fr-hidden.fr-unhidden-sm', visible: :all)
+  end
+
   it 'adds the service to the link text for screen readers only' do
     expect(page_content).to have_css('a.fr-tile__link', text: 'Ville de Clamart · APIParticulier')
     expect(page_content).to have_css('a.fr-tile__link span.fr-sr-only', text: '· APIParticulier')
   end
 
-  it 'renders the status badge before the origin badge' do
-    badges = page_content.css('.fr-tile__start p.fr-badge')
+  it 'renders the status badge before the origin badge, in a DSFR badges group' do
+    badges = page_content.css('.fr-tile__start ul.fr-badges-group > li > p.fr-badge')
 
     expect(badges.map { |badge| badge.text.strip }).to eq(['Active', 'Habilitation DataPass'])
     expect(badges.first[:class]).to include('fr-badge--success', 'fr-badge--sm')
