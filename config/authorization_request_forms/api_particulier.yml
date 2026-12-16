@@ -38,12 +38,12 @@ api-particulier-familea: &api_particulier_familea
   introduction: &api_particulier_introduction_editor_with_editable_scopes |
     Ce formulaire simplifié vous permet d’obtenir une habilitation pour le logiciel %{form_name} de l’éditeur %{service_provider_name}.
     <br />
-    Une partie des informations contractuelles sont fixes et ne peuvent être modifiées.
+    Une partie des informations contractuelles est fixe et ne peut être modifiée.
     <br />
     Celles-ci vous seront résumées à la fin, et ne nécessitent aucune intervention de votre part.
     <br />
     <br />
-    Assurez-vous d’être en possession de la délibération tarifaire justifiant l’usage de l’API, celle-ci vous sera demandé dans les prochaines étapes.
+    Assurez-vous d’être en possession de la délibération tarifaire justifiant l’usage de l’API, celle-ci vous sera demandée dans les prochaines étapes.
     <br />
     <br />
     Votre éditeur %{service_provider_name} propose au sein de son logiciel de traiter des données supplémentaires sur les allocataires. Vous pourrez cocher ces données dans les étapes suivantes. Avant de les sélectionner assurez-vous que votre délibération mentionne bien ces données.
@@ -226,12 +226,12 @@ api-particulier-arpege-concerto:
   introduction: &api_particulier_introduction_editor_with_fixed_scopes |
     Ce formulaire simplifié vous permet d'obtenir une habilitation pour le logiciel %{form_name} de l'éditeur %{service_provider_name}.
     <br />
-    Une partie des informations contractuelles sont fixes et ne peuvent être modifiées.
+    Une partie des informations contractuelles est fixe et ne peut être modifiée.
     <br />
     Celles-ci vous seront résumées à la fin, et ne nécessitent aucune intervention de votre part.
     <br />
     <br />
-    Assurez-vous d'être en possession de la délibération tarifaire justifiant l'usage de l'API, celle-ci vous sera demandé dans la prochaine étape.
+    Assurez-vous d'être en possession de la délibération tarifaire justifiant l'usage de l'API, celle-ci vous sera demandée dans la prochaine étape.
   steps: &api_particulier_editor_steps_with_fixed_scopes
     - name: basic_infos
     - name: legal
@@ -395,7 +395,7 @@ api-particulier-ccas-arche-mc2:
   introduction: &api_particulier_introduction_editor_ccas_with_fixed_scopes |+
     Ce formulaire simplifié vous permet d'obtenir une habilitation pour le logiciel %{form_name} de l'éditeur %{service_provider_name}.
     <br />
-    Une partie des informations contractuelles sont fixes et ne peuvent être modifiées.
+    Une partie des informations contractuelles est fixe et ne peut être modifiée.
     <br />
     Celles-ci vous seront résumées à la fin, et ne nécessitent aucune intervention de votre part.
   steps: *api_particulier_editor_steps_with_fixed_scopes
