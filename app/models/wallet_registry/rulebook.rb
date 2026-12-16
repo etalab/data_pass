@@ -1,0 +1,34 @@
+class WalletRegistry::Rulebook < ApplicationRecord
+  SOURCES = %w[eu_catalog national custom].freeze
+  SEARCH_CONDITION = <<~SQL.squish.freeze
+    unaccent(concat_ws(' ', wallet_registry_rulebooks.name, wallet_registry_rulebooks.keywords)) ILIKE unaccent(:pattern)
+    OR EXISTS (
+      SELECT 1 FROM wallet_registry_rulebook_claims
+      WHERE wallet_registry_rulebook_claims.rulebook_id = wallet_registry_rulebooks.id
+      AND unaccent(wallet_registry_rulebook_claims.label) ILIKE unaccent(:pattern)
+    )
+  SQL
+
+  has_many :claims, -> { order(:position) }, class_name: 'WalletRegistry::RulebookClaim', inverse_of: :rulebook, dependent: :destroy
+
+  validates :source, inclusion: { in: SOURCES }
+  validates :identifier, :version, :name, presence: true
+  validates :version, uniqueness: { scope: %i[source identifier] }
+  validate :offers_at_least_one_format
+
+  scope :available, -> { where(retired_at: nil) }
+  scope :search, ->(query) { where(SEARCH_CONDITION, pattern: "%#{sanitize_sql_like(query.squish)}%") if query.present? }
+
+  def formats
+    [
+      (WalletRegistry::RulebookFormat::SdJwt.new(format_sd_jwt_vct) if format_sd_jwt_vct.present?),
+      (WalletRegistry::RulebookFormat::Mdoc.new(format_mdoc_doctype) if format_mdoc_doctype.present?)
+    ].compact
+  end
+
+  private
+
+  def offers_at_least_one_format
+    errors.add(:base, :without_format) if formats.empty?
+  end
+end

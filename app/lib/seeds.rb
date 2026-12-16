@@ -15,6 +15,7 @@ class Seeds
   def perform
     create_data_providers
     create_organizations_and_accounts
+    WalletRegistry::RulebookSources::ManualReading.import!
 
     STEPS.each { |step| step.new(context).perform }
   end

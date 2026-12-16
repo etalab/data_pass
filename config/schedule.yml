@@ -10,6 +10,9 @@ staging: &deployed
   healthcheck:
     cron: '*/5 * * * *'
     class: 'HealthcheckJob'
+  load_wallet_registry_manual_reading:
+    cron: '0 * * * *'
+    class: 'LoadWalletRegistryManualReadingJob'
   rails_pulse_summary:
     cron: '5 * * * *'
     class: 'RailsPulse::SummaryJob'
