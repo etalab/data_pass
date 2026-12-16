@@ -40,6 +40,15 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
     Alors je vois 2 tuiles
     Et je vois 1 tuile "Manua Petite enfance"
 
+  Scénario: Je choisis Respublicia, qui a un formulaire de tarification enfance et un formulaire CCAS
+    Quand je démarre une nouvelle demande d'habilitation "API Particulier"
+    Et que je choisis "Votre éditeur"
+    Et que je clique sur "R"
+    Et que je choisis "Respublicia"
+    Alors je vois 2 tuiles
+    Et je vois 1 tuile "Tarification sur Quotient Familial des prestations"
+    Et je vois 1 tuile "Françoise CCAS"
+
   Plan du scénario: Je choisis un éditeur n’ayant qu’un formulaire
     Quand je démarre une nouvelle demande d'habilitation "API Particulier"
     Et que je choisis "Votre éditeur"
@@ -51,7 +60,6 @@ Fonctionnalité: Choix du type de formulalire pour API Particulier
 
     Exemples:
       | Initiale | Nom de l'éditeur | Nom du formulaire | Description                                        |
-      | R        | Respublicia      | Françoise         | Tarification sur Quotient Familial des prestations |
       | N        | Nexpublica       | Pegase            | Tarification des transports                        |
       | D        | Devolis          | Admitio           | Gestion de la vie étudiante                        |
 

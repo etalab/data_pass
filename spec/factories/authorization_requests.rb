@@ -550,6 +550,7 @@ FactoryBot.define do
       api-particulier-polycea
       api-particulier-edhec
       api-particulier-respublicia
+      api-particulier-respublicia-ccas
       api-particulier-nexpublica
       api-particulier-devolis
     ].each do |form_uid|
