@@ -16,4 +16,28 @@ RSpec.describe 'Header tagline on the wallet registry pages' do
 
     expect(tagline).to eq('Habilitations juridiques')
   end
+
+  context 'when the applicant opens the history of a registry request' do
+    let(:applicant) { create(:user) }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, applicant:) }
+
+    before do
+      sign_in(applicant)
+      get authorization_request_events_path(authorization_request)
+    end
+
+    it 'keeps the tagline of the wallet registry' do
+      expect(tagline).to eq('Habilitations et registre du portefeuille européen')
+    end
+  end
+
+  it 'keeps the usual tagline on the history of an authorization request' do
+    applicant = create(:user)
+    authorization_request = create(:authorization_request, :api_entreprise, :submitted, applicant:)
+    sign_in(applicant)
+
+    get authorization_request_events_path(authorization_request)
+
+    expect(tagline).to eq('Habilitations juridiques')
+  end
 end
