@@ -152,6 +152,12 @@ RSpec.describe 'Wallet registry, step « Le service »' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('Description du service : 15 caractères au moins, avec des mots', "href=\"##{param_key}_wallet_service_description\"")
     end
+
+    it 'asks under the field for one or two sentences of 15 characters at least' do
+      field_message = response.parsed_body.at_css("##{param_key}_wallet_service_description-messages")
+
+      expect(field_message.text.squish).to eq('Décrivez le service en une ou deux phrases, 15 caractères au moins.')
+    end
   end
 
   describe 'identifier already used by another service of the organization' do
