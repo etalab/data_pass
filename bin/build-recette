@@ -139,7 +139,7 @@ done
 } >"$workdir/$manifest"
 {
   echo
-  echo "$(date '+%F %H:%M') — $action"
+  echo "$(date '+%F %H:%M') - $action"
   for branch in "${branches[@]}"; do
     printf '  %-10s %-7s %s  %s\n' "$(ticket_of "$branch")" "$(pull_request_of "$branch")" \
       "$(git rev-parse --short "origin/$branch")" "$branch"
