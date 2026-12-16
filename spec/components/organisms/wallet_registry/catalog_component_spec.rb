@@ -18,11 +18,11 @@ RSpec.describe Organisms::WalletRegistry::CatalogComponent, type: :component do
     expect(rendered).to have_no_link('Revenir à l’utilisation prévue')
   end
 
-  it 'tells where to ask for a missing attestation' do
-    expect(rendered).to have_css('h2', text: 'Mon attestation n’est pas dans la liste')
+  it 'tells where to ask for a missing attestation, in an accordion closed at first' do
     support_email = authorization_request.definition.support_email
 
-    expect(rendered).to have_link(support_email, href: "mailto:#{support_email}")
+    expect(rendered).to have_css("section.fr-accordion h2.fr-accordion__title button.fr-accordion__btn[aria-expanded='false'][aria-controls='wallet-catalog-missing']", text: 'Mon attestation n’est pas dans la liste')
+    expect(rendered).to have_link(support_email, href: "mailto:#{support_email}", visible: :all)
   end
 
   context 'when shown on the full page' do
