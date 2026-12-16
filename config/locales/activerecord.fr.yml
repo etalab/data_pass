@@ -187,6 +187,8 @@ fr:
         contact_metier_job_title: Fonction du responsable métier
         habilitation_certifiee: Certification de votre habilitation
         lettre_habilitation_document: Lettre de votre DSI ou DNUM
+      authorization_request/produits_dinum:
+        precisions_nature_organisme: Précisions sur la nature de l’organisme
       authorization_request/registre_wallet:
         identity_state: Informations de l’organisation
         identity_address: Adresse d’établissement
