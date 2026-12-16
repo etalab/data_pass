@@ -119,6 +119,34 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     end
   end
 
+  describe 'clicking « Suivant » with a new proof while another field is in error (RG7)' do
+    let(:kept_proof) { response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']") }
+
+    before { click_next(service.merge(wallet_service_description: '')) }
+
+    it 'shows the chosen file as attached' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.text.squish).to include('Fichier joint : dummy.pdf')
+      expect(response.parsed_body.at_css("input##{param_key}_wallet_service_name_proof")['aria-required']).to eq('false')
+    end
+
+    it 'keeps the file attached once the error is corrected, without choosing it again' do
+      click_next(service.except(:wallet_service_name_proof).merge(wallet_service_name_proof: [kept_proof['value']]))
+
+      expect(response).to have_http_status(:redirect)
+      expect(authorization_request.reload.wallet_service_name_proof.map { |file| file.filename.to_s }).to eq(['dummy.pdf'])
+    end
+  end
+
+  describe 'clicking « Suivant » with a file of the wrong type while another field is in error' do
+    before { click_next(service.merge(wallet_service_description: '', wallet_service_name_proof: [Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/api_impot_particulier_v1_attributes.json'), 'application/json')])) }
+
+    it 'does not keep the refused file' do
+      expect(response.parsed_body.text.squish).not_to include('Fichier joint : api_impot_particulier_v1_attributes.json')
+      expect(response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']")).to be_nil
+    end
+  end
+
   describe 'clicking « Suivant » with a name of 51 characters (CA2)' do
     before { click_next(service.merge(wallet_service_name: 'V' * 51)) }
 
