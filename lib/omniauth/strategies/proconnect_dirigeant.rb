@@ -38,7 +38,8 @@ module OmniAuth
         {
           id_token: {
             acr: { essential: true, values: [DIRIGEANT_ACR_VALUE] },
-            amr: nil
+            amr: nil,
+            sid: nil
           }
         }
       end
