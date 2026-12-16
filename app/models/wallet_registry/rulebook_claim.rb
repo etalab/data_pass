@@ -6,4 +6,8 @@ class WalletRegistry::RulebookClaim < ApplicationRecord
   validates :identifier, presence: true, uniqueness: { scope: :rulebook_id }
   validates :label, :group_name, :position, presence: true
   validates :requirement, inclusion: { in: REQUIREMENTS }
+
+  def may_be_missing?
+    requirement != 'mandatory'
+  end
 end

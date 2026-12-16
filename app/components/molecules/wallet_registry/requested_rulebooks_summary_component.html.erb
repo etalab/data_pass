@@ -1,0 +1,5 @@
+<%= tag.ul class: 'att-summary fr-text--sm fr-mt-1v fr-mb-0', id: self.class.dom_id(use) do %>
+  <% use.rulebooks_with_claims.each do |requested_rulebook, claims| %>
+    <li><strong><%= requested_rulebook.name %></strong> : <%= claim_labels(claims) %></li>
+  <% end %>
+<% end %>
