@@ -3,3 +3,8 @@ Base : develop @ 9060fd3d4
 
 2026-12-16 15:04 — construction
   DPP-209    #1932   07d2261c4  feature/dpp-209-us-declarer-les-utilisations-prevues-des
+
+2026-12-16 15:24 — ajout
+  DPP-81     #1941   f2bc3fdc9  feature/dpp-81-demande-externe-dinumpole-juridique
+  DPP-443    #1939   60ccd106f  feature/dpp-443-demande-externe-api-particulier-referencer
+  DPP-428    #1938   78900dab7  feature/dpp-428-demande-externe-dgfip-mettre-a-jour-le-cadre
