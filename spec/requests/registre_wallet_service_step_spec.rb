@@ -60,6 +60,10 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     it 'tells in the error summary what each empty field needs' do
       expect(response.body).to include('Nom du service : indiquez un nom', 'Identifiant du service : indiquez un identifiant', 'Description du service : décrivez le service')
     end
+
+    it 'keeps the step and the request in the page title' do
+      expect(response.body).to include("<title>Le service - Registre des parties utilisatrices du wallet - #{authorization_request.name} - DataPass</title>")
+    end
   end
 
   describe 'clicking « Suivant » with a name absent from Sirene and no proof' do
