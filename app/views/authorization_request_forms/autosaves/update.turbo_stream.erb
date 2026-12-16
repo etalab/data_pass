@@ -1,3 +1,7 @@
 <%= turbo_stream.replace 'wallet-saved-at' do %>
   <%= render partial: 'authorization_request_forms/registre_wallet/saved_at', locals: { authorization_request: @authorization_request } %>
 <% end %>
+
+<% if (step_partial = autosave_step_partial(@authorization_request, @step)) %>
+  <%= render partial: step_partial, locals: { authorization_request: @authorization_request, autosave: @autosave } %>
+<% end %>

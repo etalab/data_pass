@@ -175,8 +175,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["form_uid"], name: "index_authorization_requests_on_form_uid"
     t.index ["organization_id"], name: "index_authorization_requests_on_organization_id"
     t.index ["public_id"], name: "index_authorization_requests_on_public_id"
-    t.index ["type", "organization_id"], name: "index_authorization_requests_on_type_and_organization_id", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEECertDC'::text) AND ((state)::text <> 'archived'::text))"
-    t.index ["type", "organization_id"], name: "index_authorization_requests_unicity_hubee_impayes_loyer", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEEImpayesLoyer'::text) AND ((state)::text <> 'archived'::text))"
+    t.index ["type", "organization_id"], name: "index_authorization_requests_on_type_and_organization_id", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEECertDC'::text) AND ((state)::text <> ALL (ARRAY[('refused'::character varying)::text, ('revoked'::character varying)::text, ('archived'::character varying)::text])))"
+    t.index ["type", "organization_id"], name: "index_authorization_requests_unicity_hubee_impayes_loyer", unique: true, where: "(((type)::text = 'AuthorizationRequest::HubEEImpayesLoyer'::text) AND ((state)::text <> ALL (ARRAY[('refused'::character varying)::text, ('revoked'::character varying)::text, ('archived'::character varying)::text])))"
     t.index ["type"], name: "index_authorization_requests_on_type"
   end
 
