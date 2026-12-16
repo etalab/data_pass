@@ -459,7 +459,7 @@ api-entreprise-e-attestations:
   introduction: &introduction_api_entreprise_editor |
     Ce formulaire simplifié vous permet d'obtenir une habilitation pour un logiciel pré-configuré de l'éditeur %{service_provider_name}.
     <br />
-    Une partie des informations contractuelles sont fixes et ne peuvent être modifiées.
+    Une partie des informations contractuelles est fixe et ne peut être modifiée.
     <br />
     Celles-ci vous seront résumées à la fin, et ne nécessitent aucune intervention de votre part.
     <br />
