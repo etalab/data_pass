@@ -143,12 +143,15 @@ service. Le relevé déployé fait donc foi, y compris après le retour à une r
   chaque tableau d’encodage. L’ancienne version reste en base, retirée du catalogue ; les demandes
   qui la référencent la gardent.
 - **Correction de notre côté** (libellé, description, mots-clés, chemin d’une donnée) : modifier
-  l’entrée existante, sans changer sa `version`. L’import met à jour la même ligne.
+  l’entrée existante, sans changer sa `version`. L’import met à jour la même ligne. La correction
+  vaut pour les brouillons ; une demande soumise garde les formats et les chemins copiés à sa
+  soumission jusqu’à la soumission suivante (voir `registre_wallet_fiche_ts5.md`).
 
 L’import supprime les données retirées d’une entrée, y compris quand une correction change leur
-`id`. Une donnée qu’une utilisation a sélectionnée ne peut pas être supprimée : la clé étrangère de
-l’utilisation l’interdit, l’import échoue et le relevé entier reste tel qu’il était. Il faut alors
-décider quoi faire des demandes concernées avant de rejouer l’import.
+`id`. Une donnée qu’une utilisation a sélectionnée ne peut pas être supprimée : l’import lève
+`WalletRegistry::ImportRulebook::RequestedClaimRemoved`, qui nomme le rulebook, sa version et les
+données concernées, et le relevé entier reste tel qu’il était. Il faut alors publier une nouvelle
+version, ou décider quoi faire des demandes concernées avant de rejouer l’import.
 
 Ce relevé manuel est une solution de repli, en attendant une adresse publique pour l’API du
 catalogue.
