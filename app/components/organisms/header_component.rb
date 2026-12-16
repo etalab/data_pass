@@ -16,7 +16,7 @@ class Organisms::HeaderComponent < ApplicationComponent
 
   def tagline
     return subdomain.tagline if subdomain&.tagline.present?
-    return t('layouts.header.public_tagline') if public? || wallet_registry?
+    return t('layouts.header.public_tagline') if public? || wallet_registry_open?
 
     t('layouts.header.tagline')
   end
@@ -56,6 +56,10 @@ class Organisms::HeaderComponent < ApplicationComponent
 
   def public?
     !signed_in && subdomain.nil?
+  end
+
+  def wallet_registry_open?
+    FeatureFlag.enabled?(:registre_wallet)
   end
 
   def wallet_registry?
