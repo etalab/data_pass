@@ -1,6 +1,6 @@
-<%= tag.div class: 'fr-modal__content', data: { modal_size: 'large', controller: ('wallet-catalog' if embedded) } do %>
+<%= tag.div class: 'fr-modal__content', data: { modal_size: 'large', controller: ('wallet-catalog' if embedded), wallet_catalog_use_card_value: "usage-#{use.id}" } do %>
   <h1 id="fr-modal-title-main-modal" class="fr-modal__title"><%= t('.title') %></h1>
-  <p class="fr-text--sm"><%= t('.for_html', name: use.display_name) %></p>
+  <p class="fr-text--sm"><%= t('.for_html', name: tag.strong(use.display_name, data: { wallet_catalog_target: 'useName' })) %></p>
 
   <%= form_with url: catalog_url, method: :get, class: 'fr-search-bar', role: 'search', id: 'wallet-catalog-search', data: search_form_data do %>
     <label class="fr-label" for="wallet-catalog-query"><%= t('.search_label') %></label>

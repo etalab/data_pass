@@ -3,7 +3,12 @@
   <%= turbo_stream.update Molecules::WalletRegistry::WalletPreviewComponent.option_dom_id(use), use.display_name %>
   <%= turbo_stream.update Molecules::WalletRegistry::IntendedUseHeaderComponent.totals_dom_id(use), use.decorate.totals %>
   <%= turbo_stream.update Organisms::WalletRegistry::IntendedUseDataComponent.totals_dom_id(use), use.decorate.totals %>
+  <% delete_modal = Molecules::WalletRegistry::ConfirmationModalComponent.delete_use(use:) %>
+  <%= turbo_stream.update delete_modal.title_dom_id, delete_modal.title %>
+  <%= turbo_stream.update delete_modal.detail_dom_id, delete_modal.detail %>
   <% use.active_requested_rulebooks.each do |requested_rulebook| %>
+    <% remove_modal = Molecules::WalletRegistry::ConfirmationModalComponent.remove_rulebook(use:, requested_rulebook:, claim_count: requested_rulebook.claim_count) %>
+    <%= turbo_stream.update remove_modal.detail_dom_id, remove_modal.detail %>
     <%= turbo_stream.update Organisms::WalletRegistry::RequestedRulebookComponent.count_dom_id(requested_rulebook), t('organisms.wallet_registry.requested_rulebook_component.claims_count', count: requested_rulebook.claim_count) %>
     <% requested_rulebook.groups.each_with_index do |group, group_index| %>
       <%= turbo_stream.update Organisms::WalletRegistry::RequestedRulebookComponent.group_count_dom_id(requested_rulebook, group_index), t('organisms.wallet_registry.requested_rulebook_component.group_count', count: requested_rulebook.checked_count(group[:claims])) %>

@@ -50,7 +50,7 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   end
 
   def untouched?
-    name.blank? && purpose.blank? && active_requested_rulebooks.empty?
+    [name, purpose, start_date, end_date, own_privacy_policy_url].all?(&:blank?) && active_requested_rulebooks.empty?
   end
 
   def default_privacy_policy_url

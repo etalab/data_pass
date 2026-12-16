@@ -15,7 +15,7 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Alors la page contient "Étape 3/3"
     Et la page contient "Pourquoi demandez-vous des données aux usagers ?"
     Et la page contient "Aucune utilisation prévue pour l’instant"
-    Et la page contient "Vous recevrez un certificat d’enregistrement par utilisation prévue, soit 0"
+    Et la page contient "Vous recevrez 0 certificat d’enregistrement, un par utilisation prévue"
     Et la page ne contient pas "évalu"
 
   Scénario: Une utilisation avec trois données du PID donne des Credential TS5 (CA1)
@@ -33,7 +33,7 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
   Scénario: Deux utilisations donnent deux certificats et un choix d’aperçu (CA2, CA9)
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
     Et j’ajoute une utilisation prévue "Ouvrir un compte client"
-    Alors la page contient "soit 2"
+    Alors la page contient "2 certificats d’enregistrement"
     Et la page contient "Utilisation prévue affichée"
 
   @javascript
@@ -132,6 +132,17 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
     Et j’ouvre le catalogue des attestations de la dernière utilisation
     Alors la page contient "Déjà ajoutée Permis de conduire mobile"
 
+  @ProtectionCSRF
+  Scénario: Sans JavaScript et avec la protection CSRF, l’étape ajoute, retire et supprime
+    Quand j’ajoute une utilisation prévue "Vérifier la majorité"
+    Et j’ajoute l’attestation "Permis de conduire mobile" à la dernière utilisation
+    Alors la page contient "Permis de conduire mobile"
+    Quand je clique sur "Retirer cette attestation" sans JavaScript dans la dernière utilisation
+    Alors la page contient "Aucune attestation pour cette utilisation."
+    Quand je clique sur "Supprimer" sans JavaScript dans la dernière utilisation
+    Alors le brouillon du registre wallet compte 0 utilisation prévue
+    Et la page contient "Aucune utilisation prévue pour l’instant"
+
   Scénario: Sans JavaScript, le catalogue est une page qui cherche et revient à l’utilisation
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
     Et j’ouvre le catalogue des attestations de la dernière utilisation
@@ -149,8 +160,10 @@ Fonctionnalité: Registre wallet, étape « Les utilisations prévues »
   @javascript
   Scénario: La fenêtre du catalogue cherche sur le serveur
     Quand j’ajoute une utilisation prévue "Vérifier la majorité"
+    Et je renomme la dernière utilisation en "Louer un vélo" sans quitter le champ
     Et j’ouvre le catalogue des attestations de la dernière utilisation
-    Et je cherche "permis" dans le catalogue des attestations
+    Alors la page contient "Pour l’utilisation prévue « Louer un vélo »"
+    Quand je cherche "permis" dans le catalogue des attestations
     Alors la page contient "1 attestation dans le catalogue de la Commission"
     Et la page ne contient pas "Données d’identification personnelle (PID)"
 

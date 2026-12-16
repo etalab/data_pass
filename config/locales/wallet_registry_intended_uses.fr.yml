@@ -2,7 +2,9 @@ fr:
   organisms:
     wallet_registry:
       intended_uses_component:
-        certificates_html: Vous recevrez un certificat d’enregistrement par utilisation prévue, soit <strong>%{count}</strong>, et un certificat d’accès pour le service, délivré par l’ANTS.
+        certificates_html:
+          one: Vous recevrez <strong>%{count} certificat d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service, délivré par l’ANTS.
+          other: Vous recevrez <strong>%{count} certificats d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service, délivré par l’ANTS.
         empty:
           title: Aucune utilisation prévue pour l’instant
           description: 'Une utilisation prévue dit pourquoi votre service demande des données à l’usager, et lesquelles. Ajoutez-en au moins une : chacune donne un certificat d’enregistrement.'
@@ -59,7 +61,7 @@ fr:
         new_window: ' - nouvelle fenêtre'
       catalog_component:
         title: Ajouter une attestation
-        for_html: Pour l’utilisation prévue « <strong>%{name}</strong> ». Choisissez une attestation du catalogue, vous cocherez ensuite les données utiles.
+        for_html: Pour l’utilisation prévue « %{name} ». Choisissez une attestation du catalogue, vous cocherez ensuite les données utiles.
         search_label: Rechercher une attestation ou une donnée
         search_placeholder: 'Par exemple : adresse, majeur, santé, IBAN'
         search_button: Rechercher

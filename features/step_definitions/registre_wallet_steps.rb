@@ -336,3 +336,15 @@ Quand('je remplis l’étape « Les utilisations prévues » du registre wallet'
     Et je clique sur "Suivant"
   )
 end
+
+Quand('je clique sur {string} sans JavaScript dans la dernière utilisation') do |label|
+  within(last_wallet_intended_use_card) do
+    find(:xpath, ".//noscript//button[starts-with(normalize-space(.), \"#{label}\")]", match: :first).click
+  end
+end
+
+Quand('je renomme la dernière utilisation en {string} sans quitter le champ') do |name|
+  within(last_wallet_intended_use_card) do
+    find_field('Nom de l’utilisation prévue').execute_script('this.value = arguments[0]', name)
+  end
+end

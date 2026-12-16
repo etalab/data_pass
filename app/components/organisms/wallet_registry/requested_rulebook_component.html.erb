@@ -73,6 +73,7 @@
       <button type="button" class="fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-remove-rulebook-<%= intended_use.id %>-<%= requested_rulebook.rulebook_id %>" data-fr-opened="false">
         <%= t('.remove') %><span class="fr-sr-only"><%= t('.remove_sr', name: requested_rulebook.name) %></span>
       </button>
+      <noscript><%= render Atoms::WalletRegistry::StepActionButtonComponent.new(url: intended_use.decorate.rulebook_path(requested_rulebook.rulebook_id), verb: :delete, label: safe_join([t('.remove'), tag.span(t('.remove_sr', name: requested_rulebook.name), class: 'fr-sr-only')]), class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-btn--icon-left fr-icon-delete-line') %></noscript>
     </div>
   </div>
   <%= render Molecules::WalletRegistry::ConfirmationModalComponent.remove_rulebook(use: intended_use, requested_rulebook:, claim_count: claim_ids.size) %>

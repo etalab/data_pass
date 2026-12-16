@@ -131,6 +131,56 @@ RSpec.describe 'Autosave of an authorization request draft' do
         end
       end
 
+      context 'when the applicant checks data and renames the use before opening a confirmation' do
+        let(:requested_rulebook) { use.active_requested_rulebooks.first }
+        let(:checked_claim_ids) { requested_rulebook.rulebook.claims.first(3).map(&:id) }
+        let(:attributes) do
+          {
+            wallet_intended_uses_attributes: {
+              '0' => { id: use.id, name: 'Louer un vélo', requested_rulebooks_attributes: { '0' => { id: requested_rulebook.id, claim_ids: checked_claim_ids } } }
+            }
+          }
+        end
+
+        it 'refreshes the name and the counts of the confirmations of the use and of its attestations' do
+          autosave
+
+          streams = Nokogiri::HTML5.fragment(response.body).css('turbo-stream[action="update"]').to_h { |stream| [stream['target'], stream.at_css('template').text.strip] }
+          remove_modal_id = "wallet-remove-rulebook-#{use.id}-#{requested_rulebook.rulebook_id}"
+          expect(streams).to include(
+            "wallet-delete-use-#{use.id}-title" => 'Supprimer l’utilisation prévue « Louer un vélo » ?',
+            "wallet-delete-use-#{use.id}-detail" => 'Elle demande 3 données, qui seront retirées avec elle.',
+            "#{remove_modal_id}-detail" => 'Les 3 données cochées dans cette attestation seront aussi retirées de l’utilisation « Louer un vélo ».'
+          )
+        end
+      end
+
+      context 'with uses sent without an id, which only the step actions may create' do
+        let(:attributes) do
+          { wallet_intended_uses_attributes: (0..99).to_h { |index| [index.to_s, { name: "Forgée #{index}" }] } }
+        end
+
+        before { use }
+
+        it 'creates none of them' do
+          expect { autosave }.not_to change(WalletRegistry::IntendedUse, :count)
+          expect(response).to have_http_status(:ok)
+        end
+      end
+
+      context 'with an attestation sent without an id' do
+        let(:attributes) do
+          { wallet_intended_uses_attributes: { '0' => { id: use.id, requested_rulebooks_attributes: { '0' => { claim_ids: [] } } } } }
+        end
+
+        before { use }
+
+        it 'creates no attestation' do
+          expect { autosave }.not_to change(WalletRegistry::IntendedUseRulebook, :count)
+          expect(response).to have_http_status(:ok)
+        end
+      end
+
       context 'with several uses carrying attestations' do
         let!(:other_use) do
           authorization_request.wallet_intended_uses.build(name: 'Ouvrir un compte client').tap do |draft_use|

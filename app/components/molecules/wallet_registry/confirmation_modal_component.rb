@@ -24,11 +24,19 @@ class Molecules::WalletRegistry::ConfirmationModalComponent < ApplicationCompone
     @interpolations = interpolations
   end
 
+  def title_dom_id = "#{modal_id}-title"
+
+  def detail_dom_id = "#{modal_id}-detail"
+
+  def title = wording(:title)
+
+  def detail = wording(:detail)
+
   private
 
   attr_reader :modal_id, :url
 
   def wording(key)
-    t(".#{@wording_key}.#{key}", **@interpolations.fetch(key, {}))
+    I18n.t("molecules.wallet_registry.confirmation_modal_component.#{@wording_key}.#{key}", **@interpolations.fetch(key, {}))
   end
 end

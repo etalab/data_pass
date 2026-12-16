@@ -26,6 +26,26 @@ RSpec.describe AddWalletIntendedUse do
     end
   end
 
+  context 'when the last use only has its period or its own privacy policy' do
+    before do
+      authorization_request.wallet_intended_uses.build(start_date: Date.tomorrow).save!(validate: false)
+      authorization_request.wallet_intended_uses.build(privacy_policy_url: 'https://www.clamart.fr/vie-privee-velo').save!(validate: false)
+    end
+
+    it 'adds a new use, the last one being already started' do
+      expect { result }.to change(WalletRegistry::IntendedUse, :count).by(1)
+      expect(result.opened_use).to eq(authorization_request.wallet_intended_uses.reload.last)
+    end
+  end
+
+  context 'when the last use only carries the privacy policy of the organization, prefilled on the page' do
+    before { authorization_request.wallet_intended_uses.build(privacy_policy_url: authorization_request.wallet_privacy_policy_url).save!(validate: false) }
+
+    it 'opens it instead of adding a second one' do
+      expect { result }.not_to change(WalletRegistry::IntendedUse, :count)
+    end
+  end
+
   context 'when the request already has the most uses a draft can hold' do
     before do
       (WalletRegistry::IntendedUse::MAX_PER_AUTHORIZATION_REQUEST - 1).times do |index|

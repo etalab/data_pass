@@ -7,7 +7,7 @@
   <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm fr-btns-group--right fr-btns-group--icon-left">
     <li><button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary-no-outline fr-btn--icon-left fr-icon-delete-line" aria-controls="wallet-delete-use-<%= use.id %>" data-fr-opened="false">
       <%= t('.delete') %><span class="fr-sr-only"><%= t('.delete_sr', name: use.display_name) %></span>
-    </button></li>
+    </button><noscript><%= render Atoms::WalletRegistry::StepActionButtonComponent.new(url: use.decorate.path, verb: :delete, label: safe_join([t('.delete'), tag.span(t('.delete_sr', name: use.display_name), class: 'fr-sr-only')]), class: 'fr-btn fr-btn--sm fr-btn--tertiary-no-outline fr-btn--icon-left fr-icon-delete-line') %></noscript></li>
     <li><button type="button" class="fr-btn fr-btn--sm fr-btn--tertiary fr-btn--icon-right fr-icon-arrow-down-s-line" aria-expanded="<%= open %>" aria-controls="<%= body_id %>"><span class="wx-when-collapsed"><%= t('.edit') %></span><span class="wx-when-expanded"><%= t('.collapse') %></span><span class="fr-sr-only"><%= t('.toggle_sr', name: use.display_name) %></span></button></li>
   </ul>
 </div>

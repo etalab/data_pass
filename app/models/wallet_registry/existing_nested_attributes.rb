@@ -18,6 +18,6 @@ class WalletRegistry::ExistingNestedAttributes
 
   def existing?(nested)
     id = nested.to_h.with_indifferent_access[:id]
-    id.blank? || @known_ids.include?(id.to_s)
+    id.present? && @known_ids.include?(id.to_s)
   end
 end
