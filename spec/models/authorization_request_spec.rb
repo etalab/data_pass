@@ -172,10 +172,28 @@ RSpec.describe AuthorizationRequest do
   describe 'destroy' do
     subject(:destroy) { authorization_request.destroy }
 
-    let(:authorization_request) { create(:authorization_request, :api_entreprise, :validated) }
+    context 'when the request has no event' do
+      let(:authorization_request) { create(:authorization_request, :api_entreprise, :validated) }
 
-    it 'does not raise error due to db constraints' do
-      expect { destroy }.not_to raise_error
+      before { authorization_request.events_without_bulk_update.destroy_all }
+
+      it 'destroys the request and its records without db constraint error' do
+        destroy
+
+        expect(described_class.exists?(authorization_request.id)).to be(false)
+      end
+    end
+
+    context 'when the request has events' do
+      let(:authorization_request) { create(:authorization_request, :api_entreprise, :submitted) }
+      let!(:submit_event) { create(:authorization_request_event, :submit, authorization_request:) }
+
+      it 'refuses to destroy it and keeps its journal' do
+        expect { destroy }.to raise_error(ActiveRecord::DeleteRestrictionError)
+
+        expect(AuthorizationRequestEvent.exists?(submit_event.id)).to be(true)
+        expect(AuthorizationRequestChangelog.exists?(submit_event.entity_id)).to be(true)
+      end
     end
   end
 
