@@ -297,7 +297,7 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
   end
 
   def render_submit_failure
-    if definition_summary_template?
+    if @authorization_request.definition.feature?(:submit_errors_in_own_summary)
       @summary_before_submit = true
 
       render summary_template, formats: :html, status: :unprocessable_content
@@ -319,14 +319,6 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     definition_key = "authorization_request_forms.#{@authorization_request.definition.id}.submit"
 
     I18n.exists?(definition_key) ? definition_key : 'authorization_request_forms.submit'
-  end
-
-  def definition_summary_template?
-    lookup_context.exists?(definition_summary_template)
-  end
-
-  def definition_summary_template
-    "authorization_request_forms/#{@authorization_request.definition.id}/summary"
   end
 
   def final_submit?

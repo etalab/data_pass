@@ -181,6 +181,14 @@ RSpec.describe AuthorizationDefinition do
         expect(instance.feature?(:messaging)).to be true
         expect(instance.feature?(:instructor_drafts)).to be false
       end
+
+      it 'keeps the errors of a refused submission in the generic banner' do
+        expect(instance.feature?(:submit_errors_in_own_summary)).to be false
+      end
+    end
+
+    it 'shows the errors of a refused submission within the summary of the wallet registry' do
+      expect(described_class.find('registre_wallet').feature?(:submit_errors_in_own_summary)).to be true
     end
 
     context 'with an unknown feature' do
