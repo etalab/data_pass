@@ -1,37 +1,38 @@
-<section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point fr-pt-4w" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
-  <div class="wallet-identity-point__head fr-grid-row fr-grid-row--gutters fr-grid-row--top">
-    <div class="fr-col">
-      <h3 class="fr-h5 fr-mb-0" id="<%= self.class.dom_id(point.key) %>-title"><%= point_label %></h3>
+<section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
+  <div class="wallet-identity-point__head fr-mb-3w">
+    <div>
+      <h3 class="fr-h4 fr-mb-0 wallet-identity-step-title" id="<%= self.class.dom_id(point.key) %>-title" tabindex="-1" <%= 'autofocus' unless focus || identity_check.errors.any? %>><%= point_label %></h3>
       <p class="fr-text--sm fr-mb-0"><%= t('.annex_point', number: point.annex_number) %></p>
     </div>
-    <p class="<%= state_badge_class %>"><%= t(".states.#{point.state}") %></p>
+    <%= render status(:badge) %>
   </div>
 
-  <dl class="wallet-identity-point__facts fr-mt-2w fr-mb-0">
-    <div class="fr-mb-2w">
-      <dt class="fr-text--bold"><%= t('.value_title') %></dt>
+  <dl class="wallet-identity-facts">
+    <div class="wallet-identity-facts__row">
+      <dt><%= t('.value_title') %></dt>
       <dd>
-        <span class="fr-text--lg"><%= displayed_value %></span>
+        <%= displayed_value %>
         <span class="<%= source_badge_class %>"><%= t(".sources.#{point.source}") %></span>
       </dd>
     </div>
 
-    <% if point.check %>
-      <div class="fr-mb-2w">
-        <dt class="fr-text--bold"><%= t('.checked_by_title') %></dt>
-        <dd><%= checked_by %></dd>
+    <%= render status(:result) %>
+
+    <% if point.check&.non_conforming? && !verification.editable? %>
+      <div class="wallet-identity-facts__row">
+        <dt><%= t('.reason_title') %></dt>
+        <dd><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
       </div>
-      <% if point.check.non_conforming? %>
-        <div class="fr-mb-2w">
-          <dt class="fr-text--bold"><%= t('.reason_title') %></dt>
-          <dd><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
-        </div>
-      <% end %>
     <% end %>
 
+    <div class="wallet-identity-facts__row">
+      <dt><%= t('.why_title') %></dt>
+      <dd><%= t('.why') %></dd>
+    </div>
+
     <% if point.proof %>
-      <div class="fr-mb-2w">
-        <dt class="fr-text--bold"><%= t('.proof_title') %></dt>
+      <div class="wallet-identity-facts__row">
+        <dt><%= t('.proof_title') %></dt>
         <dd>
           <% if point.proof.unsafe? %>
             <a aria-disabled="true"><%= point.proof.filename %></a>
@@ -45,8 +46,8 @@
       </div>
     <% end %>
 
-    <div class="fr-mb-2w">
-      <dt class="fr-text--bold"><%= t('.help_title') %></dt>
+    <div class="wallet-identity-facts__row">
+      <dt><%= t('.help_title') %></dt>
       <dd>
         <p class="fr-mb-1v"><%= help_text %></p>
         <% if help_link %>
@@ -61,9 +62,10 @@
 
   <% if verification.editable? %>
     <%= form_with model: identity_check, scope: :identity_check, url: form_url, method: :post, namespace: form_namespace, builder: DsfrFormBuilder,
-          data: { controller: 'wallet-identity-check' } do |f| %>
+          data: { controller: 'wallet-identity-check', action: 'turbo:submit-end->wallet-identity-check#finished click@document->wallet-identity-check#leave:capture' } do |f| %>
       <%= f.hidden_field :point %>
       <%= f.hidden_field :fingerprint, value: point.fingerprint %>
+      <input type="hidden" name="silent" value="1" disabled data-wallet-identity-check-target="silent">
 
       <fieldset class="<%= result_fieldset_class %>" id="<%= form_namespace %>-result" aria-labelledby="<%= result_fieldset_labelledby %>">
         <legend class="fr-fieldset__legend" id="<%= form_namespace %>-result-legend"><%= t('.form.legend') %></legend>
@@ -84,10 +86,12 @@
       </fieldset>
 
       <div data-wallet-identity-check-target="reasonGroup">
-        <%= f.dsfr_text_area :reason, required: false, hint_text: t('.form.reason_hint'), rows: 3, autofocus: autofocus_reason? %>
-        <%= f.button t('.form.submit'), type: :submit, class: 'fr-btn fr-btn--secondary fr-btn--sm' %>
+        <%= f.dsfr_text_area :reason, required: false, hint_text: t('.form.reason_hint'), rows: 3, autofocus: autofocus_reason?,
+              data: { wallet_identity_check_target: 'reason', action: 'change->wallet-identity-check#saveReason' } %>
+        <%= f.button t('.form.submit'), type: :submit, class: 'fr-btn fr-btn--secondary fr-btn--sm', data: { wallet_identity_check_target: 'submit' } %>
       </div>
     <% end %>
   <% end %>
-  <hr class="fr-hr fr-mt-4w fr-mb-0">
+
+  <%= render status(:saved) if verification.editable? %>
 </section>

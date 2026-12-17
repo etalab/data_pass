@@ -1,0 +1,20 @@
+<% case part %>
+<% when 'badge' %>
+  <div id="<%= dom_id %>"><p class="<%= badge_class %>"><%= t("molecules.wallet_registry.identity_point_component.states.#{point.state}") %></p></div>
+<% when 'result' %>
+  <%= tag.div(id: dom_id, class: 'wallet-identity-facts__row', hidden: check.nil?) do %>
+    <% if check %>
+      <dt><%= t('molecules.wallet_registry.identity_point_component.checked_by_title') %></dt>
+      <dd>
+        <p class="fr-mb-0"><%= t('molecules.wallet_registry.identity_point_component.human_rule') %> <strong><%= result_label %></strong></p>
+        <p class="fr-text--xs fr-mb-0"><%= author_and_time %></p>
+      </dd>
+    <% end %>
+  <% end %>
+<% when 'saved' %>
+  <div id="<%= dom_id %>" role="status"><%= render self.class.new(point:, part: :saved_message) %></div>
+<% when 'saved_message' %>
+  <% if check %>
+    <p class="fr-text--sm fr-mt-3w fr-mb-0"><span class="fr-icon-check-line fr-icon--sm fr-mr-1v" aria-hidden="true"></span><%= t('molecules.wallet_registry.identity_point_component.saved_at', time: saved_time) %></p>
+  <% end %>
+<% end %>
