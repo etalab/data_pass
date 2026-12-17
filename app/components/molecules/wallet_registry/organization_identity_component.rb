@@ -20,6 +20,10 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
     authorization_request.identity_address.present?
   end
 
+  def address_withheld_by_sirene?
+    authorization_request.wallet_identity_state == :non_diffusible && !address_known?
+  end
+
   def legal_summary
     [short_legal_form, naf_summary].compact_blank.join(' · ')
   end

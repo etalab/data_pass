@@ -60,6 +60,10 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     it 'tells in the error summary what each empty field needs' do
       expect(response.body).to include('Nom du service : indiquez un nom', 'Identifiant du service : indiquez un identifiant', 'Description du service : décrivez le service')
     end
+
+    it 'keeps the step and the request in the page title' do
+      expect(response.body).to include("<title>Le service - Registre des parties utilisatrices du wallet - #{authorization_request.name} - DataPass</title>")
+    end
   end
 
   describe 'clicking « Suivant » with a name absent from Sirene and no proof' do
@@ -119,6 +123,34 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     end
   end
 
+  describe 'clicking « Suivant » with a new proof while another field is in error (RG7)' do
+    let(:kept_proof) { response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']") }
+
+    before { click_next(service.merge(wallet_service_description: '')) }
+
+    it 'shows the chosen file as attached' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.text.squish).to include('Fichier joint : dummy.pdf')
+      expect(response.parsed_body.at_css("input##{param_key}_wallet_service_name_proof")['aria-required']).to eq('false')
+    end
+
+    it 'keeps the file attached once the error is corrected, without choosing it again' do
+      click_next(service.except(:wallet_service_name_proof).merge(wallet_service_name_proof: [kept_proof['value']]))
+
+      expect(response).to have_http_status(:redirect)
+      expect(authorization_request.reload.wallet_service_name_proof.map { |file| file.filename.to_s }).to eq(['dummy.pdf'])
+    end
+  end
+
+  describe 'clicking « Suivant » with a file of the wrong type while another field is in error' do
+    before { click_next(service.merge(wallet_service_description: '', wallet_service_name_proof: [Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/api_impot_particulier_v1_attributes.json'), 'application/json')])) }
+
+    it 'does not keep the refused file' do
+      expect(response.parsed_body.text.squish).not_to include('Fichier joint : api_impot_particulier_v1_attributes.json')
+      expect(response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']")).to be_nil
+    end
+  end
+
   describe 'clicking « Suivant » with a name of 51 characters (CA2)' do
     before { click_next(service.merge(wallet_service_name: 'V' * 51)) }
 
@@ -151,6 +183,12 @@ RSpec.describe 'Wallet registry, step « Le service »' do
     it 'stays on the step with a message linked to the field' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('Description du service : 15 caractères au moins, avec des mots', "href=\"##{param_key}_wallet_service_description\"")
+    end
+
+    it 'asks under the field for one or two sentences of 15 characters at least' do
+      field_message = response.parsed_body.at_css("##{param_key}_wallet_service_description-messages")
+
+      expect(field_message.text.squish).to eq('Décrivez le service en une ou deux phrases, 15 caractères au moins.')
     end
   end
 

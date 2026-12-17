@@ -24,8 +24,14 @@
     <% end %>
   <% end %>
 
-  <h2 class="fr-h6 fr-mt-3w"><%= t('.missing.title') %></h2>
-  <p class="fr-text--sm"><%= t('.missing.description_html', support_email: authorization_request.definition.support_email) %></p>
+  <section class="fr-accordion fr-mt-3w">
+    <h2 class="fr-accordion__title">
+      <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="wallet-catalog-missing"><%= t('.missing.title') %></button>
+    </h2>
+    <div class="fr-collapse" id="wallet-catalog-missing">
+      <p class="fr-text--sm fr-mb-0"><%= t('.missing.description_html', support_email: authorization_request.definition.support_email) %></p>
+    </div>
+  </section>
 
   <% unless embedded %>
     <%= link_to t('.back'), back_url, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>

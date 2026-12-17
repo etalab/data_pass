@@ -71,7 +71,8 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Alors la page contient "L’adresse de votre établissement manque dans le répertoire Sirene"
     Et la page contient "mettez à jour les informations de votre établissement auprès de l’INSEE"
     Et la page contient "Relancer la récupération"
-    Et la page ne contient pas "Adresse d’établissement"
+    Et la page contient "Adresse d’établissement"
+    Et la page contient "Non publiée : votre établissement n’est pas diffusible."
     Et la page ne contient pas "Justificatif"
 
   Scénario: Rien n’a pu être récupéré, l’étape annonce qu’une récupération réussie sera nécessaire (CA3)

@@ -11,7 +11,8 @@ RSpec.describe Organisms::WalletRegistry::IntendedUsesComponent, type: :componen
   before { authorization_request.wallet_intended_uses.reset }
 
   it 'counts the certificates, draws one card per use, the last one opened, and previews it' do
-    expect(rendered).to have_text('Vous recevrez 2 certificats d’enregistrement, un par utilisation prévue')
+    expect(rendered).to have_text('Vous recevrez 2 certificats d’enregistrement, un par utilisation prévue, et un certificat d’accès pour le service.')
+    expect(rendered).to have_no_text('ANTS')
     expect(rendered).to have_css(".usage-card#usage-#{first_use.id} fieldset.fr-collapse:not(.fr-collapse--expanded)")
     expect(rendered).to have_css(".usage-card#usage-#{last_use.id} fieldset.fr-collapse--expanded")
     expect(rendered).to have_css('#wallet-preview-use option[selected]', text: 'Ouvrir un compte client')

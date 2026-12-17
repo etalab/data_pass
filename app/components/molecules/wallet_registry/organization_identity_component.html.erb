@@ -32,6 +32,8 @@
     <% end %>
     <% if address_known? %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: formatted_address, width: :full) %>
+    <% elsif address_withheld_by_sirene? %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.address'), value: tag.span(t('.address_not_published'), class: 'fr-hint-text'), width: :full) %>
     <% end %>
   </dl>
 </div>

@@ -91,6 +91,22 @@ RSpec.describe AuthorizationRequestDecorator, type: :decorator do
     end
   end
 
+  describe '#card_description' do
+    subject { authorization_request.decorate.card_description }
+
+    context 'with an authorization request' do
+      let(:authorization_request) { build(:authorization_request, :api_entreprise) }
+
+      it { is_expected.to eq("Demande d'habilitation à API Entreprise via le cas d’usage #{authorization_request.form.name}") }
+    end
+
+    context 'with a registry request, which names no use case' do
+      let(:authorization_request) { build(:authorization_request, :registre_wallet) }
+
+      it { is_expected.to eq('Demande d’enregistrement au registre des parties utilisatrices du wallet') }
+    end
+  end
+
   describe '#transferred_subject' do
     subject(:decorated) { authorization_request.decorate }
 

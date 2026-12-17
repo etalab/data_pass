@@ -36,6 +36,25 @@ RSpec.describe Organisms::WalletRegistry::RequestedRulebookComponent, type: :com
     end
   end
 
+  context 'when just added, hence open and focused' do
+    let(:focused) { true }
+
+    it 'opens every group of data and focuses the accordion button' do
+      group_count = requested_rulebook.groups.size
+
+      expect(rendered).to have_css('button.fr-accordion__btn[aria-expanded="true"][autofocus]')
+      expect(rendered).to have_css('.grp__body.fr-collapse.fr-collapse--expanded', count: group_count)
+      expect(rendered).to have_css('.grp__head button[aria-expanded="true"]', count: group_count)
+    end
+  end
+
+  context 'when open but not just added' do
+    it 'keeps the groups of data collapsed, with their summary' do
+      expect(rendered).to have_no_css('.grp__body.fr-collapse--expanded')
+      expect(rendered).to have_no_css('.grp__head button[aria-expanded="true"]')
+    end
+  end
+
   context 'when no data is checked after « Suivant »' do
     before do
       requested_rulebook.claim_ids = []

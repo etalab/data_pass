@@ -85,8 +85,12 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
   context 'with a non diffusible establishment whose address is withheld as « [ND] »' do
     let(:siret) { '12345678900015' }
 
-    it 'does not show the address' do
-      expect(rendered).to have_no_css('dt', text: 'Adresse d’établissement')
+    it 'shows an empty address line saying it will not be published' do
+      rendered
+      address = page.find(:xpath, "//dt[.='Adresse d’établissement']/following-sibling::dd")
+
+      expect(address).to have_text('Non publiée : votre établissement n’est pas diffusible.', exact: true)
+      expect(address).to have_css('.fr-hint-text')
     end
   end
 

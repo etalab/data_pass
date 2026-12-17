@@ -17,6 +17,10 @@ class Organisms::WalletRegistry::RequestedRulebookComponent < ApplicationCompone
     form.object
   end
 
+  def just_added?
+    open && focused
+  end
+
   def button_id
     form.field_id(:requested_claims)
   end

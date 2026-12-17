@@ -19,6 +19,10 @@ module AuthorizationOrRequestContext
     end
   end
 
+  def definition
+    @authorization_request&.definition
+  end
+
   def layout_name
     return 'authorization_with_tabs' if @authorization.present?
 

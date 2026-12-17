@@ -118,6 +118,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy # rubocop:disable Metrics/C
 
   def manual_transfer_from_instructor?
     !feature_enabled?(:transfer) &&
+      !authorization_definition.wallet_registry? &&
       common_transfer?
   end
 

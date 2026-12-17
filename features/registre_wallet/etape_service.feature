@@ -161,6 +161,18 @@ Fonctionnalité: Registre wallet, étape « Le service »
     Et la page contient "Portail des aînés"
     Et la page contient "dummy.pdf (non publié)"
 
+  Scénario: Le justificatif joint reste joint quand un autre champ est en erreur (RG7)
+    Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
+    Et je remplis "Description du service" avec ""
+    Et je clique sur "Suivant"
+    Alors la page contient "Un point à corriger avant de continuer"
+    Et la page contient "Fichier joint : dummy.pdf"
+    Quand je remplis "Description du service" avec "Location de vélos en libre-service."
+    Et je clique sur "Suivant"
+    Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Alors la page ne contient pas "à corriger avant de continuer"
+    Et la page contient "dummy.pdf (non publié)"
+
   Scénario: Quand le répertoire Sirene ne répond pas, le justificatif le dit (RG7)
     Sachant que j’ai un brouillon du registre wallet dont l’identité n’a pas pu être récupérée
     Quand je reprends mon brouillon du registre wallet
