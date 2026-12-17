@@ -130,6 +130,26 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
+  describe 'SIREN of the organization' do
+    it 'is read from Sirene' do
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'siren' => '999999999' }))
+
+      expect(authorization_request.wallet_siren).to eq('999999999')
+    end
+
+    it 'is deduced from the SIRET while Sirene has not answered' do
+      organization.update!(insee_payload: nil)
+
+      expect(authorization_request.wallet_siren).to eq('328161245')
+    end
+
+    it 'is kept with the identity of a submitted request' do
+      AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
+
+      expect(authorization_request.data['identity_siren']).to eq('328161245')
+    end
+  end
+
   describe 'identity read from the INSEE data of the organization' do
     context 'with a company (SAS)' do
       it 'is not a public sector body, so its applicant has to be a certified executive' do
