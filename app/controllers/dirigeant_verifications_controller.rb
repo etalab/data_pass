@@ -21,6 +21,7 @@ class DirigeantVerificationsController < AuthenticatedUserController
     organizer = verify_dirigeant
 
     report_rejection(organizer.error) if organizer.failure?
+    record_pending_wallet_recertification(organizer)
 
     flash[:dirigeant_verification] = verification_result(organizer)
     redirect_to path_after_verification
@@ -58,6 +59,13 @@ class DirigeantVerificationsController < AuthenticatedUserController
     else
       { 'status' => 'failure', 'reason' => organizer.error.to_s }
     end
+  end
+
+  def record_pending_wallet_recertification(organizer)
+    pending = WalletRegistry::SubmissionIntent.from_session(session[WalletRegistry::SubmissionIntent::SESSION_KEY])
+    return unless pending&.user_id == current_user.id
+
+    session[WalletRegistry::SubmissionIntent::SESSION_KEY] = pending.with_verification(succeeded: organizer.success?, failure_reason: organizer.error.to_s).to_session
   end
 
   def report_rejection(reason)
