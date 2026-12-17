@@ -412,3 +412,7 @@ Alors('le lien {string} s’ouvre dans une nouvelle fenêtre annoncée') do |tex
   expect(link[:target]).to eq('_blank')
   expect(link).to have_css('.fr-sr-only', text: 'nouvelle fenêtre', visible: :all)
 end
+
+Alors('le lien {string} a pour titre {string}') do |text, title|
+  expect(find_link(text)[:title]).to eq(title)
+end
