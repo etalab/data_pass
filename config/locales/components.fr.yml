@@ -107,6 +107,7 @@ fr:
           cancel: Annuler
       history_event_component:
         approve: "<strong>%{user_full_name}</strong> a inscrit l’organisation au registre."
+        approve_for_applicant: "<strong>Registre wallet</strong> a validé la demande."
       identity_point_component:
         annex_point: Annexe I, point %{number}
         labels:

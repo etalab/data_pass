@@ -20,8 +20,9 @@ Fonctionnalité: Inscription d’une organisation au registre wallet
     Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je confirme l’inscription de l’organisation
-    Alors il y a un message de succès contenant "L’organisation LOCAVÉLO est inscrite au registre"
-    Et l’en-tête de la demande contient "Inscrit"
+    Alors il y a un message de succès contenant "Organisation inscrite au registre"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors l’en-tête de la demande contient "Inscrit"
     Et l’en-tête de la demande contient "A donné lieu à l’enregistrement E"
     Et l’onglet « Vérification » affiche "Organisation inscrite : les contrôles ne sont plus modifiables."
     Et aucun contrôle n’est modifiable
