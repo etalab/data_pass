@@ -33,6 +33,20 @@ Fonctionnalité: Instruction: consultation d'une demande d'habilitation
     Et la page contient "dummy.pdf"
     Et la page ne contient pas "Document relatif au traitement"
 
+  Scénario: Le cadre juridique Produits DINUM restitue les précisions sur la nature de l’organisme
+    Sachant que je suis un instructeur "Éligibilité d'accès aux produits et services mis à disposition par la DINUM"
+    Quand je me rends sur une demande d'habilitation "Éligibilité d'accès aux produits et services mis à disposition par la DINUM" validée
+    Et cette demande précise la nature de l’organisme avec "Groupement rattaché au ministère de la Culture"
+    Et que je me rends sur la dernière demande à instruire
+    Alors la page contient "Précisions sur la nature de l’organisme"
+    Et la page contient "Groupement rattaché au ministère de la Culture"
+
+  Scénario: Une demande Produits DINUM antérieure s’affiche sans les précisions
+    Sachant que je suis un instructeur "Éligibilité d'accès aux produits et services mis à disposition par la DINUM"
+    Quand je me rends sur une demande d'habilitation "Éligibilité d'accès aux produits et services mis à disposition par la DINUM" validée
+    Alors la page contient "Le cadre juridique de mise à disposition des produits et services opérés par la DINUM"
+    Et la page ne contient pas "Précisions sur la nature de l’organisme"
+
   Scénario: Les autres formulaires conservent les libellés génériques du cadre juridique
     Quand je me rends sur une demande d'habilitation "API Impôt Particulier" validée
     Alors la page contient "Lien relatif au traitement"

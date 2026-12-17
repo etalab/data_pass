@@ -36,4 +36,12 @@
       </div>
     </div>
   <% end %>
+
+  <% if authorization_request.precisions_nature_organisme.present? %>
+    <h3 class="fr-h6 fr-mt-3w">
+      <%= AuthorizationRequest::ProduitsDinum.human_attribute_name(:precisions_nature_organisme) %>
+    </h3>
+
+    <%= simple_format_without_html_tags(authorization_request.precisions_nature_organisme) %>
+  <% end %>
 <% end %>
