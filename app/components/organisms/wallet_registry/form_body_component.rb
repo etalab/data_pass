@@ -66,7 +66,7 @@ class Organisms::WalletRegistry::FormBodyComponent < ApplicationComponent
       https_url: field_format_rule([AuthorizationExtensions::Wallet::Organization::HTTPS_URL_FORMAT], 'wallet_website_url.wallet_https_format'),
       email: field_format_rule([AuthorizationExtensions::Wallet::Organization::EMAIL_FORMAT], 'wallet_support_email.wallet_email_format'),
       phone: field_format_rule(FrenchPhoneNumberValidator::FRENCH_PHONE_FORMATS, 'wallet_support_phone.invalid_french_phone_format'),
-      contact_name: { pattern: AuthorizationExtensions::Wallet::Contacts::WORD_CHARACTER.source, flags: 'u' },
+      contact_name: { pattern: AuthorizationExtensions::Wallet::Service::LETTER_OR_DIGIT.source, flags: 'u' },
       contact_phone: field_format_rule([AuthorizationExtensions::Wallet::Contacts::CONTACT_PHONE_FORMAT], 'contact_technique_phone_number.wallet_contact_phone_format'),
       max_length: { message: t("#{FORMAT_MESSAGES_SCOPE}.wallet_service_name.wallet_service_name_too_long", count: '__count__') },
       service_identifier: field_format_rule([Wallet::ServiceIdentifier::FORMAT], 'wallet_service_identifier.wallet_service_identifier_format'),

@@ -24,8 +24,8 @@ class ContactDefinition
     !attribute.in?(excluded_attributes + optional_attributes)
   end
 
-  def email_format?
-    options.fetch(:email_format, true)
+  def email_format
+    options.fetch(:email_format, { with: URI::MailTo::EMAIL_REGEXP })
   end
 
   def fill_data_with_applicant_data?

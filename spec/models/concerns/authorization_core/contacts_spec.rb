@@ -20,12 +20,14 @@ RSpec.describe AuthorizationCore::Contacts do
     expect(email_errors_for(request_class_with_contact, 'camille.martin@')).to include(:invalid)
   end
 
-  it 'leaves the email format to the form when email_format is false' do
-    expect(email_errors_for(request_class_with_contact(email_format: false), 'camille.martin@')).not_to include(:invalid)
+  it 'checks the email against the format given by the form' do
+    request_class = request_class_with_contact(email_format: { with: /\A[^@\s]+@[^@\s]+\.[a-z]+\z/, message: :spec_format })
+
+    expect([email_errors_for(request_class, 'camille.martin@clamart'), email_errors_for(request_class, 'camille.martin@clamart.fr')]).to eq([[:invalid], []])
   end
 
-  it 'still requires the email when email_format is false' do
-    expect(email_errors_for(request_class_with_contact(email_format: false), '')).to include(:blank)
+  it 'checks the format of an optional email' do
+    expect(email_errors_for(request_class_with_contact(optional: %w[email]), 'camille.martin@')).to eq([:invalid])
   end
 
   it 'lists the errors of a contact in the order of the form fields' do

@@ -580,7 +580,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     it 'checks the DPO phone format when it is filled (CA8)' do
       validate_step(delegue_protection_donnees_phone_number: '04 72')
 
-      expect(error_types_for(:delegue_protection_donnees_phone_number)).to eq([:wallet_contact_phone_format])
+      expect(authorization_request.errors.messages_for(:delegue_protection_donnees_phone_number)).to eq(['Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00'])
     end
 
     it 'says which field is missing' do
@@ -593,7 +593,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       it "treats « #{name} » as an empty name (RG6)" do
         validate_step(wallet_application_manager_family_name: name)
 
-        expect(error_types_for(:wallet_application_manager_family_name)).to eq([:blank])
+        expect(authorization_request.errors.messages_for(:wallet_application_manager_family_name)).to eq(['Indiquez le nom du responsable de l’application.'])
       end
     end
 
