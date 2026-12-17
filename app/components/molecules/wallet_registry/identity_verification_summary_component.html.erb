@@ -1,4 +1,4 @@
-<div class="fr-alert fr-alert--<%= alert_type %> fr-alert--sm fr-mb-4w">
+<%= tag.div(class: container_classes) do %>
   <p><strong><%= t('.title') %> :</strong> <%= counts %>.</p>
-  <p><%= t(".guidance.#{outcome}") %></p>
-</div>
+  <p class="fr-mb-0"><%= t(".guidance.#{outcome}") %></p>
+<% end %>
