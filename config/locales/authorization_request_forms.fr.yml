@@ -1516,6 +1516,14 @@ fr:
 
     api_indicateurs_sociaux:
       legal:
+        access_duration: L’accès est accordé pour 24 mois. Au-delà, il faudra faire une nouvelle demande.
+        info:
+          content: |
+            <p>Indiquez le texte qui fonde la mission pour laquelle vous avez besoin de ces indicateurs : loi, décret, arrêté, délibération. Si plusieurs textes s’appliquent, citez-les tous dans le champ ci-dessous.</p>
+            <p><strong>Exemple</strong> : le cadre juridique de France Travail, qui lui permet d’accéder aux données des entreprises en lien avec l’emploi.</p>
+            <blockquote class="fr-mb-2w">L’opérateur France Travail est une institution nationale publique […] qui a pour mission de :<br>1° Prospecter le marché du travail, développer une expertise sur l’évolution des emplois, […] aider et conseiller les entreprises dans leur recrutement […]</blockquote>
+            <p><a class="fr-link" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038901952/" target="_blank" rel="noopener">Lire l’article sur Légifrance<span class="fr-sr-only"> - nouvelle fenêtre</span></a></p>
+          title: Quel texte indiquer ?
         subtitle: Nous avons besoin de connaître le cadre juridique qui autorise votre organisation à accéder à ces données.
       personal_data:
         subtitle: "Les données ne peuvent être conservées indéfiniment : une durée de conservation doit être déterminée en fonction de l’objectif ayant conduit à la collecte de ces données."

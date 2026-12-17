@@ -35,6 +35,17 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page contient "c’est elle qui utilisera les indicateurs au quotidien"
     Et aucun bloc de contact "Contact technique" n'est affiché
 
+  Scénario: Je trouve de l’aide pour indiquer mon cadre juridique
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Et j'ouvre l'accordéon "Quel texte indiquer ?"
+    Alors la page contient "le cadre juridique de France Travail, qui lui permet d’accéder aux données des entreprises en lien avec l’emploi."
+    Et la page contient "L’opérateur France Travail est une institution nationale publique"
+    Et il y a un lien vers "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038901952/"
+    Et le lien "Lire l’article sur Légifrance" s’ouvre dans une nouvelle fenêtre annoncée
+    Et la page contient "L’accès est accordé pour 24 mois. Au-delà, il faudra faire une nouvelle demande."
+
   Scénario: Je lis un formulaire qui parle de « données » et non de « données personnelles »
     Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     Et je renseigne les infos de bases du projet
