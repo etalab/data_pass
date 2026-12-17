@@ -1,8 +1,10 @@
 <%= tag.div class: 'fr-container-fluid', data: {
-  controller: 'wallet-contacts',
-  wallet_contacts_applicant_value: current_user.attributes.slice(*AuthorizationExtensions::Wallet::Contacts::APPLICANT_IDENTITY_ATTRIBUTES).to_json,
+  controller: 'fill-contact-data-with-applicant-data',
+  fill_contact_data_with_applicant_data_applicant_data_value: current_user.attributes.slice(*AuthorizationExtensions::Wallet::Contacts::APPLICANT_IDENTITY_ATTRIBUTES).to_json,
+  fill_contact_data_with_applicant_data_fields_value: AuthorizationExtensions::Wallet::Contacts::APPLICANT_IDENTITY_ATTRIBUTES.to_json,
+  fill_contact_data_with_applicant_data_single_applicant_value: true,
 } do %>
-  <div class="fr-sr-only" role="status" aria-live="polite" aria-atomic="true" data-wallet-contacts-target="notification" data-message="<%= f.wording_for('wallet_contacts.filled_with_applicant_data') %>"></div>
+  <div class="fr-sr-only" role="status" aria-live="polite" aria-atomic="true" data-fill-contact-data-with-applicant-data-target="notification" data-message="<%= f.wording_for('wallet_contacts.filled_with_applicant_data') %>"></div>
 
   <div class="fr-grid-row fr-grid-row--gutters">
     <% @authorization_request.contact_types.each do |contact_type| %>
@@ -10,13 +12,13 @@
       <% info_id = "wallet-contact-#{contact_type}-info" %>
 
       <div class="fr-col-12 fr-col-lg-6">
-        <%= tag.div class: [Molecules::WalletRegistry::PanelComponent::CLASSES, 'wx-panel--fill'], id: dom_id(@authorization_request, contact_type), data: { wallet_contacts_target: 'block', contact_type: } do %>
+        <%= tag.div class: [Molecules::WalletRegistry::PanelComponent::CLASSES, 'wx-panel--fill'], id: dom_id(@authorization_request, contact_type), data: { fill_contact_data_with_applicant_data_target: 'block', contact_type: } do %>
           <div class="wx-card-head fr-mb-1w">
             <h3 class="fr-h5 fr-mb-0" id="<%= title_id %>"><%= f.wording_for("#{contact_type}.title") %></h3>
             <%= tag.button type: 'button',
               class: 'fr-btn fr-btn--secondary fr-btn--sm wx-its-me',
               hidden: true,
-              data: { wallet_contacts_target: 'itsMe', action: 'wallet-contacts#fill' } do %>
+              data: { fill_contact_data_with_applicant_data_target: 'button', action: 'fill-contact-data-with-applicant-data#perform' } do %>
               <%= f.wording_for('wallet_contacts.its_me') %><span class="fr-sr-only"> : <%= f.wording_for("#{contact_type}.its_me_target") %></span>
             <% end %>
           </div>
@@ -25,7 +27,7 @@
           <fieldset class="fr-fieldset fr-mb-3w" aria-labelledby="<%= title_id %>" aria-describedby="<%= info_id %>" data-field-format-context="<%= f.wording_for("#{contact_type}.title") %>">
             <% AuthorizationExtensions::Wallet::Contacts::CONTACT_FIELDS.each do |attribute| %>
               <% field = :"#{contact_type}_#{attribute}" %>
-              <% options = { autocomplete: 'off', data: { wallet_contacts_field: attribute, action: 'input->wallet-contacts#refresh' } } %>
+              <% options = { autocomplete: 'off', data: { action: 'input->fill-contact-data-with-applicant-data#refresh' } } %>
 
               <div class="fr-fieldset__element">
                 <% case attribute %>
