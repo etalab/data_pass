@@ -109,7 +109,6 @@ class AuthorizationRequestPolicy < ApplicationPolicy
 
   def manual_transfer_from_instructor?
     !feature_enabled?(:transfer) &&
-      !authorization_definition.wallet_registry? &&
       common_transfer?
   end
 
@@ -141,6 +140,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
 
   def common_transfer?
     record.persisted? &&
+      record.transferable? &&
       same_current_organization? &&
       (record.reopening? || record.state != 'draft' || production_draft?)
   end
