@@ -1,9 +1,19 @@
+def open_verification_step(label)
+  link = find('#tab-verification-panel nav.fr-sidemenu a', text: label, match: :first, visible: :all)
+  return if link['aria-current'] == 'page'
+
+  Capybara.current_driver == Capybara.javascript_driver ? link.click : visit(link[:href])
+  expect(page).to have_css('#tab-verification-panel nav.fr-sidemenu a[aria-current="page"]', text: label, visible: :all)
+end
+
 def identity_point_section(label)
+  open_verification_step(label)
   find('#tab-verification-panel section.wallet-identity-point', text: label, match: :first, visible: :all)
 end
 
 def identity_point_labels
-  all('#tab-verification-panel section.wallet-identity-point h3', visible: :all).map { |title| title.text(:all).strip }
+  open_verification_step('Vue d’ensemble')
+  all('#wallet-identity-overview li[data-point] .wallet-identity-overview__label', visible: :all).map { |title| title.text(:all).strip }
 end
 
 Quand('j’ouvre l’onglet « {}»') do |title|
@@ -21,8 +31,13 @@ Quand('je classe le point {string} « Non conforme » avec le motif {string}') d
   within(identity_point_section(label)) do
     choose('Non conforme', allow_label_click: true)
     fill_in 'Motif', with: reason
-    click_on 'Enregistrer le contrôle'
+    if Capybara.current_driver != Capybara.javascript_driver
+      click_on 'Enregistrer le contrôle'
+    elsif reason.present?
+      find_field('Motif').send_keys(:tab)
+    end
   end
+  click_on 'Suivant' if Capybara.current_driver == Capybara.javascript_driver && reason.blank?
 end
 
 Quand('je passe au choix « Conforme » du point {string} avec la flèche du haut, depuis « Non conforme »') do |label|
@@ -44,33 +59,35 @@ Alors('l’onglet « Vérification » liste les points {string}') do |labels|
 end
 
 Alors('l’onglet « Vérification » indique pour chaque point « Annexe I, point » suivi de {string}') do |numbers|
-  annex_points = all('#tab-verification-panel section.wallet-identity-point', visible: :all).map { |section| section.text(:all)[/Annexe I, point (\d+)/, 1] }
+  annex_points = all('#wallet-identity-overview li[data-point]', visible: :all).map { |row| row.text(:all)[/Annexe I, point (\d+)/, 1] }
 
   expect(annex_points).to eq(numbers.split(', '))
 end
 
 Alors('tous les points sont « À vérifier »') do
-  states = all('#tab-verification-panel .wallet-identity-point__head .fr-badge', visible: :all).map { |badge| badge.text(:all).strip }
+  open_verification_step('Vue d’ensemble')
+  states = all('#wallet-identity-overview li[data-point] .fr-badge', visible: :all).map { |badge| badge.text(:all).strip }
 
   expect(states.uniq).to eq(['À vérifier'])
 end
 
 Alors('le point {string} est « {}»') do |label, state|
-  expect(identity_point_section(label).find('.wallet-identity-point__head .fr-badge', visible: :all).text(:all).strip).to eq(state.strip)
+  expect(identity_point_section(label)).to have_css('.wallet-identity-point__head .fr-badge', exact_text: state.strip, visible: :all)
 end
 
 Alors('le bilan des contrôles indique {string}') do |counts|
+  open_verification_step('Vue d’ensemble')
   expect(page).to have_css('#wallet-identity-verification-summary', text: counts, visible: :all)
 end
 
 Alors('les points portent les badges de source suivants :') do |table|
   table.hashes.each do |row|
-    expect(identity_point_section(row['Point'])).to have_css('.wallet-identity-point__facts .fr-badge', exact_text: row['Source'], visible: :all)
+    expect(identity_point_section(row['Point'])).to have_css('.wallet-identity-facts .fr-badge', exact_text: row['Source'], visible: :all)
   end
 end
 
 Alors('le point {string} porte le badge de source {string}') do |label, source|
-  expect(identity_point_section(label)).to have_css('.wallet-identity-point__facts .fr-badge', exact_text: source, visible: :all)
+  expect(identity_point_section(label)).to have_css('.wallet-identity-facts .fr-badge', exact_text: source, visible: :all)
 end
 
 Alors('le point {string} affiche {string}') do |label, text|
@@ -96,9 +113,8 @@ Alors('l’onglet « Vérification » affiche {string}') do |text|
 end
 
 Alors('aucun contrôle n’est modifiable') do
-  within('#tab-verification-panel', visible: :all) do
-    expect(page).to have_no_css('form', visible: :all)
-    expect(page).to have_no_css('input[type="radio"], textarea', visible: :all)
+  I18n.t('molecules.wallet_registry.identity_point_component.labels').each_value do |label|
+    expect(identity_point_section(label)).to have_no_css('form, input[type="radio"], textarea', visible: :all)
   end
 end
 
@@ -157,4 +173,44 @@ end
 
 Alors('la vue d’ensemble montre le point {string} « {}»') do |label, state|
   expect(page).to have_css("#wallet-identity-overview li[data-point='#{identity_point_key(label)}'] .fr-badge", exact_text: state.strip, visible: :all)
+end
+
+Quand('je choisis l’étape {string} dans le menu') do |label|
+  open_verification_step(label)
+end
+
+Alors('l’étape courante du menu est {string}') do |label|
+  expect(find('#tab-verification-panel nav.fr-sidemenu a[aria-current="page"]', visible: :all).text(:all)).to include(label)
+end
+
+Alors('la légende du menu indique {string}') do |entries|
+  legend = all('#tab-verification-panel .wallet-identity-legend li', visible: :all).map { |entry| entry.text(:all).strip }
+
+  expect(legend).to eq(entries.split(', '))
+end
+
+Alors('la vue d’ensemble affiche {string}') do |text|
+  expect(find_by_id('wallet-identity-overview', visible: :all).text(:all).squish).to include(text)
+end
+
+Alors('aucun point n’est affiché') do
+  expect(page).to have_no_css('section.wallet-identity-point', visible: :all)
+end
+
+Alors('le seul point affiché est {string}') do |label|
+  sections = all('#tab-verification-panel section.wallet-identity-point', visible: :all)
+
+  expect(sections.map { |section| section.find('h3', visible: :all).text(:all).strip }).to eq([label])
+end
+
+Alors('l’étape « Décision » affiche {string}') do |text|
+  expect(find_by_id('wallet-identity-decision', visible: :all).text(:all).squish).to include(text)
+end
+
+Alors('l’étape « Décision » propose « Inscrire l’organisation », désactivé') do
+  expect(find_by_id('wallet-identity-decision', visible: :all)).to have_button('Inscrire l’organisation', disabled: true, visible: :all)
+end
+
+Alors('le bouton « Enregistrer le contrôle » n’est pas affiché') do
+  expect(page).to have_no_button('Enregistrer le contrôle')
 end
