@@ -1,0 +1,24 @@
+<section id="wallet-identity-overview" aria-labelledby="wallet-identity-overview-title">
+  <h2 class="fr-h3" id="wallet-identity-overview-title"><%= t('verification.wallet_registry_requests.identity_verification.overview.title') %></h2>
+
+  <% if verification.editable? %>
+    <p><%= t('verification.wallet_registry_requests.identity_verification.intro', count: verification.points.size) %></p>
+  <% end %>
+
+  <ul class="fr-raw-list fr-mb-4w">
+    <% verification.points.each do |point| %>
+      <% label = t("molecules.wallet_registry.identity_point_component.labels.#{point.key}") %>
+      <% action = verification.editable? && point.state == :to_verify ? :check : :see %>
+      <li class="wallet-identity-overview__item fr-grid-row fr-grid-row--middle fr-px-2w fr-py-3v fr-mb-1w" data-point="<%= point.key %>">
+        <div class="fr-col-12 fr-col-sm">
+          <p class="fr-text--bold fr-mb-0"><%= label %></p>
+          <p class="fr-text--xs fr-mb-0"><%= t('molecules.wallet_registry.identity_point_component.annex_point', number: point.annex_number) %></p>
+        </div>
+        <p class="fr-badge fr-badge--sm fr-badge--no-icon fr-mr-2w fr-badge--<%= Molecules::WalletRegistry::IdentityPointComponent::STATE_BADGES.fetch(point.state) %> fr-mb-0"><%= t("molecules.wallet_registry.identity_point_component.states.#{point.state}") %></p>
+        <%= link_to "##{Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key)}", class: "fr-btn fr-btn--sm #{action == :check ? 'fr-btn--secondary' : 'fr-btn--tertiary-no-outline'}" do %>
+          <%= t("verification.wallet_registry_requests.identity_verification.overview.#{action}") %><span class="fr-sr-only"> <%= label %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>

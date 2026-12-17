@@ -50,7 +50,16 @@ fr:
         registration: A donné lieu à l’enregistrement %{registration_id}.
         empty_history: Aucun événement n’est enregistré pour cette demande.
       identity_verification:
-        title: Points d’identité à contrôler
+        points_title: Points d’identité à contrôler
+        menu:
+          title: Vérification
+        overview:
+          title: Vue d’ensemble
+          check: Contrôler
+          see: Voir
+        remaining:
+          one: "Il vous reste %{count} point à vérifier :"
+          other: "Il vous reste %{count} points à vérifier :"
         intro:
           one: Contrôlez le point un par un. À côté de chaque valeur, un badge dit d’où elle vient.
           other: Contrôlez les %{count} points un par un. À côté de chaque valeur, un badge dit d’où elle vient.

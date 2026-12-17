@@ -1,0 +1,23 @@
+<% icons = { to_verify: 'fr-icon-edit-line fr-text-action-high--blue-france', conforming: 'fr-icon-checkbox-circle-line fr-text-default--success', non_conforming: 'fr-icon-close-circle-line fr-text-default--error' } %>
+<nav class="fr-sidemenu fr-sidemenu--sticky" id="wallet-identity-menu" aria-labelledby="wallet-identity-menu-title">
+  <div class="fr-sidemenu__inner">
+    <button type="button" class="fr-sidemenu__btn" aria-controls="wallet-identity-menu-items" aria-expanded="false"><%= t('verification.wallet_registry_requests.identity_verification.menu.title') %></button>
+    <div class="fr-collapse" id="wallet-identity-menu-items">
+      <h2 class="fr-sidemenu__title" id="wallet-identity-menu-title"><%= t('verification.wallet_registry_requests.identity_verification.menu.title') %></h2>
+      <ul class="fr-sidemenu__list">
+        <li class="fr-sidemenu__item">
+          <a class="fr-sidemenu__link" href="#wallet-identity-overview"><span><%= t('verification.wallet_registry_requests.identity_verification.overview.title') %></span></a>
+        </li>
+        <% verification.points.each do |point| %>
+          <li class="fr-sidemenu__item">
+            <a class="fr-sidemenu__link" href="#<%= Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key) %>">
+              <span><%= t("molecules.wallet_registry.identity_point_component.labels.#{point.key}") %></span>
+              <span class="fr-sr-only">, <%= t("molecules.wallet_registry.identity_point_component.states.#{point.state}") %></span>
+              <span class="fr-icon--sm fr-ml-auto fr-pl-1w <%= icons.fetch(point.state) %>" aria-hidden="true"></span>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
