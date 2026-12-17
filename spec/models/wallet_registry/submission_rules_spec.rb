@@ -65,26 +65,26 @@ RSpec.describe WalletRegistry::SubmissionRules do
     end
   end
 
-  describe '#executive_reconnection_required?' do
+  describe '#executive_recertification_required?' do
     it 'is not required from a public agent' do
-      expect(rules.executive_reconnection_required?).to be false
+      expect(rules.executive_recertification_required?).to be false
     end
 
     context 'with a private company' do
       let(:siret) { '32816124500027' }
 
-      it { expect(rules.executive_reconnection_required?).to be true }
+      it { expect(rules.executive_recertification_required?).to be true }
     end
 
     context 'when the sector is still unknown' do
       let(:organization) { create(:organization, siret:).tap { |org| org.update!(insee_payload: nil) } }
 
-      it { expect(rules.executive_reconnection_required?).to be false }
+      it { expect(rules.executive_recertification_required?).to be false }
 
       it 'is still required from a certified executive of the organization (DPP-464)' do
         authorization_request.applicant.add_to_organization(organization).update!(dirigeant_verified_at: 1.day.ago)
 
-        expect(rules.executive_reconnection_required?).to be true
+        expect(rules.executive_recertification_required?).to be true
       end
     end
   end

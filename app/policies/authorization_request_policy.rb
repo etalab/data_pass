@@ -46,14 +46,14 @@ class AuthorizationRequestPolicy < ApplicationPolicy # rubocop:disable Metrics/C
     same_user_and_organization? &&
       record.persisted? &&
       record.can_submit? &&
-      !executive_reconnection_required?
+      !executive_recertification_required?
   end
 
   def submit_as_executive?
     same_user_and_organization? &&
       record.persisted? &&
       record.can_submit? &&
-      executive_reconnection_required? &&
+      executive_recertification_required? &&
       FeatureFlag.enabled?(:proconnect_dirigeant)
   end
 
@@ -169,8 +169,8 @@ class AuthorizationRequestPolicy < ApplicationPolicy # rubocop:disable Metrics/C
 
   private
 
-  def executive_reconnection_required?
-    record.respond_to?(:wallet_submission_rules) && record.wallet_submission_rules.executive_reconnection_required?
+  def executive_recertification_required?
+    record.respond_to?(:wallet_submission_rules) && record.wallet_submission_rules.executive_recertification_required?
   end
 
   def creation_rules

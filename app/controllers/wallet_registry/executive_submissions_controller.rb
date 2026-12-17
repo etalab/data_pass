@@ -17,10 +17,10 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthenticatedUserControll
   def create
     authorize @authorization_request, :submit_as_executive?
 
-    organizer = StartWalletExecutiveSubmission.call(authorization_request: @authorization_request, authorization_request_params: submission_params, user: current_user)
+    organizer = StartWalletExecutiveRecertification.call(authorization_request: @authorization_request, authorization_request_params: submission_params, user: current_user)
 
     if organizer.success?
-      session[WalletRegistry::SubmissionIntent::SESSION_KEY] = organizer.submission_intent.to_session
+      session[WalletRegistry::PendingRecertification::SESSION_KEY] = organizer.pending_recertification.to_session
 
       redirect_to reconnect_wallet_registry_executive_submission_path(form_uid: @authorization_request.form_uid, authorization_request_id: @authorization_request.id), status: :see_other
     else
@@ -31,10 +31,10 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthenticatedUserControll
   def reconnect
     authorize @authorization_request, :submit_as_executive?
 
-    submission_intent = WalletRegistry::SubmissionIntent.from_session(session[WalletRegistry::SubmissionIntent::SESSION_KEY])
-    return redirect_to(summary_authorization_request_form_path(form_uid: @authorization_request.form_uid, id: @authorization_request.id)) unless submission_intent&.authorization_request_id == @authorization_request.id
+    pending_recertification = WalletRegistry::PendingRecertification.from_session(session[WalletRegistry::PendingRecertification::SESSION_KEY])
+    return redirect_to(summary_authorization_request_form_path(form_uid: @authorization_request.form_uid, id: @authorization_request.id)) unless pending_recertification&.authorization_request_id == @authorization_request.id
 
-    @return_path = complete_wallet_registry_executive_submission_path(form_uid: @authorization_request.form_uid, authorization_request_id: @authorization_request.id, nonce: submission_intent.nonce)
+    @return_path = complete_wallet_registry_executive_submission_path(form_uid: @authorization_request.form_uid, authorization_request_id: @authorization_request.id, nonce: pending_recertification.nonce)
 
     render layout: 'container'
   end
@@ -48,7 +48,7 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthenticatedUserControll
     if organizer.success?
       redirect_after_submission
     else
-      @wallet_submission_refusal = REFUSALS_BY_OUTCOME.fetch(organizer.submission_intent&.outcome, :resume)
+      @wallet_submission_refusal = REFUSALS_BY_OUTCOME.fetch(organizer.pending_recertification&.outcome, :resume)
       render_submit_failure
     end
   end
@@ -60,7 +60,7 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthenticatedUserControll
       authorization_request: @authorization_request,
       user: current_user,
       nonce: params[:nonce],
-      submission_intent: WalletRegistry::SubmissionIntent.from_session(session.delete(WalletRegistry::SubmissionIntent::SESSION_KEY)),
+      pending_recertification: WalletRegistry::PendingRecertification.from_session(session.delete(WalletRegistry::PendingRecertification::SESSION_KEY)),
     }
   end
 
