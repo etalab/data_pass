@@ -25,7 +25,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et je clique sur "Suivant"
     Et je renseigne le cadre légal
     Et je clique sur "Suivant"
-    Et je coche "Stock Turnover Rémunération"
+    Et je coche "Turnover avec filtre de confidentialité"
     Et je clique sur "Suivant"
     Et je renseigne les infos concernant les données personnelles
     Et je clique sur "Suivant"
@@ -46,6 +46,34 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et le lien "Lire l’article sur Légifrance" s’ouvre dans une nouvelle fenêtre annoncée
     Et la page contient "L’accès est accordé pour 24 mois. Au-delà, il faudra faire une nouvelle demande."
 
+  Scénario: Je choisis mes indicateurs, avec ou sans filtre de confidentialité
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Et je renseigne le cadre légal
+    Et je clique sur "Suivant"
+    Alors la page contient "Pyramide des âges avec filtre de confidentialité"
+    Et la page contient "Pyramide des âges sans filtre de confidentialité"
+    Et la page contient "Turnover avec filtre de confidentialité"
+    Et la page contient "Turnover sans filtre de confidentialité"
+    Et la page contient "Rémunération avec filtre de confidentialité"
+    Et la page contient "Rémunération sans filtre de confidentialité"
+    Et les données proposées sont dans les états suivants :
+      | pyramide_ages_filtre      | cochée   |
+      | pyramide_ages_sans_filtre | décochée |
+      | turnover_filtre           | cochée   |
+      | turnover_sans_filtre      | décochée |
+      | remuneration_filtre       | cochée   |
+      | remuneration_sans_filtre  | décochée |
+    Et la page ne contient pas "Taux de sortie"
+    Et la page ne contient pas "Stock Répartition contrats"
+    Et la page contient "Le détail de chaque indicateur figure dans la documentation de l’API sur data.gouv.fr"
+    Et il y a un lien vers "https://www.data.gouv.fr/"
+    Quand j'ouvre l'accordéon "Avec ou sans filtre de confidentialité ?"
+    Alors la page contient "les valeurs qui permettraient de reconnaître des salariés (effectif d’un croisement < 5 personnes) sont masquées. C’est le choix par défaut."
+    Et la page contient "toutes les données sont transmises. Votre cadre juridique doit le permettre explicitement, et vous devez expliquer pourquoi vous en avez besoin."
+    Et la page contient "Les indicateurs sont disponibles en appel unitaire ou en téléchargement de fichier : vous choisirez sur le tableau de bord de l’API."
+
   Scénario: Je lis un formulaire qui parle de « données » et non de « données personnelles »
     Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     Et je renseigne les infos de bases du projet
@@ -54,7 +82,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page ne contient pas "données personnelles"
     Quand je renseigne le cadre légal
     Et je clique sur "Suivant"
-    Et je coche "Stock Turnover Rémunération"
+    Et je coche "Turnover avec filtre de confidentialité"
     Et je clique sur "Suivant"
     Alors la page contient "Comment seront traitées ces données ?"
     Et la page contient "Les données ne peuvent être conservées indéfiniment"
@@ -69,7 +97,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     * je renseigne le cadre légal
     * je clique sur "Suivant"
 
-    * je coche "Stock Turnover Rémunération"
+    * je coche "Turnover avec filtre de confidentialité"
     * je clique sur "Suivant"
 
 

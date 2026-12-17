@@ -5,6 +5,11 @@ api-indicateurs-sociaux:
     <p><strong>Et après ?</strong> Le GIP-MDS étudie votre demande. Si elle est validée, il crée votre compte sur le tableau de bord de l’API, où vous générez vos clés d’accès. <strong>L’accès est accordé pour 24 mois.</strong></p>
     <p class="fr-text--sm">Consultez la <a class="fr-link" href="%{definition_link}" target="_blank" rel="noopener">documentation de l’API sur data.gouv.fr<span class="fr-sr-only"> - nouvelle fenêtre</span></a> · Une question : <a class="fr-link" href="mailto:%{support_email}">%{support_email}</a></p>
   authorization_request: APIIndicateursSociaux
+  initialize_with:
+    scopes:
+      - pyramide_ages_filtre
+      - turnover_filtre
+      - remuneration_filtre
   steps:
     - name: basic_infos
     - name: legal

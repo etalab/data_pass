@@ -1525,6 +1525,17 @@ fr:
             <p><a class="fr-link" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038901952/" target="_blank" rel="noopener">Lire l’article sur Légifrance<span class="fr-sr-only"> - nouvelle fenêtre</span></a></p>
           title: Quel texte indiquer ?
         subtitle: Nous avons besoin de connaître le cadre juridique qui autorise votre organisation à accéder à ces données.
+      scopes:
+        subtitle: |
+          Soyez raisonnable, ne demandez l’accès à une donnée que si elle est vraiment utile pour votre projet.
+
+          Le détail de chaque indicateur figure dans la <a class="fr-link" href="%{definition_link}">documentation de l’API sur data.gouv.fr</a>.
+        info:
+          title: Avec ou sans filtre de confidentialité ?
+          content: |
+            <p><strong>Avec filtre</strong> : les valeurs qui permettraient de reconnaître des salariés (effectif d’un croisement &lt; 5 personnes) sont masquées. C’est le choix par défaut.</p>
+            <p><strong>Sans filtre</strong> : toutes les données sont transmises. Votre cadre juridique doit le permettre explicitement, et vous devez expliquer pourquoi vous en avez besoin.</p>
+            <p>Les indicateurs sont disponibles en appel unitaire ou en téléchargement de fichier : vous choisirez sur le tableau de bord de l’API.</p>
       personal_data:
         subtitle: "Les données ne peuvent être conservées indéfiniment : une durée de conservation doit être déterminée en fonction de l’objectif ayant conduit à la collecte de ces données."
         title: Comment seront traitées ces données ?

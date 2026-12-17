@@ -11,6 +11,23 @@ RSpec.describe AuthorizationRequest::APIIndicateursSociaux do
     end
   end
 
+  describe 'scopes' do
+    it 'offers each of the 3 indicators with and without confidentiality filter' do
+      expect(authorization_request.available_scopes.map(&:value)).to eq(%w[
+        pyramide_ages_filtre
+        pyramide_ages_sans_filtre
+        turnover_filtre
+        turnover_sans_filtre
+        remuneration_filtre
+        remuneration_sans_filtre
+      ])
+    end
+
+    it 'groups the two choices under their indicator' do
+      expect(authorization_request.available_scopes.map(&:group).uniq).to eq(['Pyramide des âges', 'Turnover', 'Rémunération'])
+    end
+  end
+
   describe 'contacts' do
     it 'asks for the GDPR contacts then the business contact, without technical contact' do
       expect(authorization_request.contact_types).to eq(%i[responsable_traitement delegue_protection_donnees contact_metier])

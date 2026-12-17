@@ -4,9 +4,10 @@
       <%= f.wording_for("#{block_name}.title") %>
     </h3>
 
-    <% if f.wording_for("#{block_name}.subtitle") %>
+    <% subtitle = f.wording_for("#{block_name}.subtitle", definition_link: f.object.definition.link) %>
+    <% if subtitle %>
       <div class="fr-col-md-8">
-        <%= simple_format(f.wording_for("#{block_name}.subtitle")) %>
+        <%= simple_format(subtitle) %>
       </div>
     <% end %>
   </div>
