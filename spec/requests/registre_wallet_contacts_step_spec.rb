@@ -128,6 +128,34 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
     end
   end
 
+  describe 'reopening a completed draft whose step « Le service » was emptied since (RG8)' do
+    let(:form_path) { authorization_request_form_path(form_uid: 'registre-wallet', id: authorization_request.id) }
+
+    before do
+      click(:next, contacts)
+      authorization_request.update!(wallet_service_description: '')
+      get form_path
+    end
+
+    it 'resumes the request on the step « Le service » with its errors' do
+      expect(response).to redirect_to(authorization_request_form_build_path(form_uid: 'registre-wallet', authorization_request_id: authorization_request.id, id: 'service'))
+
+      follow_redirect!
+      expect(response.body).to include('Étape 2/4', 'Un point à corriger avant de continuer', "href=\"##{param_key}_wallet_service_description\"")
+    end
+  end
+
+  describe 'reopening a draft left on a step not filled yet' do
+    before do
+      cookies["demande_#{authorization_request.id}_build_step"] = 'contacts-de-l-organisation'
+      get authorization_request_form_path(form_uid: 'registre-wallet', id: authorization_request.id)
+    end
+
+    it 'resumes the request where the applicant left it, without errors' do
+      expect(response).to redirect_to(step_path)
+    end
+  end
+
   describe 'clicking « Suivant » with the three contacts filled (CA1)' do
     before { click(:next, contacts) }
 

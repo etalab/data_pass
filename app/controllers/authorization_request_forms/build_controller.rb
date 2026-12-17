@@ -49,7 +49,7 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
   end
 
   def save_and_continue
-    step_to_complete = @authorization_request.previous_step_to_complete
+    step_to_complete = @authorization_request.first_incomplete_step_before(@authorization_request.current_build_step)
 
     if step_to_complete
       send_back_to(step_to_complete)

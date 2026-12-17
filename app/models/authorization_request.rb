@@ -412,7 +412,7 @@ class AuthorizationRequest < ApplicationRecord
       steps_names.index(step.to_s) <= steps_names.index(current_build_step)
   end
 
-  def previous_step_to_complete
+  def first_incomplete_step_before(_step_reached)
     nil
   end
 

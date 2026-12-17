@@ -14,8 +14,8 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     super && step.to_s == current_build_step
   end
 
-  def previous_step_to_complete
-    steps_names.take_while { |step_name| step_name != current_build_step }.find { |step_name| step_incomplete?(step_name) }
+  def first_incomplete_step_before(step_reached)
+    steps_names.take_while { |step_name| step_name != step_reached }.find { |step_name| step_incomplete?(step_name) }
   end
 
   private
