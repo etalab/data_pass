@@ -19,6 +19,16 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
     authorization_request.identity_address.present?
   end
 
+  def non_diffusible?
+    authorization_request.wallet_identity_state == :non_diffusible
+  end
+
+  def address_value
+    not_published_hint = tag.span(t('.address_not_published'), class: 'fr-hint-text') if non_diffusible?
+
+    safe_join([(formatted_address if address_known?), not_published_hint].compact)
+  end
+
   def legal_summary
     [short_legal_form, naf_summary].compact_blank.join(' · ')
   end

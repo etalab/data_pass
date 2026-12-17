@@ -794,4 +794,23 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
+
+  describe '.wallet_service_name_proof_acceptable?' do
+    def uploaded(path, content_type) = Rack::Test::UploadedFile.new(Rails.root.join(path), content_type)
+
+    it 'accepts a PDF under 10 Mo' do
+      expect(described_class.wallet_service_name_proof_acceptable?(uploaded('spec/fixtures/dummy.pdf', 'application/pdf'))).to be(true)
+    end
+
+    it 'refuses a file of another type' do
+      expect(described_class.wallet_service_name_proof_acceptable?(uploaded('spec/fixtures/api_impot_particulier_v1_attributes.json', 'application/json'))).to be(false)
+    end
+
+    it 'refuses a PDF of 10 Mo or more' do
+      large_pdf = uploaded('spec/fixtures/dummy.pdf', 'application/pdf')
+      allow(large_pdf).to receive(:size).and_return(10.megabytes)
+
+      expect(described_class.wallet_service_name_proof_acceptable?(large_pdf)).to be(false)
+    end
+  end
 end
