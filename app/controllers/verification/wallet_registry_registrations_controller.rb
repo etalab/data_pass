@@ -28,7 +28,7 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
 
   def render_page_with_error(authorization_request, error_key)
     error_message(title: t('verification.wallet_registry_registrations.create.error.title'), description: registration_error_description(error_key))
-    prepare_wallet_registry_request_page(authorization_request.reload, selected_tab: :verification)
+    prepare_wallet_registry_request_page(authorization_request.reload, selected_tab: :verification, step: :decision)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
   end
