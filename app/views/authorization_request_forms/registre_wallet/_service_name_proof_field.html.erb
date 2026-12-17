@@ -1,6 +1,6 @@
 <% attribute = :wallet_service_name_proof %>
 <% errors = f.object.errors.full_messages_for(attribute) %>
-<% attached_file = f.object.public_send(attribute).find { |file| file.persisted? || (file.blob.persisted? && errors.none?) } %>
+<% attached_file = f.object.public_send(attribute).find { |file| file.persisted? || file.blob.persisted? } %>
 <% messages_id = "#{f.field_id(attribute)}-messages" %>
 
 <%= tag.div class: ['fr-upload-group', 'fr-mb-3w', ('fr-upload-group--error' if errors.any?)] do %>
