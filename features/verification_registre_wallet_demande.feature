@@ -25,6 +25,14 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Alors le dossier présente tous les blocs d’une demande au registre
     Et le dossier ne propose aucune saisie ni modification
 
+  Scénario: Le dossier se termine par les conditions acceptées par le demandeur
+    Sachant que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le dossier se termine par les conditions acceptées :
+      | J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide. |
+      | Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.                                      |
+
   Scénario: Un vérificateur qui est aussi le demandeur reste en lecture seule
     Sachant que je suis un vérificateur du registre wallet
     Et que la demande au registre de "LOCAVÉLO" est la mienne et attend mes modifications
