@@ -20,6 +20,14 @@ class ContactDefinition
     Array(options.fetch(:optional, [])).map(&:to_s)
   end
 
+  def required_attribute?(attribute)
+    !attribute.in?(excluded_attributes + optional_attributes)
+  end
+
+  def email_format?
+    options.fetch(:email_format, true)
+  end
+
   def fill_data_with_applicant_data?
     options.fetch(:fillable_with_applicant_data) do
       !type.in?(EXCLUDED_FROM_APPLICANT_DATA_TYPES)

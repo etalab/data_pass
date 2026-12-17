@@ -190,6 +190,8 @@ fr:
       authorization_request/registre_wallet:
         identity_state: Informations de l’organisation
         identity_address: Adresse d’établissement
+        wallet_registration_policy_accepted: Acceptation de la politique d’enregistrement et des conditions d’utilisation du registre
+        wallet_information_certified: Certification de l’exactitude des informations
         wallet_privacy_policy_url: Adresse de votre politique de confidentialité
         wallet_website_url: Site internet de l’organisation
         wallet_support: Assistance aux usagers
@@ -202,6 +204,18 @@ fr:
         wallet_service_description: Description du service
         wallet_service_name_proof: Justificatif du nom du service
         wallet_intended_uses: Utilisations prévues
+        wallet_application_manager_family_name: Nom du responsable de l’application
+        wallet_application_manager_given_name: Prénom du responsable de l’application
+        wallet_application_manager_email: Adresse électronique du responsable de l’application
+        wallet_application_manager_phone_number: Téléphone du responsable de l’application
+        contact_technique_family_name: Nom du contact technique
+        contact_technique_given_name: Prénom du contact technique
+        contact_technique_email: Adresse électronique du contact technique
+        contact_technique_phone_number: Téléphone du contact technique
+        delegue_protection_donnees_family_name: Nom du délégué à la protection des données
+        delegue_protection_donnees_given_name: Prénom du délégué à la protection des données
+        delegue_protection_donnees_email: Adresse électronique du délégué à la protection des données
+        delegue_protection_donnees_phone_number: Téléphone du délégué à la protection des données
 
       authorization:
         message: Message complémentaire (optionnel)
@@ -371,12 +385,13 @@ fr:
               certification_or_letter_missing: "manquante : cochez la certification ou fournissez une lettre de votre DSI ou DNUM."
         authorization_request/registre_wallet:
           attributes:
+            base:
+              wallet_official_identity_awaited: "Les informations officielles de votre organisation n’ont pas encore pu être récupérées. DataPass réessaie automatiquement : vous pourrez soumettre votre demande dès qu’elles seront disponibles. Votre brouillon est conservé."
             identity_state:
               format: "%{message}"
-              wallet_identity_pending: Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.
-            identity_address:
-              format: "%{message}"
-              wallet_identity_address_missing: Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.
+              wallet_organization_closed: Votre organisation est fermée dans le répertoire Sirene. Elle ne peut pas être inscrite au registre.
+            identity_public_sector:
+              wallet_public_sector_unknown: Nous n’avons pas encore pu récupérer les informations de votre organisation. Relancez la récupération depuis l’étape « L’organisation », puis soumettez de nouveau.
             wallet_privacy_policy_url:
               format: "%{message}"
               blank: Indiquez l’adresse de votre politique de confidentialité, par exemple https://www.exemple.fr/confidentialite
@@ -415,6 +430,47 @@ fr:
               wallet_service_name_proof_missing: Joignez un document qui montre que votre organisation utilise ce nom.
             wallet_intended_uses:
               wallet_intended_uses_missing: Ajoutez au moins une utilisation prévue.
+            wallet_application_manager_family_name:
+              format: "%{message}"
+              blank: Indiquez le nom du responsable de l’application.
+            wallet_application_manager_given_name:
+              format: "%{message}"
+              blank: Indiquez le prénom du responsable de l’application.
+            wallet_application_manager_email:
+              format: "%{message}"
+              blank: Indiquez l’adresse électronique du responsable de l’application.
+              wallet_contact_email_format: &wallet_contact_email_format Indiquez une adresse électronique valide, par exemple nom@domaine.fr
+            wallet_application_manager_phone_number:
+              format: "%{message}"
+              blank: Indiquez le téléphone du responsable de l’application.
+              wallet_contact_phone_format: &wallet_contact_phone_format Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00
+            contact_technique_family_name:
+              format: "%{message}"
+              blank: Indiquez le nom du contact technique.
+            contact_technique_given_name:
+              format: "%{message}"
+              blank: Indiquez le prénom du contact technique.
+            contact_technique_email:
+              format: "%{message}"
+              blank: Indiquez l’adresse électronique du contact technique.
+              wallet_contact_email_format: *wallet_contact_email_format
+            contact_technique_phone_number:
+              format: "%{message}"
+              blank: Indiquez le téléphone du contact technique.
+              wallet_contact_phone_format: *wallet_contact_phone_format
+            delegue_protection_donnees_family_name:
+              format: "%{message}"
+              blank: Indiquez le nom du délégué à la protection des données.
+            delegue_protection_donnees_given_name:
+              format: "%{message}"
+              blank: Indiquez le prénom du délégué à la protection des données.
+            delegue_protection_donnees_email:
+              format: "%{message}"
+              blank: Indiquez l’adresse électronique du délégué à la protection des données.
+              wallet_contact_email_format: *wallet_contact_email_format
+            delegue_protection_donnees_phone_number:
+              format: "%{message}"
+              wallet_contact_phone_format: *wallet_contact_phone_format
         authorization_request/api_impot_particulier_sandbox: &api_impot_particulier_errors
           attributes:
             scopes:

@@ -14,7 +14,7 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et la page contient "1 place Maurice Gunsbourg, 92140 Clamart"
     Et la page ne contient pas "TVA intracommunautaire"
     Et la page contient "Agent connecté par ProConnect"
-    Et la page contient "Étape 1/3"
+    Et la page contient "Étape 1/4"
 
   Scénario: Une SAS n’est pas un organisme du secteur public, sans badge (CA1)
     Sachant que je suis un demandeur d'une entreprise
@@ -59,7 +59,8 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
-    Alors la page contient "Vérifiez le récapitulatif de votre demande"
+    Et je remplis l’étape « Les contacts » du registre wallet
+    Alors la page contient "Vérifiez votre demande avant de la soumettre"
     Et la page contient "Non publiée : votre établissement n’est pas diffusible."
 
   Scénario: Sirene ne donne pas l’adresse d’un établissement non diffusible, le demandeur sait quoi faire (CA2)
@@ -92,7 +93,8 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
-    Alors la page contient "Vérifiez le récapitulatif de votre demande"
+    Et je remplis l’étape « Les contacts » du registre wallet
+    Alors la page contient "Vérifiez votre demande avant de la soumettre"
 
   Scénario: Les informations de l’organisation en cours de chargement s’affichent quand elles arrivent (R10)
     Sachant que je suis dirigeant d’une entreprise privée
@@ -110,6 +112,7 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Quand je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Et je remplis l’étape « Les contacts » du registre wallet
     Alors la page ne contient pas "à corriger avant de continuer"
     Et la page contient "L’organisation dans le registre"
     Quand le répertoire Sirene renseigne mon organisation
@@ -275,6 +278,7 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Et je remplis l’étape « Les contacts » du registre wallet
     Alors la page contient "L’organisation dans le registre"
     Et la page contient "Identification"
     Et la page contient "Informations pour les usagers"
@@ -295,7 +299,8 @@ Fonctionnalité: Registre wallet, étape « L’organisation »
     Et je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
     Et je remplis l’étape « Les utilisations prévues » du registre wallet
-    Alors la page contient "vous pourrez soumettre votre demande au registre, qui vérifiera votre organisation"
+    Et je remplis l’étape « Les contacts » du registre wallet
+    Alors la page contient "Le registre vérifie ensuite votre organisation dans les meilleurs délais."
     Et la page ne contient pas "équipe d’instruction"
 
   @javascript

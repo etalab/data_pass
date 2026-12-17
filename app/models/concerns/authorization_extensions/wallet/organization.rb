@@ -27,9 +27,6 @@ module AuthorizationExtensions::Wallet::Organization
       validate :wallet_support_channel_present
       validates :wallet_not_registered_elsewhere, acceptance: { accept: [true, 'true', '1'] }
     end
-
-    validate :wallet_identity_loaded, on: :submit
-    validate :wallet_identity_address_present, on: :submit
   end
 
   def wallet_identity_state
@@ -37,7 +34,17 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_organization_name
-    identity_legal_name.presence || organization.name
+    identity_legal_name.presence ||
+      organization.denomination.presence ||
+      I18n.t('authorization_request_forms.registre_wallet.summary.organization_fallback')
+  end
+
+  def wallet_siret
+    identity_siret.presence || organization.siret
+  end
+
+  def wallet_siren
+    wallet_siret.to_s.first(9)
   end
 
   def wallet_identity_address_missing?
@@ -67,7 +74,7 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_executive_check_applies?
-    !identity_public_sector.nil? && !wallet_public_sector? && FeatureFlag.enabled?(:proconnect_dirigeant)
+    wallet_submission_rules.executive_reconnection_required? && FeatureFlag.enabled?(:proconnect_dirigeant)
   end
 
   def wallet_certified_executive?(user)
@@ -94,14 +101,6 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   private
-
-  def wallet_identity_loaded
-    errors.add(:identity_state, :wallet_identity_pending) if identity_pending?
-  end
-
-  def wallet_identity_address_present
-    errors.add(:identity_address, :wallet_identity_address_missing) if wallet_identity_address_missing?
-  end
 
   def wallet_support_channel_present
     return if wallet_support.any?

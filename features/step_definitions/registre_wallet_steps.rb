@@ -348,3 +348,188 @@ Quand('je renomme la dernière utilisation en {string} sans quitter le champ') d
     find_field('Nom de l’utilisation prévue').execute_script('this.value = arguments[0]', name)
   end
 end
+
+WALLET_CONTACT_FIELDS = {
+  'nom' => 'Nom',
+  'prénom' => 'Prénom',
+  'adresse électronique' => 'Email',
+  'téléphone' => 'Téléphone',
+}.freeze
+
+def wallet_contact_block(title)
+  find('h3', text: title, exact_text: true).ancestor('.wx-panel')
+end
+
+def wallet_contact_field(title, field)
+  wallet_contact_block(title).find_field(WALLET_CONTACT_FIELDS.fetch(field))
+end
+
+Quand('je remplis le contact {string} avec {string}, {string}, {string} et {string}') do |title, family_name, given_name, email, phone|
+  within(wallet_contact_block(title)) do
+    fill_in_without_typing 'Nom', with: family_name
+    fill_in_without_typing 'Prénom', with: given_name
+    fill_in_without_typing 'Email', with: email
+    fill_in_without_typing 'Téléphone', with: phone
+  end
+end
+
+Quand('je remplis le champ {string} du contact {string} avec {string}') do |field, title, value|
+  wallet_contact_field(title, field).fill_in(with: value)
+end
+
+Quand('je vide le contact {string}') do |title|
+  WALLET_CONTACT_FIELDS.each_key { |field| wallet_contact_field(title, field).fill_in(with: '') }
+end
+
+Quand('je clique sur « C’est moi » dans le contact {string}') do |title|
+  within(wallet_contact_block(title)) { click_button 'C’est moi' }
+end
+
+Quand('je remplis les trois contacts du registre wallet') do
+  steps %(
+    Quand je remplis le contact "Responsable de l’application" avec "Martin", "Camille", "camille.martin@clamart.fr" et "04 72 00 00 00"
+    Et je remplis le contact "Contact technique" avec "Lefèvre", "Jules", "jules.lefevre@clamart.fr" et "+33 (0)4 72 00 00 01"
+    Et je remplis le contact "Délégué à la protection des données (DPO)" avec "Durand", "Alex", "dpo@clamart.fr" et "04.72.00.00.02"
+  )
+end
+
+Quand('je remplis l’étape « Les contacts » du registre wallet') do
+  steps %(
+    Quand je remplis les trois contacts du registre wallet
+    Et je clique sur "Suivant"
+  )
+end
+
+Quand('je saisis à la main mes nom, prénom et adresse électronique dans le contact {string}') do |title|
+  user = current_user!
+
+  { 'nom' => user.family_name, 'prénom' => user.given_name, 'adresse électronique' => user.email }.each do |field, value|
+    wallet_contact_field(title, field).fill_in(with: value)
+  end
+end
+
+Alors('le contact {string} porte mes nom, prénom et adresse électronique, sans téléphone') do |title|
+  user = current_user!
+  values = WALLET_CONTACT_FIELDS.keys.map { |field| wallet_contact_field(title, field).value.to_s }
+
+  expect(values).to eq([user.family_name, user.given_name, user.email, ''].map(&:to_s))
+end
+
+Alors('le bouton « C’est moi » est proposé dans le(s) contact(s) {string}') do |titles|
+  offered = all('.wx-panel').select { |panel| panel.has_button?('C’est moi', wait: false) }.map { |panel| panel.find('h3').text }
+
+  expect(offered).to eq(titles.split(', '))
+end
+
+Sachantque('les étapes 1 à 3 de mon brouillon du registre wallet ont été vidées') do
+  request = AuthorizationRequest::RegistreWallet.last
+  kept_data = request.data.select { |key, _value| key.start_with?(*AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.map(&:to_s), 'identity_') }
+
+  request.wallet_intended_uses.destroy_all
+  request.data = kept_data
+  request.save!(validate: false)
+end
+
+Alors('le brouillon du registre wallet a pour contact technique {string}') do |full_name|
+  request = AuthorizationRequest::RegistreWallet.last.reload
+
+  expect([request.contact_technique_given_name, request.contact_technique_family_name].join(' ')).to eq(full_name)
+end
+
+Alors('le(s) champ(s) {string} du contact {string} n’est/ne sont plus signalé(s) en erreur') do |fields, title|
+  fields.split(', ').each do |field|
+    input = wallet_contact_field(title, field)
+    group = input.ancestor('.fr-input-group')
+
+    expect(group[:class]).not_to include('fr-input-group--error')
+    expect(group).to have_no_css('.fr-message--error')
+    expect(input[:'aria-describedby'].to_s).not_to include('-messages')
+  end
+end
+
+Alors('le champ {string} du contact {string} a pour seul message d’erreur {string}') do |field, title, message|
+  group = wallet_contact_field(title, field).ancestor('.fr-input-group')
+
+  expect(group.all('.fr-message--error').map(&:text)).to eq([message])
+end
+
+Alors('le champ {string} du contact {string} est signalé en erreur') do |field, title|
+  group = wallet_contact_field(title, field).ancestor('.fr-input-group')
+
+  expect(group[:class]).to include('fr-input-group--error')
+  expect(group).to have_css('.fr-message--error')
+end
+
+Quand('j’arrive au récapitulatif du registre wallet') do
+  steps %(
+    Quand je démarre une demande au registre wallet
+    Et je remplis ce que le registre publie
+    Et je coche "n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union"
+    Et je clique sur "Suivant"
+    Et je décris le service "Vélocité Libre-service" avec l’identifiant "libre-service"
+    Et je clique sur "Suivant"
+    Et je remplis l’étape « Les utilisations prévues » du registre wallet
+    Et je remplis l’étape « Les contacts » du registre wallet
+  )
+end
+
+Quand('je coche les deux engagements du registre wallet') do
+  check 'J’ai pris connaissance de la politique d’enregistrement', allow_label_click: true
+  check 'Je certifie que ces informations sont exactes', allow_label_click: true
+end
+
+Quand('la description du service de mon brouillon du registre wallet est vidée') do
+  authorization_request = AuthorizationRequest::RegistreWallet.last
+  authorization_request.wallet_service_description = ''
+  authorization_request.save!(validate: false)
+end
+
+Quand('les informations de l’organisation de mon brouillon du registre wallet sont en cours de chargement') do
+  authorization_request = AuthorizationRequest::RegistreWallet.last
+  authorization_request.organization.update!(insee_payload: nil)
+end
+
+Quand('Sirene ne renvoie pas les informations de l’organisation de mon brouillon du registre wallet') do
+  organization = AuthorizationRequest::RegistreWallet.last.organization
+  @wallet_insee_payload = organization.insee_payload
+
+  organization.update!(insee_payload: nil, insee_consecutive_failures: 1, last_insee_payload_updated_at: 1.hour.ago)
+end
+
+Quand('je rouvre le récapitulatif de mon brouillon du registre wallet') do
+  visit summary_authorization_request_form_path(form_uid: 'registre-wallet', id: AuthorizationRequest::RegistreWallet.last.id)
+end
+
+Quand('DataPass récupère les informations de l’organisation de mon brouillon du registre wallet') do
+  AuthorizationRequest::RegistreWallet.last.organization.update!(insee_payload: @wallet_insee_payload, insee_consecutive_failures: 0, last_insee_payload_updated_at: Time.current)
+end
+
+Quand('je modifie le bloc « L’organisation » de mon brouillon du registre wallet') do
+  visit edit_authorization_request_block_path(AuthorizationRequest::RegistreWallet.last, 'organisation')
+end
+
+Alors('le bouton {string} est désactivé') do |label|
+  expect(page).to have_button(label, disabled: true)
+end
+
+Alors('la demande du registre wallet est en cours de vérification') do
+  expect(AuthorizationRequest::RegistreWallet.last).to be_submitted
+end
+
+Alors('la demande du registre wallet est toujours un brouillon') do
+  expect(AuthorizationRequest::RegistreWallet.last).to be_draft
+end
+
+Quand('la soumission au registre wallet échoue par une erreur du serveur') do
+  page.execute_script(<<~JS)
+    const originalFetch = window.fetch
+    window.fetch = (resource, options = {}) => (options.method || 'GET').toUpperCase() === 'GET' ? originalFetch(resource, options) : Promise.resolve(new Response('', { status: 500 }))
+  JS
+end
+
+Quand('la soumission au registre wallet échoue par une coupure du réseau') do
+  page.execute_script(<<~JS)
+    const originalFetch = window.fetch
+    window.fetch = (resource, options = {}) => (options.method || 'GET').toUpperCase() === 'GET' ? originalFetch(resource, options) : Promise.reject(new TypeError('Failed to fetch'))
+  JS
+end

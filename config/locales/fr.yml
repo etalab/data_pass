@@ -16,6 +16,11 @@ fr:
       formats:
         one: "Format : %{formats}"
         other: "Formats : %{formats}"
+    executive_submissions:
+      reconnect:
+        title: Reconnectez-vous pour soumettre votre demande
+        description: ProConnect vérifie de nouveau que vous dirigez %{organization_name} avant que la demande ne parte au registre.
+        button: Continuer vers ProConnect
   support:
     array:
       words_connector: ", "
@@ -41,6 +46,7 @@ fr:
     wallet_organization: organisation
     wallet_service: service
     wallet_intended_uses: utilisations-prevues
+    wallet_contacts: contacts-de-l-organisation
 
   authorization:
     badge: habilitation %{formatted_id}
@@ -298,6 +304,10 @@ fr:
         changes_requested_title: Demandes à modifier
         active_title: Habilitations actives
         revoked_title: Habilitations révoquées
+        by_definition:
+          registre_wallet:
+            pending_title: Demandes en cours de vérification
+            pending_mixed_title: Demandes en cours d’instruction ou de vérification
       search:
         main_input:
           label_demandes: Rechercher dans toutes les demandes
@@ -642,7 +652,7 @@ fr:
       summary_block:
         message: Ces informations ne sont pas modifiables
       accepted_tos_checkboxes:
-        title: Conditions d’utilisations acceptées
+        title: Conditions d’utilisation acceptées
 
     form:
       back: Retour à la synthèse

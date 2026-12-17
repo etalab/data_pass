@@ -3,6 +3,7 @@
   <div class="fr-container-fluid">
     <dl class="fr-grid-row fr-grid-row--gutters fr-pl-0">
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.legal_name'), value: legal_name) %>
+      <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.siren'), value: formatted_siren) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.siret'), value: formatted_siret) %>
       <%= render Molecules::WalletRegistry::SummaryFieldComponent.new(label: t('.country_code'), value: 'FR') %>
       <% if authorization_request.identity_retrieved? || authorization_request.identity_pending? %>
