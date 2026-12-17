@@ -149,6 +149,7 @@ Fonctionnalité: Registre wallet, relire et soumettre sa demande d’enregistrem
     Sachant que je suis un demandeur d'une entreprise
     Et que je me connecte
     Quand j’arrive au récapitulatif du registre wallet
+    Et ma certification de dirigeant date de la semaine dernière
     Et je coche les deux engagements du registre wallet
     Et ProConnect interrompt la vérification de dirigeant
     Et je clique sur "Se reconnecter et soumettre"
