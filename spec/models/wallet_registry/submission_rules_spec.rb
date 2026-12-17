@@ -88,31 +88,4 @@ RSpec.describe WalletRegistry::SubmissionRules do
       end
     end
   end
-
-  describe '#executive_recertified_during?' do
-    let(:siret) { '32816124500027' }
-    let(:user) { create(:user) }
-    let(:issued_at) { Time.zone.parse('2026-11-19 10:00:00') }
-    let(:intent) { WalletRegistry::SubmissionIntent.issue(authorization_request: build_stubbed(:authorization_request, :registre_wallet), user:, now: issued_at) }
-
-    before { user.add_to_organization(organization).update!(dirigeant_verified_at:) }
-
-    context 'when ProConnect certified the executive after the click' do
-      let(:dirigeant_verified_at) { issued_at + 1.minute }
-
-      it { expect(rules.executive_recertified_during?(intent, user)).to be true }
-    end
-
-    context 'when the certification predates the click' do
-      let(:dirigeant_verified_at) { issued_at - 1.day }
-
-      it { expect(rules.executive_recertified_during?(intent, user)).to be false }
-    end
-
-    context 'when the executive is not certified' do
-      let(:dirigeant_verified_at) { nil }
-
-      it { expect(rules.executive_recertified_during?(intent, user)).to be false }
-    end
-  end
 end

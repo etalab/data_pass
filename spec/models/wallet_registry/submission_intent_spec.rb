@@ -18,19 +18,35 @@ RSpec.describe WalletRegistry::SubmissionIntent do
     it { expect(valid_for?(now: issued_at + 16.minutes)).to be false }
   end
 
-  describe '#certified_after_issue?' do
-    it 'accepts a certification made after the click' do
-      expect(intent.certified_after_issue?(issued_at + 0.1.seconds)).to be true
+  describe '#with_verification' do
+    it 'is certified once ProConnect certified the executive' do
+      expect(intent.with_verification(succeeded: true)).to be_certified
     end
 
-    it 'refuses a certification made in the same second, before the click' do
-      expect(intent.certified_after_issue?(Time.zone.parse('2026-11-19 10:00:00.2'))).to be false
+    it 'keeps the request, the person, the nonce and the time of the click' do
+      verified = intent.with_verification(succeeded: true)
+
+      expect([verified.authorization_request_id, verified.user_id, verified.nonce, verified.created_at]).to eq([intent.authorization_request_id, intent.user_id, intent.nonce, intent.created_at])
     end
 
-    it 'refuses a certification made before the click' do
-      expect(intent.certified_after_issue?(issued_at - 1.minute)).to be false
+    it 'names each refusal of ProConnect' do
+      outcomes = %w[acr_not_dirigeant identity_mismatch siret_outside_siren organization_without_siren].map { |reason| intent.with_verification(succeeded: false, failure_reason: reason).outcome }
+
+      expect(outcomes).to eq(%w[not_executive wrong_account wrong_organization organization_without_siren])
     end
 
-    it { expect(intent.certified_after_issue?(nil)).to be false }
+    it 'counts any other failure as an interruption' do
+      expect(intent.with_verification(succeeded: false, failure_reason: 'token_exchange_failed').outcome).to eq('interrupted')
+    end
+
+    it 'survives the session' do
+      verified = intent.with_verification(succeeded: false, failure_reason: 'identity_mismatch')
+
+      expect(described_class.from_session(verified.to_session).outcome).to eq('wrong_account')
+    end
+
+    it 'is not certified before the way back from ProConnect' do
+      expect(intent).not_to be_certified
+    end
   end
 end

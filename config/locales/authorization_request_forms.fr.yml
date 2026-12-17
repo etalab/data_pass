@@ -1386,6 +1386,15 @@ fr:
           executive_not_certified:
             title: Vous ne pouvez pas soumettre cette demande
             description: "ProConnect ne vous identifie plus comme dirigeant de %{organization_name}. Votre brouillon est conservé. Si votre situation a changé récemment, reconnectez-vous plus tard ; sinon, écrivez au support du registre à %{support_email}."
+          executive_identity_mismatch:
+            title: Le compte ProConnect n’est pas le vôtre
+            description: "Le compte ProConnect utilisé pour la reconnexion n’est pas celui avec lequel vous êtes connecté à DataPass. Votre brouillon est conservé : cliquez de nouveau sur « Se reconnecter et soumettre » et utilisez votre compte."
+          executive_siret_outside_siren:
+            title: L’entreprise choisie n’est pas celle de la demande
+            description: "Vous avez choisi chez ProConnect une autre entreprise que %{organization_name}. Votre brouillon est conservé : cliquez de nouveau sur « Se reconnecter et soumettre » et choisissez %{organization_name}."
+          executive_organization_without_siren:
+            title: La certification dirigeant n’est pas possible pour cette organisation
+            description: "Votre organisation n’a pas de SIREN : ProConnect ne peut pas certifier son dirigeant. Votre brouillon est conservé. Écrivez au support du registre à %{support_email}."
           resume:
             title: Votre demande n’a pas été soumise
             description: "La reconnexion a expiré ou a été interrompue. Votre brouillon est conservé : cliquez de nouveau sur « Se reconnecter et soumettre »."

@@ -1,5 +1,10 @@
 class WalletRegistry::ExecutiveSubmissionsController < AuthorizationRequestFormsController
-  EXECUTIVE_REFUSAL_REASONS = %w[acr_not_dirigeant siret_outside_siren identity_mismatch organization_without_siren].freeze
+  REFUSALS_BY_OUTCOME = {
+    'not_executive' => :executive_not_certified,
+    'wrong_account' => :executive_identity_mismatch,
+    'wrong_organization' => :executive_siret_outside_siren,
+    'organization_without_siren' => :executive_organization_without_siren,
+  }.freeze
 
   before_action :extract_authorization_request
 
@@ -40,7 +45,7 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthorizationRequestForms
 
       redirect_to dashboard_path
     else
-      @wallet_submission_refusal = wallet_submission_refusal(organizer.error)
+      @wallet_submission_refusal = REFUSALS_BY_OUTCOME.fetch(organizer.submission_intent&.outcome, :resume)
       render_submit_failure
     end
   end
@@ -54,21 +59,6 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthorizationRequestForms
       nonce: params[:nonce],
       submission_intent: WalletRegistry::SubmissionIntent.from_session(session.delete(WalletRegistry::SubmissionIntent::SESSION_KEY)),
     }
-  end
-
-  def wallet_submission_refusal(error)
-    return :resume if reconnection_interrupted?
-
-    case error.try(:dig, :key)
-    when :wallet_submission_intent_invalid then :resume
-    when :wallet_executive_not_certified then :executive_not_certified
-    end
-  end
-
-  def reconnection_interrupted?
-    verification = flash[:dirigeant_verification] || {}
-
-    verification['status'] == 'failure' && EXECUTIVE_REFUSAL_REASONS.exclude?(verification['reason'])
   end
 
   def extract_authorization_request

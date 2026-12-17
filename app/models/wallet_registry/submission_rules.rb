@@ -22,10 +22,6 @@ class WalletRegistry::SubmissionRules
     applicant_certified_executive?
   end
 
-  def executive_recertified_during?(submission_intent, user)
-    submission_intent.certified_after_issue?(dirigeant_verified_at(user))
-  end
-
   private
 
   attr_reader :authorization_request
@@ -47,11 +43,7 @@ class WalletRegistry::SubmissionRules
   end
 
   def applicant_certified_executive?
-    dirigeant_verified_at(authorization_request.applicant).present?
-  end
-
-  def dirigeant_verified_at(user)
-    user.organizations_users.find_by(organization: authorization_request.organization)&.dirigeant_verified_at
+    authorization_request.applicant.organizations_users.find_by(organization: authorization_request.organization)&.dirigeant_verified_at.present?
   end
 
   def creation_rules

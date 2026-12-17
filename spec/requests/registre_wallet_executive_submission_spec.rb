@@ -134,7 +134,25 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
       end
 
       expect(authorization_request.reload).to be_draft
-      expect(page.at_css('#wallet-submission-refusal').text).to include('Vous ne pouvez pas soumettre cette demande')
+      expect(page.at_css('#wallet-submission-refusal').text).to include('La reconnexion a expiré ou a été interrompue')
+    end
+
+    it 'says that the ProConnect account is not the one signed in to DataPass' do
+      dirigeant_payload.extra.raw_info.sub = 'autre-sub'
+      dirigeant_payload.uid = 'autre-sub'
+      dirigeant_payload.info.email = 'autre-dirigeant@example.fr'
+      come_back_from_pro_connect
+
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('Le compte ProConnect n’est pas le vôtre')
+    end
+
+    it 'says that another company was chosen at ProConnect' do
+      dirigeant_payload.extra.raw_info.siret = '13002526500013'
+      come_back_from_pro_connect
+
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('Vous avez choisi chez ProConnect une autre entreprise que MGDIS')
     end
   end
 
