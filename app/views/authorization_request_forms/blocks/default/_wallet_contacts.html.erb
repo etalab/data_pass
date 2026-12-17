@@ -2,7 +2,7 @@
   controller: 'fill-contact-data-with-applicant-data',
   fill_contact_data_with_applicant_data_applicant_data_value: current_user.attributes.slice(*AuthorizationExtensions::Wallet::Contacts::APPLICANT_IDENTITY_ATTRIBUTES).to_json,
   fill_contact_data_with_applicant_data_fields_value: AuthorizationExtensions::Wallet::Contacts::APPLICANT_IDENTITY_ATTRIBUTES.to_json,
-  fill_contact_data_with_applicant_data_single_applicant_value: true,
+  fill_contact_data_with_applicant_data_exclusive_value: true,
 } do %>
   <div class="fr-sr-only" role="status" aria-live="polite" aria-atomic="true" data-fill-contact-data-with-applicant-data-target="notification" data-message="<%= f.wording_for('wallet_contacts.filled_with_applicant_data') %>"></div>
 
@@ -16,8 +16,7 @@
           <div class="wx-card-head fr-mb-1w">
             <h3 class="fr-h5 fr-mb-0" id="<%= title_id %>"><%= f.wording_for("#{contact_type}.title") %></h3>
             <%= tag.button type: 'button',
-              class: 'fr-btn fr-btn--secondary fr-btn--sm wx-its-me',
-              hidden: true,
+              class: 'fr-btn fr-btn--secondary fr-btn--sm fr-hidden',
               data: { fill_contact_data_with_applicant_data_target: 'button', action: 'fill-contact-data-with-applicant-data#perform' } do %>
               <%= f.wording_for('wallet_contacts.its_me') %><span class="fr-sr-only"> : <%= f.wording_for("#{contact_type}.its_me_target") %></span>
             <% end %>

@@ -4,7 +4,7 @@ export default class extends Controller {
   static values = {
     applicantData: Object,
     fields: { type: Array, default: ['family_name', 'given_name', 'email', 'phone_number', 'job_title'] },
-    singleApplicant: Boolean
+    exclusive: Boolean
   }
 
   static targets = ['notification', 'block', 'button']
@@ -26,20 +26,24 @@ export default class extends Controller {
       input.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true }))
     })
 
-    if (!this.singleApplicantValue) event.currentTarget.hidden = true
+    if (!this.exclusiveValue) this.hide(event.currentTarget, true)
 
     this.announce()
     this.nextFieldToFill(block)?.focus()
   }
 
   refresh () {
-    if (!this.singleApplicantValue) return
+    if (!this.exclusiveValue) return
 
     const applicantBlock = this.blockTargets.find((block) => this.isApplicant(block))
 
     this.buttonTargets.forEach((button) => {
-      button.hidden = Boolean(applicantBlock) && !applicantBlock.contains(button)
+      this.hide(button, Boolean(applicantBlock) && !applicantBlock.contains(button))
     })
+  }
+
+  hide (button, hidden) {
+    button.classList.toggle('fr-hidden', hidden)
   }
 
   blockOf (button) {

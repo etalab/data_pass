@@ -51,7 +51,7 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
 
     it 'fills no contact and leaves the three « C’est moi » hidden until the controller shows them (RG7)' do
       expect(its_me_buttons.size).to eq(3)
-      expect(its_me_buttons.all? { |button| button['hidden'] }).to be true
+      expect(its_me_buttons.all? { |button| button['class'].split.include?('fr-hidden') }).to be true
       expect(response.body).not_to include('value="camille.martin@clamart.fr"')
     end
   end
