@@ -1544,6 +1544,8 @@ fr:
       description:
         hint: Précisez si vous travaillez à l’échelle de l’entreprise (SIREN) ou de l’établissement (SIRET).
         label: Description du projet (à quoi va-t-il servir (finalité) ? qui l’utilisera ?)
+      indicateurs_sans_filtre_justification:
+        hint: Expliquez en quoi les valeurs masquées vous manquent pour votre mission.
       contact_metier:
         info: "Cette personne sera contactée pour toute question métier sur votre service : c’est elle qui utilisera les indicateurs au quotidien."
 

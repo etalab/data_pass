@@ -28,6 +28,30 @@ RSpec.describe AuthorizationRequest::APIIndicateursSociaux do
     end
   end
 
+  describe 'justification for indicators without confidentiality filter' do
+    it 'is required as soon as one indicator is chosen without filter' do
+      authorization_request.scopes = %w[pyramide_ages_filtre turnover_sans_filtre]
+      authorization_request.indicateurs_sans_filtre_justification = nil
+
+      expect(authorization_request).not_to be_valid(:submit)
+      expect(authorization_request.errors[:indicateurs_sans_filtre_justification]).to be_present
+    end
+
+    it 'is accepted once filled' do
+      authorization_request.scopes = %w[turnover_sans_filtre]
+      authorization_request.indicateurs_sans_filtre_justification = 'Les petits effectifs comptent pour notre mission.'
+
+      expect(authorization_request).to be_valid(:submit)
+    end
+
+    it 'is not required when every indicator keeps its filter' do
+      authorization_request.scopes = %w[pyramide_ages_filtre turnover_filtre remuneration_filtre]
+      authorization_request.indicateurs_sans_filtre_justification = nil
+
+      expect(authorization_request).to be_valid(:submit)
+    end
+  end
+
   describe 'contacts' do
     it 'asks for the GDPR contacts then the business contact, without technical contact' do
       expect(authorization_request.contact_types).to eq(%i[responsable_traitement delegue_protection_donnees contact_metier])

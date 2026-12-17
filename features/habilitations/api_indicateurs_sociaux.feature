@@ -74,6 +74,26 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page contient "toutes les données sont transmises. Votre cadre juridique doit le permettre explicitement, et vous devez expliquer pourquoi vous en avez besoin."
     Et la page contient "Les indicateurs sont disponibles en appel unitaire ou en téléchargement de fichier : vous choisirez sur le tableau de bord de l’API."
 
+  Scénario: Je justifie mon besoin d’indicateurs sans filtre de confidentialité
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Et je renseigne le cadre légal
+    Et je clique sur "Suivant"
+    Alors la page contient "Pourquoi avez-vous besoin d’indicateurs sans filtre de confidentialité ?"
+    Et la page contient "Expliquez en quoi les valeurs masquées vous manquent pour votre mission."
+    Quand je coche "Turnover sans filtre de confidentialité"
+    Et je clique sur "Suivant"
+    Alors il y a un message d'erreur contenant "Pourquoi avez-vous besoin d’indicateurs sans filtre de confidentialité ? doit être rempli(e)"
+    Quand je remplis "Pourquoi avez-vous besoin d’indicateurs sans filtre de confidentialité ?" avec "Les établissements de moins de 5 salariés sont au cœur de notre mission."
+    Et je clique sur "Suivant"
+    Et je renseigne les infos concernant les données personnelles
+    Et je clique sur "Suivant"
+    Et je renseigne les informations des contacts RGPD
+    Et je renseigne les informations du contact métier
+    Et je clique sur "Suivant"
+    Alors la page contient "Les établissements de moins de 5 salariés sont au cœur de notre mission."
+
   Scénario: Je lis un formulaire qui parle de « données » et non de « données personnelles »
     Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     Et je renseigne les infos de bases du projet

@@ -168,6 +168,9 @@ fr:
         france_connect:
           alternative_connexion: Attestation de connexion alternative à FranceConnect
 
+      authorization_request/api_indicateurs_sociaux:
+        indicateurs_sans_filtre_justification: Pourquoi avez-vous besoin d’indicateurs sans filtre de confidentialité ?
+
       authorization_request/pro_connect_identity_provider:
         authorize_service_providers_to_connect: J’autorise tous les fournisseurs de services de la fonction publique à utiliser les données transmises par ProConnect pour procéder à l’authentification de leurs utilisateurs.
 
