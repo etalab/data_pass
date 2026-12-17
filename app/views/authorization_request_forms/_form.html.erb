@@ -1,5 +1,5 @@
 <% unless content_for?(:page_title) %>
-  <% if within_wizard? || within_edit? %>
+  <% if within_wizard? || step_name_in_params? %>
     <% set_title! t('page_titles.authorization_request_form_wizard',
       step_name: authorization_request_step_name(@authorization_request, current_wizard_step_name),
       definition_name: @authorization_request.definition.name,
