@@ -109,4 +109,5 @@ Rails.application.configure do
   config.logstasher.log_controller_parameters = true
   config.logstasher.backtrace = true
   config.logstasher.source = ENV.fetch('LOGSTASHER_SOURCE') { "datapass_reborn_#{Rails.env}_#{Socket.gethostname}" }
+  config.logstasher.logger = ActiveSupport::Logger.new($stdout) if ENV['LOGSTASHER_TO_STDOUT'].present?
 end
