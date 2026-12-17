@@ -1,37 +1,64 @@
-# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+# Fichiers que Docker envoie au moteur de construction.
+#
+# Liste blanche : tout est exclu, sauf ce dont l’image de production
+# (Dockerfile.production) a besoin. Un fichier local imprévu (clé,
+# export de données, dump) n’entre ainsi jamais dans une image. Le
+# Dockerfile de développement ne copie que Gemfile et Gemfile.lock, le
+# code arrivant par un volume (docker-compose.yml).
+# Syntaxe : un motif par ligne, « ! » réinclut, « ** » veut dire « dans
+# n’importe quel dossier ». La dernière règle qui correspond l’emporte.
 
-# Ignore git directory.
-/.git/
+# ─── Tout est exclu par défaut ───────────────────────────────────────────
+*
 
-# Ignore bundler config.
-/.bundle
+# ─── Le code de l’application ────────────────────────────────────────────
+!/app
+!/bin
+!/config
+!/config.ru
+!/db
+!/lib
+!/public
+!/vendor
+!/Gemfile
+!/Gemfile.lock
+!/Rakefile
+!/.ruby-version
 
-# Ignore all environment files (except templates).
-/.env*
-!/.env*.erb
+# Lu à l’exécution : documentation développeurs (webhooks, tutoriels)
+!/docs
 
-# Ignore all default key files.
-# /config/master.key
-# /config/credentials/*.key
+# Lus à l’exécution malgré leur dossier :
+#   spec/factories et spec/fixtures : seeds de la sandbox (FactoryBot est
+#                                     chargé dans tous les environnements)
+#   spec/components/previews        : Lookbook en sandbox
+#   spec/mailers/previews           : aperçus des mails
+!/spec/factories
+!/spec/fixtures
+!/spec/components/previews
+!/spec/mailers/previews
 
-# Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
-!/log/.keep
-!/tmp/.keep
+# ─── Secrets : jamais dans une image, même dans un dossier réinclus ──────
+# Les credentials chiffrées (*.yml.enc) restent : la clé arrive par
+# RAILS_MASTER_KEY. Les fichiers cachés sont tous exclus : c’est la forme
+# des secrets locaux (.env, .sentry_token, app/migration/.ovh.yml,
+# .pgpassword…), et l’application n’en lit aucun.
+**/*.key
+**/.*
+!/.ruby-version
 
-# Ignore pidfiles, but keep the directory.
-/tmp/pids/*
-!/tmp/pids/.keep
+# Dossiers locaux ignorés par git dans des dossiers réinclus
+/docs/shaping
+/lib/suivi_dtnum/sources
 
-# Ignore storage (uploaded files in development and any SQLite databases).
-/storage/*
-!/storage/.keep
-/tmp/storage/*
-!/tmp/storage/.keep
-
-# Ignore assets.
-/node_modules/
-/app/assets/builds/*
-!/app/assets/builds/.keep
+# ─── Fichiers produits en local ou régénérés pendant la construction ─────
+/app/migration/dumps
+/db/*.sqlite3
+/log
+/tmp
+/storage
 /public/assets
+/vendor/bundle
+**/node_modules
+**/.DS_Store
+**/*.swp
