@@ -767,6 +767,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130001) do
     t.index ["user_id", "organization_id", "pro_connect_session_id"], name: "idx_wallet_executive_certifications_session", unique: true
   end
 
+  create_table "wallet_registry_identity_checks", force: :cascade do |t|
+    t.bigint "authorization_request_id", null: false
+    t.bigint "user_id", null: false
+    t.string "point", null: false
+    t.string "result", null: false
+    t.string "fingerprint", null: false
+    t.text "reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorization_request_id", "point", "created_at"], name: "index_wallet_registry_identity_checks_latest"
+    t.index ["user_id"], name: "index_wallet_registry_identity_checks_on_user_id"
+  end
+
   create_table "wallet_registry_intended_use_claims", force: :cascade do |t|
     t.bigint "intended_use_rulebook_id", null: false
     t.bigint "rulebook_claim_id", null: false
@@ -910,6 +923,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130001) do
   add_foreign_key "revocation_of_authorizations", "authorizations"
   add_foreign_key "wallet_registry_executive_certifications", "organizations"
   add_foreign_key "wallet_registry_executive_certifications", "users"
+  add_foreign_key "wallet_registry_identity_checks", "authorization_requests", on_delete: :cascade
+  add_foreign_key "wallet_registry_identity_checks", "users"
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_intended_use_rulebooks", column: "intended_use_rulebook_id", on_delete: :cascade
   add_foreign_key "wallet_registry_intended_use_claims", "wallet_registry_rulebook_claims", column: "rulebook_claim_id"
   add_foreign_key "wallet_registry_intended_use_rulebooks", "wallet_registry_intended_uses", column: "intended_use_id", on_delete: :cascade
