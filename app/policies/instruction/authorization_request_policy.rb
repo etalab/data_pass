@@ -60,6 +60,7 @@ class Instruction::AuthorizationRequestPolicy < ApplicationPolicy
     show? &&
       instructor_for_record? &&
       record.persisted? &&
+      record.transferable? &&
       (record.reopening? || record.state != 'draft')
   end
 
