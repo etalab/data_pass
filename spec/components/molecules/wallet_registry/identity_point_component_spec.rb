@@ -111,7 +111,9 @@ RSpec.describe Molecules::WalletRegistry::IdentityPointComponent, type: :compone
     it 'shows the choice, its author, its time and its reason' do
       expect(rendered).to have_css('.fr-badge--error', exact_text: 'Non conforme')
       expect(rendered).to have_text('Résultat fixé par')
+      expect(rendered).to have_text('Règle 1 : Vérification humaine : non conforme')
       expect(rendered).to have_text('MAZALAIGUE Vincent, le 08/12/2026 à 14:30')
+      expect(rendered).to have_text('Contrôle enregistré à 14:30')
       expect(rendered).to have_css('input[type="radio"][value="non_conforming"][checked]')
       expect(rendered).to have_field('Motif', with: 'Le site imite celui de la mairie.')
     end
