@@ -72,5 +72,14 @@
     <% end %>
   </ol>
   <p class="fr-mt-3w"><%= t('.steps.after') %></p>
+  <% if european_wallet_registry_open? %>
+    <p>
+      <%= t('.steps.guide.text_html', link: link_to(
+        safe_join([t('.steps.guide.link'), tag.span(" - #{t('shared.new_window')}", class: 'fr-sr-only')]),
+        'https://guides.data.gouv.fr/datapass/enregistrer-votre-organisation-au-registre/parties-utilisatrices',
+        target: '_blank', rel: 'noopener', title: t('.steps.guide.link_title')
+      )) %>
+    </p>
+  <% end %>
   <%= render partial: 'pages/european_wallet/actions', locals: { classes: 'fr-mt-4w' } %>
 </div>
