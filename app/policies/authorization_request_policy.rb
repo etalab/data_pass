@@ -22,7 +22,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
     elsif same_current_organization? && user.current_organization_verified?
       true
     else
-      current_user_is_contact?
+      readable_as_contact?
     end
   end
 
@@ -174,8 +174,8 @@ class AuthorizationRequestPolicy < ApplicationPolicy
     record
   end
 
-  def current_user_is_contact?
-    return false if record.definition.wallet_registry? && record.draft?
+  def readable_as_contact?
+    return false if record.definition.wallet_registry? && record.last_submitted_at.nil?
 
     record.contact_types_for(user).any?
   end
