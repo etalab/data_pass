@@ -10,6 +10,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
 
     @authorization_request = AuthorizationRequest::RegistreWallet.submitted_at_least_once.find(params.expect(:wallet_registry_request_id))
     organizer = record_identity_check
+    @steps = WalletRegistry::VerificationSteps.new(@identity_check.point)
 
     respond_to do |format|
       format.turbo_stream { render status: organizer.success? ? :ok : :unprocessable_content }
@@ -32,12 +33,12 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
   end
 
   def redirect_to_point
-    redirect_to verification_wallet_registry_request_path(@authorization_request, onglet: 'verification', anchor: Molecules::WalletRegistry::IdentityPointComponent.dom_id(@identity_check.point))
+    redirect_to verification_wallet_registry_request_path(@authorization_request, onglet: 'verification', etape: @identity_check.point)
   end
 
   def render_page_with_errors
     error_message_for(@identity_check, title: t('verification.wallet_registry_identity_checks.create.error.title'))
-    prepare_wallet_registry_request_page(@authorization_request, selected_tab: :verification, failed_identity_check: @identity_check)
+    prepare_wallet_registry_request_page(@authorization_request, selected_tab: :verification, step: @identity_check.point, failed_identity_check: @identity_check)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
   end

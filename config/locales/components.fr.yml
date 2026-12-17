@@ -79,10 +79,20 @@ fr:
           one: 1 non conforme
           other: "%{count} non conformes"
         to_verify: "%{count} à vérifier"
-        guidance:
-          non_conforming: Un point non conforme suffit pour rejeter la demande. Reprenez les motifs dans le motif du rejet.
-          to_verify: Classez chaque point conforme ou non conforme avant de décider.
+        lead:
+          remaining:
+            one: "Il vous reste %{count} point à vérifier :"
+            other: "Il vous reste %{count} points à vérifier :"
+          non_conforming:
+            one: "%{count} point non conforme :"
+            other: "%{count} points non conformes :"
+          still_to_verify:
+            one: "Encore %{count} à vérifier :"
+            other: "Encore %{count} à vérifier :"
           all_conforming: Tous les points sont conformes.
+          go_to_decision: Passez à la décision
+          register: pour inscrire l’organisation.
+          reject: pour rejeter la demande.
       registration_decision_component:
         decide: Décider
         ready: Tous les points d’identité sont conformes. Vous pouvez inscrire l’organisation au registre.
@@ -140,7 +150,11 @@ fr:
         checked_by: "%{user_full_name}, le %{date} à %{time}"
         reason_title: Motif
         proof_title: Pièce justificative
-        help_title: À contrôler
+        help_title: À vérifier
+        why_title: Pourquoi à vérifier
+        why: "Aucun contrôle automatique : ce point se contrôle à la main."
+        human_rule: "Règle 1 : Vérification humaine :"
+        saved_at: Contrôle enregistré à %{time}
         new_window: " - nouvelle fenêtre"
         links:
           organization: Fiche de l’organisation sur l’Annuaire des entreprises
@@ -174,7 +188,7 @@ fr:
           conforming_hint: Le point compte pour l’inscription.
           non_conforming: Non conforme
           non_conforming_hint: Vous devrez rejeter la demande.
-          reason_hint: Obligatoire pour un point non conforme. À reprendre dans le motif du rejet.
+          reason_hint: À recopier dans le motif du rejet.
           submit: Enregistrer le contrôle
       organization_summary_component:
         identification: Identification

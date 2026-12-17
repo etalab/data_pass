@@ -1,9 +1,0 @@
-<% points_to_verify = verification.points.select { |point| point.state == :to_verify } %>
-<% if points_to_verify.any? %>
-  <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="wallet-identity-remaining">
-    <p>
-      <%= t('verification.wallet_registry_requests.identity_verification.remaining', count: points_to_verify.size) %>
-      <%= safe_join(points_to_verify.map { |point| link_to(t("molecules.wallet_registry.identity_point_component.labels.#{point.key}"), "##{Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key)}") }, ', ') %>.
-    </p>
-  </div>
-<% end %>

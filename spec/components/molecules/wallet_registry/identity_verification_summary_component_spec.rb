@@ -21,6 +21,8 @@ RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, 
 
     it 'warns that the request will have to be rejected' do
       expect(rendered).to have_css('.fr-alert--warning', text: '1 conforme, 1 non conforme, 6 à vérifier')
+      expect(rendered).to have_link('Site internet', href: /etape=website/)
+      expect(rendered).to have_link('Passez à la décision', href: /etape=decision/)
     end
   end
 

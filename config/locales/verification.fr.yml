@@ -46,19 +46,48 @@ fr:
         history_title: Derniers événements liés à cette demande
         empty_history: Aucun événement n’est enregistré pour cette demande.
       identity_verification:
-        points_title: Points d’identité à contrôler
         menu:
           title: Vérification
+          button: Étapes de la vérification
+          legend:
+            verified_at_source: Vérifié à la source
+            conforming: Conforme d’après vous
+            to_verify: À vérifier
+            non_conforming: Non conforme
         overview:
           title: Vue d’ensemble
-          check: Contrôler
+          check: Vérifier
           see: Voir
-        remaining:
-          one: "Il vous reste %{count} point à vérifier :"
-          other: "Il vous reste %{count} points à vérifier :"
+        navigation:
+          previous: Précédent
+          following: "Suivant : %{step}"
+        declaration:
+          title: Déclaration du demandeur
+          text: "Aucun enregistrement de ce service dans un autre État de l’Union : déclaré sur l’honneur par %{applicant} le %{date}. Pas de contrôle tant que l’API commune des registres n’est pas interrogeable."
+        decision:
+          title: Décision
+          register: Inscrire l’organisation
+          results: Résultat des contrôles
+          back: Revenir aux demandes à vérifier
+          done:
+            validated: Organisation inscrite au registre.
+            refused: Demande rejetée. Les contrôles restent consultables.
+            changes_requested: "Correction demandée : la vérification reprendra quand le demandeur aura soumis sa demande corrigée."
+            default: Une décision a été prise.
+          hint:
+            all_conforming: "Tous les points sont conformes : vous pouvez inscrire l’organisation."
+            to_verify:
+              one: "%{count} point reste à vérifier avant de pouvoir inscrire l’organisation."
+              other: "%{count} points restent à vérifier avant de pouvoir inscrire l’organisation."
+            non_conforming:
+              one: "%{count} point non conforme : rejetez la demande."
+              other: "%{count} points non conformes : rejetez la demande."
+            still_to_verify:
+              one: "%{count} point reste à vérifier."
+              other: "%{count} points restent à vérifier."
         intro:
-          one: Contrôlez le point un par un. À côté de chaque valeur, un badge dit d’où elle vient.
-          other: Contrôlez les %{count} points un par un. À côté de chaque valeur, un badge dit d’où elle vient.
+          one: Vérifiez le point. À côté de la valeur, un badge dit d’où elle vient.
+          other: Vérifiez les %{count} points un par un. À côté de chaque valeur, un badge dit d’où elle vient.
         locked:
           validated: "Organisation inscrite : les contrôles ne sont plus modifiables."
           refused: "Demande rejetée : les contrôles ne sont plus modifiables."

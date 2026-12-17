@@ -1,13 +1,16 @@
 import { Controller } from '@hotwired/stimulus'
+import { Turbo } from '@hotwired/turbo-rails'
 
 const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
 const CONFIRM_KEYS = [' ', 'Enter']
 
 export default class extends Controller {
-  static targets = ['result', 'reasonGroup']
+  static targets = ['result', 'reasonGroup', 'reason', 'silent', 'submit']
 
   connect () {
     this.reasonGroupTarget.hidden = !this.nonConformingChecked()
+    this.submitTarget.classList.add('fr-hidden')
+    this.element.querySelector('textarea[autofocus]')?.focus()
   }
 
   choose (event) {
@@ -16,9 +19,10 @@ export default class extends Controller {
 
     if (event.target.value === 'conforming') {
       this.reasonGroupTarget.hidden = true
-      if (!selectedWithArrowKey) this.element.requestSubmit()
+      if (!selectedWithArrowKey) this.submit()
     } else {
       this.reasonGroupTarget.hidden = false
+      if (this.reasonTarget.value.trim()) this.submit({ silent: true })
     }
   }
 
@@ -27,8 +31,43 @@ export default class extends Controller {
       this.arrowKeyPressed = true
     } else if (CONFIRM_KEYS.includes(event.key) && event.target.checked && event.target.value === 'conforming') {
       event.preventDefault()
-      this.element.requestSubmit()
+      this.submit()
     }
+  }
+
+  saveReason () {
+    if (this.nonConformingChecked()) this.submit({ silent: this.reasonTarget.value.trim() !== '' })
+  }
+
+  leave (event) {
+    const link = event.target.closest('#wallet-identity-verification a[href*="etape="]')
+    if (!link) return
+
+    if (!this.saving && this.reasonMissing()) this.submit()
+    if (!this.saving) return
+
+    event.preventDefault()
+    this.pendingUrl = link.href
+  }
+
+  finished (event) {
+    this.saving = false
+    this.silentTarget.disabled = true
+    const url = this.pendingUrl
+    this.pendingUrl = null
+    if (url && event.detail.success) Turbo.visit(url)
+  }
+
+  submit ({ silent = false } = {}) {
+    this.saving = true
+    this.silentTarget.disabled = !silent
+    this.element.requestSubmit()
+  }
+
+  reasonMissing () {
+    return this.nonConformingChecked() &&
+      this.reasonTarget.value.trim() === '' &&
+      !this.element.querySelector('.fr-input-group--error')
   }
 
   nonConformingChecked () {
