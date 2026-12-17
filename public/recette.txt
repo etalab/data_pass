@@ -1,0 +1,7 @@
+Recette sandbox : recette/2026-12-17-3
+Base : develop @ f7a52e615
+
+2026-12-17 21:39 - construction
+  DPP-211    #1937   cb56f6687  feature/dpp-211-us-relire-et-soumettre-sa-demande
+  DPP-454    #1943   c282402e5  fix/registre-wallet-recette-15-12
+  conflit d’ajout en fin de spec/models/authorization_request/registre_wallet_spec.rb résolu à la main (les deux blocs gardés)
