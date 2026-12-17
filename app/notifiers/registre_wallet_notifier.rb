@@ -4,4 +4,6 @@ class RegistreWalletNotifier < BaseNotifier
       WalletRegistryMailer.with(authorization_request:).new_request_to_verify.deliver_later
     end
   end
+
+  def approve(_params) = nil
 end
