@@ -62,10 +62,10 @@ class DirigeantVerificationsController < AuthenticatedUserController
   end
 
   def record_pending_wallet_recertification(organizer)
-    pending = WalletRegistry::SubmissionIntent.from_session(session[WalletRegistry::SubmissionIntent::SESSION_KEY])
+    pending = WalletRegistry::PendingRecertification.from_session(session[WalletRegistry::PendingRecertification::SESSION_KEY])
     return unless pending&.user_id == current_user.id
 
-    session[WalletRegistry::SubmissionIntent::SESSION_KEY] = pending.with_verification(succeeded: organizer.success?, failure_reason: organizer.error.to_s).to_session
+    session[WalletRegistry::PendingRecertification::SESSION_KEY] = pending.with_verification(succeeded: organizer.success?, failure_reason: organizer.error.to_s).to_session
   end
 
   def report_rejection(reason)

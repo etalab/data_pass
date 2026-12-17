@@ -1,5 +1,5 @@
-class WalletRegistry::SubmissionIntent
-  SESSION_KEY = :wallet_registry_submission_intent
+class WalletRegistry::PendingRecertification
+  SESSION_KEY = :wallet_registry_pending_recertification
   VALIDITY = 15.minutes
   OUTCOMES_BY_FAILURE_REASON = {
     'acr_not_dirigeant' => 'not_executive',

@@ -23,7 +23,7 @@ class WalletRegistry::SubmissionRules
     applicant_certified_executive? ? :executive : :executive_verification_required
   end
 
-  def executive_reconnection_required?
+  def executive_recertification_required?
     %i[executive executive_verification_required].include?(applicant_capacity)
   end
 
@@ -36,7 +36,7 @@ class WalletRegistry::SubmissionRules
   end
 
   def executive_recertification_missing?
-    executive_reconnection_required? && authorization_request.wallet_executive_recertification.nil?
+    executive_recertification_required? && authorization_request.wallet_executive_recertification.nil?
   end
 
   def public_sector_unknown?
