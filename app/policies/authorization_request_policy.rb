@@ -22,7 +22,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
     elsif same_current_organization? && user.current_organization_verified?
       true
     else
-      record.contact_types_for(user).any?
+      current_user_is_contact?
     end
   end
 
@@ -175,7 +175,8 @@ class AuthorizationRequestPolicy < ApplicationPolicy
   end
 
   def current_user_is_contact?
-    record.contact_types_for(user).any?
+    record.open_to_contacts? &&
+      record.contact_types_for(user).any?
   end
 
   def reporter_for_record?

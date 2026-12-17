@@ -7,7 +7,7 @@ class AuthorizationRequestsMentionsQuery
 
   def perform(relation)
     mentions_items = mentions_relation(relation)
-    mentions_items.where.not(applicant: user)
+    mentions_items.open_to_contacts.where.not(applicant: user)
   end
 
   private

@@ -33,5 +33,15 @@ RSpec.describe AuthorizationRequestsMentionsQuery, type: :query do
         expect(results).not_to include(request_where_user_is_applicant_and_contact)
       end
     end
+
+    context 'when the user is a contact of wallet registry requests' do
+      let!(:wallet_draft) { create(:authorization_request, :registre_wallet, :draft, contact_technique_email: user.email) }
+      let!(:wallet_submitted) { create(:authorization_request, :registre_wallet, :submitted, contact_technique_email: user.email) }
+
+      it 'leaves the drafts out' do
+        expect(results).to include(wallet_submitted)
+        expect(results).not_to include(wallet_draft)
+      end
+    end
   end
 end

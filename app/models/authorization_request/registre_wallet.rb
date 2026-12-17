@@ -14,6 +14,10 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     super && step.to_s == current_build_step
   end
 
+  def open_to_contacts?
+    !draft?
+  end
+
   def previous_step_to_complete
     steps_names.take_while { |step_name| step_name != current_build_step }.find { |step_name| step_incomplete?(step_name) }
   end

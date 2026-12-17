@@ -151,6 +151,7 @@ class AuthorizationRequest < ApplicationRecord
   scope :not_validated, -> { where.not(state: 'validated') }
   scope :without_reopening, -> { where(last_validated_at: nil) }
   scope :revoked, -> { where(state: 'revoked') }
+  scope :open_to_contacts, -> { where.not(id: AuthorizationRequest::RegistreWallet.drafts.select(:id)) }
   scope :active, -> { where.not(state: %w[revoked refused archived]) }
 
   validates :form_uid, presence: true
@@ -414,6 +415,10 @@ class AuthorizationRequest < ApplicationRecord
 
   def previous_step_to_complete
     nil
+  end
+
+  def open_to_contacts?
+    true
   end
 
   def steps_names
