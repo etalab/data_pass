@@ -152,6 +152,7 @@ ignore_unused:
   - 'instruction.instructor_draft_requests.claimed.*'
   - 'authorization_requests.show.{reopening_,}{changes_requested,refused}.*'
   - 'instruction.revoke_authorizations.create.*'
+  - 'instruction.revoke_wallet_registrations.create.*'
   - 'instruction.user_rights.{create,update}.error'
   - 'instruction.authorization_definitions.show.config_block.{fields,features}.*'
   - 'instruction.authorization_definition_emails.{empty,status_label,recipients_label,unavailable_title,preview_unavailable,preview_error,reopening_toggle,events.*,event_descriptions.*,states.*}'
