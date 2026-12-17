@@ -175,8 +175,9 @@ class AuthorizationRequestPolicy < ApplicationPolicy
   end
 
   def current_user_is_contact?
-    record.open_to_contacts? &&
-      record.contact_types_for(user).any?
+    return false if record.definition.wallet_registry? && record.draft?
+
+    record.contact_types_for(user).any?
   end
 
   def reporter_for_record?
