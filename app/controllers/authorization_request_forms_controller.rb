@@ -149,12 +149,24 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
   def resumable_build_step
     stored_step = cookies[current_build_step_cache_key]
+    step_to_complete = step_to_complete_before(stored_step)
 
-    if translated_steps_names.include?(stored_step)
+    if step_to_complete
+      flash[:step_to_complete] = step_to_complete
+    elsif translated_steps_names.include?(stored_step)
       stored_step
     else
       translated_steps_names.first
     end
+  end
+
+  def step_to_complete_before(stored_step)
+    return if stored_step.blank?
+
+    step_reached = authorization_request_steps_names[translated_steps_names.index(stored_step) || translated_steps_names.size]
+    step_to_complete = @authorization_request.first_incomplete_step_before(step_reached)
+
+    t("wicked.#{step_to_complete}") if step_to_complete
   end
 
   def translated_steps_names

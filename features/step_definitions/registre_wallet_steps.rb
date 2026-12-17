@@ -430,6 +430,10 @@ Sachantque('les étapes 1 à 3 de mon brouillon du registre wallet ont été vid
   request.save!(validate: false)
 end
 
+Quand('la description du service de mon brouillon du registre wallet a été vidée') do
+  AuthorizationRequest::RegistreWallet.last.update!(wallet_service_description: '')
+end
+
 Alors('le brouillon du registre wallet a pour contact technique {string}') do |full_name|
   request = AuthorizationRequest::RegistreWallet.last.reload
 
