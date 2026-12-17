@@ -15,7 +15,7 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Et l’en-tête de la demande contient "En cours de vérification"
     Et le titre de la page contient "Vérification de la demande"
     Et le titre de la page contient "LOCAVÉLO"
-    Et les onglets de la demande sont "Demande, Historique"
+    Et les onglets de la demande sont "Demande, Vérification, Historique"
     Et l’onglet sélectionné est "Demande"
 
   Scénario: Le vérificateur lit le dossier sans pouvoir le modifier
@@ -64,7 +64,8 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Et que je suis un vérificateur du registre wallet
     Et que je me connecte
     Quand je consulte la demande au registre de "LOCAVÉLO"
-    Et que j’appuie sur la flèche droite depuis l’onglet "Demande"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que j’appuie sur la flèche droite depuis l’onglet "Vérification"
     Alors l’onglet sélectionné est "Historique"
     Et le panneau affiché contient "a soumis la demande"
 
