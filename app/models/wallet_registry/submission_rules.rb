@@ -8,6 +8,7 @@ class WalletRegistry::SubmissionRules
       (:official_identity_awaited if official_identity_awaited?),
       (:organization_closed if organization_closed?),
       (:public_sector_unknown if public_sector_unknown?),
+      (:executive_recertification_missing if executive_recertification_missing?),
     ].compact
   end
 
@@ -31,6 +32,10 @@ class WalletRegistry::SubmissionRules
 
   def organization_closed?
     !creation_rules.organization_active?
+  end
+
+  def executive_recertification_missing?
+    executive_reconnection_required? && authorization_request.wallet_executive_recertification.nil?
   end
 
   def public_sector_unknown?
