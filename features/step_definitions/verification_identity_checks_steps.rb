@@ -144,3 +144,17 @@ Quand('le demandeur de {string} a resoumis sa demande avec le site {string}') do
   request.assign_attributes(wallet_website_url: website_url, last_submitted_at: Time.current)
   request.save!(validate: false)
 end
+
+Alors('le menu « Vérification » propose {string}') do |labels|
+  links = all('#tab-verification-panel nav.fr-sidemenu a', visible: :all).map { |link| link.find('span:first-child', visible: :all).text(:all).strip }
+
+  expect(links).to eq(labels.split(', '))
+end
+
+Alors('le bandeau indique {string}') do |text|
+  expect(find_by_id('wallet-identity-remaining', visible: :all).text(:all).squish).to include(text)
+end
+
+Alors('la vue d’ensemble montre le point {string} « {}»') do |label, state|
+  expect(page).to have_css("#wallet-identity-overview li[data-point='#{identity_point_key(label)}'] .fr-badge", exact_text: state.strip, visible: :all)
+end

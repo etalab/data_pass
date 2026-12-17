@@ -1,5 +1,6 @@
 class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComponent
   DOM_ID = 'wallet-registration-decision'.freeze
+  OPTIONS_ID = 'wallet-registration-options'.freeze
   MODAL_ID = 'wallet-registration-modal'.freeze
   REMAINING_POINTS_ID = 'wallet-registration-remaining-points'.freeze
   EMAIL_PREVIEW_ID = 'wallet-registration-email-preview'.freeze
