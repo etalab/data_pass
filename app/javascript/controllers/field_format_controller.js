@@ -35,6 +35,7 @@ export default class extends Controller {
   }
 
   message (kind, input, value, rule) {
+    if (input.dataset.fieldFormatMessage) return input.dataset.fieldFormatMessage
     if (kind === 'purpose') return (this.tooLong(input, value) ? rule.too_long_message : rule.message).replace('__count__', value.length)
 
     return rule.message.replace('__count__', input.value.length)
@@ -59,7 +60,7 @@ export default class extends Controller {
 
   normalize (kind, value) {
     const trimmed = value.trim()
-    if (kind !== 'phone') return trimmed
+    if (kind !== 'french_phone') return trimmed
 
     return trimmed.replace(/(\+\d{1,3})\s*\(\s*0\s*\)/, '$1 ').replace(/[()]/g, '').replace(/\s+/g, ' ').trim()
   }
@@ -84,7 +85,7 @@ export default class extends Controller {
     paragraph.className = 'fr-message fr-message--error'
     paragraph.textContent = message
     input.insertAdjacentElement('afterend', paragraph)
-    this.announce(`${this.labelText(input)} : ${message}`)
+    this.announce(`${this.announcedLabel(input)} : ${message}`)
   }
 
   announce (text) {
@@ -92,6 +93,13 @@ export default class extends Controller {
 
     this.announcerTarget.textContent = ''
     window.setTimeout(() => { this.announcerTarget.textContent = text }, 100)
+  }
+
+  announcedLabel (input) {
+    const prefixed = input.closest('[data-field-format-announcement-prefix]')
+    const label = this.labelText(input)
+
+    return prefixed ? `${prefixed.dataset.fieldFormatAnnouncementPrefix}, ${label}` : label
   }
 
   labelText (input) {

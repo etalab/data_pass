@@ -412,6 +412,10 @@ class AuthorizationRequest < ApplicationRecord
       steps_names.index(step.to_s) <= steps_names.index(current_build_step)
   end
 
+  def first_incomplete_step_before(_step_reached)
+    nil
+  end
+
   def steps_names
     @steps_names ||= form.steps.pluck(:name)
   end

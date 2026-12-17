@@ -14,7 +14,7 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
   end
 
   it 'situates the step within the form' do
-    expect(rendered).to have_css('.wx-kicker .fr-sr-only', text: 'Étape 1 sur 3')
+    expect(rendered).to have_css('.wx-kicker .fr-sr-only', text: 'Étape 1 sur 4')
   end
 
   it 'saves the draft automatically once it exists' do
@@ -31,8 +31,8 @@ RSpec.describe Organisms::WalletRegistry::FormBodyComponent, type: :component do
 
     expect([accepts.call('https_url', 'https://www.clamart.fr'), accepts.call('https_url', 'http://www.clamart.fr')]).to eq([true, false])
     expect([accepts.call('email', 'contact@clamart.fr'), accepts.call('email', 'contact@clamart')]).to eq([true, false])
-    expect([accepts.call('phone', '+689 40 12 34'), accepts.call('phone', '12 34')]).to eq([true, false])
-    expect(rules['phone']['message']).to be_present
+    expect([accepts.call('french_phone', '+689 40 12 34'), accepts.call('french_phone', '12 34')]).to eq([true, false])
+    expect(rules['french_phone']['message']).to be_present
   end
 
   context 'when the applicant may not save the request' do

@@ -189,10 +189,11 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
 
-      it 'asks to update the identity before submitting' do
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_state)).to eq(['Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -206,6 +207,13 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it 'lets the applicant continue, without asking to type the identity' do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
+      end
+
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -238,10 +246,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors).to be_empty
       end
 
-      it 'refuses the submission, telling to update the address with the INSEE then retry' do
+      it 'refuses the submission until the address is retrieved (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_address)).to eq(['Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
       end
     end
 
@@ -253,6 +261,12 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
 
       it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
+
+      it 'lets the submission go as far as the official identity is concerned (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :wallet_official_identity_awaited)
+      end
     end
 
     context 'when the establishment is diffusible but run by an individual entrepreneur' do
@@ -292,6 +306,23 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
 
       expect(authorization_request.wallet_commitment_label).to eq('Je déclare que votre organisation n’est enregistrée comme partie utilisatrice dans aucun autre État de l’Union.')
+    end
+  end
+
+  describe '#wallet_organization_name' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'prefers the name read in Sirene' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_organization_name).to eq('COMMUNE DE CLAMART')
+    end
+
+    it 'says « votre organisation » rather than a SIRET when no name is known yet' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
+      allow(organization).to receive(:denomination).and_return(nil)
+
+      expect(authorization_request.wallet_organization_name).to eq('votre organisation')
     end
   end
 
@@ -535,6 +566,218 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
           expect(authorization_request.errors.full_messages).to be_empty
         end
       end
+    end
+  end
+
+  describe 'step « Les contacts »' do
+    subject(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, applicant:, fill_all_attributes: true) }
+
+    let(:organization) { create(:organization, siret: '21920023500014') }
+    let(:applicant) { create(:user, given_name: 'Camille', family_name: 'Martin', email: 'camille.martin@clamart.fr').tap { |user| user.add_to_organization(organization, current: true) } }
+
+    def validate_step(**contact_attributes)
+      authorization_request.assign_attributes(contact_attributes)
+      authorization_request.validate(:submit)
+    end
+
+    def error_types_for(attribute)
+      authorization_request.errors.where(attribute).map(&:type)
+    end
+
+    it 'asks for three contacts, without job title' do
+      expect(described_class.contact_types).to eq(%i[responsable_application contact_technique delegue_protection_donnees])
+    end
+
+    it 'lets the applicant fill every contact, the DPO included (RG7)' do
+      expect(described_class.contacts).to all(have_attributes(fill_data_with_applicant_data?: true))
+    end
+
+    it 'does not ask whether the DPO was informed at submission, like the prototype' do
+      expect(authorization_request.required_consents).not_to include(:data_protection_officer_informed)
+    end
+
+    it 'is valid with the three contacts filled' do
+      validate_step
+
+      expect(authorization_request.errors).to be_empty
+    end
+
+    it 'requires every field of every contact but the DPO phone (RG1)' do
+      validate_step(**described_class.contact_types.product(%w[family_name given_name email phone_number]).to_h { |type, attribute| [:"#{type}_#{attribute}", ''] })
+
+      expect([authorization_request.errors.count, authorization_request.errors.include?(:delegue_protection_donnees_phone_number)]).to eq([11, false])
+    end
+
+    it 'checks the DPO phone format when it is filled (CA8)' do
+      validate_step(delegue_protection_donnees_phone_number: '04 72')
+
+      expect(authorization_request.errors.messages_for(:delegue_protection_donnees_phone_number)).to eq(['Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00'])
+    end
+
+    it 'says which field is missing' do
+      validate_step(contact_technique_given_name: '')
+
+      expect(authorization_request.errors.messages_for(:contact_technique_given_name)).to eq(['Indiquez le prénom du contact technique.'])
+    end
+
+    ['---', ' . , ', '…'].each do |name|
+      it "treats « #{name} » as an empty name (RG6)" do
+        validate_step(responsable_application_family_name: name)
+
+        expect(authorization_request.errors.messages_for(:responsable_application_family_name)).to eq(['Indiquez le nom du responsable de l’application.'])
+      end
+    end
+
+    ['camille.martin@', 'camille@clamart.f', 'camille martin@clamart.fr', 'camille@clamart'].each do |email|
+      it "refuses the email « #{email} » with one message (RG6)" do
+        validate_step(delegue_protection_donnees_email: email)
+
+        expect(authorization_request.errors.messages_for(:delegue_protection_donnees_email)).to eq(['Indiquez une adresse électronique valide, par exemple nom@domaine.fr'])
+      end
+    end
+
+    ['04 72 00 00 00', '04.72.00.00.00', '04-72-00-00-00', '+33 (0)4 72 00 00 00', '+1 202-555-0143', '0472000000'].each do |phone|
+      it "accepts the phone number « #{phone} » (RG6)" do
+        validate_step(contact_technique_phone_number: phone)
+
+        expect(error_types_for(:contact_technique_phone_number)).to be_empty
+      end
+    end
+
+    it 'accepts a phone number typed with non-breaking spaces and keeps it with ordinary spaces (RG6)' do
+      validate_step(contact_technique_phone_number: "04\u00A072\u202F00 00\u00A000")
+
+      expect([error_types_for(:contact_technique_phone_number), authorization_request.contact_technique_phone_number]).to eq([[], '04 72 00 00 00'])
+    end
+
+    ['04 72', '04 72 00 00 0a', '33+ 4 72 00 00 00', '04 72 00 00 00 poste 12'].each do |phone|
+      it "refuses the phone number « #{phone} » (RG6)" do
+        validate_step(contact_technique_phone_number: phone)
+
+        expect(authorization_request.errors.messages_for(:contact_technique_phone_number)).to eq(['Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00'])
+      end
+    end
+
+    describe 'saving a draft' do
+      subject(:authorization_request) { create(:authorization_request, :registre_wallet, organization:, applicant:) }
+
+      it 'keeps an incomplete draft valid (RG8)' do
+        authorization_request.contact_technique_family_name = 'Lefèvre'
+
+        expect(authorization_request.save(context: :save_within_wizard)).to be true
+      end
+
+      it 'keeps a badly formatted phone number as typed, to be fixed later' do
+        authorization_request.contact_technique_phone_number = '04 72'
+        authorization_request.save(context: :save_within_wizard)
+
+        expect(authorization_request.reload.contact_technique_phone_number).to eq('04 72')
+      end
+    end
+
+    it 'mentions a contact who is a DataPass user (CA6, existing mention)' do
+      authorization_request.delegue_protection_donnees_email = 'camille.martin@clamart.fr'
+
+      expect(authorization_request.contact_types_for(applicant)).to include('delegue_protection_donnees')
+    end
+  end
+
+  describe 'validation of the step « Les contacts » with the previous steps incomplete' do
+    subject(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
+
+    let(:contact_attribute) { /\A(responsable_application|contact_technique|delegue_protection_donnees)_/ }
+
+    it 'lists only the errors of the contacts (RG8)' do
+      authorization_request.current_build_step = 'wallet_contacts'
+      authorization_request.validate
+
+      expect(authorization_request.errors.attribute_names.map(&:to_s)).to be_present.and all(match(contact_attribute))
+    end
+
+    it 'still lists the errors of every step at submission' do
+      authorization_request.validate(:submit)
+
+      expect(authorization_request.errors.attribute_names.map(&:to_s)).to include(match(contact_attribute), 'wallet_service_name')
+    end
+  end
+
+  describe 'consents asked at submission' do
+    it 'asks for the registration policy and the certification of the information, nothing else' do
+      expect(authorization_request.required_consents).to eq(%i[wallet_registration_policy_accepted wallet_information_certified])
+    end
+
+    context 'when one of the two boxes is not checked' do
+      let(:attributes) { complete_attributes.merge(wallet_information_certified: false) }
+
+      it 'refuses the submission' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :all_terms_not_accepted)
+      end
+    end
+
+    context 'when both boxes are checked' do
+      let(:attributes) { complete_attributes.merge(wallet_registration_policy_accepted: true, wallet_information_certified: true) }
+
+      it 'accepts the consents' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :all_terms_not_accepted)
+      end
+    end
+  end
+
+  describe 'submission while the public sector of the organization is still unknown' do
+    let(:siret) { '13002526500013' }
+
+    before { organization.insee_payload = organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }
+
+    it 'lets the draft be saved' do
+      authorization_request.current_build_step = 'wallet_organization'
+
+      authorization_request.validate
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to be_empty
+    end
+
+    it 'refuses the submission and points to the step « L’organisation »' do
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to include(error: :wallet_public_sector_unknown)
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
+    end
+
+    it 'leaves the only message to the identity still loading, which has the same cause' do
+      organization.insee_payload = nil
+
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to be_empty
+    end
+  end
+
+  describe 'submission once the organization is closed' do
+    let(:siret) { '21920023500014' }
+
+    before do
+      payload = organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      organization.insee_payload = payload
+    end
+
+    it 'lets the draft be saved' do
+      authorization_request.current_build_step = 'wallet_organization'
+
+      authorization_request.validate
+
+      expect(authorization_request.errors.details[:identity_state]).to be_empty
+    end
+
+    it 'refuses the submission and points to the step « L’organisation »' do
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_state]).to include(error: :wallet_organization_closed)
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
 end

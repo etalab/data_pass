@@ -45,7 +45,7 @@ module AuthorizationRequestsHelpers
   end
 
   def summary_action?
-    action_name == 'summary'
+    action_name == 'summary' || within_summary?
   end
 
   # rubocop:disable-next Rails/HelperInstanceVariable

@@ -227,13 +227,23 @@ fr:
 
         Vous pouvez consulter la demande en suivant le lien suivant: %{authorization_request_url}
   wallet_registry_mailer:
+    request_received:
+      subject: Nous avons reçu votre demande d’enregistrement %{authorization_request_id}
+      hello: Bonjour %{applicant_name},
+      received: Nous avons reçu le %{submitted_at} votre demande d’enregistrement %{authorization_request_id} au registre des parties utilisatrices du portefeuille européen.
+      on_behalf_of: Elle a été soumise pour le compte de l’organisation %{organization_name}, pour son service « %{service_name} ».
+      verification: Le registre la vérifie dans les meilleurs délais, puis vous écrit pour vous donner sa décision.
+      locked: Vous ne pouvez plus modifier votre demande pendant la vérification.
+      follow: "Suivre votre demande : %{authorization_request_url}"
+      support: "Pour toute question, écrivez au support du registre : %{support_email}."
+      signature: L’équipe DataPass
     new_request_to_verify:
-      subject: "[DataPass] Demande d’enregistrement %{authorization_request_id} à vérifier"
-      description: "Une demande d’enregistrement au registre wallet attend d’être vérifiée :"
-      organization: "Organisation : %{organization_name}"
-      service: "Service : %{service_name}"
-      due_date: "Date limite de réponse : %{due_date}"
-      dashboard: "Voir les demandes à vérifier : %{dashboard_url}"
+      subject: "Demande d’enregistrement à vérifier : %{organization_name}"
+      hello: Bonjour,
+      submitted: "%{applicant_name} (%{applicant_email}) a soumis le %{submitted_at} la demande d’enregistrement %{authorization_request_id} pour le compte de l’organisation %{organization_name} (SIREN %{siren}), pour le service « %{service_name} »."
+      due_date: "Date limite de réponse : %{due_date}."
+      verify: "Vérifier la demande : %{verification_url}"
+      signature: L’équipe DataPass
   hubee_mailer:
     formulaire_qf_validation:
       subject: "[DataPass] Habilitation FQF %{authorization_id} délivrée — %{organization_name}"

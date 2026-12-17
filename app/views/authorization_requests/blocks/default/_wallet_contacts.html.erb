@@ -1,0 +1,5 @@
+<%= render layout: 'authorization_requests/shared/blocks/summary_block', locals: { authorization_request:, title: f.wording_for('steps.wallet_contacts'), block_id: :wallet_contacts, f:, editable: } do %>
+  <p class="fr-text--sm fr-text-mention--grey"><%= f.wording_for('wallet_contacts.not_published') %></p>
+
+  <%= render Molecules::WalletRegistry::ContactsSummaryComponent.new(authorization_request:, wording_scope: "authorization_request_forms.#{authorization_request.form.uid.underscore}") %>
+<% end %>

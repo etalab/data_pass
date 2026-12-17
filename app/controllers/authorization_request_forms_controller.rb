@@ -149,12 +149,24 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
   def resumable_build_step
     stored_step = cookies[current_build_step_cache_key]
+    step_to_complete = step_to_complete_before(stored_step)
 
-    if translated_steps_names.include?(stored_step)
+    if step_to_complete
+      flash[:step_to_complete] = step_to_complete
+    elsif translated_steps_names.include?(stored_step)
       stored_step
     else
       translated_steps_names.first
     end
+  end
+
+  def step_to_complete_before(stored_step)
+    return if stored_step.blank?
+
+    step_reached = authorization_request_steps_names[translated_steps_names.index(stored_step) || translated_steps_names.size]
+    step_to_complete = @authorization_request.first_incomplete_step_before(step_reached)
+
+    t("wicked.#{step_to_complete}") if step_to_complete
   end
 
   def translated_steps_names
@@ -276,9 +288,19 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     if organizer.success?
       clean_wizard_step!
-      success_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.submit')
+      success_message_for_authorization_request(@authorization_request, key: submit_message_key)
 
       redirect_to dashboard_path
+    else
+      render_submit_failure
+    end
+  end
+
+  def render_submit_failure
+    if definition_summary_template?
+      @summary_before_submit = true
+
+      render summary_template, formats: :html, status: :unprocessable_content
     else
       error_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.submit', include_model_errors: true)
 
@@ -291,6 +313,20 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
   def summary_template
     helpers.summary_template(@authorization_request.definition)
+  end
+
+  def submit_message_key
+    definition_key = "authorization_request_forms.#{@authorization_request.definition.id}.submit"
+
+    I18n.exists?(definition_key) ? definition_key : 'authorization_request_forms.submit'
+  end
+
+  def definition_summary_template?
+    lookup_context.exists?(definition_summary_template)
+  end
+
+  def definition_summary_template
+    "authorization_request_forms/#{@authorization_request.definition.id}/summary"
   end
 
   def final_submit?

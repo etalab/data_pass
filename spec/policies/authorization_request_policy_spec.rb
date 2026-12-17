@@ -71,6 +71,32 @@ RSpec.describe AuthorizationRequestPolicy do
     end
   end
 
+  describe '#submit?' do
+    subject { instance.submit? }
+
+    let(:authorization_request_class) { authorization_request }
+
+    context 'with a wallet registry draft of a company, whose executive must reconnect' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+
+      before { authorization_request.organization.update!(insee_payload: authorization_request.organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => '5710' } })) }
+
+      it 'sends the executive through the reconnection instead' do
+        expect([instance.submit?, instance.submit_as_executive?]).to eq([false, true])
+      end
+    end
+
+    context 'with a wallet registry draft whose public sector is unknown' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, applicant: user) }
+
+      before { authorization_request.organization.update!(insee_payload: authorization_request.organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } })) }
+
+      it 'offers the classic submission, refused by the validation until the sector is known' do
+        expect([instance.submit?, instance.submit_as_executive?]).to eq([true, false])
+      end
+    end
+  end
+
   describe '#submit_reopening?' do
     subject { instance.submit_reopening? }
 
@@ -594,6 +620,24 @@ RSpec.describe AuthorizationRequestPolicy do
       it 'allows the summary of a colleague request' do
         expect(described_class.new(UserContext.new(api_applicant), colleague_request).summary?).to be true
       end
+    end
+  end
+
+  describe 'summary of a wallet registry request for one of its contacts' do
+    let(:contact) { create(:user) }
+
+    def summary_for_contact(state)
+      request = create(:authorization_request, :registre_wallet, state, contact_technique_email: contact.email)
+
+      described_class.new(UserContext.new(contact), request).summary?
+    end
+
+    it 'is allowed while the request is a draft, like every other form' do
+      expect(summary_for_contact(:draft)).to be true
+    end
+
+    it 'is allowed once the request is submitted' do
+      expect(summary_for_contact(:submitted)).to be true
     end
   end
 end

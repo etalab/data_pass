@@ -1,4 +1,4 @@
-class AuthorizationRequestPolicy < ApplicationPolicy
+class AuthorizationRequestPolicy < ApplicationPolicy # rubocop:disable Metrics/ClassLength
   include CommonAuthorizationModelsPolicies
 
   def new?
@@ -22,7 +22,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
     elsif same_current_organization? && user.current_organization_verified?
       true
     else
-      record.contact_types_for(user).any?
+      readable_as_contact?
     end
   end
 
@@ -45,7 +45,16 @@ class AuthorizationRequestPolicy < ApplicationPolicy
   def submit?
     same_user_and_organization? &&
       record.persisted? &&
-      record.can_submit?
+      record.can_submit? &&
+      !executive_reconnection_required?
+  end
+
+  def submit_as_executive?
+    same_user_and_organization? &&
+      record.persisted? &&
+      record.can_submit? &&
+      executive_reconnection_required? &&
+      FeatureFlag.enabled?(:proconnect_dirigeant)
   end
 
   def review?
@@ -160,6 +169,10 @@ class AuthorizationRequestPolicy < ApplicationPolicy
 
   private
 
+  def executive_reconnection_required?
+    record.respond_to?(:wallet_submission_rules) && record.wallet_submission_rules.executive_reconnection_required?
+  end
+
   def creation_rules
     @creation_rules ||= AuthorizationRequestCreationRules.for_request_class(record, organization: current_organization, applicant: user)
   end
@@ -174,7 +187,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy
     record
   end
 
-  def current_user_is_contact?
+  def readable_as_contact?
     record.contact_types_for(user).any?
   end
 
