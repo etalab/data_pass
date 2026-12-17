@@ -2,7 +2,7 @@
 #
 # Compte : verificateur-wallet@yopmail.com (seeds), menu « Vérification »,
 # puis l’onglet « Vérification » de chaque demande. Le bouton « Inscrire
-# l’organisation » est sous les points d’identité.
+# l’organisation » est dans le menu « Décider », en haut de la page.
 #
 # Demandes créées déjà soumises, sans passer par le formulaire :
 #   - « Médiathèque de l’annexe de recette », demandée par
