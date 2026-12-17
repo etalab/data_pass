@@ -73,14 +73,6 @@ module AuthorizationExtensions::Wallet::Organization
     identity_public_sector == 'true'
   end
 
-  def wallet_executive_check_applies?
-    wallet_submission_rules.executive_reconnection_required? && FeatureFlag.enabled?(:proconnect_dirigeant)
-  end
-
-  def wallet_certified_executive?(user)
-    user.organizations_users.certified_dirigeant.exists?(organization:)
-  end
-
   def wallet_commitment_label
     scope = 'authorization_request_forms.registre_wallet.wallet_not_registered_elsewhere'
 
@@ -89,11 +81,11 @@ module AuthorizationExtensions::Wallet::Organization
     I18n.t("#{scope}.label", organization_name: identity_legal_name)
   end
 
-  def applicant_capacity(executive_certified: nil)
-    return :public_agent if wallet_public_sector?
-    return :unknown if executive_certified.nil?
+  def applicant_capacity
+    capacity = wallet_submission_rules.applicant_capacity
+    return capacity if capacity == :public_agent || FeatureFlag.enabled?(:proconnect_dirigeant)
 
-    executive_certified ? :executive : :executive_verification_required
+    :unknown
   end
 
   def wallet_support

@@ -1404,6 +1404,7 @@ fr:
           capacity:
             public_agent: Agent de %{organization}, connecté par ProConnect avec le compte de son administration
             executive: Dirigeant de %{organization}, certifié par ProConnect
+            executive_verification_required: Dirigeant de %{organization}, certification par ProConnect à refaire
             unknown: À confirmer, une fois les informations de %{organization} récupérées
           organization_kinds:
             default: l’organisation

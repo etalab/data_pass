@@ -16,10 +16,15 @@ class WalletRegistry::SubmissionRules
     !authorization_request.identity_retrieved? || authorization_request.identity_address.blank?
   end
 
-  def executive_reconnection_required?
-    return !authorization_request.wallet_public_sector? if sector_known?
+  def applicant_capacity
+    return :public_agent if capacity_rule.public_agent?
+    return :executive if capacity_rule.executive?
 
-    applicant_certified_executive?
+    capacity_rule.sector_unknown? ? :unknown : :executive_verification_required
+  end
+
+  def executive_reconnection_required?
+    %i[executive executive_verification_required].include?(applicant_capacity)
   end
 
   private
@@ -42,8 +47,12 @@ class WalletRegistry::SubmissionRules
     authorization_request.identity_public_sector.present?
   end
 
-  def applicant_certified_executive?
-    authorization_request.applicant.organizations_users.find_by(organization: authorization_request.organization)&.dirigeant_verified_at.present?
+  def capacity_rule
+    @capacity_rule ||= WalletRegistry::ApplicantCapacity.new(
+      organization: authorization_request.organization,
+      applicant: authorization_request.applicant,
+      public_sector: (authorization_request.wallet_public_sector? if sector_known?)
+    )
   end
 
   def creation_rules
