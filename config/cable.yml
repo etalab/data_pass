@@ -1,12 +1,19 @@
-development:
+default: &default
   adapter: redis
   url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: <%= ENV.fetch("ACTION_CABLE_CHANNEL_PREFIX") { "data_pass_development" } %>
+  channel_prefix: <%= ENV.fetch("ACTION_CABLE_CHANNEL_PREFIX") { "data_pass_#{Rails.env}" } %>
+
+development:
+  <<: *default
 
 test:
   adapter: test
 
 production:
-  adapter: redis
-  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: data_pass_production
+  <<: *default
+
+staging:
+  <<: *default
+
+sandbox:
+  <<: *default
