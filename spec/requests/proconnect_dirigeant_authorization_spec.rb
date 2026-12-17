@@ -10,14 +10,15 @@ RSpec.describe 'POST /auth/proconnect_dirigeant' do
     OmniAuth.config.test_mode = true
   end
 
-  it 'requires the dirigeant certification acr and the amr as claims of the id_token' do
+  it 'requires the dirigeant certification acr, the amr and the session id as claims of the id_token' do
     expect(JSON.parse(authorization_params['claims'])).to eq(
       'id_token' => {
         'acr' => {
           'essential' => true,
           'values' => ['https://proconnect.gouv.fr/assurance/certification-dirigeant']
         },
-        'amr' => nil
+        'amr' => nil,
+        'sid' => nil
       }
     )
   end

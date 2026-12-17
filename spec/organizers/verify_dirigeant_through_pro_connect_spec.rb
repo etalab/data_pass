@@ -19,12 +19,22 @@ RSpec.describe VerifyDirigeantThroughProConnect do
     expect(organization_link.reload.dirigeant_verified_at).to be > certified_at
   end
 
+  it 'records each certification, apart from the link between the user and the organization' do
+    expect { verification }.to change(WalletRegistry::ExecutiveCertification, :count).by(1)
+
+    expect(verification.executive_certification).to have_attributes(user:, organization:, sub: uid, acr:)
+  end
+
   context 'when ProConnect no longer certifies the dirigeant' do
     let(:acr) { 'eidas1-mfa' }
 
     it 'revokes the certification' do
       expect(verification.error).to eq(:acr_not_dirigeant)
       expect(organization_link.reload.dirigeant_verified_at).to be_nil
+    end
+
+    it 'records no certification' do
+      expect { verification }.not_to change(WalletRegistry::ExecutiveCertification, :count)
     end
 
     context 'when the answer concerns another ProConnect account' do

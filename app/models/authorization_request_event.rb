@@ -14,6 +14,8 @@ class AuthorizationRequestEvent < ApplicationRecord
     copy
     claim
 
+    executive_certification
+
     reopen
     cancel_reopening
 
@@ -57,6 +59,7 @@ class AuthorizationRequestEvent < ApplicationRecord
     return if name == 'revoke' && entity_type == 'RevocationOfAuthorization'
     return if name == 'request_changes' && entity_type == 'InstructorModificationRequest'
     return if name == 'transfer' && entity_type == 'AuthorizationRequestTransfer'
+    return if name == 'executive_certification' && entity_type == 'WalletRegistry::ExecutiveCertification'
     return if name == 'cancel_reopening' && entity_type == 'AuthorizationRequestReopeningCancellation'
     return if %w[submit admin_update create_by_api update_by_api].include?(name) && entity_type == 'AuthorizationRequestChangelog'
     return if %w[approve auto_generate reopen].include?(name) && entity_type == 'Authorization'

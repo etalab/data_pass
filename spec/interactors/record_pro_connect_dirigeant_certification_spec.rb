@@ -1,9 +1,26 @@
 RSpec.describe RecordProConnectDirigeantCertification do
-  subject(:record) { described_class.call(user:, organization:, verification: { verified_at: }) }
+  subject(:record) { described_class.call(user:, organization:, verification:) }
 
   let(:user) { create(:user) }
   let(:organization) { user.current_organization }
   let(:verified_at) { Time.zone.now.change(usec: 0) }
+  let(:verification) do
+    {
+      siren: organization.siret.first(9),
+      siret: organization.siret,
+      sub: user.external_id,
+      acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE,
+      amr: %w[pwd mfa],
+      pro_connect_session_id: 'session-proconnect-42',
+      identity_provider_id: nil,
+      authenticated_at: nil,
+      verified_at:
+    }
+  end
+
+  it 'keeps the certification with the ProConnect connection that gave it' do
+    expect(record.executive_certification).to have_attributes(verification.merge(user:, organization:))
+  end
 
   it 'dates the dirigeant certification on the link between the user and the organization' do
     record
