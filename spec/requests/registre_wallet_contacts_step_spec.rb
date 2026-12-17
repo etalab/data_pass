@@ -11,7 +11,7 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
   let(:contact_attributes) { %w[family_name given_name email phone_number] }
   let(:contacts) do
     {
-      wallet_application_manager: %w[Martin Camille camille.martin@clamart.fr 0472000000],
+      responsable_application: %w[Martin Camille camille.martin@clamart.fr 0472000000],
       contact_technique: ['Lefèvre', 'Jules', 'jules.lefevre@clamart.fr', '+33 (0)4 72 00 00 01'],
       delegue_protection_donnees: %w[Durand Alex dpo@clamart.fr 04.72.00.00.02],
     }.each_with_object({}) do |(type, values), attributes|
@@ -61,9 +61,9 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
 
     it 'stays on the step with the eleven points to fix, the DPO phone being optional (CA3, RG1)' do
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include('11 points à corriger avant de continuer', "href=\"##{param_key}_wallet_application_manager_family_name\"", 'Indiquez le téléphone du contact technique.')
+      expect(response.body).to include('11 points à corriger avant de continuer', "href=\"##{param_key}_responsable_application_family_name\"", 'Indiquez le téléphone du contact technique.')
       expect(response.body).not_to include("href=\"##{param_key}_delegue_protection_donnees_phone_number\"")
-      expect(response.parsed_body.at_css("##{param_key}_wallet_application_manager_family_name-messages").text.squish).to eq('Indiquez le nom du responsable de l’application.')
+      expect(response.parsed_body.at_css("##{param_key}_responsable_application_family_name-messages").text.squish).to eq('Indiquez le nom du responsable de l’application.')
     end
   end
 

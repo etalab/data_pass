@@ -554,7 +554,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
 
     it 'asks for three contacts, without job title' do
-      expect(described_class.contact_types).to eq(%i[wallet_application_manager contact_technique delegue_protection_donnees])
+      expect(described_class.contact_types).to eq(%i[responsable_application contact_technique delegue_protection_donnees])
     end
 
     it 'lets the applicant fill every contact, the DPO included (RG7)' do
@@ -591,9 +591,9 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
     ['---', ' . , ', '…'].each do |name|
       it "treats « #{name} » as an empty name (RG6)" do
-        validate_step(wallet_application_manager_family_name: name)
+        validate_step(responsable_application_family_name: name)
 
-        expect(authorization_request.errors.messages_for(:wallet_application_manager_family_name)).to eq(['Indiquez le nom du responsable de l’application.'])
+        expect(authorization_request.errors.messages_for(:responsable_application_family_name)).to eq(['Indiquez le nom du responsable de l’application.'])
       end
     end
 
@@ -654,7 +654,7 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
   describe 'validation of the step « Les contacts » with the previous steps incomplete' do
     subject(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
 
-    let(:contact_attribute) { /\A(wallet_application_manager|contact_technique|delegue_protection_donnees)_/ }
+    let(:contact_attribute) { /\A(responsable_application|contact_technique|delegue_protection_donnees)_/ }
 
     it 'lists only the errors of the contacts (RG8)' do
       authorization_request.current_build_step = 'wallet_contacts'
