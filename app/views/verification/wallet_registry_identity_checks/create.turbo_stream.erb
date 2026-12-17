@@ -1,6 +1,10 @@
 <% if !@verification.editable? %>
   <%= turbo_stream.replace 'wallet-identity-verification', partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification } %>
+  <%= turbo_stream.remove Molecules::WalletRegistry::RegistrationDecisionComponent::DOM_ID %>
 <% else %>
+  <%= turbo_stream.replace 'wallet-identity-menu', partial: 'verification/wallet_registry_requests/identity_menu', locals: { verification: @verification } %>
+  <%= turbo_stream.update 'wallet-identity-remaining-region', partial: 'verification/wallet_registry_requests/identity_remaining', locals: { verification: @verification } %>
+  <%= turbo_stream.replace 'wallet-identity-overview', partial: 'verification/wallet_registry_requests/identity_overview', locals: { verification: @verification } %>
   <% point = @verification.points.find { |identity_point| identity_point.key.to_s == @identity_check.point } %>
   <% if point %>
     <%= turbo_stream.replace Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key) do %>

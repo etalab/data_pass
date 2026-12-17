@@ -153,3 +153,24 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Et que je classe le point "Site internet" « Non conforme » avec le motif ""
     Alors le champ motif du point "Site internet" est en erreur "Indiquez le motif de non-conformité. Il vous servira à motiver le rejet."
     Et le point "Site internet" est « À vérifier »
+
+  Scénario: L’onglet a un menu latéral avec la vue d’ensemble puis un lien par point (DPP-470)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le menu « Vérification » propose "Vue d’ensemble, Nom officiel, Nom du service, Identifiant (SIREN), Adresse d’établissement, Site internet, Code pays, Organisme du secteur public, Habilitation"
+    Et le bandeau indique "Il vous reste 8 points à vérifier"
+    Et la vue d’ensemble montre le point "Code pays" « À vérifier »
+
+  Scénario: Le bandeau et la vue d’ensemble suivent les contrôles enregistrés (DPP-470)
+    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le bandeau indique "Il vous reste 1 point à vérifier : Code pays"
+    Et la vue d’ensemble montre le point "Site internet" « Conforme »
+
+  @javascript
+  Scénario: Classer le dernier point retire le bandeau, sans recharger la page (DPP-470)
+    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je classe le point "Code pays" « Conforme »
+    Alors la vue d’ensemble montre le point "Code pays" « Conforme »
+    Et la page ne contient pas "Il vous reste"

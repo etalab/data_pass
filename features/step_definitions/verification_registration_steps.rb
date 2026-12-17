@@ -41,8 +41,15 @@ Quand('je confirme l’inscription de l’organisation') do
   end
 end
 
+Alors('l’en-tête de la demande propose le bouton « Décider »') do
+  within('#wallet-registry-request-header') { expect(page).to have_button('Décider') }
+end
+
 Quand('j’ouvre la fenêtre « Inscrire l’organisation »') do
-  within(registration_decision) { click_on 'Inscrire l’organisation' }
+  within(registration_decision) do
+    click_on 'Décider'
+    click_on 'Inscrire l’organisation'
+  end
 end
 
 Quand('j’annule la fenêtre') do
@@ -54,7 +61,10 @@ Alors('le bouton « Inscrire l’organisation » est désactivé') do
 end
 
 Alors('le bouton « Inscrire l’organisation » est actif') do
-  expect(registration_decision).to have_button('Inscrire l’organisation', disabled: false)
+  within(registration_decision) do
+    click_on 'Décider'
+    expect(page).to have_button('Inscrire l’organisation', disabled: false)
+  end
 end
 
 Alors('la décision indique {string}') do |text|
