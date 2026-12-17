@@ -416,9 +416,12 @@ Alors('le contact {string} porte mes nom, prénom et adresse électronique, sans
 end
 
 Alors('le bouton « C’est moi » est proposé dans le(s) contact(s) {string}') do |titles|
-  offered = all('.wx-panel').select { |panel| panel.has_button?('C’est moi', wait: false) }.map { |panel| panel.find('h3').text }
+  expected = titles.split(', ')
 
-  expect(offered).to eq(titles.split(', '))
+  page.document.synchronize do
+    offered = all('.wx-panel').select { |panel| panel.has_button?('C’est moi', wait: false) }.map { |panel| panel.find('h3').text }
+    raise Capybara::ExpectationNotMet, "« C’est moi » proposé dans #{offered}, attendu dans #{expected}" unless offered == expected
+  end
 end
 
 Sachantque('les étapes 1 à 3 de mon brouillon du registre wallet ont été vidées') do
