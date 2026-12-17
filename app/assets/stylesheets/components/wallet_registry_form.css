@@ -107,6 +107,3 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
 }
 
 .wx-summary .summary-block__container { margin-top: 1.5rem; }
-.wx-summary .fr-grid-row > [class*="fr-col"] > .contact-card__attribute { margin-top: 0; }
-.wx-summary h3.contact-card__full_name { margin-bottom: 1rem; }
-.wx-summary .sum-usage .scopes-group__title { margin-bottom: 1.25rem; }
