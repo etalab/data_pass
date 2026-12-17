@@ -1,4 +1,10 @@
-<%= render layout: 'authorization_requests/shared/blocks/summary_block', locals: { authorization_request:, title: f.wording_for('steps.contacts'), block_id: :contacts, f:, editable: } do %>
+<% blank_value = local_assigns[:blank_value] %>
+
+<%= render layout: 'authorization_requests/shared/blocks/summary_block', locals: { authorization_request:, title: local_assigns.fetch(:title) { f.wording_for('steps.contacts') }, block_id: local_assigns.fetch(:block_id, :contacts), f:, editable: } do %>
+  <% if local_assigns[:intro] %>
+    <p class="fr-text--sm"><%= intro %></p>
+  <% end %>
+
   <div class="fr-container-fluid">
     <div class="fr-grid-row fr-grid-row--gutters">
       <% authorization_request.contact_types.each do |contact_type| %>
@@ -15,7 +21,7 @@
 
             <% if authorization_request.public_send("#{contact_type}_type") == 'person' %>
               <div class="contact-card__full_name">
-                <%= authorization_request.contact_full_name(contact_type) %>
+                <%= authorization_request.contact_full_name(contact_type).presence || blank_value %>
               </div>
             <% end %>
 
@@ -33,7 +39,7 @@
                   <%= f.label_value("#{contact_type}_#{contact_attribute}") %>
                 </div>
                 <div class="contact-card__attribute-value">
-                  <%= authorization_request.public_send("#{contact_type}_#{contact_attribute}") %>
+                  <%= authorization_request.public_send("#{contact_type}_#{contact_attribute}").presence || blank_value %>
                 </div>
               </div>
             <% end %>
