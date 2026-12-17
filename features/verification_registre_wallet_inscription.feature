@@ -64,3 +64,12 @@ Fonctionnalité: Inscription d’une organisation au registre wallet
     Quand j’annule la fenêtre
     Alors le focus est sur le bouton « Inscrire l’organisation »
     Et la demande au registre de "LOCAVÉLO" est toujours en cours de vérification
+
+  Scénario: « Décider » est en haut de la page, à côté du titre (DPP-470)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors l’en-tête de la demande propose le bouton « Décider »
+
+  Scénario: « Décider » disparaît une fois l’organisation inscrite (DPP-470)
+    Sachant que la demande au registre de "LOCAVÉLO" a été inscrite
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors la page ne contient pas "Décider"

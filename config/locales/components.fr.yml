@@ -84,7 +84,7 @@ fr:
           to_verify: Classez chaque point conforme ou non conforme avant de décider.
           all_conforming: Tous les points sont conformes.
       registration_decision_component:
-        title: Décision
+        decide: Décider
         ready: Tous les points d’identité sont conformes. Vous pouvez inscrire l’organisation au registre.
         register: Inscrire l’organisation
         remaining_points:
