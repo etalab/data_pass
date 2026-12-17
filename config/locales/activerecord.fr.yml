@@ -388,11 +388,13 @@ fr:
         authorization_request/registre_wallet:
           attributes:
             base:
+              wallet_executive_recertification_missing: La demande d’une entreprise est soumise par son dirigeant depuis DataPass, après une nouvelle vérification par ProConnect.
               wallet_official_identity_awaited: "Les informations officielles de votre organisation n’ont pas encore pu être récupérées. DataPass réessaie automatiquement : vous pourrez soumettre votre demande dès qu’elles seront disponibles. Votre brouillon est conservé."
             identity_state:
               format: "%{message}"
               wallet_organization_closed: Votre organisation est fermée dans le répertoire Sirene. Elle ne peut pas être inscrite au registre.
             identity_public_sector:
+              format: "%{message}"
               wallet_public_sector_unknown: Nous n’avons pas encore pu récupérer les informations de votre organisation. Relancez la récupération depuis l’étape « L’organisation », puis soumettez de nouveau.
             wallet_privacy_policy_url:
               format: "%{message}"

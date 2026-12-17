@@ -23,9 +23,7 @@ class Molecules::WalletRegistry::ContactsSummaryComponent < ApplicationComponent
   end
 
   def applicant_link
-    capacity = { 'true' => :public_agent, nil => :unknown }.fetch(authorization_request.identity_public_sector, :executive)
-
-    summary_wording("applicant.capacity.#{capacity}", organization: applicant_organization_kind)
+    summary_wording("applicant.capacity.#{authorization_request.applicant_capacity}", organization: applicant_organization_kind)
   end
 
   def applicant_organization_kind

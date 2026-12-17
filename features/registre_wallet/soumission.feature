@@ -122,6 +122,29 @@ Fonctionnalité: Registre wallet, relire et soumettre sa demande d’enregistrem
     Alors la page contient "Vous ne pouvez pas soumettre cette demande"
     Et la demande du registre wallet est toujours un brouillon
 
+  Scénario: Le dirigeant se reconnecte avec un autre compte ProConnect
+    Sachant que je suis un demandeur d'une entreprise
+    Et que je me connecte
+    Quand j’arrive au récapitulatif du registre wallet
+    Et je coche les deux engagements du registre wallet
+    Et ProConnect certifie un autre compte comme dirigeant
+    Et je clique sur "Se reconnecter et soumettre"
+    Et je clique sur "Continuer vers ProConnect"
+    Alors la page contient "Le compte ProConnect n’est pas le vôtre"
+    Et la page ne contient pas "ne vous identifie plus comme dirigeant"
+    Et la demande du registre wallet est toujours un brouillon
+
+  Scénario: Le dirigeant choisit une autre entreprise chez ProConnect
+    Sachant que je suis un demandeur d'une entreprise
+    Et que je me connecte
+    Quand j’arrive au récapitulatif du registre wallet
+    Et je coche les deux engagements du registre wallet
+    Et ProConnect certifie que je suis dirigeant d’une autre entreprise
+    Et je clique sur "Se reconnecter et soumettre"
+    Et je clique sur "Continuer vers ProConnect"
+    Alors la page contient "Vous avez choisi chez ProConnect une autre entreprise que MGDIS"
+    Et la demande du registre wallet est toujours un brouillon
+
   Scénario: La reconnexion est interrompue chez ProConnect (CA10)
     Sachant que je suis un demandeur d'une entreprise
     Et que je me connecte

@@ -1,5 +1,5 @@
 class CompleteWalletExecutiveSubmission < ApplicationOrganizer
-  organize CheckWalletSubmissionIntent,
-    CheckWalletExecutiveCertification,
+  organize CheckWalletPendingRecertification,
+    CheckWalletExecutiveRecertification,
     SubmitAuthorizationRequest
 end

@@ -152,8 +152,8 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
   describe 'identity read from the INSEE data of the organization' do
     context 'with a company (SAS)' do
-      it 'is not a public sector body' do
-        expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :unknown])
+      it 'is not a public sector body, so its applicant has to be a certified executive' do
+        expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :executive_verification_required])
       end
 
       it { expect(authorization_request.wallet_identity_state).to eq(:sirene) }
@@ -346,36 +346,30 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
-  describe 'executive certification' do
+  describe 'capacity of the applicant' do
     let(:user) { create(:user) }
     let(:organization) { create(:organization, siret: '32816124500027') }
-    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:, applicant: user) }
 
     before { user.add_to_organization(organization).update!(dirigeant_verified_at:) }
 
     context 'when the applicant is a certified executive of the company' do
       let(:dirigeant_verified_at) { 1.day.ago }
 
-      it 'applies, and is certified' do
-        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, true])
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:executive) }
     end
 
-    context 'when the applicant is not a certified executive of the company' do
+    context 'when the certification of the executive was withdrawn' do
       let(:dirigeant_verified_at) { nil }
 
-      it 'applies, and is not certified' do
-        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, false])
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:executive_verification_required) }
     end
 
     context 'with a public organization' do
       let(:organization) { create(:organization, siret: '21920023500014') }
       let(:dirigeant_verified_at) { nil }
 
-      it 'does not apply' do
-        expect(authorization_request.wallet_executive_check_applies?).to be false
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:public_agent) }
     end
   end
 

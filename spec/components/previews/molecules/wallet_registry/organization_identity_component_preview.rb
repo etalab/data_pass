@@ -13,22 +13,17 @@ class Molecules::WalletRegistry::OrganizationIdentityComponentPreview < Applicat
 
   # @label 2. Entreprise (MGDIS), dirigeant certifié par ProConnect
   def company_certified_executive
-    render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request: draft_for('32816124500027'), executive_certified: true)
+    render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request: draft_for('32816124500027', applicant: 'dem-dirigeant@yopmail.com'))
   end
 
   # @label 3. Entreprise (MGDIS), certification de dirigeant expirée ou abandonnée
   def company_executive_verification_required
-    render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request: draft_for('32816124500027'), executive_certified: false)
-  end
-
-  # @label 4. Entreprise (MGDIS), hors du parcours (récapitulatif, instruction) : sans badge
-  def company
-    render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request: draft_for('32816124500027'))
+    render Molecules::WalletRegistry::OrganizationIdentityComponent.new(authorization_request: draft_for('32816124500027', applicant: 'dem-editeur@yopmail.com'))
   end
 
   private
 
-  def draft_for(siret)
-    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), form_uid: 'registre-wallet')
+  def draft_for(siret, applicant: nil)
+    AuthorizationRequest::RegistreWallet.new(organization: Organization.find_by!(legal_entity_id: siret), applicant: User.find_by(email: applicant), form_uid: 'registre-wallet')
   end
 end

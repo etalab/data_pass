@@ -134,7 +134,46 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
       end
 
       expect(authorization_request.reload).to be_draft
-      expect(page.at_css('#wallet-submission-refusal').text).to include('Vous ne pouvez pas soumettre cette demande')
+      expect(page.at_css('#wallet-submission-refusal').text).to include('La reconnexion a expiré ou a été interrompue')
+    end
+
+    it 'says that the ProConnect account is not the one signed in to DataPass' do
+      dirigeant_payload.extra.raw_info.sub = 'autre-sub'
+      dirigeant_payload.uid = 'autre-sub'
+      dirigeant_payload.info.email = 'autre-dirigeant@example.fr'
+      come_back_from_pro_connect
+
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('Le compte ProConnect n’est pas le vôtre')
+    end
+
+    it 'says that another company was chosen at ProConnect' do
+      dirigeant_payload.extra.raw_info.siret = '13002526500013'
+      come_back_from_pro_connect
+
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('Vous avez choisi chez ProConnect une autre entreprise que MGDIS')
+    end
+  end
+
+  context 'when the applicant certifies themselves for another company in another tab' do
+    let(:other_company) { create(:organization, siret: '35600000000048') }
+
+    before do
+      user.add_to_organization(other_company, current: false)
+      dirigeant_payload.extra.raw_info.siret = other_company.siret
+      start_submission
+      path = return_path
+      user.add_to_organization(other_company, current: true)
+      post '/auth/proconnect_dirigeant', params: { return_to: path, origin: path }
+      follow_redirect!
+      user.add_to_organization(organization, current: true)
+      follow_redirect!
+    end
+
+    it 'does not submit the request on the strength of that certification' do
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('Vous avez choisi chez ProConnect une autre entreprise que MGDIS')
     end
   end
 

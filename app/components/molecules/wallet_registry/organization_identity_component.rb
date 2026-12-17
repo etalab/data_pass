@@ -3,14 +3,13 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
 
   EXECUTIVE_VERIFICATION_FORM_ID = 'wallet-executive-verification-form'.freeze
 
-  def initialize(authorization_request:, executive_certified: nil)
+  def initialize(authorization_request:)
     @authorization_request = authorization_request
-    @executive_certified = executive_certified
   end
 
   private
 
-  attr_reader :authorization_request, :executive_certified
+  attr_reader :authorization_request
 
   delegate :wallet_public_sector?,
     :identity_legal_name, :identity_retrieved?,
@@ -39,7 +38,7 @@ class Molecules::WalletRegistry::OrganizationIdentityComponent < ApplicationComp
   end
 
   def applicant_capacity
-    @applicant_capacity ||= authorization_request.applicant_capacity(executive_certified:)
+    @applicant_capacity ||= authorization_request.applicant_capacity
   end
 
   def executive_verification_required?

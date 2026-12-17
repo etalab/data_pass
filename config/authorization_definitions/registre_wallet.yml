@@ -11,6 +11,7 @@ registre_wallet:
   features:
     autosave: true
     return_to_introduction_after_archive: true
+    submit_errors_in_own_summary: true
     reopening: false
     instructor_drafts: false
     messaging: false
