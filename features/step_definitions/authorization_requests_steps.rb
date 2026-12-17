@@ -404,6 +404,10 @@ Quand('cette demande possède un document justificatif au cadre juridique') do
   )
 end
 
+Quand('cette demande précise la nature de l’organisme avec {string}') do |precisions|
+  AuthorizationRequest.last.update!(precisions_nature_organisme: precisions)
+end
+
 Quand('cette demande possède un document d\'expression de besoin spécifique') do
   AuthorizationRequest.last.specific_requirements_document.attach(io: Rails.root.join('spec/fixtures/dummy.csv').open, filename: 'dummy.csv')
 end
