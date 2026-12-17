@@ -600,26 +600,18 @@ RSpec.describe AuthorizationRequestPolicy do
   describe 'summary of a wallet registry request for one of its contacts' do
     let(:contact) { create(:user) }
 
-    def summary_for_contact(state, last_submitted_at: nil)
-      request = create(:authorization_request, :registre_wallet, state, contact_technique_email: contact.email, last_submitted_at:)
+    def summary_for_contact(state)
+      request = create(:authorization_request, :registre_wallet, state, contact_technique_email: contact.email)
 
       described_class.new(UserContext.new(contact), request).summary?
     end
 
-    it 'is denied while the request is a draft' do
-      expect(summary_for_contact(:draft)).to be false
-    end
-
-    it 'is denied once a draft that was never submitted is archived' do
-      expect(summary_for_contact(:archived)).to be false
+    it 'is allowed while the request is a draft, like every other form' do
+      expect(summary_for_contact(:draft)).to be true
     end
 
     it 'is allowed once the request is submitted' do
-      expect(summary_for_contact(:submitted, last_submitted_at: 1.day.ago)).to be true
-    end
-
-    it 'stays allowed when a submitted request goes back to draft' do
-      expect(summary_for_contact(:draft, last_submitted_at: 1.day.ago)).to be true
+      expect(summary_for_contact(:submitted)).to be true
     end
   end
 end

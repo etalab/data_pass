@@ -34,15 +34,11 @@ RSpec.describe AuthorizationRequestsMentionsQuery, type: :query do
       end
     end
 
-    context 'when the user is a contact of wallet registry requests' do
+    context 'when the user is a contact of a wallet registry draft' do
       let!(:wallet_draft) { create(:authorization_request, :registre_wallet, :draft, contact_technique_email: user.email) }
-      let!(:wallet_archived_draft) { create(:authorization_request, :registre_wallet, :archived, contact_technique_email: user.email) }
-      let!(:wallet_submitted) { create(:authorization_request, :registre_wallet, :submitted, contact_technique_email: user.email, last_submitted_at: 1.day.ago) }
-      let!(:wallet_back_to_draft) { create(:authorization_request, :registre_wallet, :draft, contact_technique_email: user.email, last_submitted_at: 1.day.ago) }
 
-      it 'leaves out the requests never submitted' do
-        expect(results).to include(wallet_submitted, wallet_back_to_draft)
-        expect(results).not_to include(wallet_draft, wallet_archived_draft)
+      it 'includes it, like the drafts of every other form' do
+        expect(results).to include(wallet_draft)
       end
     end
   end

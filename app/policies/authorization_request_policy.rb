@@ -175,8 +175,6 @@ class AuthorizationRequestPolicy < ApplicationPolicy
   end
 
   def readable_as_contact?
-    return false if record.definition.wallet_registry? && record.last_submitted_at.nil?
-
     record.contact_types_for(user).any?
   end
 
