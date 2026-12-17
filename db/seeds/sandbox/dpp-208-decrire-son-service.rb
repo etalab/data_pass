@@ -50,7 +50,7 @@ end
 
 applicant_as_every_contact = lambda do |applicant|
   AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.each_with_object({}) do |contact_type, contacts|
-    AuthorizationExtensions::Wallet::Contacts::CONTACT_FIELDS.each do |attribute|
+    AuthorizationExtensions::Wallet::Contacts::DISPLAYED_ATTRIBUTES.each do |attribute|
       contacts[:"#{contact_type}_#{attribute}"] = applicant.public_send(attribute)
     end
   end

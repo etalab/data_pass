@@ -12,7 +12,7 @@
       <% info_id = "wallet-contact-#{contact_type}-info" %>
 
       <div class="fr-col-12 fr-col-lg-6">
-        <%= tag.div class: [Molecules::WalletRegistry::PanelComponent::CLASSES, 'wx-panel--fill'], id: dom_id(@authorization_request, contact_type), data: { fill_contact_data_with_applicant_data_target: 'block', contact_type: } do %>
+        <%= tag.div class: [Molecules::WalletRegistry::PanelComponent::CLASSES, 'wx-panel--full-height'], id: dom_id(@authorization_request, contact_type), data: { fill_contact_data_with_applicant_data_target: 'block', contact_type: } do %>
           <div class="wx-card-head fr-mb-1w">
             <h3 class="fr-h5 fr-mb-0" id="<%= title_id %>"><%= f.wording_for("#{contact_type}.title") %></h3>
             <%= tag.button type: 'button',
@@ -24,8 +24,8 @@
           </div>
           <p class="fr-text--sm fr-text-mention--grey" id="<%= info_id %>"><%= f.wording_for("#{contact_type}.info") %></p>
 
-          <fieldset class="fr-fieldset fr-mb-3w" aria-labelledby="<%= title_id %>" aria-describedby="<%= info_id %>" data-field-format-context="<%= f.wording_for("#{contact_type}.title") %>">
-            <% AuthorizationExtensions::Wallet::Contacts::CONTACT_FIELDS.each do |attribute| %>
+          <fieldset class="fr-fieldset fr-mb-3w" aria-labelledby="<%= title_id %>" aria-describedby="<%= info_id %>" data-field-format-announcement-prefix="<%= f.wording_for("#{contact_type}.title") %>">
+            <% AuthorizationExtensions::Wallet::Contacts::DISPLAYED_ATTRIBUTES.each do |attribute| %>
               <% field = :"#{contact_type}_#{attribute}" %>
               <% options = { autocomplete: 'off', data: { action: 'input->fill-contact-data-with-applicant-data#refresh' } } %>
 
@@ -34,7 +34,7 @@
                 <% when :email %>
                   <%= f.dsfr_email_field field, options.deep_merge(spellcheck: false, data: { field_format_kind: 'email' }) %>
                 <% when :phone_number %>
-                  <%= f.dsfr_tel_field field, options.deep_merge(data: { field_format_kind: 'contact_phone' }) %>
+                  <%= f.dsfr_tel_field field, options.deep_merge(data: { field_format_kind: 'international_phone' }) %>
                 <% else %>
                   <%= f.dsfr_text_field field, options.deep_merge(data: { field_format_kind: 'contact_name', field_format_message: @authorization_request.errors.generate_message(field, :blank) }) %>
                 <% end %>

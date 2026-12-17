@@ -202,10 +202,10 @@ fr:
         wallet_service_description: Description du service
         wallet_service_name_proof: Justificatif du nom du service
         wallet_intended_uses: Utilisations prévues
-        wallet_application_manager_family_name: Nom du responsable de l’application
-        wallet_application_manager_given_name: Prénom du responsable de l’application
-        wallet_application_manager_email: Adresse électronique du responsable de l’application
-        wallet_application_manager_phone_number: Téléphone du responsable de l’application
+        responsable_application_family_name: Nom du responsable de l’application
+        responsable_application_given_name: Prénom du responsable de l’application
+        responsable_application_email: Adresse électronique du responsable de l’application
+        responsable_application_phone_number: Téléphone du responsable de l’application
         contact_technique_family_name: Nom du contact technique
         contact_technique_given_name: Prénom du contact technique
         contact_technique_email: Adresse électronique du contact technique
@@ -427,17 +427,17 @@ fr:
               wallet_service_name_proof_missing: Joignez un document qui montre que votre organisation utilise ce nom.
             wallet_intended_uses:
               wallet_intended_uses_missing: Ajoutez au moins une utilisation prévue.
-            wallet_application_manager_family_name:
+            responsable_application_family_name:
               format: "%{message}"
               blank: Indiquez le nom du responsable de l’application.
-            wallet_application_manager_given_name:
+            responsable_application_given_name:
               format: "%{message}"
               blank: Indiquez le prénom du responsable de l’application.
-            wallet_application_manager_email:
+            responsable_application_email:
               format: "%{message}"
               blank: Indiquez l’adresse électronique du responsable de l’application.
               wallet_contact_email_format: &wallet_contact_email_format Indiquez une adresse électronique valide, par exemple nom@domaine.fr
-            wallet_application_manager_phone_number:
+            responsable_application_phone_number:
               format: "%{message}"
               blank: Indiquez le téléphone du responsable de l’application.
               wallet_contact_phone_format: &wallet_contact_phone_format Indiquez un numéro de téléphone valide, par exemple 04 72 00 00 00

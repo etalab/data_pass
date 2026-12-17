@@ -60,7 +60,7 @@ export default class extends Controller {
 
   normalize (kind, value) {
     const trimmed = value.trim()
-    if (kind !== 'phone') return trimmed
+    if (kind !== 'french_phone') return trimmed
 
     return trimmed.replace(/(\+\d{1,3})\s*\(\s*0\s*\)/, '$1 ').replace(/[()]/g, '').replace(/\s+/g, ' ').trim()
   }
@@ -85,7 +85,7 @@ export default class extends Controller {
     paragraph.className = 'fr-message fr-message--error'
     paragraph.textContent = message
     input.insertAdjacentElement('afterend', paragraph)
-    this.announce(`${this.fieldName(input)} : ${message}`)
+    this.announce(`${this.announcedLabel(input)} : ${message}`)
   }
 
   announce (text) {
@@ -95,11 +95,11 @@ export default class extends Controller {
     window.setTimeout(() => { this.announcerTarget.textContent = text }, 100)
   }
 
-  fieldName (input) {
-    const context = input.closest('[data-field-format-context]')
+  announcedLabel (input) {
+    const prefixed = input.closest('[data-field-format-announcement-prefix]')
     const label = this.labelText(input)
 
-    return context ? `${context.dataset.fieldFormatContext}, ${label}` : label
+    return prefixed ? `${prefixed.dataset.fieldFormatAnnouncementPrefix}, ${label}` : label
   }
 
   labelText (input) {

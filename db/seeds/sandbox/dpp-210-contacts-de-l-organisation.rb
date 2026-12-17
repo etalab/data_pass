@@ -40,7 +40,7 @@ dpp210_contact = lambda do |contact_type, family_name, given_name, email, phone_
 end
 
 complete_contacts = {
-  **dpp210_contact.call(:wallet_application_manager, 'Martin', 'Camille', 'camille.martin@clamart.fr', '04 72 00 00 00'),
+  **dpp210_contact.call(:responsable_application, 'Martin', 'Camille', 'camille.martin@clamart.fr', '04 72 00 00 00'),
   **dpp210_contact.call(:contact_technique, 'Lefèvre', 'Jules', 'jules.lefevre@clamart.fr', '+33 (0)4 72 00 00 01'),
   **dpp210_contact.call(:delegue_protection_donnees, 'Durand', 'Alex', 'dpo@clamart.fr', '04.72.00.00.02')
 }
@@ -78,7 +78,7 @@ dpp210_draft.call(
   'Recette contacts à corriger',
   'recette-contacts-a-corriger',
   complete_contacts.merge(
-    wallet_application_manager_family_name: '---',
+    responsable_application_family_name: '---',
     contact_technique_email: 'jules.lefevre@',
     delegue_protection_donnees_phone_number: '04 72'
   )

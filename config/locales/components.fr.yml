@@ -35,9 +35,9 @@ fr:
             wallet_service_description_too_short: "Description du service : 15 caractères au moins, avec des mots"
           wallet_service_name_proof:
             wallet_service_name_proof_missing: "Justificatif du nom du service : joignez un document"
-          wallet_application_manager_email:
+          responsable_application_email:
             wallet_contact_email_format: "Responsable de l’application : adresse électronique non valide"
-          wallet_application_manager_phone_number:
+          responsable_application_phone_number:
             wallet_contact_phone_format: "Responsable de l’application : numéro de téléphone non valide"
           contact_technique_email:
             wallet_contact_email_format: "Contact technique : adresse électronique non valide"

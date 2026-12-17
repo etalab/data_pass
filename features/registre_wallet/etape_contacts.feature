@@ -112,10 +112,10 @@ Fonctionnalité: Registre wallet, étape « Les contacts »
   Scénario: L’erreur d’un nom ou d’un prénom se met à jour en quittant le champ, comme aux autres étapes (RG6)
     Quand je clique sur "Suivant"
     Et je remplis le champ "nom" du contact "Responsable de l’application" avec "Martin"
-    Et je quitte le champ "authorization_request_registre_wallet_wallet_application_manager_family_name"
+    Et je quitte le champ "authorization_request_registre_wallet_responsable_application_family_name"
     Alors les champs "nom" du contact "Responsable de l’application" ne sont plus signalés en erreur
     Quand je remplis le champ "prénom" du contact "Responsable de l’application" avec "---"
-    Et je quitte le champ "authorization_request_registre_wallet_wallet_application_manager_given_name"
+    Et je quitte le champ "authorization_request_registre_wallet_responsable_application_given_name"
     Alors le champ "prénom" du contact "Responsable de l’application" a pour seul message d’erreur "Indiquez le prénom du responsable de l’application."
 
   @javascript
