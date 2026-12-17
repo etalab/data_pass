@@ -5,12 +5,34 @@ RSpec.describe WalletRegistry::SummaryAlerts do
   let(:refusal) { nil }
 
   describe '#incomplete_steps' do
-    it 'groups the errors by step, in the order of the form' do
-      authorization_request.errors.add(:contact_technique_email, :blank)
-      authorization_request.errors.add(:wallet_service_name, :blank)
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :draft, fill_all_attributes: true) }
+
+    before do
+      authorization_request.contact_technique_email = ''
+      authorization_request.wallet_service_name = ''
+      authorization_request.valid?(:submit)
+    end
+
+    it 'lists the steps that their own validation refuses, in the order of the form' do
+      expect(alerts.incomplete_steps).to eq(%w[wallet_service wallet_contacts])
+    end
+
+    it 'keeps the errors of the refused submission' do
+      alerts.incomplete_steps
+
+      expect(authorization_request.errors.attribute_names).to include(:contact_technique_email, :wallet_service_name)
+    end
+
+    it 'adds the organization step when the organization is refused' do
       authorization_request.errors.add(:identity_state, :wallet_organization_closed)
 
       expect(alerts.incomplete_steps).to eq(%w[wallet_organization wallet_service wallet_contacts])
+    end
+  end
+
+  describe '#incomplete_steps without a refused submission' do
+    it 'lists nothing on a summary just opened' do
+      expect(alerts.incomplete_steps).to be_empty
     end
 
     it 'leaves aside the errors that no step can correct' do

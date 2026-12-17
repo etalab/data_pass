@@ -1,10 +1,4 @@
 class WalletRegistry::SummaryAlerts
-  STEP_PREFIXES = {
-    'wallet_service' => /\Awallet_service_/,
-    'wallet_intended_uses' => /\Awallet_intended_use/,
-    'wallet_contacts' => /\A(#{AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.join('|')})_/,
-  }.freeze
-
   ORGANIZATION_REFUSALS = %i[identity_state identity_public_sector].freeze
 
   attr_reader :refusal
@@ -15,7 +9,7 @@ class WalletRegistry::SummaryAlerts
   end
 
   def incomplete_steps
-    @incomplete_steps ||= authorization_request.steps_names & errors.attribute_names.excluding(:base).map { |attribute| step_of(attribute) }
+    @incomplete_steps ||= submission_refused_on_fields? ? steps_to_correct : []
   end
 
   def organization_refusal_messages
@@ -50,7 +44,15 @@ class WalletRegistry::SummaryAlerts
 
   delegate :errors, to: :authorization_request
 
-  def step_of(attribute)
-    STEP_PREFIXES.find { |_step, prefix| attribute.to_s.match?(prefix) }&.first || 'wallet_organization'
+  def submission_refused_on_fields?
+    errors.attribute_names.excluding(:base).any?
+  end
+
+  def steps_to_correct
+    authorization_request.steps_names & (authorization_request.incomplete_steps + organization_step_if_refused)
+  end
+
+  def organization_step_if_refused
+    organization_refusal_messages.any? ? ['wallet_organization'] : []
   end
 end

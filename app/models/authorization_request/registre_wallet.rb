@@ -32,6 +32,13 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     WalletRegistry::SubmissionRules.new(self)
   end
 
+  def incomplete_steps
+    submission_errors = errors.dup
+    steps_names.select { |step_name| step_incomplete?(step_name) }
+  ensure
+    errors.copy!(submission_errors)
+  end
+
   def first_incomplete_step_before(step_reached)
     steps_names.take_while { |step_name| step_name != step_reached }.find { |step_name| step_incomplete?(step_name) }
   end
