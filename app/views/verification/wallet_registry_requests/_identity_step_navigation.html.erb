@@ -1,0 +1,12 @@
+<ul class="fr-btns-group fr-btns-group--inline-md fr-btns-group--right fr-btns-group--icon-right fr-mt-5w fr-pt-3w wallet-identity-navigation">
+  <% if steps.previous %>
+    <li>
+      <%= link_to verification_wallet_registry_request_path(verification.authorization_request, onglet: 'verification', etape: steps.previous), class: 'fr-btn fr-btn--secondary' do %>
+        <%= t('verification.wallet_registry_requests.identity_verification.navigation.previous') %><span class="fr-sr-only"> : <%= wallet_verification_step_label(steps.previous) %></span>
+      <% end %>
+    </li>
+  <% end %>
+  <% if steps.following %>
+    <li><%= link_to t('verification.wallet_registry_requests.identity_verification.navigation.following', step: wallet_verification_step_label(steps.following)), verification_wallet_registry_request_path(verification.authorization_request, onglet: 'verification', etape: steps.following), class: 'fr-btn fr-icon-arrow-right-line' %></li>
+  <% end %>
+</ul>
