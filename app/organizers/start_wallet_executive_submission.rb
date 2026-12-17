@@ -2,6 +2,7 @@ class StartWalletExecutiveSubmission < ApplicationOrganizer
   before do
     context.authorization_request_params ||= ActionController::Parameters.new
     context.save_context = :submit
+    context.authorization_request.wallet_executive_recertification = :awaited
   end
 
   organize AssignParamsToAuthorizationRequest

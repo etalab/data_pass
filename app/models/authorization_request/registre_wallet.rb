@@ -13,7 +13,10 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     official_identity_awaited: %i[base wallet_official_identity_awaited],
     organization_closed: %i[identity_state wallet_organization_closed],
     public_sector_unknown: %i[identity_public_sector wallet_public_sector_unknown],
+    executive_recertification_missing: %i[base wallet_executive_recertification_missing],
   }.freeze
+
+  attr_accessor :wallet_executive_recertification
 
   validate :wallet_submission_rules_respected, on: :submit
 

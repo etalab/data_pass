@@ -21,7 +21,9 @@ RSpec.describe WalletRegistry::SubmissionRules do
     context 'when Sirene withholds the address of a non diffusible establishment (RG9)' do
       let(:siret) { '12345678900015' }
 
-      it { expect(rules.violations).to eq([:official_identity_awaited]) }
+      it 'waits for the identity, and still requires the recertification of the executive of this company' do
+        expect(rules.violations).to eq(%i[official_identity_awaited executive_recertification_missing])
+      end
     end
 
     context 'when the organization is closed' do
@@ -40,6 +42,26 @@ RSpec.describe WalletRegistry::SubmissionRules do
       before { organization.insee_payload = organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }
 
       it { expect(rules.violations).to eq([:public_sector_unknown]) }
+    end
+
+    context 'with a private company' do
+      let(:siret) { '32816124500027' }
+
+      it 'requires the executive to be recertified by ProConnect, whatever the path' do
+        expect(rules.violations).to eq([:executive_recertification_missing])
+      end
+
+      it 'lets the executive go to ProConnect once the rest is valid' do
+        authorization_request.wallet_executive_recertification = :awaited
+
+        expect(rules.violations).to be_empty
+      end
+
+      it 'accepts a recertification obtained after the click' do
+        authorization_request.wallet_executive_recertification = :obtained
+
+        expect(rules.violations).to be_empty
+      end
     end
   end
 

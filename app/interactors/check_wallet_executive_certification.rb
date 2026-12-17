@@ -1,8 +1,8 @@
 class CheckWalletExecutiveCertification < ApplicationInteractor
   def call
-    return if executive_recertified?
+    return fail_with_error(:wallet_executive_not_certified) unless executive_recertified?
 
-    fail_with_error(:wallet_executive_not_certified)
+    context.authorization_request.wallet_executive_recertification = :obtained
   end
 
   private
