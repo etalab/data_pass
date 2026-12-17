@@ -30,4 +30,20 @@ RSpec.describe RegistreWalletNotifier do
 
     expect(ActionMailer::Base.deliveries.map(&:to)).to eq([%w[bureau-wallet@yopmail.com]])
   end
+
+  describe 'approval' do
+    subject(:approve) do
+      perform_enqueued_jobs do
+        DeliverAuthorizationRequestNotification.call(authorization_request: approved_request, state_machine_event: :approve)
+      end
+    end
+
+    let(:approved_request) { create(:authorization_request, :registre_wallet, :validated, delegue_protection_donnees_email: 'dpo@clamart.fr') }
+
+    it 'sends none of the generic DataPass emails, not even to the DPO (DPP-413 RG7)' do
+      approve
+
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+  end
 end

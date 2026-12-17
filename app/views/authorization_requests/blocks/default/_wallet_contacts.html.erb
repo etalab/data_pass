@@ -1,0 +1,9 @@
+<%= render partial: 'authorization_requests/blocks/default/contacts', locals: {
+  authorization_request:,
+  f:,
+  editable:,
+  block_id: :wallet_contacts,
+  title: f.wording_for('steps.wallet_contacts'),
+  intro: f.wording_for('wallet_contacts.not_published'),
+  blank_value: t('authorization_requests.shared.not_filled'),
+} %>

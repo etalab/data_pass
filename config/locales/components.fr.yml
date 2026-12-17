@@ -35,6 +35,18 @@ fr:
             wallet_service_description_too_short: "Description du service : 15 caractères au moins, avec des mots"
           wallet_service_name_proof:
             wallet_service_name_proof_missing: "Justificatif du nom du service : joignez un document"
+          responsable_application_email:
+            wallet_contact_email_format: "Responsable de l’application : adresse électronique non valide"
+          responsable_application_phone_number:
+            wallet_contact_phone_format: "Responsable de l’application : numéro de téléphone non valide"
+          contact_technique_email:
+            wallet_contact_email_format: "Contact technique : adresse électronique non valide"
+          contact_technique_phone_number:
+            wallet_contact_phone_format: "Contact technique : numéro de téléphone non valide"
+          delegue_protection_donnees_email:
+            wallet_contact_email_format: "Délégué à la protection des données (DPO) : adresse électronique non valide"
+          delegue_protection_donnees_phone_number:
+            wallet_contact_phone_format: "Délégué à la protection des données (DPO) : numéro de téléphone non valide"
           wallet_intended_uses_missing: Ajoutez au moins une utilisation prévue.
           wallet_intended_use_name_blank: "%{intended_use_name} : indiquez son nom."
           wallet_intended_use_purpose_blank: "%{intended_use_name} : indiquez la finalité."
