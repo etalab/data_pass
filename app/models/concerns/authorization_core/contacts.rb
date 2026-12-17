@@ -49,17 +49,21 @@ module AuthorizationCore::Contacts
       end
 
       def self.define_contact_attributes(definition, validation_condition:)
+        kind = definition.type
+
         contact_attributes.each do |attr|
-          store_contact_attribute(definition.type, attr)
-          validate_contact_attribute(definition, attr, validation_condition) if definition.required_attribute?(attr)
+          store_contact_attribute(kind, attr)
+          validate_contact_attribute_presence(kind, attr, validation_condition) if definition.required_attribute?(attr)
+          validate_contact_email_format(definition, validation_condition) if attr == 'email'
         end
       end
 
-      def self.validate_contact_attribute(definition, attr, validation_condition)
-        kind = definition.type
+      def self.validate_contact_email_format(definition, validation_condition)
+        validates "#{definition.type}_email", format: definition.email_format, if: validation_condition
+      end
 
+      def self.validate_contact_attribute_presence(kind, attr, validation_condition)
         validates "#{kind}_#{attr}", presence: true, if: contact_attribute_validation_condition(kind, attr, validation_condition)
-        validates "#{kind}_email", format: { with: URI::MailTo::EMAIL_REGEXP }, if: validation_condition if attr == 'email' && definition.email_format?
       end
 
       def self.store_contact_attribute(kind, attr)
