@@ -44,7 +44,9 @@ class AuthorizationRequestTabsBuilder
   end
 
   def show_authorizations_tab?
-    policy.authorizations? && authorization_request.authorizations.any?
+    !authorization_request.definition.wallet_registry? &&
+      policy.authorizations? &&
+      authorization_request.authorizations.any?
   end
 
   def show_events_tab?
