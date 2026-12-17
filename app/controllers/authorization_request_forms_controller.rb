@@ -2,7 +2,7 @@
 class AuthorizationRequestFormsController < AuthenticatedUserController
   helper AuthorizationRequestsHelpers
   helper DemandesHabilitations::CommonHelper
-  include AuthorizationRequestsFlashes
+  include AuthorizationRequestSubmissionResponses
 
   decorates_assigned :authorization_request
 
@@ -72,7 +72,7 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     @summary_before_submit = @authorization_request.filling?
 
-    render summary_template
+    render helpers.summary_template(@authorization_request.definition)
   rescue Pundit::NotAuthorizedError
     redirect_on_unauthorized_summary
   end
@@ -171,10 +171,6 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
   def translated_steps_names
     authorization_request_steps_names.map { |step_name| t("wicked.#{step_name}") }
-  end
-
-  def current_build_step_cache_key
-    "demande_#{@authorization_request.id}_build_step"
   end
 
   def create_for_single_page_form
@@ -287,46 +283,10 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     @authorization_request = organizer.authorization_request
 
     if organizer.success?
-      clean_wizard_step!
-      success_message_for_authorization_request(@authorization_request, key: submit_message_key)
-
-      redirect_to dashboard_path
+      redirect_after_submission
     else
       render_submit_failure
     end
-  end
-
-  def render_submit_failure
-    if definition_summary_template?
-      @summary_before_submit = true
-
-      render summary_template, formats: :html, status: :unprocessable_content
-    else
-      error_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.submit', include_model_errors: true)
-
-      respond_to do |format|
-        format.turbo_stream { render 'authorization_request_forms/submit' }
-        format.html { render 'summary', status: :unprocessable_content }
-      end
-    end
-  end
-
-  def summary_template
-    helpers.summary_template(@authorization_request.definition)
-  end
-
-  def submit_message_key
-    definition_key = "authorization_request_forms.#{@authorization_request.definition.id}.submit"
-
-    I18n.exists?(definition_key) ? definition_key : 'authorization_request_forms.submit'
-  end
-
-  def definition_summary_template?
-    lookup_context.exists?(definition_summary_template)
-  end
-
-  def definition_summary_template
-    "authorization_request_forms/#{@authorization_request.definition.id}/summary"
   end
 
   def final_submit?
@@ -401,10 +361,6 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     return false if @authorization_request.new_record?
 
     @authorization_request.state != 'draft'
-  end
-
-  def clean_wizard_step!
-    cookies.delete(current_build_step_cache_key)
   end
 
   def model_to_track_for_impersonation
