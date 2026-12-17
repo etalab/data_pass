@@ -102,4 +102,11 @@ Rails.application.configure do
   # ]
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+
+  config.logstasher.enabled = true
+  config.logstasher.job_enabled = false
+  config.logstasher.suppress_app_log = false
+  config.logstasher.log_controller_parameters = true
+  config.logstasher.backtrace = true
+  config.logstasher.source = ENV.fetch('LOGSTASHER_SOURCE') { "datapass_reborn_#{Rails.env}_#{Socket.gethostname}" }
 end
