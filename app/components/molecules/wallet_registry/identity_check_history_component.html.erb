@@ -1,0 +1,19 @@
+<li id="<%= dom_id(identity_check, :history) %>" class="fr-grid-row">
+  <div class="fr-mr-1w">
+    <span class="fr-icon-checkbox-circle-line fr-text-info" aria-hidden="true"></span>
+  </div>
+
+  <div class="fr-col">
+    <%= summary %>
+    <% if identity_check.reason.present? %>
+      <details>
+        <summary><%= t('.details') %><span class="fr-sr-only"><%= t('.details_context', point_label:) %></span></summary>
+        <blockquote><%= simple_format(identity_check.reason) %></blockquote>
+      </details>
+    <% end %>
+  </div>
+
+  <div>
+    <%= identity_check.created_at.strftime('%d/%m/%Y à %H:%M') %>
+  </div>
+</li>
