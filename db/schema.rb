@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_120001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -853,6 +853,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
   add_foreign_key "authorization_documents", "authorizations"
   add_foreign_key "authorization_request_changelogs", "authorization_requests"
   add_foreign_key "authorization_request_events", "authorization_requests"
+  add_foreign_key "authorization_request_events", "users"
   add_foreign_key "authorization_request_reopening_cancellations", "authorization_requests", column: "request_id"
   add_foreign_key "authorization_request_reopening_cancellations", "users"
   add_foreign_key "authorization_request_transfers", "authorization_requests"

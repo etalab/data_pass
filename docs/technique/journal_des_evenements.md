@@ -23,6 +23,7 @@ fin de l’enregistrement** (règlement d’exécution 2025/848, art. 10).
 | `authorization_request.destroy` | refusé (`ActiveRecord::DeleteRestrictionError`) dès que la demande a un événement. Une demande sans événement, par exemple annulée pendant sa création, se détruit normalement. |
 | Supprimer un brouillon depuis l’interface | archivage (`archive`) : la demande et son journal restent en base. |
 | `user.destroy` | refusé dès que l’utilisateur est l’auteur d’un événement. |
+| `user.delete` ou SQL direct | refusé par la base : `authorization_request_events.user_id` est une clé étrangère vers `users`. |
 
 L’association `events_without_bulk_update` est déclarée avant les autres dans
 `AuthorizationRequest` : le refus passe avant la destruction des changelogs,
