@@ -88,4 +88,24 @@ RSpec.describe Instruction::AuthorizationRequestPolicy do
       end
     end
   end
+
+  describe '#transfer?' do
+    subject { policy.transfer? }
+
+    context 'when a submitted request can change hands' do
+      let(:authorization_request) { create(:authorization_request, :api_sfip_production, :submitted) }
+
+      it { is_expected.to be true }
+    end
+
+    context 'when a manager of the wallet registry looks at a submitted registry request' do
+      let(:user) { create(:user, roles: %w[dinum:registre_wallet:manager]) }
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
+
+      it 'is never transferable' do
+        expect(policy.show?).to be true
+        expect(policy.transfer?).to be false
+      end
+    end
+  end
 end
