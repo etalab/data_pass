@@ -100,3 +100,27 @@ end
 Alors('{string} mène à la demande d’instruction de {string}') do |text, organization_name|
   expect(page).to have_link(text, href: instruction_authorization_request_path(wallet_registry_request_of(organization_name)))
 end
+
+Quand('j’ouvre la fenêtre de révocation depuis {string} de {string}') do |origin, organization_name|
+  paths = {
+    'enregistrement' => new_instruction_authorization_revocation_path(wallet_registration_of(organization_name)),
+    'demande' => new_instruction_authorization_request_revocation_path(wallet_registry_request_of(organization_name)),
+  }
+
+  visit paths.fetch(origin)
+end
+
+Alors('la fenêtre de révocation contient {string}') do |text|
+  expect(find('.simple-page-action-wrapper').text.squish).to include(text)
+end
+
+Alors('la fenêtre de révocation ne contient pas {string}') do |text|
+  expect(find('.simple-page-action-wrapper').text.downcase).not_to include(text)
+end
+
+Quand('je confirme la révocation de l’enregistrement') do
+  within('.simple-page-action-wrapper') do
+    find('textarea').set('L’organisation ne propose plus ce service.')
+    click_on 'Révoquer l’enregistrement'
+  end
+end

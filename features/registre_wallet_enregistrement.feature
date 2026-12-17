@@ -172,3 +172,20 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Et que je me connecte
     Quand je consulte l’enregistrement de "LOCAVÉLO"
     Alors l’historique de l’enregistrement contient "a classé le point « Code pays » conforme."
+
+  Plan du Scénario: La révocation d’un enregistrement ne parle pas d’habilitation (DPP-481)
+    Sachant que la demande au registre de "LOCAVÉLO" a été inscrite
+    Et que je suis un agent avec le rôle "instructor" sur le registre wallet
+    Et que je me connecte
+    Quand j’ouvre la fenêtre de révocation depuis "<origine>" de "LOCAVÉLO"
+    Alors la fenêtre de révocation contient "Révocation de l’enregistrement"
+    Et la fenêtre de révocation contient "Vous êtes sur le point de révoquer l’enregistrement « Vélocité Libre-service »"
+    Et la fenêtre de révocation ne contient pas "habilitation"
+    Quand je confirme la révocation de l’enregistrement
+    Alors la page contient "L’enregistrement Vélocité Libre-service a été révoqué"
+    Et la page ne contient pas "L'habilitation Vélocité Libre-service a été révoquée"
+
+    Exemples:
+      | origine        |
+      | enregistrement |
+      | demande        |
