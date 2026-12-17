@@ -36,8 +36,7 @@ class WalletRegistry::SubmissionIntent
   end
 
   def certified_after_issue?(dirigeant_verified_at)
-    dirigeant_verified_at.present? &&
-      dirigeant_verified_at >= created_at.change(usec: 0)
+    dirigeant_verified_at.present? && dirigeant_verified_at >= created_at
   end
 
   def to_session
