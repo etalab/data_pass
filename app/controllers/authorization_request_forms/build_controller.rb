@@ -13,6 +13,8 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
   def show
     authorize @authorization_request, :show?
 
+    reveal_errors_of_step_to_complete if flash[:step_to_complete] == step.to_s
+
     render_wizard
   end
 
@@ -47,9 +49,30 @@ class AuthorizationRequestForms::BuildController < AuthorizationRequestFormsCont
   end
 
   def save_and_continue
-    save_current_step
+    step_to_complete = @authorization_request.previous_step_to_complete
 
-    redirect_to next_wizard_path
+    if step_to_complete
+      send_back_to(step_to_complete)
+    else
+      save_current_step
+
+      redirect_to next_wizard_path
+    end
+  end
+
+  def send_back_to(step_to_complete)
+    translated_step = wizard_translate(step_to_complete)
+    cookies[current_build_step_cache_key] = { value: translated_step, expires: 7.days.from_now }
+    flash[:step_to_complete] = translated_step
+
+    redirect_to wizard_path(translated_step)
+  end
+
+  def reveal_errors_of_step_to_complete
+    @authorization_request.current_build_step = wizard_value(step)
+    @authorization_request.validate
+
+    error_message_for_authorization_request(@authorization_request, key: 'authorization_request_forms.build.update')
   end
 
   def authorization_request_params

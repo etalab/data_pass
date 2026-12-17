@@ -48,6 +48,15 @@ Fonctionnalité: Registre wallet, étape « Les contacts »
     Et la page ne contient pas "Indiquez le nom du service."
     Et la page ne contient pas "Ajoutez au moins une utilisation prévue."
 
+  Scénario: Une étape précédente incomplète ramène le demandeur à ses erreurs, même si l’étape est complète (RG8)
+    Sachant que les étapes 1 à 3 de mon brouillon du registre wallet ont été vidées
+    Quand je recharge la page
+    Et je remplis les trois contacts du registre wallet
+    Et je clique sur "Suivant"
+    Alors la page contient "Étape 1/4"
+    Et la page contient "Indiquez l’adresse de votre politique de confidentialité"
+    Et la page ne contient pas "Indiquez le nom du service."
+
   Plan du scénario: Un format refusé garde le demandeur sur l’étape (CA3)
     Quand je remplis les trois contacts du registre wallet
     Et je remplis le champ "<champ>" du contact "Contact technique" avec "<valeur>"
