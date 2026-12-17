@@ -22,7 +22,15 @@ RSpec.describe Molecules::WalletRegistry::ContactsSummaryComponent, type: :compo
     end
 
     it 'names a certified executive of a private organization' do
-      expect(link_for('5710')).to start_with('Dirigeant de l’organisation')
+      applicant.add_to_organization(organization).update!(dirigeant_verified_at: 1.day.ago)
+
+      expect(link_for('5710')).to eq('Dirigeant de l’organisation, certifié par ProConnect')
+    end
+
+    it 'does not claim a certification that ProConnect withdrew' do
+      applicant.add_to_organization(organization).update!(dirigeant_verified_at: nil)
+
+      expect(link_for('5710')).to eq('Dirigeant de l’organisation, certification par ProConnect à refaire')
     end
 
     it 'claims nothing while the public sector of the organization is unknown' do
