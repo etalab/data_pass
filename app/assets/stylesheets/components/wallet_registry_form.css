@@ -12,7 +12,6 @@
 .wx-kicker { font-size: .875rem; line-height: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--text-action-high-blue-france); margin: 0 0 .5rem; }
 .wx-panel { border: 1px solid var(--border-default-grey); }
 .wx-panel--full-height { height: 100%; }
-.wx-its-me[hidden] { display: none; }
 .wx-panel-title { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
 .wx-org__head { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .wx-org__icon { width: 3rem; height: 3rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background-color: var(--background-alt-blue-france); color: var(--text-action-high-blue-france); }
