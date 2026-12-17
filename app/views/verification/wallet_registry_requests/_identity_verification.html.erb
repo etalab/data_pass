@@ -1,22 +1,34 @@
 <div id="wallet-identity-verification">
-  <h2 class="fr-h3"><%= t('verification.wallet_registry_requests.identity_verification.title') %></h2>
-
-  <% if verification.editable? %>
-    <p><%= t('verification.wallet_registry_requests.identity_verification.intro', count: verification.points.size) %></p>
-  <% else %>
+  <% unless verification.editable? %>
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w">
       <p><%= t("verification.wallet_registry_requests.identity_verification.locked.#{verification.authorization_request.state}", default: :'verification.wallet_registry_requests.identity_verification.locked.default') %></p>
     </div>
   <% end %>
 
-  <div id="wallet-identity-verification-summary" aria-live="polite">
-    <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification:) %>
+  <div class="fr-grid-row fr-grid-row--gutters">
+    <div class="fr-col-12 fr-col-md-3">
+      <%= render partial: 'verification/wallet_registry_requests/identity_menu', locals: { verification: } %>
+    </div>
+
+    <div class="fr-col-12 fr-col-md-9">
+      <% if verification.editable? %>
+        <div id="wallet-identity-remaining-region" aria-live="polite">
+          <%= render partial: 'verification/wallet_registry_requests/identity_remaining', locals: { verification: } %>
+        </div>
+      <% end %>
+
+      <%= render partial: 'verification/wallet_registry_requests/identity_overview', locals: { verification: } %>
+
+      <h2 class="fr-sr-only"><%= t('verification.wallet_registry_requests.identity_verification.points_title') %></h2>
+
+      <div id="wallet-identity-verification-summary" aria-live="polite">
+        <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification:) %>
+      </div>
+
+      <% verification.points.each do |point| %>
+        <% failed_check = local_assigns[:failed_identity_check] if local_assigns[:failed_identity_check]&.point == point.key.to_s %>
+        <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification:, identity_check: failed_check) %>
+      <% end %>
+    </div>
   </div>
-
-  <% verification.points.each do |point| %>
-    <% failed_check = local_assigns[:failed_identity_check] if local_assigns[:failed_identity_check]&.point == point.key.to_s %>
-    <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification:, identity_check: failed_check) %>
-  <% end %>
-
-  <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification:) %>
 </div>
