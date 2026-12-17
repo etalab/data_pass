@@ -44,7 +44,7 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_siren
-    wallet_siret.to_s.first(9)
+    identity_siren.presence || wallet_siret.to_s.first(9)
   end
 
   def wallet_identity_address_missing?

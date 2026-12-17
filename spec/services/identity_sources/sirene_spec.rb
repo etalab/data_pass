@@ -13,6 +13,7 @@ RSpec.describe IdentitySources::Sirene do
         expect(attributes).to include(
           state: 'sirene',
           siret: '21920023500014',
+          siren: '219200235',
           legal_name: 'COMMUNE DE CLAMART',
           legal_form: 'Commune et commune nouvelle',
           public_sector: 'true'
