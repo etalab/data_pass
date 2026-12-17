@@ -596,4 +596,22 @@ RSpec.describe AuthorizationRequestPolicy do
       end
     end
   end
+
+  describe 'summary of a wallet registry request for one of its contacts' do
+    let(:contact) { create(:user) }
+
+    def summary_for_contact(state)
+      request = create(:authorization_request, :registre_wallet, state, contact_technique_email: contact.email)
+
+      described_class.new(UserContext.new(contact), request).summary?
+    end
+
+    it 'is allowed while the request is a draft, like every other form' do
+      expect(summary_for_contact(:draft)).to be true
+    end
+
+    it 'is allowed once the request is submitted' do
+      expect(summary_for_contact(:submitted)).to be true
+    end
+  end
 end
