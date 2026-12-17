@@ -11,8 +11,13 @@
     <div class="fr-container">
       <%= render partial: 'shared/alerts' %>
 
-      <h1 class="authorization-request-form-header__name"><%= @authorization_request.name %></h1>
-      <h2 class="authorization-request-form-header__kind"><%= @authorization_request.organization.name %></h2>
+      <div class="fr-grid-row fr-grid-row--top">
+        <div class="fr-col-12 fr-col-md fr-mb-2w fr-pr-md-2w">
+          <h1 class="authorization-request-form-header__name"><%= @authorization_request.name %></h1>
+          <h2 class="authorization-request-form-header__kind"><%= @authorization_request.organization.name %></h2>
+        </div>
+        <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @verification) %>
+      </div>
 
       <div class="authorization-request-form-header__badges">
         <div class="fr-badge-group">
