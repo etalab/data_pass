@@ -5,12 +5,14 @@ module AuthorizationExtensions::Wallet::Service
   SERVICE_DESCRIPTION_MIN_LENGTH = 15
   LETTER_OR_DIGIT = /[\p{L}\p{N}]/
   ENTITLEMENT = 'Service_Provider'.freeze
+  SERVICE_NAME_PROOF_CONTENT_TYPES = %w[application/pdf image/png image/jpeg].freeze
+  SERVICE_NAME_PROOF_MAX_SIZE = 10.megabytes
 
   included do
     add_attribute :wallet_service_name
     add_attribute :wallet_service_identifier
     add_attribute :wallet_service_description
-    add_documents :wallet_service_name_proof, content_type: ['application/pdf', 'image/png', 'image/jpeg'], size: { less_than: 10.megabytes }, limit: { max: 1 }
+    add_documents :wallet_service_name_proof, content_type: SERVICE_NAME_PROOF_CONTENT_TYPES, size: { less_than: SERVICE_NAME_PROOF_MAX_SIZE }, limit: { max: 1 }
 
     with_options if: -> { need_complete_validation?(:wallet_service) } do
       validates :wallet_service_name, presence: true
@@ -23,6 +25,18 @@ module AuthorizationExtensions::Wallet::Service
     end
 
     validate :wallet_service_identifier_available, if: -> { filling? && need_complete_validation?(:wallet_service) }
+  end
+
+  class_methods do
+    def wallet_service_name_proof_acceptable?(file)
+      file.size < SERVICE_NAME_PROOF_MAX_SIZE && SERVICE_NAME_PROOF_CONTENT_TYPES.include?(identified_content_type(file))
+    end
+
+    private
+
+    def identified_content_type(file)
+      Marcel::MimeType.for(file.tempfile, name: file.original_filename, declared_type: file.content_type).tap { file.rewind }
+    end
   end
 
   def wallet_entitlement

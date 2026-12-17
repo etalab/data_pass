@@ -143,11 +143,27 @@ RSpec.describe 'Wallet registry, step « Le service »' do
   end
 
   describe 'clicking « Suivant » with a file of the wrong type while another field is in error' do
-    before { click_next(service.merge(wallet_service_description: '', wallet_service_name_proof: [Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/api_impot_particulier_v1_attributes.json'), 'application/json')])) }
+    let(:refused_file) { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/api_impot_particulier_v1_attributes.json'), 'application/json') }
 
-    it 'does not keep the refused file' do
-      expect(response.parsed_body.text.squish).not_to include('Fichier joint : api_impot_particulier_v1_attributes.json')
-      expect(response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']")).to be_nil
+    def click_next_with_refused_file
+      click_next(service.merge(wallet_service_description: '', wallet_service_name_proof: [refused_file]))
+    end
+
+    it 'does not store the refused file' do
+      expect { click_next_with_refused_file }.not_to change(ActiveStorage::Blob, :count)
+    end
+
+    context 'when the step is shown again' do
+      before { click_next_with_refused_file }
+
+      it 'says the type is refused under the field' do
+        expect(response.parsed_body.at_css("##{param_key}_wallet_service_name_proof-messages")).to be_present
+      end
+
+      it 'does not keep the refused file' do
+        expect(response.parsed_body.text.squish).not_to include('Fichier joint : api_impot_particulier_v1_attributes.json')
+        expect(response.parsed_body.at_css("input[type=hidden][name='#{param_key}[wallet_service_name_proof][]']")).to be_nil
+      end
     end
   end
 
