@@ -26,7 +26,7 @@ RSpec.describe 'Wallet registry, step « Les contacts »' do
   end
 
   def its_me_buttons
-    response.parsed_body.css('[data-wallet-contacts-target="itsMe"]')
+    response.parsed_body.css('[data-fill-contact-data-with-applicant-data-target="button"]')
   end
 
   describe 'GET the step' do
