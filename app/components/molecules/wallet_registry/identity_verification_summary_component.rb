@@ -30,6 +30,12 @@ class Molecules::WalletRegistry::IdentityVerificationSummaryComponent < Applicat
     end
   end
 
+  def container_classes
+    return 'fr-mb-4w' unless verification.editable?
+
+    "fr-alert fr-alert--#{alert_type} fr-alert--sm fr-mb-4w"
+  end
+
   def alert_type
     { non_conforming: :warning, to_verify: :info, all_conforming: :success }.fetch(outcome)
   end
