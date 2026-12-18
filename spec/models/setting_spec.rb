@@ -149,9 +149,30 @@ RSpec.describe Setting do
 
       expect(described_class.fetch(:insee_calls_enabled)).to be(true)
     end
+
+    it 'keeps the row, so that the journal of its changes still points to it' do
+      described_class.set(:insee_calls_enabled, 'false')
+
+      expect { described_class.unset(:insee_calls_enabled) }.not_to change(described_class, :count)
+    end
+
+    it 'is seen by a process that had already read the override' do
+      described_class.set(:insee_calls_per_minute, '10')
+      described_class.fetch(:insee_calls_per_minute)
+      described_class.unset(:insee_calls_per_minute)
+
+      expect(described_class.fetch(:insee_calls_per_minute)).to eq(250)
+    end
   end
 
   describe '.overridden_keys' do
+    it 'leaves out a setting whose override was removed' do
+      described_class.set(:insee_password, 'a_secret')
+      described_class.unset(:insee_password)
+
+      expect(described_class.overridden_keys).to be_empty
+    end
+
     it 'lists what the database actually overrides' do
       described_class.set(:insee_password, 'a_secret')
 

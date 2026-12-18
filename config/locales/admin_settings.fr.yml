@@ -1,0 +1,151 @@
+fr:
+  activemodel:
+    attributes:
+      setting/change:
+        value: Nouvelle valeur
+        reason: Raison du changement
+    errors:
+      models:
+        setting/change:
+          attributes:
+            value:
+              blank: "doit être renseignée. Pour revenir à la valeur héritée, retirez la surcharge depuis cette page."
+              not_a_whole_number: "doit être un nombre entier supérieur à zéro, en chiffres, sans espace ni décimale. Exemple : 250."
+              not_an_email: "doit contenir uniquement des adresses électroniques valides. Exemple : contact@exemple.gouv.fr."
+              not_a_switch_position: "doit être « Activé » ou « Désactivé »."
+            reason:
+              blank: "doit être renseignée : elle est consignée au journal avec votre changement."
+  admin:
+    settings:
+      index:
+        title: Réglages
+        introduction: "Un réglage modifié ici est enregistré en base de données : il l’emporte sur la variable d’environnement et sur les credentials, et s’applique sans redéploiement. Chaque changement est consigné avec son auteur et sa raison."
+        table:
+          header:
+            setting: Réglage
+            value: Valeur
+            action: Action
+        overridden: Surchargé
+        last_change: "Modifié le %{date} par %{admin}"
+        edit: Modifier
+        edit_aria: "Modifier le réglage « %{name} »"
+        reset: Retirer la surcharge
+        console_only: Modifiable en console uniquement
+      edit:
+        title: "Modifier le réglage « %{name} »"
+        value: Nouvelle valeur
+        reason_hint: "Elle est consignée au journal avec votre adresse. Exemple : quota abaissé par l’INSEE."
+        hints:
+          string: Texte libre.
+          secret: "Secret : la valeur actuelle n’est jamais affichée et ce champ reste vide. Saisissez la valeur complète."
+          integer: "Nombre entier supérieur à zéro, en chiffres. Exemple : 250."
+          duration: "Durée en secondes, supérieure à zéro, en chiffres. Exemple : 3600 pour une heure."
+          list: Un élément par ligne.
+          enabled_if_true: Le réglage n’ouvre la fonctionnalité que sur « Activé ».
+          enabled_unless_false: Le réglage ne coupe la fonctionnalité que sur « Désactivé ».
+        cta: Enregistrer le réglage
+        cancel: Annuler
+      update:
+        success: "Le réglage « %{name} » a été modifié"
+      confirm_destroy:
+        title: "Retirer la surcharge du réglage « %{name} »"
+        consequence: "La valeur enregistrée en base de données sera effacée. Le réglage reprendra la valeur de la variable d’environnement, à défaut celle des credentials, à défaut sa valeur par défaut."
+        reason_hint: "Elle est consignée au journal avec votre adresse. Exemple : fin de l’incident."
+        cta: Retirer la surcharge
+        cancel: Annuler
+      destroy:
+        success: "La surcharge du réglage « %{name} » a été retirée"
+      required_fields: Tous les champs sont obligatoires.
+      refusals:
+        not_authorized: Ce réglage ne peut pas être modifié depuis cette page
+        impersonating: Un réglage ne se modifie pas pendant une impersonation
+      summary:
+        current_value: "Valeur actuelle :"
+        source: "Source : %{source}"
+      sources:
+        database: Base de données (surcharge)
+        environment: Variable d’environnement
+        credential: Credentials
+        default: Valeur par défaut
+      values:
+        none: Aucune valeur
+        masked: Valeur définie, masquée
+        unreadable: Valeur illisible pour ce type de réglage, à corriger
+        switch:
+          "true": Activé
+          "false": Désactivé
+        duration:
+          one: "%{count} seconde"
+          other: "%{count} secondes (%{words})"
+      history:
+        title: Derniers changements
+        empty: Ce réglage n’a jamais été modifié depuis cette page.
+        header:
+          date: Date et auteur
+          change: Changement
+          reason: Raison
+        date_format: "%-d %B %Y à %Hh%M"
+        becomes: devient
+        override_removed: Surcharge retirée
+      groups:
+        insee_calls: Appels à l’INSEE
+        insee_refresh: Rafraîchissement des organisations par l’INSEE
+        proconnect: ProConnect
+        wallet_registry: Registre du portefeuille européen
+        third_parties: Courriels et services tiers
+        other: Autres réglages
+      keys:
+        insee_client_id:
+          label: Identifiant client INSEE
+          description: Identifiant de l’application DataPass auprès de l’API Sirene.
+        insee_client_secret:
+          label: Secret client INSEE
+          description: Secret de l’application DataPass auprès de l’API Sirene.
+        insee_username:
+          label: Nom d’utilisateur INSEE
+          description: Compte utilisé pour obtenir le jeton de l’API Sirene.
+        insee_password:
+          label: Mot de passe INSEE
+          description: Mot de passe du compte utilisé pour obtenir le jeton de l’API Sirene.
+        insee_calls_enabled:
+          label: Appels à l’INSEE
+          description: Sur « Désactivé », plus aucun appel ne part vers l’API Sirene.
+        insee_calls_pause_duration:
+          label: Durée de la pause INSEE
+          description: Durée pendant laquelle les appels sont suspendus après un refus d’authentification de l’INSEE.
+        hubee_formulaire_qf_notification_emails:
+          label: Destinataires des notifications HubEE Formulaire QF
+          description: Adresses qui reçoivent le courriel envoyé à HubEE pour le formulaire Quotient familial.
+        insee_calls_per_minute:
+          label: Appels INSEE par minute
+          description: Nombre maximal d’appels à l’API Sirene par minute.
+        insee_refresh_batch_size:
+          label: Taille d’un lot de rafraîchissement INSEE
+          description: Nombre d’organisations rafraîchies par lot.
+        insee_refresh_batch_interval:
+          label: Intervalle entre deux lots INSEE
+          description: Délai entre deux lots de rafraîchissement des organisations.
+        insee_refresh_max_organizations_per_run:
+          label: Organisations rafraîchies par passage
+          description: Nombre maximal d’organisations rafraîchies à chaque passage de la tâche planifiée.
+        insee_refresh_stale_after:
+          label: Ancienneté avant rafraîchissement INSEE
+          description: Âge à partir duquel les données INSEE d’une organisation sont rafraîchies.
+        insee_skipped_identifiers:
+          label: Identifiants ignorés par l’INSEE
+          description: SIRET ou SIREN pour lesquels DataPass n’appelle jamais l’API Sirene.
+        piste_api_name:
+          label: Nom de l’API PISTE
+          description: Nom de l’API transmis à PISTE à la validation d’une demande CaptchEtat.
+        proconnect_id_token_signature_check:
+          label: Vérification de signature des jetons ProConnect
+          description: Sur « Désactivé », la signature des jetons d’identité ProConnect n’est plus vérifiée.
+        european_wallet_registry_open:
+          label: Registre du portefeuille européen
+          description: Sur « Activé », ouvre en production les pages du portefeuille européen et le démarrage du registre.
+        wallet_registry_notification_email:
+          label: Adresse du bureau d’enregistrement du registre
+          description: Adresse qui reçoit le courriel « nouvelle demande à vérifier » du registre wallet.
+        brevo_api_key:
+          label: Clé d’API Brevo
+          description: Clé utilisée pour appeler l’API Brevo.
