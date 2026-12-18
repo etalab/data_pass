@@ -27,14 +27,13 @@ class Setting < ApplicationRecord
     brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key] },
   }.freeze
 
-  REDIS_CACHE_KEY = 'setting:cache_version'.freeze
   LIST_SEPARATOR = /[,;\n]/
+
+  StoredValues = Data.define(:values, :version)
 
   encrypts :value, deterministic: false
 
   validates :key, presence: true, uniqueness: true, inclusion: { in: DEFINITIONS.keys.map(&:to_s) }
-
-  after_commit { self.class.invalidate_cache! }
 
   class << self
     def fetch(key)
@@ -69,8 +68,6 @@ class Setting < ApplicationRecord
 
     def invalidate_cache!
       @stored_values = nil
-      @cache_version = nil
-      Kredis.counter(REDIS_CACHE_KEY).increment
     end
 
     private
@@ -113,8 +110,7 @@ class Setting < ApplicationRecord
     end
 
     def stored_values
-      invalidate_if_stale
-      @stored_values ||= readable_stored_values
+      current_stored_values.values
     rescue ActiveRecord::NoDatabaseError
       {}
     rescue ActiveRecord::StatementInvalid => e
@@ -135,18 +131,16 @@ class Setting < ApplicationRecord
       nil
     end
 
-    def invalidate_if_stale
-      current_version = redis_cache_version
-      return if current_version && @cache_version == current_version
+    def current_stored_values
+      current_version = table_version
+      cached = @stored_values
+      return cached if cached&.version == current_version
 
-      @stored_values = nil
-      @cache_version = current_version
+      @stored_values = StoredValues.new(values: readable_stored_values, version: current_version)
     end
 
-    def redis_cache_version
-      counter = Kredis.counter(REDIS_CACHE_KEY)
-
-      counter.failsafe(returning: nil) { counter.value }
+    def table_version
+      unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)'))
     end
   end
 end

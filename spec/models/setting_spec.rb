@@ -233,14 +233,67 @@ RSpec.describe Setting do
     end
   end
 
-  describe 'cache invalidation across processes' do
-    it 'picks up a value written by another process' do
-      described_class.fetch(:insee_password)
+  describe 'cache shared by every process through the database' do
+    before { described_class.fetch(:insee_skipped_identifiers) }
 
-      described_class.create!(key: 'insee_password', value: 'written_elsewhere')
-      Kredis.counter(described_class::REDIS_CACHE_KEY).increment
+    it 'picks up a value written by another process, whatever its Redis' do
+      described_class.create!(key: 'insee_skipped_identifiers', value: '57539780742358')
 
-      expect(described_class.fetch(:insee_password)).to eq('written_elsewhere')
+      expect(described_class.fetch(:insee_skipped_identifiers)).to eq(%w[57539780742358])
+    end
+
+    it 'picks up a value updated by another process' do
+      described_class.set(:insee_skipped_identifiers, '57539780742358')
+      described_class.fetch(:insee_skipped_identifiers)
+
+      travel(1.second) { described_class.find_by(key: 'insee_skipped_identifiers').update!(value: '130007669') }
+
+      expect(described_class.fetch(:insee_skipped_identifiers)).to eq(%w[130007669])
+    end
+
+    it 'picks up a value removed by another process' do
+      described_class.set(:insee_calls_enabled, 'false')
+      described_class.fetch(:insee_calls_enabled)
+
+      described_class.find_by(key: 'insee_calls_enabled').destroy!
+
+      expect(described_class.fetch(:insee_calls_enabled)).to be(true)
+    end
+
+    it 'does not read the rows again when nothing changed' do
+      allow(described_class).to receive(:all).and_call_original
+
+      described_class.fetch(:insee_skipped_identifiers)
+
+      expect(described_class).not_to have_received(:all)
+    end
+  end
+
+  describe 'when another thread reloads while this one is still reading the table' do
+    let(:rows_before_the_write) { described_class.unscoped.to_a }
+
+    def write_and_reload_from_another_thread
+      described_class.set(:insee_skipped_identifiers, '57539780742358')
+      described_class.fetch(:insee_skipped_identifiers)
+    end
+
+    before do
+      rows_before_the_write
+      slow_read_done = false
+
+      allow(described_class).to receive(:all).and_wrap_original do |original|
+        next original.call if slow_read_done
+
+        slow_read_done = true
+        write_and_reload_from_another_thread
+        rows_before_the_write
+      end
+    end
+
+    it 'does not keep the stale rows under the newer version' do
+      described_class.fetch(:insee_skipped_identifiers)
+
+      expect(described_class.fetch(:insee_skipped_identifiers)).to eq(%w[57539780742358])
     end
   end
 end

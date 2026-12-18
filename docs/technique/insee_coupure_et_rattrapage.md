@@ -21,7 +21,7 @@ Les appels sont **activés par défaut**, et désactivés **uniquement si la val
 frappe ne coupe pas la production par accident, et ne la rouvre pas non plus par accident.
 
 Comme tout `Setting`, la chaîne reste `BDD → ENV (INSEE_CALLS_ENABLED) → défaut`, et une écriture est
-vue immédiatement par tous les process, sans redémarrage. Voir
+vue immédiatement par tous les process, sur toutes les machines, sans redémarrage. Voir
 [`parametrage_en_base.md`](parametrage_en_base.md).
 
 ## Où il agit
