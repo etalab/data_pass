@@ -106,6 +106,17 @@ RSpec.describe 'Wallet registry, step « L’organisation »' do
     end
   end
 
+  describe 'clicking « Suivant » on the creation screen with an empty step' do
+    let(:new_request_param_key) { AuthorizationRequest::RegistreWallet.model_name.param_key }
+
+    before { post authorization_request_forms_path(form_uid: 'registre-wallet'), params: { next: '', new_request_param_key => { wallet_website_url: '' } } }
+
+    it 'keeps the step and the request in the page title' do
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to match(%r{<title>L’organisation - Registre des parties utilisatrices du wallet - .+ - DataPass</title>})
+    end
+  end
+
   describe 'clicking « Enregistrer » on an incomplete step' do
     before { patch step_path, params: { save: '', param_key => { wallet_website_url: 'https://www.clamart.fr' } } }
 

@@ -85,6 +85,7 @@ fr:
         siret_from_pro_connect: Numéro de SIRET (connexion ProConnect)
         country_code: Code pays
         address: Adresse d’établissement
+        address_not_published: "Non publiée : votre établissement n’est pas diffusible."
         public_sector:
           label: Organisme du secteur public
           "yes": Oui, d’après la catégorie juridique (%{legal_form})

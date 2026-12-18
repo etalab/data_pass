@@ -423,7 +423,7 @@ fr:
             wallet_service_description:
               format: "%{message}"
               blank: Décrivez le service en une ou deux phrases, 15 caractères au moins.
-              wallet_service_description_too_short: Décrivez le service en une ou deux phrases, 15 caractères au moins, avec des mots.
+              wallet_service_description_too_short: Décrivez le service en une ou deux phrases, 15 caractères au moins.
             wallet_service_name_proof:
               format: "%{message}"
               wallet_service_name_proof_missing: Joignez un document qui montre que votre organisation utilise ce nom.

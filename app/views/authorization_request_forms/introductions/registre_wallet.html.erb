@@ -34,6 +34,9 @@
     <% if capacity_reminder %>
       <p id="wallet_registry_capacity"><%= capacity_reminder %></p>
     <% end %>
+    <% unless current_organization.etablissement_diffusible? %>
+      <p id="wallet_registry_non_diffusible"><%= t('.non_diffusible') %></p>
+    <% end %>
   </section>
 
   <section id="wallet_registry_form_steps">

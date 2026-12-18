@@ -38,6 +38,15 @@ RSpec.describe Admin::TransferAuthorizationRequest, type: :organizer do
       end
     end
 
+    context 'when the request is a wallet registry request' do
+      let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
+
+      it 'refuses the transfer, since the registry verified its organization' do
+        expect { transfer_request }.not_to change { authorization_request.reload.organization }
+        expect(transfer_request.error).to eq(:authorization_request_not_transferable)
+      end
+    end
+
     context 'when authorization_request is not found' do
       let(:authorization_request_id) { 999_999 }
 

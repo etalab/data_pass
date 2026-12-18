@@ -189,8 +189,16 @@ RSpec.describe AuthorizationRequestPolicy do
       context 'when it is submitted' do
         let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, applicant: user) }
 
-        it 'sends the applicant to the manual transfer page' do
-          expect([instance.transfer?, instance.manual_transfer_from_instructor?]).to eq([false, true])
+        it 'offers neither the transfer nor the manual transfer page, since a registry request is never transferable' do
+          expect([instance.transfer?, instance.manual_transfer_from_instructor?]).to eq([false, false])
+        end
+      end
+
+      context 'when the organization is registered' do
+        let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated, applicant: user) }
+
+        it 'offers neither the transfer nor the manual transfer page' do
+          expect([instance.transfer?, instance.manual_transfer_from_instructor?]).to eq([false, false])
         end
       end
     end
