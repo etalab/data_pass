@@ -1,8 +1,9 @@
 # Paramétrage en base
 
-`Setting` permet de changer une valeur de configuration **sans PR et sans déploiement**, depuis
-`bin/remote-console`. C’est la seule surface de configuration manipulable quand déployer est justement
-ce qu’on ne peut pas faire vite — une rotation de secret pendant un incident, par exemple.
+`Setting` permet de changer une valeur de configuration **sans PR et sans déploiement**, depuis la page
+« Réglages » de l’espace administrateur (`/admin/reglages`) ou depuis `bin/remote-console`. C’est la
+seule surface de configuration manipulable quand déployer est justement ce qu’on ne peut pas faire
+vite — une rotation de secret pendant un incident, par exemple.
 
 ## La chaîne de lecture
 
@@ -37,6 +38,9 @@ DEFINITIONS = {
 | `env` | nom de la variable d’environnement consultée ensuite |
 | `credential` | chemin dans les credentials, passé à `dig` |
 | `default` | valeur si rien ne répond |
+| `secret` | `true` : la valeur n’est jamais affichée en entier, ni dans la page ni dans le journal. À déclarer, `true` ou `false`, pour toute clé qui porte un `credential` |
+| `console_only` | `true` : la clé est listée dans la page mais ne s’y modifie pas |
+| `format` | `:email` : la page refuse toute saisie qui n’est pas une adresse électronique (chaque élément, pour une liste) |
 
 `env` et `credential` sont facultatifs : un paramètre purement opérationnel n’a qu’un `default`.
 
@@ -74,7 +78,7 @@ Setting.set(:wallet_registry_notification_email, 'adresse-de-la-boite@exemple.go
 ```ruby
 Setting.fetch(:insee_password)             # lire, chaîne complète
 Setting.set(:insee_password, '…')          # surcharger
-Setting.unset(:insee_password)             # revenir à la chaîne
+Setting.unset(:insee_password)             # revenir à la chaîne (la ligne reste, sa valeur est vidée)
 Setting.overridden_keys                    # ce que la base surcharge réellement
 ```
 
@@ -106,6 +110,27 @@ après une écriture.
 - **`FeatureFlag`.** Ses règles sont des lambdas, pas des valeurs : `user&.admin?` ne se range pas dans
   une ligne. Seuls les drapeaux qui sont de vraies valeurs pourraient migrer ici, plus tard.
 
+## Depuis l’espace administrateur
+
+La page « Réglages » liste toutes les clés de `DEFINITIONS`, rangées par domaine
+(`Setting::Group::KEYS_BY_NAME`), avec la valeur lue et son dernier changement. Une valeur enregistrée
+en base porte le badge « Surchargé » ; la **source** (base, variable d’environnement, credentials ou
+défaut) est rappelée sur la page d’un réglage. Une clé ajoutée à `DEFINITIONS` sans être rangée dans
+un groupe reste listée, sous « Autres réglages ». Un administrateur modifie une clé à la fois :
+
+- la saisie est contrôlée selon le type (`Setting::ValueParser`) : un entier ou une durée en chiffres,
+  un interrupteur sur « Activé » ou « Désactivé », une liste d’un élément par ligne. `Setting.set`, en
+  console, ne fait pas ce contrôle ;
+- la **raison du changement est obligatoire** ;
+- « Retirer la surcharge », sur la page d’un réglage surchargé, vide la valeur en base : la clé reprend la suite de la chaîne.
+
+Chaque changement crée un `AdminEvent` (`setting_updated` ou `setting_reset`) avec l’auteur, la date,
+la raison, et la valeur affichée et la source avant et après. `AdminEvent#reason` n’est exigée que pour
+ces deux événements ; les autres actions d’administration gardent leur raison sur leur propre entité.
+C’est pour que cet événement garde son entité que retirer une surcharge ne détruit plus la ligne.
+
+**Un changement fait en console n’est pas consigné** : il n’a pas d’auteur.
+
 ## Sécurité
 
 La colonne `value` est chiffrée (`encrypts :value, deterministic: false`), comme `Webhook#secret`. Deux
@@ -115,10 +140,15 @@ conséquences voulues :
 - Rails ajoute automatiquement les attributs chiffrés à `filter_parameters`, donc `value` n’apparaît ni
   dans `inspect` ni dans les logs. `Setting.fetch` et `record.value` renvoient bien la valeur réelle.
 
-L’écriture se fait en console, dont l’accès est déjà restreint à ceux qui ont le SSH vers `watchdoge` —
-un périmètre plus étroit que les admins DataPass. **Le jour où une UI d’admin est ajoutée**, il faudra
-rétablir la distinction secret / non secret dans `DEFINITIONS` et n’exposer que les secondes : le
-stockage étant uniforme, rien ne l’impose aujourd’hui.
+Trois garde-fous viennent avec la page d’administration :
+
+- **le secret est déclaré, pas déduit** (`secret: true`). La page et le journal n’en montrent que le
+  début : quatre caractères au plus, et jamais plus du tiers de la valeur (deux caractères d’un secret
+  de huit, aucun d’un secret de deux). Le champ de saisie d’un secret est toujours vide, y compris
+  quand la page revient avec une erreur, et une case « Afficher » permet de relire sa saisie ;
+- **`console_only: true`** garde hors de la page un réglage que tout administrateur ne doit pas pouvoir
+  basculer. C’est le cas de `proconnect_id_token_signature_check` ;
+- rien ne s’écrit pendant une impersonation, et l’auteur consigné est toujours l’administrateur réel.
 
 ## Ordre de déploiement
 
