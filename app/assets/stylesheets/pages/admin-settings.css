@@ -1,0 +1,35 @@
+.settings-table table {
+  display: table;
+  width: 100%;
+  min-width: 48rem;
+  table-layout: fixed;
+}
+
+.settings-table th,
+.settings-table td {
+  overflow-wrap: anywhere;
+}
+
+.settings-table__setting {
+  width: 46%;
+}
+
+.settings-table__value {
+  width: 38%;
+}
+
+.settings-table__action {
+  width: 16%;
+}
+
+.settings-history__date {
+  width: 28%;
+}
+
+.settings-history__change {
+  width: 27%;
+}
+
+.settings-history__reason {
+  width: 45%;
+}

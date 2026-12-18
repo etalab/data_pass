@@ -144,6 +144,11 @@ class SkipLinksImplementedChecker
     admin/api_access_grants#create
     admin/api_access_grant_revocations#new
     admin/api_access_grant_revocations#create
+    admin/settings#index
+    admin/settings#edit
+    admin/settings#update
+    admin/settings#confirm_destroy
+    admin/settings#destroy
 
     developers/open_api#show
     developers/oauth_applications#index

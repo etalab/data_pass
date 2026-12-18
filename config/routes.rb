@@ -200,6 +200,11 @@ Rails.application.routes.draw do
     resources :mark_user_organization_as_verified, only: %i[new create edit update], path: 'marquer-verifie'
     resources :unmark_user_organization_as_verified, only: %i[destroy], path: 'retirer-verification'
     resources :habilitation_types, path: 'types-habilitation'
+    resources :settings, only: %i[index edit update destroy], param: :key, path: 'reglages' do
+      member do
+        get :confirm_destroy, path: 'retirer-la-surcharge'
+      end
+    end
     resources :bans, only: %i[index new create destroy], path: 'bannissements' do
       member do
         get :confirm_destroy

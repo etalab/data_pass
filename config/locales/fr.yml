@@ -56,6 +56,11 @@ fr:
       revoked: "Révoquée"
       obsolete: "Obsolète"
 
+  dsfr_form_builder:
+    password:
+      show: Afficher
+      show_aria_label: Afficher la valeur saisie
+
   malware_scan:
     badge_class:
       safe: success

@@ -1,0 +1,21 @@
+<% hint = t("admin.settings.edit.hints.#{entry.secret? ? :secret : entry.type}") %>
+
+<% if setting_switch?(entry) %>
+  <fieldset class="fr-fieldset">
+    <legend class="fr-fieldset__legend--regular fr-fieldset__legend">
+      <%= t('admin.settings.edit.value') %>
+      <span class="fr-hint-text"><%= hint %></span>
+    </legend>
+    <% %w[true false].each do |position| %>
+      <%= f.dsfr_radio_option(:value, position, required: true) { t("admin.settings.values.switch.#{position}") } %>
+    <% end %>
+  </fieldset>
+<% elsif entry.secret? %>
+  <%= f.dsfr_password_field :value, required: true, hint_text: hint %>
+<% elsif entry.type == :list %>
+  <%= f.dsfr_text_area :value, required: true, rows: 6, hint_text: hint %>
+<% elsif entry.type.in?(%i[integer duration]) %>
+  <%= f.dsfr_text_field :value, required: true, inputmode: 'numeric', hint_text: hint %>
+<% else %>
+  <%= f.dsfr_text_field :value, required: true, hint_text: hint %>
+<% end %>

@@ -1,0 +1,21 @@
+<% content_for(:admin_page_title, t('admin.settings.confirm_destroy.title', name: setting_label(@entry))) %>
+
+<div class="fr-grid-row">
+  <div class="fr-col-12 fr-col-md-8">
+    <%= render 'summary', entry: @entry, reset_link: false %>
+
+    <p><%= t('.consequence') %></p>
+
+    <%= form_with model: @change, scope: :setting, url: admin_setting_path(@entry), method: :delete do |f| %>
+      <p class="fr-hint-text"><%= t('admin.settings.required_fields') %></p>
+      <%= f.dsfr_text_area :reason, required: true, rows: 3, hint_text: t('.reason_hint') %>
+
+      <ul class="fr-btns-group fr-btns-group--inline-md">
+        <li><%= f.submit t('.cta'), class: 'fr-btn' %></li>
+        <li><%= link_to t('.cancel'), admin_settings_path, class: 'fr-btn fr-btn--secondary' %></li>
+      </ul>
+    <% end %>
+  </div>
+</div>
+
+<%= render 'history', changes: history %>

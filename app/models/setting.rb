@@ -2,16 +2,18 @@ class Setting < ApplicationRecord
   class UnknownKeyError < StandardError; end
 
   DEFINITIONS = {
-    insee_client_id: { type: :string, env: 'INSEE_CLIENT_ID', credential: %i[insee_client_id] },
-    insee_client_secret: { type: :string, env: 'INSEE_CLIENT_SECRET', credential: %i[insee_client_secret] },
-    insee_username: { type: :string, env: 'INSEE_USERNAME', credential: %i[insee_username] },
-    insee_password: { type: :string, env: 'INSEE_PASSWORD', credential: %i[insee_password] },
+    insee_client_id: { type: :string, env: 'INSEE_CLIENT_ID', credential: %i[insee_client_id], secret: true },
+    insee_client_secret: { type: :string, env: 'INSEE_CLIENT_SECRET', credential: %i[insee_client_secret], secret: true },
+    insee_username: { type: :string, env: 'INSEE_USERNAME', credential: %i[insee_username], secret: true },
+    insee_password: { type: :string, env: 'INSEE_PASSWORD', credential: %i[insee_password], secret: true },
     insee_calls_enabled: { type: :enabled_unless_false, env: 'INSEE_CALLS_ENABLED', default: true },
     insee_calls_pause_duration: { type: :duration, default: 1.hour },
     hubee_formulaire_qf_notification_emails: {
       type: :list,
       env: 'HUBEE_FORMULAIRE_QF_NOTIFICATION_EMAILS',
       credential: %i[hubee_formulaire_qf_notification_emails],
+      secret: false,
+      format: :email,
       default: [],
     },
     insee_calls_per_minute: { type: :integer, default: 250 },
@@ -21,10 +23,20 @@ class Setting < ApplicationRecord
     insee_refresh_stale_after: { type: :duration, default: 30.days },
     insee_skipped_identifiers: { type: :list, default: [] },
     piste_api_name: { type: :string, env: 'PISTE_API_NAME', default: 'CaptchEtat v2' },
-    proconnect_id_token_signature_check: { type: :enabled_unless_false, env: 'PROCONNECT_ID_TOKEN_SIGNATURE_CHECK', default: true },
+    proconnect_id_token_signature_check: {
+      type: :enabled_unless_false,
+      env: 'PROCONNECT_ID_TOKEN_SIGNATURE_CHECK',
+      default: true,
+      console_only: true,
+    },
     european_wallet_registry_open: { type: :enabled_if_true, env: 'EUROPEAN_WALLET_REGISTRY_OPEN', default: false },
-    wallet_registry_notification_email: { type: :string, env: 'WALLET_REGISTRY_NOTIFICATION_EMAIL', default: 'datapass@api.gouv.fr' },
-    brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key] },
+    wallet_registry_notification_email: {
+      type: :string,
+      env: 'WALLET_REGISTRY_NOTIFICATION_EMAIL',
+      format: :email,
+      default: 'datapass@api.gouv.fr',
+    },
+    brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key], secret: true },
   }.freeze
 
   LIST_SEPARATOR = /[,;\n]/
@@ -34,6 +46,12 @@ class Setting < ApplicationRecord
   encrypts :value, deterministic: false
 
   validates :key, presence: true, uniqueness: true, inclusion: { in: DEFINITIONS.keys.map(&:to_s) }
+
+  delegate :displayed_value, :source, to: :entry
+
+  def entry
+    Entry.new(key)
+  end
 
   class << self
     def fetch(key)
@@ -55,11 +73,25 @@ class Setting < ApplicationRecord
     def unset(key)
       definition_for(key)
 
-      find_by(key: key.to_s)&.destroy!
+      find_by(key: key.to_s)&.update!(value: nil)
     end
 
     def overridden_keys
-      stored_values.keys
+      stored_values.compact_blank.keys
+    end
+
+    def source_of(key)
+      definition = definition_for(key)
+
+      return :database if stored_values[key.to_s].present?
+      return :environment if environment_value(definition)
+      return :credential if credential_value(definition).present?
+
+      :default
+    end
+
+    def raw_value_of(key)
+      raw_value_for(key, definition_for(key))
     end
 
     def definition_for(key)

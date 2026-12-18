@@ -14,6 +14,7 @@ fr:
       data_providers: Fournisseurs de données
       api_access_grants: Droits API par fournisseur de données
       bans: Bannir un utilisateur
+      settings: Réglages
     api_access_grants:
       index:
         title: Droits API par fournisseur de données

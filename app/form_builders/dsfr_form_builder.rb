@@ -7,6 +7,21 @@ class DsfrFormBuilder < ActionView::Helpers::FormBuilder
     dsfr_input_field(attribute, :text_field, opts)
   end
 
+  def dsfr_password_field(attribute, opts = {})
+    opts[:required] = required?(attribute, opts)
+
+    dsfr_input_group(attribute, opts.merge(class: 'fr-password')) do
+      @template.safe_join(
+        [
+          label_with_hint(attribute, opts),
+          @template.content_tag(:div, password_input(attribute, opts), class: 'fr-input-wrap'),
+          error_message(attribute),
+          password_visibility_toggle(attribute)
+        ]
+      )
+    end
+  end
+
   def dsfr_email_field(attribute, opts = {})
     dsfr_input_field(attribute, :email_field, opts)
   end
@@ -163,6 +178,25 @@ class DsfrFormBuilder < ActionView::Helpers::FormBuilder
           label_with_hint(attribute, opts),
           public_send(input_kind, attribute, class: input_classes(opts), autocomplete: 'off', **with_error_in_aria_describedby(attribute, enhance_input_options(opts).except(:class, *LABEL_OPTIONS))),
           error_message(attribute)
+        ]
+      )
+    end
+  end
+
+  def password_input(attribute, opts)
+    input_options = with_error_in_aria_describedby(attribute, enhance_input_options(opts).except(:class, *LABEL_OPTIONS))
+
+    password_field(attribute, class: "fr-password__input #{input_classes(opts)}", autocomplete: 'off', **input_options)
+  end
+
+  def password_visibility_toggle(attribute)
+    toggle_id = "#{field_id(attribute)}-show"
+
+    @template.content_tag(:div, class: 'fr-password__checkbox fr-checkbox-group fr-checkbox-group--sm') do
+      @template.safe_join(
+        [
+          @template.check_box_tag(toggle_id, '1', false, name: nil, aria: { label: I18n.t('dsfr_form_builder.password.show_aria_label') }),
+          @template.label_tag(toggle_id, I18n.t('dsfr_form_builder.password.show'), class: 'fr--password__checkbox fr-label')
         ]
       )
     end
