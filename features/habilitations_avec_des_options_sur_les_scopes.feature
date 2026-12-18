@@ -40,3 +40,16 @@ Fonctionnalité: Demandes d'habilitation ayant des configurations sur les scopes
     Et la page ne contient pas "API Statut étudiant boursier"
     Et je ne peux pas cocher "Quotient familial CAF & MSA"
     Et je peux cocher "Identités allocataire et conjoint"
+
+  Scénario: Le formulaire Aurion de l’éditeur EDHEC propose les données CNOUS et MESRI sans en précocher aucune
+    Quand je veux remplir une demande pour "API Particulier" via le formulaire "Aurion" de l'éditeur "EDHEC Business School"
+    Et que je clique sur "Débuter ma demande"
+    Et que je clique sur "Suivant"
+
+    Alors les données proposées sont dans les états suivants :
+      | cnous_statut_boursier   | décochée |
+      | cnous_echelon_bourse    | décochée |
+      | cnous_identite          | décochée |
+      | mesri_identite          | décochée |
+      | mesri_admissions        | décochée |
+      | mesri_admission_inscrit | décochée |
