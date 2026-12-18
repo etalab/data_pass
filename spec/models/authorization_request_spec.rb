@@ -194,6 +194,12 @@ RSpec.describe AuthorizationRequest do
         expect(AuthorizationRequestEvent.exists?(submit_event.id)).to be(true)
         expect(AuthorizationRequestChangelog.exists?(submit_event.entity_id)).to be(true)
       end
+
+      it 'refuses before any dependent association is destroyed, whatever their declaration order' do
+        first_destroy_callback = described_class._destroy_callbacks.find { |callback| callback.kind == :before }
+
+        expect(first_destroy_callback.filter).to eq(:refuse_destruction_with_journal)
+      end
     end
   end
 
