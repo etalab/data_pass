@@ -1,14 +1,25 @@
 <% if !@verification.editable? %>
-  <%= turbo_stream.replace 'wallet-identity-verification', partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification } %>
+  <%= turbo_stream.replace 'wallet-identity-verification', partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification, steps: @steps } %>
+  <%= turbo_stream.remove Molecules::WalletRegistry::RegistrationDecisionComponent::DOM_ID %>
 <% else %>
-  <% point = @verification.points.find { |identity_point| identity_point.key.to_s == @identity_check.point } %>
+  <%= turbo_stream.replace 'wallet-identity-menu', partial: 'verification/wallet_registry_requests/identity_menu', locals: { verification: @verification, steps: @steps } %>
+  <% point = @verification.point_for(@identity_check.point) %>
   <% if point %>
-    <%= turbo_stream.replace Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key) do %>
-      <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification: @verification, identity_check: (@identity_check unless @identity_check.persisted?), focus: true) %>
+    <% component = Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification: @verification, identity_check: (@identity_check unless @identity_check.persisted?), focus: true) %>
+    <% if params[:silent] && @identity_check.persisted? %>
+      <% %w[badge result].each do |part| %>
+        <%= turbo_stream.replace "#{Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key)}-#{part}" do %>
+          <%= render Molecules::WalletRegistry::IdentityPointStatusComponent.new(point:, part:) %>
+        <% end %>
+      <% end %>
+      <%= turbo_stream.update "#{Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key)}-saved" do %>
+        <%= render Molecules::WalletRegistry::IdentityPointStatusComponent.new(point:, part: :saved_message) %>
+      <% end %>
+    <% else %>
+      <%= turbo_stream.replace Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key) do %>
+        <%= render component %>
+      <% end %>
     <% end %>
-  <% end %>
-  <%= turbo_stream.update 'wallet-identity-verification-summary' do %>
-    <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification: @verification) %>
   <% end %>
   <%= turbo_stream.replace Molecules::WalletRegistry::RegistrationDecisionComponent::DOM_ID do %>
     <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @verification) %>

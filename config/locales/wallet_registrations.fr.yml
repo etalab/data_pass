@@ -1,0 +1,28 @@
+fr:
+  wallet_registrations:
+    card:
+      registered_at: Inscrit le %{date}
+      show: Consulter
+      show_context: l’enregistrement de %{service_name}
+    show:
+      skip_to_content: Aller au contenu de l’enregistrement
+      kind: Enregistrement au registre des parties utilisatrices du wallet
+      badge: Enregistrement %{formatted_id}
+      registered_badge: Inscrit
+      origin: Issu de la demande %{formatted_id}, inscrite le %{date}.
+      revoke: Révoquer
+      revoke_modal_title: Révocation de l’enregistrement
+      contact_support_subject: Enregistrement %{formatted_id} révoqué
+      see_request: Voir la demande
+      tabs_label: Rubriques de l’enregistrement
+      tabs:
+        registration:
+          title: Enregistrement
+          icon: award-line
+        history:
+          title: Historique
+          icon: time-line
+      history_title: Historique de l’enregistrement
+      registered:
+        title: Organisation inscrite au registre
+        back: Revenir aux demandes à vérifier

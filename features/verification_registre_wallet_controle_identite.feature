@@ -61,6 +61,7 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
 
   Scénario: Un choix fait depuis une page dont la valeur a changé entre-temps est refusé
     Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je choisis l’étape "Site internet" dans le menu
     Et que le demandeur de "LOCAVÉLO" a resoumis sa demande avec le site "https://jamais-vu.example.fr"
     Et que je classe le point "Site internet" « Conforme »
     Alors le point "Site internet" est « À vérifier »
@@ -94,6 +95,7 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
 
   Scénario: Un vérificateur qui a perdu son rôle ne classe plus de point (RG7)
     Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je choisis l’étape "Site internet" dans le menu
     Et que mon rôle de vérificateur est retiré
     Et que je classe le point "Site internet" « Conforme »
     Alors il y a un message d'erreur contenant "Vous n'avez pas le droit d'accéder à cette page"
@@ -114,24 +116,25 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Et que j’ouvre l’onglet « Vérification »
     Et que je classe le point "Code pays" « Conforme »
     Alors le point "Code pays" est « Conforme »
-    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
-    Et l’onglet sélectionné est "Vérification"
     Et le focus est sur le choix « Conforme » du point "Code pays"
+    Et l’onglet sélectionné est "Vérification"
+    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
 
   @javascript
-  Scénario: Après l’enregistrement d’un point non conforme au bouton, le focus revient au choix (CA5)
+  Scénario: Le motif d’un point non conforme s’enregistre seul, en quittant le champ (RG2)
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que j’ouvre l’onglet « Vérification »
     Et que je classe le point "Site internet" « Non conforme » avec le motif "Site injoignable"
-    Alors le bilan des contrôles indique "0 conforme, 1 non conforme, 7 à vérifier"
-    Et le focus est sur le choix « Non conforme » du point "Site internet"
+    Alors le point "Site internet" est « Non conforme »
+    Et le point "Site internet" affiche "Contrôle enregistré à"
+    Et le bouton « Enregistrer le contrôle » n’est pas affiché
 
   @javascript
   Scénario: Un contrôle enregistré sans recharger la page apparaît aussitôt dans l’historique
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que j’ouvre l’onglet « Vérification »
     Et que je classe le point "Code pays" « Conforme »
-    Et que le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+    Et que le point "Code pays" est « Conforme »
     Et que j’ouvre l’onglet « Historique »
     Alors le panneau affiché contient "a classé le point « Code pays » conforme"
 
@@ -143,8 +146,8 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Alors le point "Code pays" est « À vérifier »
     Et le bilan des contrôles indique "0 conforme, 0 non conforme, 8 à vérifier"
     Quand j’appuie sur Espace sur le choix « Conforme » du point "Code pays"
-    Alors le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
-    Et le point "Code pays" est « Conforme »
+    Alors le point "Code pays" est « Conforme »
+    Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
 
   @javascript
   Scénario: Sans motif, le champ motif est signalé et relié à son erreur (CA2, CA5)
@@ -153,3 +156,65 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Et que je classe le point "Site internet" « Non conforme » avec le motif ""
     Alors le champ motif du point "Site internet" est en erreur "Indiquez le motif de non-conformité. Il vous servira à motiver le rejet."
     Et le point "Site internet" est « À vérifier »
+
+  Scénario: L’onglet s’ouvre sur la vue d’ensemble, avec le menu des étapes (RG12, CA12)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le menu « Vérification » propose "Vue d’ensemble, Nom officiel, Nom du service, Identifiant (SIREN), Adresse d’établissement, Site internet, Code pays, Organisme du secteur public, Habilitation, Décision"
+    Et l’étape courante du menu est "Vue d’ensemble"
+    Et la légende du menu indique "Vérifié à la source, Conforme d’après vous, À vérifier, Non conforme"
+    Et le bandeau indique "Il vous reste 8 points à vérifier"
+    Et la vue d’ensemble montre le point "Code pays" « À vérifier »
+    Et la vue d’ensemble affiche "Annexe I, point 6 · FR"
+    Et la vue d’ensemble affiche "Déclaration du demandeur"
+    Et aucun point n’est affiché
+
+  Scénario: Un seul point s’affiche à la fois, celui choisi dans le menu (RG12)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je choisis l’étape "Code pays" dans le menu
+    Alors le seul point affiché est "Code pays"
+    Et l’étape courante du menu est "Code pays"
+    Et le point "Code pays" affiche "Aucun contrôle automatique : ce point se contrôle à la main."
+    Et la page ne contient pas "Il vous reste"
+
+  Scénario: « Précédent » et « Suivant » mènent à l’étape voisine (RG12)
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je clique sur "Suivant : Nom officiel"
+    Alors le seul point affiché est "Nom officiel"
+    Quand je clique sur "Suivant : Nom du service"
+    Alors le seul point affiché est "Nom du service"
+    Quand je clique sur "Précédent : Nom officiel"
+    Alors le seul point affiché est "Nom officiel"
+    Quand je clique sur "Précédent : Vue d’ensemble"
+    Alors l’étape courante du menu est "Vue d’ensemble"
+
+  Scénario: L’étape « Décision » reprend le résultat des contrôles
+    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je choisis l’étape "Décision" dans le menu
+    Alors l’étape « Décision » affiche "Résultat des contrôles"
+    Et l’étape « Décision » affiche "Déclaration du demandeur"
+    Et l’étape « Décision » propose « Inscrire l’organisation », désactivé
+
+  Scénario: Un point non conforme est signalé dans la vue d’ensemble, avec le renvoi vers la décision
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je classe le point "Site internet" « Non conforme » avec le motif "Site injoignable"
+    Et que je choisis l’étape "Vue d’ensemble" dans le menu
+    Alors le bandeau indique "1 point non conforme : Site internet. Encore 7 à vérifier"
+    Et le bandeau indique "Passez à la décision pour rejeter la demande."
+
+  Scénario: Le bandeau et la vue d’ensemble suivent les contrôles enregistrés
+    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors le bandeau indique "Il vous reste 1 point à vérifier : Code pays"
+    Et la vue d’ensemble montre le point "Site internet" « Conforme »
+
+  @javascript
+  Scénario: Classer le dernier point annonce que la décision est possible
+    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je classe le point "Code pays" « Conforme »
+    Et que le point "Code pays" est « Conforme »
+    Et que je choisis l’étape "Vue d’ensemble" dans le menu
+    Alors la vue d’ensemble montre le point "Code pays" « Conforme »
+    Et le bandeau indique "Tous les points sont conformes. Passez à la décision pour inscrire l’organisation."

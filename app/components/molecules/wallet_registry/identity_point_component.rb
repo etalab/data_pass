@@ -14,6 +14,15 @@ class Molecules::WalletRegistry::IdentityPointComponent < ApplicationComponent
     "identity-point-#{key}"
   end
 
+  def displayed_value
+    case point.key
+    when :website then point.value || I18n.t('molecules.wallet_registry.identity_point_component.values.no_website')
+    when :public_sector then public_sector_value
+    when :entitlement then I18n.t('molecules.wallet_registry.identity_point_component.values.entitlement', entitlement: point.value)
+    else point.value.presence || I18n.t('molecules.wallet_registry.identity_point_component.values.missing')
+    end
+  end
+
   private
 
   attr_reader :point, :verification, :focus
@@ -28,31 +37,16 @@ class Molecules::WalletRegistry::IdentityPointComponent < ApplicationComponent
     t(".labels.#{point.key}")
   end
 
-  def state_badge_class
-    "fr-badge fr-badge--sm fr-badge--no-icon fr-badge--#{STATE_BADGES.fetch(point.state)}"
-  end
-
   def source_badge_class
     ['fr-badge fr-badge--sm fr-badge--no-icon fr-ml-1w', point.declared_source? ? 'fr-badge--yellow-tournesol' : nil].compact.join(' ')
   end
 
-  def displayed_value
-    case point.key
-    when :website then point.value || t('.values.no_website')
-    when :public_sector then public_sector_value
-    when :entitlement then t('.values.entitlement', entitlement: point.value)
-    else point.value.presence || t('.values.missing')
-    end
-  end
-
   def public_sector_value
-    t(".values.public_sector.#{point.value.nil? ? 'unknown' : point.value}")
+    I18n.t("molecules.wallet_registry.identity_point_component.values.public_sector.#{point.value.nil? ? 'unknown' : point.value}")
   end
 
-  def checked_by
-    check = point.check
-
-    t('.checked_by', user_full_name: check.user.full_name, date: l(check.created_at, format: '%d/%m/%Y'), time: l(check.created_at, format: '%H:%M'))
+  def status(part)
+    Molecules::WalletRegistry::IdentityPointStatusComponent.new(point:, part:)
   end
 
   def help_text

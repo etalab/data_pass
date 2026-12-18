@@ -1,0 +1,46 @@
+<div class="paired-cards" id="wallet-registration-card-<%= authorization.id %>">
+  <div class="authorization-request-card authorization <%= authorization.background_color_class %>">
+    <div class="card__wrapper fr-px-10v fr-py-8v">
+      <div class="flex-space-between__content">
+        <div class="card__content">
+          <div class="fr-grid-row fr-grid-row--middle">
+            <%= image_tag 'registre_wallet/pictogramme-en-tete.svg', alt: '', size: 48, class: 'fr-mr-2w' %>
+            <div class="fr-col">
+              <div class="card__title <%= authorization.color_class %> fr-h4 fr-m-0"><%= authorization.name %></div>
+              <div class="<%= authorization.color_class %> fr-m-0"><%= t('wallet_registrations.show.kind') %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card__badge">
+          <span class="fr-badge"><%= t('wallet_registrations.show.badge', formatted_id: authorization.formatted_id) %></span>
+          <div class="fr-badge-group card__other_badges">
+            <% if authorization.active? %>
+              <span class="fr-badge fr-badge--success"><%= t('wallet_registrations.show.registered_badge') %></span>
+            <% else %>
+              <%= authorization.status_badge %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="authorization-request-card">
+    <div class="card__wrapper fr-px-10v fr-py-8v">
+      <div class="fr-card__end">
+        <%= authorization.applicant_details %>
+        <p class="fr-card__detail fr-icon-calendar-line"><%= t('wallet_registrations.card.registered_at', date: l(authorization.created_at, format: '%d/%m/%Y')) %></p>
+      </div>
+
+      <div class="card__actions flex-space-between__content">
+        <div></div>
+        <div class="card__actions_btn">
+          <%= link_to wallet_registration_path(authorization.id), class: %w[fr-btn fr-btn--sm] do %>
+            <%= t('wallet_registrations.card.show') %><span class="fr-sr-only"> <%= t('wallet_registrations.card.show_context', service_name: authorization.name) %></span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

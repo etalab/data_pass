@@ -10,9 +10,10 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
   attr_reader :authorization_request_event
   alias event authorization_request_event
 
-  def initialize(authorization_request_event:, show_private_reason: false)
+  def initialize(authorization_request_event:, show_private_reason: false, applicant_view: false)
     @authorization_request_event = authorization_request_event
     @show_private_reason = show_private_reason
+    @applicant_view = applicant_view
   end
 
   def before_render
@@ -57,6 +58,8 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
   end
 
   def translated_message_summary
+    return I18n.t('molecules.wallet_registry.history_event_component.approve_for_applicant') if wallet_registration_approval?
+
     I18n.t(
       "instruction.authorization_request_events.authorization_request_event.#{name}.#{message_summary_key}",
       default: :"instruction.authorization_request_events.authorization_request_event.#{name}.message_summary",
@@ -103,7 +106,7 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
   end
 
   def external_link?
-    %w[approve auto_generate].include?(event.name)
+    %w[approve auto_generate].include?(event.name) && !wallet_registration_approval?
   end
 
   def formatted_created_at_date
@@ -111,6 +114,8 @@ class Atoms::HistoricalAuthorizationRequestEventComponent < ApplicationComponent
   end
 
   private
+
+  def wallet_registration_approval? = @applicant_view && event.name == 'approve' && event.authorization_request.is_a?(AuthorizationRequest::RegistreWallet)
 
   def compute_message_details_text
     return formatted_reason if REASON_EVENTS.include?(name)

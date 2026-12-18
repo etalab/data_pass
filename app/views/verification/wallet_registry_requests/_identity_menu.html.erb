@@ -1,0 +1,29 @@
+<% icons = { to_verify: 'fr-icon-edit-line fr-text-action-high--blue-france', conforming: 'fr-icon-checkbox-circle-line fr-text-default--success', non_conforming: 'fr-icon-close-circle-line fr-text-default--error' } %>
+<nav class="fr-sidemenu" id="wallet-identity-menu" aria-labelledby="wallet-identity-menu-title">
+  <div class="fr-sidemenu__inner">
+    <button type="button" class="fr-sidemenu__btn" aria-controls="wallet-identity-menu-items" aria-expanded="false"><%= t('verification.wallet_registry_requests.identity_verification.menu.button') %></button>
+    <div class="fr-collapse" id="wallet-identity-menu-items">
+      <h2 class="fr-sidemenu__title" id="wallet-identity-menu-title"><%= t('verification.wallet_registry_requests.identity_verification.menu.title') %></h2>
+      <ul class="fr-sidemenu__list">
+        <% steps.all.each do |step| %>
+          <% point = verification.point_for(step) %>
+          <li class="fr-sidemenu__item <%= 'fr-sidemenu__item--active' if steps.current?(step) %>">
+            <%= link_to verification_wallet_registry_request_path(verification.authorization_request, onglet: 'verification', etape: step), class: 'fr-sidemenu__link wallet-identity-menu__link', aria: { current: ('page' if steps.current?(step)) } do %>
+              <span><%= wallet_verification_step_label(step) %></span>
+              <% if point %>
+                <span class="fr-icon--sm <%= icons.fetch(point.state) %>" aria-hidden="true"></span>
+                <span class="fr-sr-only"> : <%= t("molecules.wallet_registry.identity_point_component.states.#{point.state}") %></span>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+      <ul class="wallet-identity-legend" aria-hidden="true">
+        <li><span class="fr-icon-settings-5-line fr-icon--sm fr-text-default--success"></span><%= t('verification.wallet_registry_requests.identity_verification.menu.legend.verified_at_source') %></li>
+        <li><span class="fr-icon-checkbox-circle-line fr-icon--sm fr-text-default--success"></span><%= t('verification.wallet_registry_requests.identity_verification.menu.legend.conforming') %></li>
+        <li><span class="fr-icon-edit-line fr-icon--sm fr-text-action-high--blue-france"></span><%= t('verification.wallet_registry_requests.identity_verification.menu.legend.to_verify') %></li>
+        <li><span class="fr-icon-close-circle-line fr-icon--sm fr-text-default--error"></span><%= t('verification.wallet_registry_requests.identity_verification.menu.legend.non_conforming') %></li>
+      </ul>
+    </div>
+  </div>
+</nav>
