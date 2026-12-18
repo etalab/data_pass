@@ -16,15 +16,15 @@ RSpec.describe FeatureFlag do
           expect(described_class.enabled?(:proconnect_dirigeant)).to be false
         end
 
-        it 'opens with its setting' do
-          Setting.set(:proconnect_dirigeant_open, 'true')
+        it 'opens with the wallet registry, in a single setting' do
+          Setting.set(:european_wallet_registry_open, 'true')
 
-          expect(described_class.enabled?(:proconnect_dirigeant)).to be true
+          expect([described_class.enabled?(:proconnect_dirigeant), described_class.enabled?(:registre_wallet)]).to eq([true, true])
         end
       end
 
       context 'when the environment is not production' do
-        it 'is open without its setting' do
+        it 'is open without the setting of the registry' do
           allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new('staging'))
 
           expect(described_class.enabled?(:proconnect_dirigeant)).to be true
