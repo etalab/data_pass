@@ -56,6 +56,10 @@ class User < ApplicationRecord
     inverse_of: :admin,
     dependent: :restrict_with_exception
 
+  has_many :authorization_request_events,
+    inverse_of: :user,
+    dependent: :restrict_with_exception
+
   scope :with_roles, -> { where("roles <> '{}'") }
   scope :banned, -> { where.not(banned_at: nil) }
   scope :not_banned, -> { where(banned_at: nil) }

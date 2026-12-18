@@ -13,6 +13,7 @@
 * [Ajouter un block à une habilitation dynamique](./technique/ajout_block_dynamique.md)
 * [Ajout d'un nouveau bloc de formulaire (YAML legacy)](./technique/ajout_nouveau_bloc_de_formulaire.md)
 * [Ajout d'un nouvel événement](./technique/ajout_evenement.md)
+* [Journal des événements et conservation](./technique/journal_des_evenements.md)
 * [Authentification des agents via ProConnect](./technique/authentification_proconnect.md)
 * [Tokens `local-sign-in` (staging & sandbox)](./technique/tokens_local_sign_in.md)
 * [Design System (installation, explications techniques)](./technique/design.md)
