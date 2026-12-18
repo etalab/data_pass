@@ -143,6 +143,12 @@ class AuthorizationRequestDecorator < ApplicationDecorator # rubocop:disable Met
     object.name.truncate(50)
   end
 
+  def card_description
+    return t('authorization_requests.card.wallet_registry_description') if object.definition.wallet_registry?
+
+    t('authorization_requests.card.description', definition_name: object.definition.name, form_name: object.form.name)
+  end
+
   def applicant_details
     highlighted = object.applicant == h.current_user
 

@@ -3,8 +3,8 @@ fr:
     wallet_registry:
       intended_uses_component:
         certificates_html:
-          one: Vous recevrez <strong>%{count} certificat d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service, délivré par l’ANTS.
-          other: Vous recevrez <strong>%{count} certificats d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service, délivré par l’ANTS.
+          one: Vous recevrez <strong>%{count} certificat d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service.
+          other: Vous recevrez <strong>%{count} certificats d’enregistrement</strong>, un par utilisation prévue, et un certificat d’accès pour le service.
         empty:
           title: Aucune utilisation prévue pour l’instant
           description: 'Une utilisation prévue dit pourquoi votre service demande des données à l’usager, et lesquelles. Ajoutez-en au moins une : chacune donne un certificat d’enregistrement.'
@@ -84,10 +84,7 @@ fr:
       confirmation_modal_component:
         delete_use_modal:
           title: Supprimer l’utilisation prévue « %{name} » ?
-          detail:
-            zero: Elle ne demande encore aucune donnée.
-            one: Elle demande %{count} donnée, qui sera retirée avec elle.
-            other: Elle demande %{count} données, qui seront retirées avec elle.
+          detail: "%{totals}. Sa finalité et sa politique de confidentialité seront aussi retirées de la demande."
           warning: Vous ne pourrez pas annuler cette suppression.
           confirm: Supprimer l’utilisation
           cancel: Annuler

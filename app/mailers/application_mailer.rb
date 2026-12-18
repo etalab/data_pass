@@ -1,4 +1,6 @@
 class ApplicationMailer < ActionMailer::Base
+  EMAIL_ADDRESS = ActionView::Helpers::TextHelper::AUTO_EMAIL_RE
+
   default from: "DataPass <#{Rails.application.config.default_from}>"
 
   layout 'mailer'
@@ -27,10 +29,16 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   def html_from_text(text)
-    escaped = ERB::Util.html_escape(text).gsub(/\p{Extended_Pictographic}\u{FE0F}?/) { |emoji| %(<span aria-hidden="true">#{emoji}</span>) }
-    paragraphs = view_context.simple_format(escaped, {}, sanitize: false)
+    parts = text.split(%r{((?i:https?://)\S+|#{EMAIL_ADDRESS})}o).map.with_index do |part, index|
+      index.odd? && !part.match?(%r{\Ahttps?://}i) ? view_context.mail_to(part) : part
+    end
+    paragraphs = view_context.simple_format(with_hidden_emojis(view_context.safe_join(parts)), {}, sanitize: false)
 
     render_to_string(html: paragraphs, layout: 'mailer')
+  end
+
+  def with_hidden_emojis(html)
+    html.gsub(/\p{Extended_Pictographic}\u{FE0F}?/) { |emoji| %(<span aria-hidden="true">#{emoji}</span>) }
   end
 
   def default_url_options

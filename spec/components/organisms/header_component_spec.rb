@@ -40,20 +40,23 @@ RSpec.describe Organisms::HeaderComponent, type: :component do
       expect(tagline).to eq('Habilitations et registre du portefeuille européen')
     end
 
-    context 'when the visitor is signed in' do
+    context 'when the visitor is signed in and the wallet registry is open' do
       let(:signed_in) { true }
 
-      it 'shows the default tagline' do
-        expect(tagline).to eq('Habilitations juridiques')
+      before { allow(FeatureFlag).to receive(:enabled?).with(:registre_wallet).and_return(true) }
+
+      it 'shows the tagline of the wallet registry' do
+        expect(tagline).to eq('Habilitations et registre du portefeuille européen')
       end
     end
 
-    context 'when a signed in user is on a page of the wallet registry' do
+    context 'when the visitor is signed in and the wallet registry is not open yet' do
       let(:signed_in) { true }
-      let(:definition) { wallet_registry }
 
-      it 'keeps the tagline of the wallet registry' do
-        expect(tagline).to eq('Habilitations et registre du portefeuille européen')
+      before { allow(FeatureFlag).to receive(:enabled?).with(:registre_wallet).and_return(false) }
+
+      it 'shows the default tagline' do
+        expect(tagline).to eq('Habilitations juridiques')
       end
     end
 

@@ -190,6 +190,10 @@ class AuthorizationDefinition < StaticApplicationRecord
     id == 'registre_wallet'
   end
 
+  def transferable?
+    !wallet_registry?
+  end
+
   def feature_flag_enabled?
     return true if feature_flag.blank?
 

@@ -149,6 +149,7 @@ class AuthorizationRequestPolicy < ApplicationPolicy # rubocop:disable Metrics/C
 
   def common_transfer?
     record.persisted? &&
+      record.transferable? &&
       same_current_organization? &&
       (record.reopening? || record.state != 'draft' || production_draft?)
   end

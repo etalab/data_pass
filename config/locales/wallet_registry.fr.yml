@@ -12,6 +12,7 @@ fr:
         capacity:
           executive: "Vous n’avez pas à prouver que vous êtes dirigeant : ProConnect l’a vérifié à votre connexion et le vérifiera de nouveau quand vous soumettrez la demande."
           sector_pending: "Nous n’avons pas encore pu lire la catégorie juridique de votre organisation dans le répertoire Sirene. Vous pouvez commencer votre demande : nous vérifierons, avant que vous la soumettiez, qu’un agent public ou un dirigeant certifié par ProConnect la porte."
+        non_diffusible: "Votre organisation est non diffusible dans le répertoire Sirene : son nom et son SIREN seront publiés au registre, mais pas son adresse d’établissement."
         steps_title: Les étapes de votre formulaire
         steps:
           - L’organisation
