@@ -34,15 +34,36 @@ qui emporterait les événements de soumission.
 Chaque vérification réussie par ProConnect Dirigeant écrit une ligne
 `WalletRegistry::ExecutiveCertification` : utilisateur, organisation, SIREN,
 SIRET, `sub`, `acr`, `amr`, identifiant de session ProConnect (`sid`),
-fournisseur d’identité (`idp_id`), heure d’authentification (`auth_time`) et
-heure de la vérification. Ces identifiants permettent de retrouver la connexion
-dans les journaux de ProConnect. La ligne ne dépend pas du rattachement de
-l’utilisateur à l’organisation : elle survit à son départ, et l’utilisateur
-comme l’organisation ne peuvent plus être supprimés tant qu’elle existe.
+fournisseur d’identité (`idp_id`), heure d’authentification chez ProConnect
+(`auth_time`) et heure de la certification chez DataPass (`certified_at`). Le
+`sid` et l’`idp_id` permettent de retrouver la connexion dans les journaux de
+ProConnect. `auth_time` et `idp_id` sont facultatifs : ProConnect ne les
+garantit pas.
+
+La ligne ne dépend pas du rattachement de l’utilisateur à l’organisation : elle
+survit à son départ. Tant qu’elle existe, ni l’utilisateur ni l’organisation ne
+peuvent être supprimés ; un futur chemin d’effacement (suppression de compte,
+demande RGPD) devra la traiter.
+
+### État courant et historique des preuves
+
+Deux sources, qui ne disent pas la même chose :
+
+| Source | Sens |
+| -- | -- |
+| `organizations_users.dirigeant_verified_at` | l’état courant : l’utilisateur est certifié dirigeant de l’organisation aujourd’hui. Remis à vide quand ProConnect ne le certifie plus. C’est elle que lisent le scope `certified_dirigeant` et l’éligibilité. |
+| `wallet_registry_executive_certifications` | l’historique des preuves : chaque certification obtenue, même si elle a pris fin depuis. |
+
+Ne jamais lire la table pour savoir qui est certifié aujourd’hui.
+
+### Conservation
 
 L’événement `executive_certification` du journal d’une demande pointe vers la
 certification qui l’a rendue possible. La certification porte les mêmes colonnes
-de durée de vie que les événements, avec la règle `registre_wallet`.
+de durée de vie que les événements, avec la règle `registre_wallet` :
+`keep_until` sera posée à dix ans après la fin la plus tardive des
+enregistrements dont le journal la cite (DPP-301 et DPP-305). Tant qu’aucun
+enregistrement qui la cite n’est terminé, elle reste vide : garder.
 
 ## Durée de vie d’un événement
 
