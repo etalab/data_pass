@@ -17,4 +17,6 @@
     <% failed_check = local_assigns[:failed_identity_check] if local_assigns[:failed_identity_check]&.point == point.key.to_s %>
     <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification:, identity_check: failed_check) %>
   <% end %>
+
+  <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification:) %>
 </div>

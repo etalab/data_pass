@@ -1,0 +1,37 @@
+<section id="<%= DOM_ID %>" class="fr-mt-6w" aria-labelledby="<%= DOM_ID %>-title">
+  <h3 id="<%= DOM_ID %>-title" class="fr-h4"><%= t('.title') %></h3>
+
+  <% if registrable? %>
+    <p><%= t('.ready') %></p>
+    <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" data-fr-opened="false" aria-controls="<%= MODAL_ID %>"><%= t('.register') %></button>
+
+    <%= render DsfrComponent::ModalComponent.new(title: t('.modal.title'), html_attributes: { id: MODAL_ID, role: 'alertdialog' }) do |modal| %>
+      <% modal.with_header do %>
+        <button type="button" class="fr-btn--close fr-btn" aria-controls="<%= MODAL_ID %>"><%= t('.modal.close') %></button>
+      <% end %>
+      <% modal.with_button do %>
+        <li>
+          <%= form_with url: verification_wallet_registry_request_registration_path(authorization_request), method: :post, data: { turbo: false, controller: 'submit-once', action: 'submit->submit-once#disable' } do %>
+            <button type="submit" class="fr-btn"><%= t('.modal.confirm') %></button>
+          <% end %>
+        </li>
+      <% end %>
+      <% modal.with_button do %>
+        <li><button type="button" class="fr-btn fr-btn--secondary" aria-controls="<%= MODAL_ID %>"><%= t('.modal.cancel') %></button></li>
+      <% end %>
+      <p><%= t('.modal.registered', organization_name: authorization_request.organization.name, service_name: authorization_request.name) %></p>
+      <p class="fr-mb-0"><%= t('.modal.final') %></p>
+    <% end %>
+  <% else %>
+    <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" disabled aria-describedby="<%= REMAINING_POINTS_ID %>"><%= t('.register') %></button>
+
+    <div id="<%= REMAINING_POINTS_ID %>" class="fr-mt-2w">
+      <p class="fr-mb-1w"><%= t('.remaining_points', count: remaining_points.size) %></p>
+      <ul>
+        <% remaining_points.each do |point| %>
+          <li><%= remaining_point_text(point) %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</section>
