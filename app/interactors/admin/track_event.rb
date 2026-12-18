@@ -10,6 +10,7 @@ class Admin::TrackEvent < ApplicationInteractor
       name: context.admin_event_name,
       admin: context.admin,
       before_attributes: context.admin_before_attributes,
+      reason: context.admin_reason,
       after_attributes:,
       entity:,
     )
