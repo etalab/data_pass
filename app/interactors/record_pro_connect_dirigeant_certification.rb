@@ -13,13 +13,19 @@ class RecordProConnectDirigeantCertification < ApplicationInteractor
   end
 
   def record_certification
-    WalletRegistry::ExecutiveCertification.create!(
+    WalletRegistry::ExecutiveCertification.create_or_find_by!(
       user: context.user,
       organization: context.organization,
+      pro_connect_session_id: verification[:pro_connect_session_id]
+    ) { |certification| certification.assign_attributes(proof_of_certification) }
+  end
+
+  def proof_of_certification
+    {
       amr: Array(verification[:amr]),
       certified_at: verification[:verified_at],
-      **verification.slice(:siren, :siret, :sub, :acr, :pro_connect_session_id, :identity_provider_id, :authenticated_at)
-    )
+      **verification.slice(:siren, :siret, :sub, :acr, :identity_provider_id, :authenticated_at)
+    }
   end
 
   def verification

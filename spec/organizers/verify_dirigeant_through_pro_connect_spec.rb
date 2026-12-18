@@ -8,8 +8,9 @@ RSpec.describe VerifyDirigeantThroughProConnect do
   let(:uid) { 'sub-du-demandeur' }
   let(:siret) { organization.siret }
   let(:acr) { OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE }
+  let(:sid) { 'session-proconnect-42' }
   let(:pro_connect_omniauth_payload) do
-    { 'uid' => uid, 'extra' => { 'acr' => acr, 'raw_info' => { 'siret' => siret } } }
+    { 'uid' => uid, 'extra' => { 'acr' => acr, 'sid' => sid, 'raw_info' => { 'siret' => siret } } }
   end
 
   before { organization_link.update!(dirigeant_verified_at: certified_at) }
@@ -23,6 +24,17 @@ RSpec.describe VerifyDirigeantThroughProConnect do
     expect { verification }.to change(WalletRegistry::ExecutiveCertification, :count).by(1)
 
     expect(verification.executive_certification).to have_attributes(user:, organization:, sub: uid, acr:)
+  end
+
+  context 'when ProConnect does not send its session' do
+    let(:sid) { nil }
+
+    it 'fails visibly, records nothing and keeps the current certification' do
+      expect { verification }.not_to change(WalletRegistry::ExecutiveCertification, :count)
+
+      expect(verification.error).to eq(:proconnect_session_missing)
+      expect(organization_link.reload.dirigeant_verified_at).to eq(certified_at)
+    end
   end
 
   context 'when ProConnect no longer certifies the dirigeant' do

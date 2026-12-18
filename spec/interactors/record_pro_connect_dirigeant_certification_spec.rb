@@ -22,6 +22,23 @@ RSpec.describe RecordProConnectDirigeantCertification do
     expect(record.executive_certification).to have_attributes(verification.except(:verified_at).merge(user:, organization:, certified_at: verified_at))
   end
 
+  it 'keeps the first certification of a ProConnect session when the dirigeant is verified again in it' do
+    first_certification = record.executive_certification
+
+    later_record = described_class.call(user:, organization:, verification: verification.merge(verified_at: verified_at + 1.minute))
+
+    expect(later_record.executive_certification).to eq(first_certification)
+    expect(first_certification.reload.certified_at).to eq(verified_at)
+  end
+
+  it 'keeps a new certification for another ProConnect session' do
+    record
+
+    expect {
+      described_class.call(user:, organization:, verification: verification.merge(pro_connect_session_id: 'session-proconnect-43'))
+    }.to change(WalletRegistry::ExecutiveCertification, :count).by(1)
+  end
+
   it 'dates the dirigeant certification on the link between the user and the organization' do
     record
 

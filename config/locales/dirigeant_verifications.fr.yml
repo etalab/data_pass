@@ -24,6 +24,7 @@ fr:
         reasons:
           generic: La vérification a échoué. Veuillez réessayer.
           acr_not_dirigeant: ProConnect n’a pas certifié votre statut de dirigeant.
+          proconnect_session_missing: ProConnect n’a pas transmis l’identifiant de votre session, sans lequel DataPass ne peut pas garder la preuve de la vérification. Veuillez réessayer.
           identity_mismatch: Le compte ProConnect utilisé n’est pas celui avec lequel vous êtes connecté à DataPass.
           organization_is_public_service: Votre organisation relève du secteur public. La certification dirigeant est réservée aux entreprises privées.
           organization_without_siren: Votre organisation n’a pas de numéro SIREN.

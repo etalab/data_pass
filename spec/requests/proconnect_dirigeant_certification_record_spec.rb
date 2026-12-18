@@ -57,13 +57,33 @@ RSpec.describe 'Record of the ProConnect dirigeant certification' do
     )
   end
 
-  context 'when the id_token carries no session claim' do
-    let(:session_claims) { {} }
+  it 'keeps a single certification when the dirigeant is verified again in the same ProConnect session' do
+    return_from_the_dirigeant_certification
+    first_certification = WalletRegistry::ExecutiveCertification.sole
+
+    travel(1.minute) { return_from_the_dirigeant_certification }
+
+    expect(WalletRegistry::ExecutiveCertification.sole).to have_attributes(id: first_certification.id, certified_at: first_certification.certified_at)
+  end
+
+  context 'when the id_token carries no authentication time' do
+    let(:session_claims) { { sid: 'session-proconnect-42' } }
 
     it 'still records the certification' do
       return_from_the_dirigeant_certification
 
-      expect(WalletRegistry::ExecutiveCertification.sole).to have_attributes(pro_connect_session_id: nil, authenticated_at: nil)
+      expect(WalletRegistry::ExecutiveCertification.sole).to have_attributes(pro_connect_session_id: 'session-proconnect-42', authenticated_at: nil)
+    end
+  end
+
+  context 'when the id_token carries no ProConnect session' do
+    let(:session_claims) { { auth_time: authenticated_at.to_i } }
+
+    it 'records nothing and says why' do
+      return_from_the_dirigeant_certification
+
+      expect(WalletRegistry::ExecutiveCertification.count).to eq(0)
+      expect(flash[:dirigeant_verification]).to include('status' => 'failure', 'reason' => 'proconnect_session_missing')
     end
   end
 end
