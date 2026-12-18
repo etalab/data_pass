@@ -1,10 +1,8 @@
 class WalletRegistry::OrganizationIdentifier
   SCHEME = 'FR-SIREN'.freeze
   OUTSIDE_PRODUCTION_QUALIFIER = 'sandbox'.freeze
-  SIREN_LENGTH = 9
 
-  def self.for(organization)
-    siren = organization&.siret&.first(SIREN_LENGTH)
+  def self.for(siren)
     return if siren.blank?
 
     [scheme, siren].join('.')

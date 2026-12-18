@@ -12,6 +12,30 @@ RSpec.describe AssignWalletOrganizationIdentifier, type: :interactor do
       expect(authorization_request.wallet_organization_identifier).to eq('FR-SIREN.sandbox.219200235')
     end
 
+    it 'takes the SIREN from Sirene rather than from the SIRET of the organization' do
+      authorization_request.organization = create(:organization, insee_payload: JSON.parse(Rails.root.join('spec/fixtures/insee/21920023500014.json').read))
+
+      assign
+
+      expect(authorization_request.wallet_organization_identifier).to eq('FR-SIREN.sandbox.219200235')
+    end
+
+    it 'falls back to the SIRET of the organization when Sirene is unavailable' do
+      authorization_request.organization = create(:organization)
+
+      assign
+
+      expect(authorization_request.wallet_organization_identifier).to eq("FR-SIREN.sandbox.#{authorization_request.organization.siret.first(9)}")
+    end
+
+    it 'gives no identifier to an organization without SIRET' do
+      authorization_request.organization = create(:organization, :foreign)
+
+      assign
+
+      expect(authorization_request.wallet_organization_identifier).to be_nil
+    end
+
     it 'keeps the identifier already given, as for a resubmission after reopening' do
       authorization_request.wallet_organization_identifier = 'FR-SIREN.sandbox.111111111'
 

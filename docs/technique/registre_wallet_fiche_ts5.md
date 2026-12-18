@@ -32,9 +32,10 @@ l’étape « L’organisation », sont ceux du service.
 
 ### L’identifiant de l’organisation
 
-`WalletRegistry::OrganizationIdentifier.for(organization)` rend `FR-SIREN.<siren>` en production et
+`WalletRegistry::OrganizationIdentifier.for(siren)` rend `FR-SIREN.<siren>` en production et
 `FR-SIREN.sandbox.<siren>` dans tous les autres environnements : une organisation de recette ne
-peut pas être confondue avec une vraie. Le SIREN est tiré du SIRET de l’organisation ; une
+peut pas être confondue avec une vraie. Le SIREN est celui de `wallet_siren` : celui de l’identité
+Sirene figée à la soumission, à défaut les neuf premiers chiffres du SIRET de l’organisation ; une
 organisation sans SIRET n’a pas d’identifiant.
 
 L’interactor `AssignWalletOrganizationIdentifier` l’écrit dans la demande à la soumission
