@@ -755,7 +755,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130001) do
     t.string "sub", null: false
     t.string "acr", null: false
     t.string "amr", default: [], null: false, array: true
-    t.string "pro_connect_session_id"
+    t.string "pro_connect_session_id", null: false
     t.string "identity_provider_id"
     t.datetime "authenticated_at"
     t.datetime "certified_at", null: false
@@ -764,7 +764,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["organization_id"], name: "idx_wallet_executive_certifications_organization"
-    t.index ["user_id"], name: "idx_wallet_executive_certifications_user"
+    t.index ["user_id", "organization_id", "pro_connect_session_id"], name: "idx_wallet_executive_certifications_session", unique: true
   end
 
   create_table "wallet_registry_intended_use_claims", force: :cascade do |t|

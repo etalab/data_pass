@@ -6,6 +6,7 @@ def mock_proconnect_dirigeant(user, acr: OmniAuth::Strategies::ProconnectDirigea
     extra: {
       acr:,
       amr: %w[pwd mfa],
+      sid: 'session-proconnect-cucumber',
       raw_info: { sub:, email:, siret: }
     }
   )

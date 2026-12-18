@@ -31,7 +31,7 @@ RSpec.describe 'Session cookie after the ProConnect dirigeant journey' do
   def stub_token_endpoint(nonce:, acr:)
     stub_proconnect_json(:post, '/token', {
       access_token: realistic_token,
-      id_token: proconnect_signed_id_token({ sub: user.external_id, acr:, amr: %w[pop mfa], nonce:, **claims_bringing_the_jwt_to_about_1_2_kb }),
+      id_token: proconnect_signed_id_token({ sub: user.external_id, acr:, amr: %w[pop mfa], sid: 'session-proconnect-42', nonce:, **claims_bringing_the_jwt_to_about_1_2_kb }),
       refresh_token: realistic_token
     })
   end

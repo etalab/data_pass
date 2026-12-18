@@ -37,7 +37,7 @@ Aucun chemin de suppression de compte n’existe aujourd’hui. Celui qui sera
 
 ## Certification du dirigeant
 
-Chaque vérification réussie par ProConnect Dirigeant écrit une ligne
+Chaque session ProConnect qui certifie un dirigeant écrit une ligne
 `WalletRegistry::ExecutiveCertification` : utilisateur, organisation, SIREN,
 SIRET, `sub`, `acr`, `amr`, identifiant de session ProConnect (`sid`),
 fournisseur d’identité (`idp_id`), heure d’authentification chez ProConnect
@@ -45,6 +45,15 @@ fournisseur d’identité (`idp_id`), heure d’authentification chez ProConnect
 `sid` et l’`idp_id` permettent de retrouver la connexion dans les journaux de
 ProConnect. `auth_time` et `idp_id` sont facultatifs : ProConnect ne les
 garantit pas.
+
+Il y a une seule certification par utilisateur, organisation et session
+ProConnect (`sid`), garantie par l’index unique
+`idx_wallet_executive_certifications_session`. Une nouvelle vérification dans
+la même session ne crée rien : la première `certified_at` reste la date de la
+preuve. ProConnect garantit la présence du `sid` dans l’`id_token` quand il est
+demandé dans les `claims` ; s’il manque malgré tout, la vérification échoue
+(`proconnect_session_missing`) plutôt que d’enregistrer une preuve
+introuvable chez ProConnect.
 
 La ligne ne dépend pas du rattachement de l’utilisateur à l’organisation : elle
 survit à son départ. Tant qu’elle existe, ni l’utilisateur ni l’organisation ne
