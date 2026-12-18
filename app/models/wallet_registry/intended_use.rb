@@ -13,6 +13,8 @@ class WalletRegistry::IntendedUse < ApplicationRecord
 
   accepts_nested_attributes_for :requested_rulebooks
 
+  attr_readonly :identifier
+
   validates :name, presence: true
   validate :purpose_well_written
   validate :privacy_policy_url_well_formed
@@ -20,6 +22,8 @@ class WalletRegistry::IntendedUse < ApplicationRecord
   validate :period_valid
 
   before_save :follow_organization_privacy_policy
+
+  scope :not_revoked, -> { where(revoked_at: nil) }
 
   def self.sanitize(value)
     AuthorizationCore::Attributes.sanitize_html(value)&.strip.presence
@@ -65,6 +69,18 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     own_privacy_policy_url || default_privacy_policy_url
   end
 
+  def revoked?
+    revoked_at.present?
+  end
+
+  def revoke!
+    touch(:revoked_at) unless revoked? # rubocop:disable Rails/SkipsModelValidations
+  end
+
+  def validity_end_date
+    revoked_at&.to_date || end_date
+  end
+
   def active_requested_rulebooks
     requested_rulebooks.reject(&:marked_for_destruction?)
   end
@@ -83,6 +99,10 @@ class WalletRegistry::IntendedUse < ApplicationRecord
 
   def credentials
     active_requested_rulebooks.flat_map(&:credentials)
+  end
+
+  def copy_formats
+    active_requested_rulebooks.each(&:copy_formats)
   end
 
   def claim_count

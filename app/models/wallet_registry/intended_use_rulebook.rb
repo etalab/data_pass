@@ -15,7 +15,7 @@ class WalletRegistry::IntendedUseRulebook < ApplicationRecord
   end
 
   def claim_ids
-    requested_claims.reject(&:marked_for_destruction?).map(&:rulebook_claim_id)
+    active_requested_claims.map(&:rulebook_claim_id)
   end
 
   def claim_ids=(ids)
@@ -40,10 +40,35 @@ class WalletRegistry::IntendedUseRulebook < ApplicationRecord
   end
 
   def credentials
-    formats.filter_map { |format| format.credential_for(claims) }
+    return formats.filter_map { |format| format.credential_for(claims) } unless formats_copied?
+
+    copied_formats.filter_map { |format| format.credential_for(copied_claims) }
+  end
+
+  def copy_formats
+    assign_attributes(sd_jwt_vct: rulebook.format_sd_jwt_vct, mdoc_doctype: rulebook.format_mdoc_doctype, formats_copied_at: Time.current)
+    active_requested_claims.each(&:copy_paths)
   end
 
   private
+
+  def formats_copied?
+    formats_copied_at.present?
+  end
+
+  def copied_formats
+    WalletRegistry::RulebookFormat.offered(sd_jwt_vct:, mdoc_doctype:)
+  end
+
+  def copied_claims
+    catalog_order = rulebook.claims.map(&:id)
+
+    active_requested_claims.sort_by { |claim| catalog_order.index(claim.rulebook_claim_id) || catalog_order.size }
+  end
+
+  def active_requested_claims
+    requested_claims.reject(&:marked_for_destruction?)
+  end
 
   def claim_ids_of_this_rulebook(ids)
     WalletRegistry::RulebookClaim.where(rulebook_id:, id: Array(ids).compact_blank).ids
