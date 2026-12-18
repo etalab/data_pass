@@ -7,6 +7,6 @@ class WalletRegistry::ExecutiveCertification < ApplicationRecord
     as: :entity,
     dependent: :restrict_with_exception
 
-  validates :siren, :siret, :sub, :acr, :verified_at, presence: true
+  validates :siren, :siret, :sub, :acr, :certified_at, presence: true
   validates :retention_policy, inclusion: { in: RetentionPolicy::NAMES }
 end
