@@ -1,0 +1,12 @@
+<% hidden = !f.object.sans_filtre_scopes_selected? %>
+
+<fieldset
+  class="fr-fieldset fr-mt-3w<%= ' fr-hidden' if hidden %>"
+  data-controller="toggle-on-checked-scopes"
+  data-toggle-on-checked-scopes-scopes-value="<%= AuthorizationRequest::APIIndicateursSociaux::SANS_FILTRE_SCOPES.to_json %>"
+  <%= 'disabled' if hidden %>
+>
+  <div class="fr-fieldset__element">
+    <%= f.dsfr_text_area :indicateurs_sans_filtre_justification, rows: 4 %>
+  </div>
+</fieldset>

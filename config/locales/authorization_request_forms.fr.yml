@@ -1514,6 +1514,48 @@ fr:
       delegue_protection_donnees_phone_number:
         label: Téléphone (facultatif)
 
+    api_indicateurs_sociaux:
+      legal:
+        access_duration: L’accès est accordé pour 24 mois. Au-delà, il faudra faire une nouvelle demande.
+        access_duration_summary:
+          label: Durée de l’accès
+          value: 24 mois
+        info:
+          content: |
+            <p>Indiquez le texte qui fonde la mission pour laquelle vous avez besoin de ces indicateurs : loi, décret, arrêté, délibération. Si plusieurs textes s’appliquent, citez-les tous dans le champ ci-dessous.</p>
+            <p><strong>Exemple</strong> : le cadre juridique de France Travail, qui lui permet d’accéder aux données des entreprises en lien avec l’emploi.</p>
+            <blockquote class="fr-mb-2w">L’opérateur France Travail est une institution nationale publique […] qui a pour mission de :<br>1° Prospecter le marché du travail, développer une expertise sur l’évolution des emplois, […] aider et conseiller les entreprises dans leur recrutement […]</blockquote>
+            <p><a class="fr-link" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038901952/" target="_blank" rel="noopener">Lire l’article sur Légifrance<span class="fr-sr-only"> - nouvelle fenêtre</span></a></p>
+          title: Quel texte indiquer ?
+        subtitle: Nous avons besoin de connaître le cadre juridique qui autorise votre organisation à accéder à ces données.
+      scopes:
+        subtitle: |
+          Soyez raisonnable, ne demandez l’accès à une donnée que si elle est vraiment utile pour votre projet.
+
+          Le détail de chaque indicateur figure dans la <a class="fr-link" href="%{definition_link}">documentation de l’API sur data.gouv.fr</a>.
+        info:
+          title: Avec ou sans filtre de confidentialité ?
+          content: |
+            <p><strong>Avec filtre</strong> : les valeurs qui permettraient de reconnaître des salariés (effectif d’un croisement &lt; 5 personnes) sont masquées. C’est le choix par défaut.</p>
+            <p><strong>Sans filtre</strong> : toutes les données sont transmises. Votre cadre juridique doit le permettre explicitement, et vous devez expliquer pourquoi vous en avez besoin.</p>
+            <p>Les indicateurs sont disponibles en appel unitaire ou en téléchargement de fichier : vous choisirez sur le tableau de bord de l’API.</p>
+      personal_data:
+        subtitle: "Les données ne peuvent être conservées indéfiniment : une durée de conservation doit être déterminée en fonction de l’objectif ayant conduit à la collecte de ces données."
+        title: Comment seront traitées ces données ?
+      steps:
+        personal_data: Le traitement des données
+      description:
+        hint: Précisez si vous travaillez à l’échelle de l’entreprise (SIREN) ou de l’établissement (SIRET).
+        label: Description du projet (à quoi va-t-il servir (finalité) ? qui l’utilisera ?)
+      indicateurs_sans_filtre_justification:
+        hint: Expliquez en quoi les valeurs masquées vous manquent pour votre mission.
+      contact_metier:
+        info: "Cette personne sera contactée pour toute question métier sur votre service : c’est elle qui utilisera les indicateurs au quotidien."
+      authority_to_bind_organization_confirmed:
+        label: Je confirme avoir le pouvoir (direct ou par délégation) d’engager la responsabilité de mon organisation.
+      terms_of_service_accepted:
+        label: J’ai pris connaissance des&nbsp;<a href="%{link}" target="_blank" rel="noopener">conditions générales d’utilisation<span class="fr-sr-only"> - nouvelle fenêtre</span></a>&nbsp;et des contraintes techniques et opérationnelles liées. Je les valide.
+
     resana:
       legal:
         title: Le cadre juridique

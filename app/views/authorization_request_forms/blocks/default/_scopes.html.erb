@@ -24,6 +24,10 @@
   </div>
 <% end %>
 
+<% if @authorization_request.respond_to?(:indicateurs_sans_filtre_justification) %>
+  <%= render partial: "authorization_request_forms/shared/indicateurs_sans_filtre_justification", locals: { f: f } %>
+<% end %>
+
 <% if @authorization_request.respond_to?(:specific_requirements) %>
   <%= render partial: "authorization_request_forms/shared/specific_requirements", locals: { f: f } %>
 <% end %>
