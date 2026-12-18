@@ -52,7 +52,7 @@ RSpec.describe SubmitAuthorizationRequest do
         it 'stores the identifier of the organization in the registry' do
           submit_authorization_request
 
-          expect(authorization_request.reload.wallet_organization_identifier).to eq("FR-SIREN.sandbox.#{authorization_request.organization.siret.first(9)}")
+          expect(authorization_request.reload.wallet_organization_identifier).to eq("FR-SIREN.sandbox.#{authorization_request.identity_siren}")
         end
       end
 
