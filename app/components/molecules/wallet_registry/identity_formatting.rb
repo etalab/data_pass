@@ -3,12 +3,12 @@ module Molecules::WalletRegistry::IdentityFormatting
 
   private
 
-  def siret
-    authorization_request.identity_siret.presence || authorization_request.organization.siret
+  def formatted_siret
+    authorization_request.wallet_siret.to_s.gsub(/\A(\d{3})(\d{3})(\d{3})(\d{5})\z/, '\1 \2 \3 \4')
   end
 
-  def formatted_siret
-    siret.to_s.gsub(/\A(\d{3})(\d{3})(\d{3})(\d{5})\z/, '\1 \2 \3 \4')
+  def formatted_siren
+    authorization_request.wallet_siren.gsub(/\A(\d{3})(\d{3})(\d{3})\z/, '\1 \2 \3')
   end
 
   def short_legal_form

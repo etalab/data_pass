@@ -1,26 +1,68 @@
 require 'rails_helper'
 
 RSpec.describe WalletRegistryMailer do
-  describe '#new_request_to_verify' do
-    subject(:mail) { described_class.with(authorization_request:).new_request_to_verify }
+  describe '#request_received' do
+    subject(:mail) { described_class.with(authorization_request:).request_received }
 
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, state: 'submitted', last_submitted_at: Time.zone.parse('2026-10-14 10:00')) }
-    let(:body) { mail.text_part&.decoded || mail.body.decoded }
+    let(:applicant) { create(:user, given_name: 'Maëlle', family_name: 'Martin') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, state: 'submitted', applicant:, last_submitted_at: Time.zone.parse('2026-10-14 10:00')) }
+    let(:formatted_id) { authorization_request.decorate.formatted_id }
+    let(:body) { mail.text_part.decoded }
 
-    it 'names the request in the subject' do
-      expect(mail.subject).to eq("[DataPass] Demande d’enregistrement #{authorization_request.decorate.formatted_id} à vérifier")
+    it 'writes to the applicant about the request' do
+      expect(mail.to).to eq([applicant.email])
+      expect(mail.subject).to eq("Nous avons reçu votre demande d’enregistrement #{formatted_id}")
     end
 
-    it 'gives the organization, the service and the due date' do
+    it 'tells when and for whom the request was submitted' do
       expect(body).to include(
-        "Organisation : #{authorization_request.organization.name}",
-        "Service : #{authorization_request.name}",
-        'Date limite de réponse : 21 octobre 2026',
+        'Bonjour Maëlle Martin,',
+        "Nous avons reçu le 14 octobre 2026 votre demande d’enregistrement #{formatted_id} au registre des parties utilisatrices du portefeuille européen.",
+        "Elle a été soumise pour le compte de l’organisation #{authorization_request.organization.name}, pour son service « #{authorization_request.name} ».",
       )
     end
 
-    it 'links to the verification dashboard' do
-      expect(body).to include('http://localhost:3000/verification/registre-wallet')
+    it 'announces the verification without a fixed delay' do
+      expect(body).to include('Le registre la vérifie dans les meilleurs délais, puis vous écrit pour vous donner sa décision.')
+      expect(body).not_to include('jours ouvrés')
+    end
+
+    it 'links to the request and gives the registry support address' do
+      expect(body).to include(
+        "Suivre votre demande : http://localhost:3000/demandes/#{authorization_request.id}",
+        'Pour toute question, écrivez au support du registre : registre.portefeuille@data.gouv.fr.',
+      )
+    end
+  end
+
+  describe '#new_request_to_verify' do
+    subject(:mail) { described_class.with(authorization_request:).new_request_to_verify }
+
+    let(:organization) { create(:organization, siret: '21920023500014') }
+    let(:applicant) { create(:user, given_name: 'Maëlle', family_name: 'Martin', email: 'maelle.martin@clamart.fr').tap { |user| user.add_to_organization(organization, current: true) } }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, state: 'submitted', applicant:, organization:, last_submitted_at: Time.zone.parse('2026-10-14 10:00')) }
+    let(:formatted_id) { authorization_request.decorate.formatted_id }
+    let(:organization_name) { authorization_request.wallet_organization_name }
+    let(:body) { mail.text_part&.decoded || mail.body.decoded }
+
+    it 'names the organization in the subject' do
+      expect(mail.subject).to eq("Demande d’enregistrement à vérifier : #{organization_name}")
+    end
+
+    it 'tells who submitted which request, when, for which organization and service' do
+      expect(body).to include(
+        'Bonjour,',
+        "Maëlle Martin (maelle.martin@clamart.fr) a soumis le 14 octobre 2026 la demande d’enregistrement #{formatted_id} pour le compte de l’organisation #{organization_name} (SIREN 219200235), pour le service « #{authorization_request.name} ».",
+        'L’équipe DataPass',
+      )
+    end
+
+    it 'keeps the internal due date of five working days' do
+      expect(body).to include('Date limite de réponse : 21 octobre 2026.')
+    end
+
+    it 'links to the requests to verify' do
+      expect(body).to include('Vérifier la demande : http://localhost:3000/verification/registre-wallet')
     end
   end
 end

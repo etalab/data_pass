@@ -5,10 +5,10 @@ class WalletRegistry::Eligibility
   end
 
   def capacity
-    return :public_agent if public_organization? && !self_declared_link?
-    return :executive if certified_executive?
+    return :public_agent if capacity_rule.public_agent?
+    return :executive if capacity_rule.executive?
 
-    :sector_pending if sector_unknown? && !self_declared_link?
+    :sector_pending if capacity_rule.sector_unknown?
   end
 
   def violation
@@ -35,24 +35,23 @@ class WalletRegistry::Eligibility
 
   attr_reader :applicant
 
-  def public_organization?
-    organization.present? && sector_classification.public_sector?
+  def capacity_rule
+    @capacity_rule ||= WalletRegistry::ApplicantCapacity.new(organization:, applicant:, public_sector: organization_public_sector)
+  end
+
+  def organization_public_sector
+    return false if organization.blank? || self_declared_link?
+    return unless sector_classification.known?
+
+    sector_classification.public_sector?
   end
 
   def private_company?
     organization.present? && sector_classification.known? && !sector_classification.public_sector?
   end
 
-  def sector_unknown?
-    organization.present? && !sector_classification.known?
-  end
-
   def sector_classification
     @sector_classification ||= PublicSectorClassification.new(organization)
-  end
-
-  def certified_executive?
-    applicant_link_to_organization.certified_dirigeant.exists?
   end
 
   def self_declared_link?

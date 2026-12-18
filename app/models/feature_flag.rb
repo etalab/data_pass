@@ -1,8 +1,10 @@
 module FeatureFlag
+  WALLET_REGISTRY_OPEN = ->(**) { !Rails.env.production? || Setting.fetch(:european_wallet_registry_open) }
+
   RULES = {
     depot_dossier_mariage: ->(**) { !Rails.env.production? },
-    proconnect_dirigeant: ->(**) { !Rails.env.production? || Setting.fetch(:proconnect_dirigeant_open) },
-    registre_wallet: ->(**) { !Rails.env.production? || Setting.fetch(:european_wallet_registry_open) },
+    proconnect_dirigeant: WALLET_REGISTRY_OPEN,
+    registre_wallet: WALLET_REGISTRY_OPEN,
     authorization_definitions: ->(user: nil, **) { user&.admin? || Rails.env.test? },
     european_wallet_registry_open: ->(**) { Setting.fetch(:european_wallet_registry_open) }
   }.freeze

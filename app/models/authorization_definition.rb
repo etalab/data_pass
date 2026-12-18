@@ -7,6 +7,7 @@ class AuthorizationDefinition < StaticApplicationRecord
     instructor_drafts: false,
     autosave: false,
     return_to_introduction_after_archive: false,
+    submit_errors_in_own_summary: false,
   }.freeze
 
   CONFIGURATION_ATTRIBUTES = %i[

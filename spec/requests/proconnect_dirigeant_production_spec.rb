@@ -6,7 +6,7 @@ RSpec.describe 'ProConnect dirigeant journey in production' do
     sign_in(user)
   end
 
-  context 'when its setting is not set' do
+  context 'when the wallet registry is closed' do
     it 'does not serve the dirigeant verification page' do
       get dirigeant_verification_path
 
@@ -14,8 +14,8 @@ RSpec.describe 'ProConnect dirigeant journey in production' do
     end
   end
 
-  context 'when its setting opens the journey' do
-    before { Setting.set(:proconnect_dirigeant_open, 'true') }
+  context 'when the wallet registry opens' do
+    before { Setting.set(:european_wallet_registry_open, 'true') }
 
     it 'serves the dirigeant verification page' do
       get dirigeant_verification_path

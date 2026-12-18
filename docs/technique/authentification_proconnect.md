@@ -337,10 +337,12 @@ flowchart TD
 ```
 
 - Le paramètre `parcours=dirigeant` revient au callback par `env['omniauth.params']`.
-- Le flag `proconnect_dirigeant` est ouvert partout sauf en production, où il suit le Setting
-  `proconnect_dirigeant_open` (type `:enabled_if_true`, coupé par défaut, repli sur la variable
-  `PROCONNECT_DIRIGEANT_OPEN`). L'ouvrir ne demande ni déploiement ni redémarrage :
-  `Setting.set(:proconnect_dirigeant_open, 'true')`, et `Setting.unset` pour refermer.
+- Le flag `proconnect_dirigeant` est ouvert partout sauf en production, où il s'ouvre avec le
+  registre wallet : il suit le même Setting que le flag `registre_wallet`,
+  `european_wallet_registry_open` (type `:enabled_if_true`, coupé par défaut, repli sur la variable
+  `EUROPEAN_WALLET_REGISTRY_OPEN`). Un seul changement ouvre donc le registre aux agents publics
+  et aux dirigeants. Il ne demande ni déploiement ni redémarrage :
+  `Setting.set(:european_wallet_registry_open, 'true')`, et `Setting.unset` pour refermer.
 - Le flag ne garde que les points d'entrée visibles : la page `/verification-dirigeant`
   (404 flag fermé) et les boutons qui mènent au parcours. La stratégie OmniAuth
   `proconnect_dirigeant` et la lecture de `parcours=dirigeant` ne le consultent pas : sans bouton,

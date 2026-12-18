@@ -24,10 +24,15 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
     end
 
     it 'never asks a public agent to verify an executive status' do
-      render_inline(described_class.new(authorization_request:, executive_certified: false))
+      expect(rendered).to have_no_css('.fr-badge--warning')
+    end
 
-      expect(page).to have_css('.fr-badge', text: 'Agent connecté par ProConnect')
-      expect(page).to have_no_css('.fr-badge--warning')
+    it 'shows the SIREN, read only, just before the SIRET' do
+      labels = rendered.css('dt').map { |label| label.text.strip }
+
+      expect(labels.each_cons(2)).to include(['Numéro SIREN', a_string_including('SIRET')])
+      expect(rendered).to have_css('dd', text: '219 200 235')
+      expect(rendered).to have_no_field(with: '219 200 235')
     end
 
     it 'shows no European unique identifier yet' do
@@ -38,9 +43,8 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
   context 'with a company' do
     let(:siret) { '32816124500027' }
 
-    it 'shows no VAT number, and no badge' do
+    it 'shows no VAT number' do
       expect(rendered).to have_no_css('dt', text: 'TVA')
-      expect(rendered).to have_no_css('.fr-badge--info')
     end
 
     it 'says it is not a public sector body' do
@@ -48,7 +52,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
     end
 
     context 'when the applicant is a certified executive' do
-      subject(:rendered) { render_inline(described_class.new(authorization_request:, executive_certified: true)) }
+      before { authorization_request.applicant.add_to_organization(organization).update!(dirigeant_verified_at: 1.day.ago) }
 
       it 'shows the certified executive badge, without the verification button' do
         expect(rendered).to have_css('.fr-badge--info', text: 'Certifié dirigeant par ProConnect')
@@ -57,7 +61,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
     end
 
     context 'when the executive certification expired or was abandoned' do
-      subject(:rendered) { render_inline(described_class.new(authorization_request:, executive_certified: false)) }
+      before { authorization_request.applicant.add_to_organization(organization).update!(dirigeant_verified_at: nil) }
 
       it 'says the verification is to do and offers to launch it' do
         expect(rendered).to have_css('.fr-badge--warning', text: 'Vérification de dirigeant à faire')
@@ -96,6 +100,7 @@ RSpec.describe Molecules::WalletRegistry::OrganizationIdentityComponent, type: :
 
     it 'only shows the SIRET from the connection and the country code' do
       expect(rendered).to have_css('dt', text: 'Numéro de SIRET (connexion ProConnect)')
+      expect(rendered).to have_css('dd', text: '219 200 235')
       expect(rendered).to have_no_css('.wx-org__head')
     end
   end

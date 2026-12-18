@@ -130,10 +130,30 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
+  describe 'SIREN of the organization' do
+    it 'is read from Sirene' do
+      organization.update!(insee_payload: organization.insee_payload.deep_merge('etablissement' => { 'siren' => '999999999' }))
+
+      expect(authorization_request.wallet_siren).to eq('999999999')
+    end
+
+    it 'is deduced from the SIRET while Sirene has not answered' do
+      organization.update!(insee_payload: nil)
+
+      expect(authorization_request.wallet_siren).to eq('328161245')
+    end
+
+    it 'is kept with the identity of a submitted request' do
+      AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
+
+      expect(authorization_request.data['identity_siren']).to eq('328161245')
+    end
+  end
+
   describe 'identity read from the INSEE data of the organization' do
     context 'with a company (SAS)' do
-      it 'is not a public sector body' do
-        expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :unknown])
+      it 'is not a public sector body, so its applicant has to be a certified executive' do
+        expect([authorization_request.wallet_public_sector?, authorization_request.applicant_capacity]).to eq([false, :executive_verification_required])
       end
 
       it { expect(authorization_request.wallet_identity_state).to eq(:sirene) }
@@ -189,10 +209,11 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
       end
 
-      it 'asks to update the identity before submitting' do
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_state)).to eq(['Les informations de votre organisation sont encore en cours de chargement. Mettez-les à jour à l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -206,6 +227,13 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       it 'lets the applicant continue, without asking to type the identity' do
         expect(authorization_request.errors.attribute_names).not_to include(:identity_state, :identity_address)
+      end
+
+      it 'refuses the submission until the official identity is retrieved, without a step to correct (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
+        expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).not_to include('wallet_organization')
       end
     end
 
@@ -238,10 +266,10 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
         expect(authorization_request.errors).to be_empty
       end
 
-      it 'refuses the submission, telling to update the address with the INSEE then retry' do
+      it 'refuses the submission until the address is retrieved (RG9)' do
         authorization_request.valid?(:submit)
 
-        expect(error_messages_for(:identity_address)).to eq(['Le répertoire Sirene ne donne pas l’adresse de votre établissement. Mettez-la à jour auprès de l’INSEE, puis relancez la récupération depuis l’étape « L’organisation » avant de soumettre votre demande.'])
+        expect(authorization_request.errors.details[:base]).to include(error: :wallet_official_identity_awaited)
       end
     end
 
@@ -253,6 +281,12 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       end
 
       it { expect(authorization_request.wallet_identity_retry_reason).to be_nil }
+
+      it 'lets the submission go as far as the official identity is concerned (RG9)' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :wallet_official_identity_awaited)
+      end
     end
 
     context 'when the establishment is diffusible but run by an individual entrepreneur' do
@@ -295,36 +329,47 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
     end
   end
 
-  describe 'executive certification' do
+  describe '#wallet_organization_name' do
+    let(:organization) { create(:organization, siret: '21920023500022') }
+
+    it 'prefers the name read in Sirene' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_organization_name).to eq('COMMUNE DE CLAMART')
+    end
+
+    it 'says « votre organisation » rather than a SIRET when no name is known yet' do
+      authorization_request = build(:authorization_request, :registre_wallet, organization: organization.tap { |org| org.insee_payload = nil })
+      allow(organization).to receive(:denomination).and_return(nil)
+
+      expect(authorization_request.wallet_organization_name).to eq('votre organisation')
+    end
+  end
+
+  describe 'capacity of the applicant' do
     let(:user) { create(:user) }
     let(:organization) { create(:organization, siret: '32816124500027') }
-    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:) }
+    let(:authorization_request) { build(:authorization_request, :registre_wallet, organization:, applicant: user) }
 
     before { user.add_to_organization(organization).update!(dirigeant_verified_at:) }
 
     context 'when the applicant is a certified executive of the company' do
       let(:dirigeant_verified_at) { 1.day.ago }
 
-      it 'applies, and is certified' do
-        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, true])
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:executive) }
     end
 
-    context 'when the applicant is not a certified executive of the company' do
+    context 'when the certification of the executive was withdrawn' do
       let(:dirigeant_verified_at) { nil }
 
-      it 'applies, and is not certified' do
-        expect([authorization_request.wallet_executive_check_applies?, authorization_request.wallet_certified_executive?(user)]).to eq([true, false])
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:executive_verification_required) }
     end
 
     context 'with a public organization' do
       let(:organization) { create(:organization, siret: '21920023500014') }
       let(:dirigeant_verified_at) { nil }
 
-      it 'does not apply' do
-        expect(authorization_request.wallet_executive_check_applies?).to be false
-      end
+      it { expect(authorization_request.applicant_capacity).to eq(:public_agent) }
     end
   end
 
@@ -686,6 +731,86 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       allow(large_pdf).to receive(:size).and_return(10.megabytes)
 
       expect(described_class.wallet_service_name_proof_acceptable?(large_pdf)).to be(false)
+    end
+  end
+
+  describe 'consents asked at submission' do
+    it 'asks for the registration policy and the certification of the information, nothing else' do
+      expect(authorization_request.required_consents).to eq(%i[wallet_registration_policy_accepted wallet_information_certified])
+    end
+
+    context 'when one of the two boxes is not checked' do
+      let(:attributes) { complete_attributes.merge(wallet_information_certified: false) }
+
+      it 'refuses the submission' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).to include(error: :all_terms_not_accepted)
+      end
+    end
+
+    context 'when both boxes are checked' do
+      let(:attributes) { complete_attributes.merge(wallet_registration_policy_accepted: true, wallet_information_certified: true) }
+
+      it 'accepts the consents' do
+        authorization_request.valid?(:submit)
+
+        expect(authorization_request.errors.details[:base]).not_to include(error: :all_terms_not_accepted)
+      end
+    end
+  end
+
+  describe 'submission while the public sector of the organization is still unknown' do
+    let(:siret) { '13002526500013' }
+
+    before { organization.insee_payload = organization.insee_payload.deep_merge('etablissement' => { 'uniteLegale' => { 'categorieJuridiqueUniteLegale' => nil } }) }
+
+    it 'lets the draft be saved' do
+      authorization_request.current_build_step = 'wallet_organization'
+
+      authorization_request.validate
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to be_empty
+    end
+
+    it 'refuses the submission and points to the step « L’organisation »' do
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to include(error: :wallet_public_sector_unknown)
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
+    end
+
+    it 'leaves the only message to the identity still loading, which has the same cause' do
+      organization.insee_payload = nil
+
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_public_sector]).to be_empty
+    end
+  end
+
+  describe 'submission once the organization is closed' do
+    let(:siret) { '21920023500014' }
+
+    before do
+      payload = organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      organization.insee_payload = payload
+    end
+
+    it 'lets the draft be saved' do
+      authorization_request.current_build_step = 'wallet_organization'
+
+      authorization_request.validate
+
+      expect(authorization_request.errors.details[:identity_state]).to be_empty
+    end
+
+    it 'refuses the submission and points to the step « L’organisation »' do
+      authorization_request.valid?(:submit)
+
+      expect(authorization_request.errors.details[:identity_state]).to include(error: :wallet_organization_closed)
+      expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
 end

@@ -27,9 +27,6 @@ module AuthorizationExtensions::Wallet::Organization
       validate :wallet_support_channel_present
       validates :wallet_not_registered_elsewhere, acceptance: { accept: [true, 'true', '1'] }
     end
-
-    validate :wallet_identity_loaded, on: :submit
-    validate :wallet_identity_address_present, on: :submit
   end
 
   def wallet_identity_state
@@ -37,7 +34,17 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_organization_name
-    identity_legal_name.presence || organization.name
+    identity_legal_name.presence ||
+      organization.denomination.presence ||
+      I18n.t('authorization_request_forms.registre_wallet.summary.organization_fallback')
+  end
+
+  def wallet_siret
+    identity_siret.presence || organization.siret
+  end
+
+  def wallet_siren
+    identity_siren.presence || wallet_siret.to_s.first(9)
   end
 
   def wallet_identity_address_missing?
@@ -66,14 +73,6 @@ module AuthorizationExtensions::Wallet::Organization
     identity_public_sector == 'true'
   end
 
-  def wallet_executive_check_applies?
-    !identity_public_sector.nil? && !wallet_public_sector? && FeatureFlag.enabled?(:proconnect_dirigeant)
-  end
-
-  def wallet_certified_executive?(user)
-    user.organizations_users.certified_dirigeant.exists?(organization:)
-  end
-
   def wallet_commitment_label
     scope = 'authorization_request_forms.registre_wallet.wallet_not_registered_elsewhere'
 
@@ -82,11 +81,11 @@ module AuthorizationExtensions::Wallet::Organization
     I18n.t("#{scope}.label", organization_name: identity_legal_name)
   end
 
-  def applicant_capacity(executive_certified: nil)
-    return :public_agent if wallet_public_sector?
-    return :unknown if executive_certified.nil?
+  def applicant_capacity
+    capacity = wallet_submission_rules.applicant_capacity
+    return capacity if capacity == :public_agent || FeatureFlag.enabled?(:proconnect_dirigeant)
 
-    executive_certified ? :executive : :executive_verification_required
+    :unknown
   end
 
   def wallet_support
@@ -94,14 +93,6 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   private
-
-  def wallet_identity_loaded
-    errors.add(:identity_state, :wallet_identity_pending) if identity_pending?
-  end
-
-  def wallet_identity_address_present
-    errors.add(:identity_address, :wallet_identity_address_missing) if wallet_identity_address_missing?
-  end
 
   def wallet_support_channel_present
     return if wallet_support.any?

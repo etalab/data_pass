@@ -64,4 +64,5 @@ end
 
 After do
   OmniAuth.config.mock_auth[:mon_compte_pro] = nil
+  OmniAuth.config.mock_auth[:proconnect_dirigeant] = nil
 end

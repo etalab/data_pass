@@ -5,10 +5,11 @@ class Applicant::DemandeAlertsComponent < ApplicationComponent
   NOTICE_STANDARD_CLASSES = 'fr-notice--multi-lines fr-mb-4w fr-px-4v'.freeze
   ALERT_CLASSES = 'fr-mb-4w'.freeze
 
-  def initialize(authorization_request:, current_user:, authorization: nil)
+  def initialize(authorization_request:, current_user:, authorization: nil, summary_notice: true)
     @authorization_request = authorization_request
     @current_user = current_user
     @authorization = authorization
+    @summary_notice = summary_notice
     super()
   end
 
@@ -32,7 +33,7 @@ class Applicant::DemandeAlertsComponent < ApplicationComponent
 
   private
 
-  attr_reader :authorization_request, :current_user
+  attr_reader :authorization_request, :current_user, :summary_notice
 
   def summary_before_submit_notice
     return unless show_summary_before_submit?
@@ -53,7 +54,7 @@ class Applicant::DemandeAlertsComponent < ApplicationComponent
   end
 
   def show_summary_before_submit?
-    authorization_request.draft? && current_user_is_applicant?
+    summary_notice && authorization_request.draft? && current_user_is_applicant?
   end
 
   def current_user_is_applicant?

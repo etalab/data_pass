@@ -13,6 +13,8 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
     expect(rendered).to have_css('.contact-card__attribute-label', text: 'Nom officiel')
     expect(rendered).to have_css('.contact-card__attribute-value', text: 'COMMUNE DE CLAMART')
     expect(rendered).to have_css('.contact-card__attribute-value', text: '219 200 235 00014')
+    expect(rendered.css('.contact-card__attribute-label').map { |label| label.text.strip }.each_cons(2)).to include(['Numéro SIREN', 'Numéro de SIRET'])
+    expect(rendered).to have_css('.contact-card__attribute-value', exact_text: '219 200 235')
     expect(rendered).to have_css('.contact-card__attribute-value', text: 'Oui, d’après la catégorie juridique (Commune)')
     expect(rendered).to have_css('.contact-card__attribute-value', text: '1 place Maurice Gunsbourg, 92140 Clamart')
     expect(rendered).to have_css('.contact-card__attribute-value', text: 'Déclarée')
