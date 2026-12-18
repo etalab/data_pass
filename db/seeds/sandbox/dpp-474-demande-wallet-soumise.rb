@@ -7,6 +7,11 @@
 
 noe = User.find_by!(email: 'dem-wallet-usages@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
+noe_as_every_contact = AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.each_with_object({}) do |contact_type, contacts|
+  AuthorizationExtensions::Wallet::Contacts::DISPLAYED_ATTRIBUTES.each do |attribute|
+    contacts[:"#{contact_type}_#{attribute}"] = noe.public_send(attribute)
+  end
+end
 
 submitted = AuthorizationRequest::RegistreWallet.new(
   form_uid: 'registre-wallet',
@@ -19,7 +24,8 @@ submitted = AuthorizationRequest::RegistreWallet.new(
   wallet_not_registered_elsewhere: true,
   wallet_service_name: 'Recette soumise',
   wallet_service_identifier: 'recette-soumise',
-  wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.'
+  wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.',
+  **noe_as_every_contact
 )
 submitted.wallet_service_name_proof.attach(
   io: StringIO.new("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"),
