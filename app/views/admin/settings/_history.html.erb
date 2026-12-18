@@ -1,0 +1,49 @@
+<h2 class="fr-h4 fr-mt-6w"><%= t('admin.settings.history.title') %></h2>
+
+<% if changes.empty? %>
+  <p><%= t('admin.settings.history.empty') %></p>
+<% else %>
+  <div class="fr-table fr-table--bordered fr-table--no-caption settings-table">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content">
+          <table>
+            <caption><%= t('admin.settings.history.title') %></caption>
+            <colgroup>
+              <col class="settings-history__date">
+              <col class="settings-history__change">
+              <col class="settings-history__reason">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col"><%= t('admin.settings.history.header.date') %></th>
+                <th scope="col"><%= t('admin.settings.history.header.change') %></th>
+                <th scope="col"><%= t('admin.settings.history.header.reason') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% changes.each do |change| %>
+                <tr>
+                  <td class="fr-cell--multiline">
+                    <%= l(change.created_at, format: t('admin.settings.history.date_format')) %>
+                    <span class="fr-hint-text"><%= change.admin.email %></span>
+                  </td>
+                  <td class="fr-cell--multiline">
+                    <%= recorded_setting_value_text(change.before_attributes['displayed_value']) %>
+                    <span aria-hidden="true">→</span>
+                    <span class="fr-sr-only"><%= t('admin.settings.history.becomes') %></span>
+                    <strong><%= recorded_setting_value_text(change.after_attributes['displayed_value']) %></strong>
+                    <% if change.name == 'setting_reset' %>
+                      <span class="fr-hint-text"><%= t('admin.settings.history.override_removed') %></span>
+                    <% end %>
+                  </td>
+                  <td class="fr-cell--multiline"><%= change.reason %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

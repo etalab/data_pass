@@ -1,0 +1,34 @@
+<p><%= t('.introduction') %></p>
+
+<% @groups.each do |group| %>
+  <% group_title = t("admin.settings.groups.#{group.name}") %>
+
+  <h2 class="fr-h5 fr-mt-5w fr-mb-0"><%= group_title %></h2>
+
+  <div class="fr-table fr-table--bordered fr-table--no-caption settings-table fr-mt-2w fr-mb-0">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content">
+          <table>
+            <caption><%= group_title %></caption>
+            <colgroup>
+              <col class="settings-table__setting">
+              <col class="settings-table__value">
+              <col class="settings-table__action">
+            </colgroup>
+            <thead>
+              <tr>
+                <% %w[setting value action].each do |column| %>
+                  <th scope="col"><%= t(".table.header.#{column}") %></th>
+                <% end %>
+              </tr>
+            </thead>
+            <tbody>
+              <%= render partial: 'entry', collection: group.entries, locals: { last_change_by_key: @last_change_by_key } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

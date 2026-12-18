@@ -23,6 +23,19 @@ RSpec.describe DsfrFormBuilder, type: :helper do
     end
   end
 
+  describe '#dsfr_password_field' do
+    subject(:field) { Capybara.string(builder.dsfr_password_field(:intitule)) }
+
+    it 'hides what is typed' do
+      expect(field).to have_css('.fr-password input.fr-password__input[type="password"]')
+    end
+
+    it 'offers to show what is typed, without sending the choice with the form' do
+      expect(field).to have_css('.fr-password__checkbox input[type="checkbox"]:not([name])')
+      expect(field).to have_css('.fr-password__checkbox label', text: 'Afficher')
+    end
+  end
+
   describe '#dsfr_tel_field' do
     it 'renders a telephone input' do
       expect(builder.dsfr_tel_field(:intitule)).to include('type="tel"')

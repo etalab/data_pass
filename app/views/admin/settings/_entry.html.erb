@@ -1,0 +1,31 @@
+<% last_change = last_change_by_key[entry.key] %>
+
+<tr id="setting-<%= entry.key %>">
+  <th scope="row" class="fr-cell--multiline">
+    <%= setting_label(entry) %>
+    <span class="fr-hint-text"><%= setting_description(entry) %></span>
+    <span class="fr-hint-text"><code><%= entry.key %></code></span>
+  </th>
+  <td class="fr-cell--multiline">
+    <%= setting_value_text(entry) %>
+    <% if entry.overridden? %>
+      <span class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon fr-ml-1w"><%= t('admin.settings.index.overridden') %></span>
+    <% elsif entry.source != :default %>
+      <span class="fr-hint-text"><%= t("admin.settings.sources.#{entry.source}") %></span>
+    <% end %>
+    <% if last_change %>
+      <span class="fr-hint-text">
+        <%= t('admin.settings.index.last_change', date: l(last_change.created_at.to_date, format: :long), admin: last_change.admin.email) %>
+      </span>
+    <% end %>
+  </td>
+  <td class="fr-cell--multiline">
+    <% if policy(entry).edit? %>
+      <%= link_to t('admin.settings.index.edit'), edit_admin_setting_path(entry),
+          class: 'fr-btn fr-btn--sm fr-btn--secondary',
+          aria: { label: t('admin.settings.index.edit_aria', name: setting_label(entry)) } %>
+    <% else %>
+      <span class="fr-hint-text"><%= t('admin.settings.index.console_only') %></span>
+    <% end %>
+  </td>
+</tr>

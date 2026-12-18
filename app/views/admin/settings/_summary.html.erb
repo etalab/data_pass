@@ -1,0 +1,12 @@
+<p class="fr-text--lead fr-mb-2w"><%= setting_description(entry) %></p>
+
+<div class="fr-callout fr-mb-4w">
+  <p class="fr-callout__text">
+    <%= t('admin.settings.summary.current_value') %>
+    <strong><%= setting_value_text(entry) %></strong>
+  </p>
+  <p class="fr-hint-text fr-mb-0"><%= t('admin.settings.summary.source', source: t("admin.settings.sources.#{entry.source}")) %></p>
+  <% if reset_link && policy(entry).destroy? %>
+    <%= link_to t('admin.settings.index.reset'), confirm_destroy_admin_setting_path(entry), class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-mt-2w' %>
+  <% end %>
+</div>
