@@ -1,0 +1,13 @@
+<% if entries.empty? %>
+  <p><%= t('verification.wallet_registry_requests.show.empty_history') %></p>
+<% else %>
+  <ul class="authorization-request-events">
+    <% entries.each do |entry| %>
+      <% if entry.is_a?(WalletRegistry::IdentityCheck) %>
+        <%= render Molecules::WalletRegistry::IdentityCheckHistoryComponent.new(identity_check: entry) %>
+      <% else %>
+        <%= render Molecules::WalletRegistry::HistoryEventComponent.new(authorization_request_event: entry) %>
+      <% end %>
+    <% end %>
+  </ul>
+<% end %>
