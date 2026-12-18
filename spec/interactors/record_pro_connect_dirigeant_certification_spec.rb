@@ -19,7 +19,7 @@ RSpec.describe RecordProConnectDirigeantCertification do
   end
 
   it 'keeps the certification with the ProConnect connection that gave it' do
-    expect(record.executive_certification).to have_attributes(verification.merge(user:, organization:))
+    expect(record.executive_certification).to have_attributes(verification.except(:verified_at).merge(user:, organization:, certified_at: verified_at))
   end
 
   it 'dates the dirigeant certification on the link between the user and the organization' do

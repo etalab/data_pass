@@ -17,7 +17,8 @@ class RecordProConnectDirigeantCertification < ApplicationInteractor
       user: context.user,
       organization: context.organization,
       amr: Array(verification[:amr]),
-      **verification.slice(:siren, :siret, :sub, :acr, :pro_connect_session_id, :identity_provider_id, :authenticated_at, :verified_at)
+      certified_at: verification[:verified_at],
+      **verification.slice(:siren, :siret, :sub, :acr, :pro_connect_session_id, :identity_provider_id, :authenticated_at)
     )
   end
 

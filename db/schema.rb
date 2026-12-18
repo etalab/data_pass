@@ -758,7 +758,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_130001) do
     t.string "pro_connect_session_id"
     t.string "identity_provider_id"
     t.datetime "authenticated_at"
-    t.datetime "verified_at", null: false
+    t.datetime "certified_at", null: false
     t.string "retention_policy", default: "registre_wallet", null: false
     t.date "keep_until"
     t.datetime "created_at", null: false

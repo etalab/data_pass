@@ -445,7 +445,7 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   certification sera refaite à chaque soumission (DPP-211).
 - **Preuve conservée** : la même étape écrit aussi une ligne `WalletRegistry::ExecutiveCertification`
   par vérification réussie (utilisateur, organisation, SIREN, SIRET, `sub`, `acr`, `amr`, `sid`,
-  `idp_id`, `auth_time`, heure de la vérification). Elle ne dépend pas du rattachement
+  `idp_id`, `auth_time`, `certified_at`). Elle ne dépend pas du rattachement
   `organizations_users`, qui peut disparaître, et l'événement `executive_certification` du journal
   d'une demande pointe vers elle. Voir [Journal des événements et conservation](./journal_des_evenements.md).
 - **Révocation** : seul un retour négatif de ProConnect (`acr_not_dirigeant`, ou pas d'`acr`) vide

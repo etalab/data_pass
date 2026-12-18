@@ -10,6 +10,6 @@ FactoryBot.define do
     pro_connect_session_id { 'session-proconnect' }
     identity_provider_id { 'fournisseur-d-identite' }
     authenticated_at { 1.minute.ago }
-    verified_at { Time.zone.now }
+    certified_at { Time.zone.now }
   end
 end

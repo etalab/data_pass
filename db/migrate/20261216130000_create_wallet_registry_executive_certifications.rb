@@ -8,7 +8,7 @@ class CreateWalletRegistryExecutiveCertifications < ActiveRecord::Migration[8.1]
       t.string :pro_connect_session_id
       t.string :identity_provider_id
       t.datetime :authenticated_at
-      t.datetime :verified_at, null: false
+      t.datetime :certified_at, null: false
       t.string :retention_policy, null: false, default: 'registre_wallet'
       t.date :keep_until
 
