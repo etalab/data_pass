@@ -25,9 +25,15 @@ fin de l’enregistrement** (règlement d’exécution 2025/848, art. 10).
 | `user.destroy` | refusé dès que l’utilisateur est l’auteur d’un événement. |
 | `user.delete` ou SQL direct | refusé par la base : `authorization_request_events.user_id` est une clé étrangère vers `users`. |
 
-L’association `events_without_bulk_update` est déclarée avant les autres dans
-`AuthorizationRequest` : le refus passe avant la destruction des changelogs,
-qui emporterait les événements de soumission.
+Le refus de détruire une demande est un `before_destroy` déclaré avec
+`prepend: true` dans `AuthorizationRequest` : il passe avant toutes les
+destructions en cascade, quel que soit l’ordre des associations dans le
+fichier. Sans lui, la destruction des changelogs emporterait les événements de
+soumission avant que le refus soit levé.
+
+Aucun chemin de suppression de compte n’existe aujourd’hui. Celui qui sera
+écrit devra traiter les utilisateurs auteurs d’événements, qui ne peuvent plus
+être supprimés.
 
 ## Durée de vie d’un événement
 
@@ -40,6 +46,9 @@ Deux colonnes, posées à des moments différents :
 
 Les règles et leurs durées sont dans `RetentionPolicy`. La règle `datapass`
 n’a pas de durée : `keep_until` reste vide.
+
+Un événement `bulk_update` n’a pas de demande : il est toujours en `datapass`,
+même quand la mise à jour groupée touche des demandes du registre.
 
 ### Poser `keep_until` à la fin d’un enregistrement
 

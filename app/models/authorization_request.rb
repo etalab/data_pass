@@ -19,6 +19,8 @@ class AuthorizationRequest < ApplicationRecord
 
   belongs_to :organization
 
+  before_destroy :refuse_destruction_with_journal, prepend: true
+
   has_many :events_without_bulk_update,
     class_name: 'AuthorizationRequestEvent',
     inverse_of: :authorization_request,
@@ -541,6 +543,12 @@ class AuthorizationRequest < ApplicationRecord
 
   def dpo_terms_satisfied?
     skip_data_protection_officer_informed_check_box? || data_protection_officer_informed
+  end
+
+  def refuse_destruction_with_journal
+    return unless events_without_bulk_update.exists?
+
+    raise ActiveRecord::DeleteRestrictionError, :events_without_bulk_update
   end
 
   def extract_authorization_request_class_from_stage(stage_type)
