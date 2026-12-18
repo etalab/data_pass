@@ -22,6 +22,12 @@ class AuthorizationRequest::APIIndicateursSociaux < AuthorizationRequest
 
   contact :contact_metier, validation_condition: ->(record) { record.need_complete_validation?(:contacts) }
 
+  add_checkbox :authority_to_bind_organization_confirmed
+
+  def skip_data_protection_officer_informed_check_box?
+    true
+  end
+
   def sans_filtre_scopes_selected?
     scopes.intersect?(SANS_FILTRE_SCOPES)
   end

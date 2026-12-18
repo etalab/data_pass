@@ -52,6 +52,22 @@ RSpec.describe AuthorizationRequest::APIIndicateursSociaux do
     end
   end
 
+  describe 'summary' do
+    it 'lists its blocks in the same order as the form steps' do
+      expect(authorization_request.definition.blocks.pluck(:name)).to eq(authorization_request.form.steps.pluck(:name))
+    end
+
+    it 'asks to accept the terms of service and to confirm the power to commit the organization, not that the DPO is informed' do
+      expect(authorization_request.required_consents).to eq(%i[terms_of_service_accepted authority_to_bind_organization_confirmed])
+    end
+
+    it 'refuses the submission without the confirmation of the power to commit the organization' do
+      authorization_request.authority_to_bind_organization_confirmed = false
+
+      expect(authorization_request).not_to be_valid(:submit)
+    end
+  end
+
   describe 'contacts' do
     it 'asks for the GDPR contacts then the business contact, without technical contact' do
       expect(authorization_request.contact_types).to eq(%i[responsable_traitement delegue_protection_donnees contact_metier])

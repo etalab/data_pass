@@ -1517,6 +1517,9 @@ fr:
     api_indicateurs_sociaux:
       legal:
         access_duration: L’accès est accordé pour 24 mois. Au-delà, il faudra faire une nouvelle demande.
+        access_duration_summary:
+          label: Durée de l’accès
+          value: 24 mois
         info:
           content: |
             <p>Indiquez le texte qui fonde la mission pour laquelle vous avez besoin de ces indicateurs : loi, décret, arrêté, délibération. Si plusieurs textes s’appliquent, citez-les tous dans le champ ci-dessous.</p>
@@ -1548,6 +1551,10 @@ fr:
         hint: Expliquez en quoi les valeurs masquées vous manquent pour votre mission.
       contact_metier:
         info: "Cette personne sera contactée pour toute question métier sur votre service : c’est elle qui utilisera les indicateurs au quotidien."
+      authority_to_bind_organization_confirmed:
+        label: Je confirme avoir le pouvoir (direct ou par délégation) d’engager la responsabilité de mon organisation.
+      terms_of_service_accepted:
+        label: J’ai pris connaissance des&nbsp;<a href="%{link}" target="_blank" rel="noopener">conditions générales d’utilisation<span class="fr-sr-only"> - nouvelle fenêtre</span></a>&nbsp;et des contraintes techniques et opérationnelles liées. Je les valide.
 
     resana:
       legal:

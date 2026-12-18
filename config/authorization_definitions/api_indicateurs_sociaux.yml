@@ -10,9 +10,9 @@ api_indicateurs_sociaux:
   support_email: "data-dsn@beta.gouv.fr"
   blocks:
     - name: "basic_infos"
-    - name: "personal_data"
     - name: "legal"
     - name: "scopes"
+    - name: "personal_data"
     - name: "contacts"
   scopes:
     - name: "Pyramide des âges avec filtre de confidentialité"

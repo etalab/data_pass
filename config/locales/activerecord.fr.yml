@@ -169,6 +169,7 @@ fr:
           alternative_connexion: Attestation de connexion alternative à FranceConnect
 
       authorization_request/api_indicateurs_sociaux:
+        authority_to_bind_organization_confirmed: Confirmation du pouvoir d’engager la responsabilité de l’organisation
         indicateurs_sans_filtre_justification: Pourquoi avez-vous besoin d’indicateurs sans filtre de confidentialité ?
 
       authorization_request/pro_connect_identity_provider:

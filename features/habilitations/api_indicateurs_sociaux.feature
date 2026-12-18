@@ -109,6 +109,28 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     Et la page contient "Le traitement des données"
     Et la page ne contient pas "données personnelles"
 
+  Scénario: Je vérifie le récapitulatif et confirme mes engagements
+    Quand je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
+    Et je renseigne les infos de bases du projet
+    Et je clique sur "Suivant"
+    Et je renseigne le cadre légal
+    Et je clique sur "Suivant"
+    Et je clique sur "Suivant"
+    Et je renseigne les infos concernant les données personnelles
+    Et je clique sur "Suivant"
+    Et je renseigne les informations des contacts RGPD
+    Et je renseigne les informations du contact métier
+    Et je clique sur "Suivant"
+    Alors la page contient "Durée de l’accès"
+    Et la page contient "24 mois"
+    Et la page contient "et des contraintes techniques et opérationnelles liées. Je les valide."
+    Et il y a un lien vers "https://data-dsn.beta.gouv.fr/documents/9/CGU_API_ISE.pdf"
+    Et la page contient "Je confirme avoir le pouvoir (direct ou par délégation) d’engager la responsabilité de mon organisation."
+    Et la page ne contient pas "est informé de ma demande"
+    Quand j'adhère aux conditions générales
+    Et je clique sur "Soumettre la demande d'habilitation"
+    Alors il y a un message d'erreur contenant "Vous devez acceptez les conditions générales avant de continuer"
+
   Scénario: Je soumets une demande d'habilitation valide
     * je démarre une nouvelle demande d'habilitation "API Indicateurs Sociaux Entreprises"
     * je renseigne les infos de bases du projet
@@ -128,6 +150,7 @@ Fonctionnalité: Soumission d'une demande d'habilitation API Indicateurs Sociaux
     * je clique sur "Suivant"
 
     * j'adhère aux conditions générales
+    * je coche "Je confirme avoir le pouvoir (direct ou par délégation) d’engager la responsabilité de mon organisation."
     * je clique sur "Soumettre la demande d'habilitation"
 
     Alors il y a un message de succès contenant "soumise avec succès"
