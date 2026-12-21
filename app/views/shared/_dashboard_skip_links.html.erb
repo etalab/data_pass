@@ -1,6 +1,7 @@
 <% content_for :skip_links do %>
   <%= skip_link('Aller aux demandes', 'tab-demandes') %>
   <%= skip_link('Aller aux habilitations', 'tab-habilitations') %>
+  <%= skip_link('Aller aux enregistrements', 'tab-enregistrements') if Array(@tabs).any? { |tab| tab.try(:id) == 'enregistrements' } %>
   <%= skip_link("Menu", "header") %>
   <%= skip_link("Pied de page", "footer") %>
 <% end %>

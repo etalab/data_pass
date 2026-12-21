@@ -1,0 +1,14 @@
+<section id="wallet-identity-overview" aria-labelledby="wallet-identity-overview-title">
+  <div id="wallet-identity-verification-summary" aria-live="polite">
+    <%= render Molecules::WalletRegistry::IdentityVerificationSummaryComponent.new(verification:) %>
+  </div>
+
+  <h2 class="fr-h4 fr-mb-1w wallet-identity-step-title" id="wallet-identity-overview-title" tabindex="-1" <%= 'autofocus' if params[:etape] %>><%= wallet_verification_step_label(:overview) %></h2>
+
+  <% if verification.editable? %>
+    <p class="fr-text--sm fr-mb-3w"><%= t('verification.wallet_registry_requests.identity_verification.intro', count: verification.points.size) %></p>
+  <% end %>
+
+  <%= render partial: 'verification/wallet_registry_requests/identity_rows', locals: { verification: } %>
+  <%= render partial: 'verification/wallet_registry_requests/identity_declaration', locals: { verification: } %>
+</section>

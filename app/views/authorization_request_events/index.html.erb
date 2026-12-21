@@ -3,5 +3,5 @@
 </h3>
 
 <ul class="authorization-request-events">
-  <%= render(Atoms::HistoricalAuthorizationRequestEventComponent.with_collection(@events)) %>
+  <%= render(Atoms::HistoricalAuthorizationRequestEventComponent.with_collection(@events, applicant_view: true)) %>
 </ul>
