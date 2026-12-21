@@ -48,12 +48,9 @@ données demandées (des `RulebookClaim`). La structure `Credential` de la TS5 v
 { "format": "mso_mdoc", "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" }, "claims": [{ "path": ["eu.europa.ec.eudi.pid.1", "family_name"] }] }
 ```
 
-`credential_for` relit le référentiel à chaque appel : une correction en place (un chemin, par
-exemple) change ce que déclarent les demandes. Avant l’inscription, c’est voulu, puisqu’un chemin
-corrigé est un bug corrigé. Après, l’enregistrement doit garder ce qui a été déclaré : il devra
-sauvegarder ses données au format de la TS5 v1.6.1 à l’inscription (DPP-297, RG3) et ne plus relire
-le référentiel. **Ce n’est pas encore fait** : tant que DPP-297 ne l’implémente pas, corriger un
-chemin dans le relevé change dans l’heure ce qu’une organisation déjà inscrite déclare demander.
+`credential_for` relit le référentiel à chaque appel. Cela ne change pas ce que déclare une demande :
+dès qu’une utilisation prévue demande une version (brouillon compris), ses formats, ses chemins et ses
+données sont figés. Une correction passe par une nouvelle version (voir plus bas).
 
 ## Sources et chargement
 
@@ -131,6 +128,10 @@ la base.
 3. Mettre à jour le bloc `source_details` (commit, date du relevé).
 4. Lancer `bundle exec rspec spec/models/wallet_registry spec/services/wallet_registry`.
 5. Déployer : le job recharge le relevé dans l’heure. Aucune migration à ajouter.
+
+Si une entrée du relevé modifie une version déjà demandée par une utilisation prévue, le job échoue
+à chaque heure et aucune autre mise à jour du relevé ne passe (l’import est une seule transaction).
+Publier alors la correction sous une nouvelle `version`, en remplaçant celle de l’entrée.
 
 ### Le relevé liste les versions en service
 
