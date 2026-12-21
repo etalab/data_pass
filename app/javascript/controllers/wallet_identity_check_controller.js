@@ -5,10 +5,9 @@ const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
 const CONFIRM_KEYS = [' ', 'Enter']
 
 export default class extends Controller {
-  static targets = ['result', 'reasonGroup', 'reason', 'silent', 'submit']
+  static targets = ['result', 'reason', 'silent', 'submit']
 
   connect () {
-    this.reasonGroupTarget.hidden = !this.nonConformingChecked()
     this.submitTarget.classList.add('fr-hidden')
     this.element.querySelector('textarea[autofocus]')?.focus()
   }
@@ -20,12 +19,10 @@ export default class extends Controller {
     this.conformingUnsaved = false
 
     if (event.target.value === 'conforming') {
-      this.reasonGroupTarget.hidden = true
       if (selectedWithArrowKey) this.conformingUnsaved = true
       else this.submit()
-    } else {
-      this.reasonGroupTarget.hidden = false
-      if (this.reasonTarget.value.trim()) this.submit({ silent: true })
+    } else if (this.reasonTarget.value.trim()) {
+      this.submit({ silent: true })
     }
   }
 

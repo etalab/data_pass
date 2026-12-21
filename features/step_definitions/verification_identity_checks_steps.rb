@@ -55,7 +55,7 @@ Quand('j’appuie sur Espace sur le choix « Conforme » du point {string}') do 
 end
 
 Alors('le point affiché est encore « À vérifier »') do
-  expect(page).to have_css('#tab-verification-panel section.wallet-identity-point .wallet-identity-point__head .fr-badge--info', text: 'À vérifier', visible: :all)
+  expect(page).to have_css('#tab-verification-panel section.wallet-identity-point [id$="-badge"] .fr-badge--info', text: 'À vérifier', visible: :all)
 end
 
 Alors('l’onglet « Vérification » liste les points {string}') do |labels|
@@ -76,7 +76,7 @@ Alors('tous les points sont « À vérifier »') do
 end
 
 Alors('le point {string} est « {}»') do |label, state|
-  expect(identity_point_section(label)).to have_css('.wallet-identity-point__head .fr-badge', exact_text: state.strip, visible: :all)
+  expect(identity_point_section(label)).to have_css('[id$="-badge"] .fr-badge', exact_text: state.strip, visible: :all)
 end
 
 Alors('le bilan des contrôles indique {string}') do |counts|
@@ -86,12 +86,12 @@ end
 
 Alors('les points portent les badges de source suivants :') do |table|
   table.hashes.each do |row|
-    expect(identity_point_section(row['Point'])).to have_css('.wallet-identity-facts .fr-badge', exact_text: row['Source'], visible: :all)
+    expect(identity_point_section(row['Point'])).to have_css('dl .fr-badge', exact_text: row['Source'], visible: :all)
   end
 end
 
 Alors('le point {string} porte le badge de source {string}') do |label, source|
-  expect(identity_point_section(label)).to have_css('.wallet-identity-facts .fr-badge', exact_text: source, visible: :all)
+  expect(identity_point_section(label)).to have_css('dl .fr-badge', exact_text: source, visible: :all)
 end
 
 Alors('le point {string} affiche {string}') do |label, text|
@@ -188,7 +188,7 @@ Alors('l’étape courante du menu est {string}') do |label|
 end
 
 Alors('la légende du menu indique {string}') do |entries|
-  legend = all('#tab-verification-panel .wallet-identity-legend li', visible: :all).map { |entry| entry.text(:all).strip }
+  legend = all('#tab-verification-panel nav.fr-sidemenu ul[aria-hidden="true"] li', visible: :all).map { |entry| entry.text(:all).strip }
 
   expect(legend).to eq(entries.split(', '))
 end
