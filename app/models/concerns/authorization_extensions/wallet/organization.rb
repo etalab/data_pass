@@ -17,6 +17,8 @@ module AuthorizationExtensions::Wallet::Organization
     add_attribute :wallet_support_phone
     add_attribute :wallet_not_registered_elsewhere, type: :boolean
 
+    store_accessor :data, :wallet_organization_identifier
+
     before_validation :normalize_wallet_support_phone, prepend: true
 
     with_options if: -> { need_complete_validation?(:wallet_organization) } do

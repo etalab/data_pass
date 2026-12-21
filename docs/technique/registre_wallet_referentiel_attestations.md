@@ -48,12 +48,9 @@ données demandées (des `RulebookClaim`). La structure `Credential` de la TS5 v
 { "format": "mso_mdoc", "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" }, "claims": [{ "path": ["eu.europa.ec.eudi.pid.1", "family_name"] }] }
 ```
 
-`credential_for` relit le référentiel à chaque appel : une correction en place (un chemin, par
-exemple) change ce que déclarent les demandes. Avant l’inscription, c’est voulu, puisqu’un chemin
-corrigé est un bug corrigé. Après, l’enregistrement doit garder ce qui a été déclaré : il devra
-sauvegarder ses données au format de la TS5 v1.6.1 à l’inscription (DPP-297, RG3) et ne plus relire
-le référentiel. **Ce n’est pas encore fait** : tant que DPP-297 ne l’implémente pas, corriger un
-chemin dans le relevé change dans l’heure ce qu’une organisation déjà inscrite déclare demander.
+`credential_for` relit le référentiel à chaque appel. Cela ne change pas ce que déclare une demande :
+dès qu’une utilisation prévue demande une version (brouillon compris), ses formats, ses chemins et ses
+données sont figés. Une correction passe par une nouvelle version (voir plus bas).
 
 ## Sources et chargement
 
@@ -132,6 +129,10 @@ la base.
 4. Lancer `bundle exec rspec spec/models/wallet_registry spec/services/wallet_registry`.
 5. Déployer : le job recharge le relevé dans l’heure. Aucune migration à ajouter.
 
+Si une entrée du relevé modifie une version déjà demandée par une utilisation prévue, le job échoue
+à chaque heure et aucune autre mise à jour du relevé ne passe (l’import est une seule transaction).
+Publier alors la correction sous une nouvelle `version`, en remplaçant celle de l’entrée.
+
 ### Le relevé liste les versions en service
 
 Le relevé ne contient que les versions en service, une par rulebook : l’import refuse un relevé où
@@ -142,13 +143,23 @@ service. Le relevé déployé fait donc foi, y compris après le retour à une r
 - **Nouvelle version publiée par la Commission** : remplacer la `version` de l’entrée, puis relire
   chaque tableau d’encodage. L’ancienne version reste en base, retirée du catalogue ; les demandes
   qui la référencent la gardent.
-- **Correction de notre côté** (libellé, description, mots-clés, chemin d’une donnée) : modifier
-  l’entrée existante, sans changer sa `version`. L’import met à jour la même ligne.
+- **Correction de notre côté** : tant qu’aucune utilisation prévue ne demande la version, modifier
+  l’entrée existante, sans changer sa `version` ; l’import met à jour la même ligne. Dès qu’une
+  utilisation (brouillon compris) la demande, la version est figée et il faut publier une nouvelle
+  version.
 
-L’import supprime les données retirées d’une entrée, y compris quand une correction change leur
-`id`. Une donnée qu’une utilisation a sélectionnée ne peut pas être supprimée : la clé étrangère de
-l’utilisation l’interdit, l’import échoue et le relevé entier reste tel qu’il était. Il faut alors
-décider quoi faire des demandes concernées avant de rejouer l’import.
+Une version demandée refuse tout changement de ce que l’organisation accepte ou de ce que la fiche
+publie : `name`, `category`, `version_label`, les formats d’un rulebook ; `identifier`, `label`,
+`requirement`, `group_name`, `description`, `position` et les chemins d’une donnée ; et l’ajout ou
+la suppression d’une donnée ou de la version. Restent modifiables `keywords`, `documentation_url`,
+`schema_uri`, `provisional`, `provisional_note`, `source_details` et `retired_at`. La règle est dans
+les modèles : l’import, la console et les seeds la respectent de la même façon. L’import lève
+`WalletRegistry::RequestedVersionFrozen`, qui nomme le rulebook, sa version et ce qui a changé, et
+le relevé entier reste tel qu’il était.
+
+Rejouer le même relevé ne change rien et passe. Un relevé qui modifie une version demandée échoue :
+publier une nouvelle version, et décider ensuite quoi faire des utilisations restées sur l’ancienne
+(le parcours de passage à la nouvelle version relève du ticket sur le cycle de vie).
 
 Ce relevé manuel est une solution de repli, en attendant une adresse publique pour l’API du
 catalogue.

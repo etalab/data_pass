@@ -11,6 +11,7 @@ class SubmitAuthorizationRequest < ApplicationOrganizer
 
   organize AssignParamsToAuthorizationRequest,
     AssignIdentityToAuthorizationRequest,
+    AssignWalletOrganizationIdentifier,
     CreateAuthorizationRequestChangelog,
     ExecuteAuthorizationRequestTransitionWithCallbacks,
     RunMalwareScanOnDocuments
