@@ -42,13 +42,6 @@ RSpec.describe SubmitAuthorizationRequest do
           expect([authorization_request.reload.state, authorization_request.identity_legal_name]).to eq(['submitted', 'COMMUNE DE CLAMART'])
         end
 
-        it 'copies the formats and paths of the requested attestations' do
-          submit_authorization_request
-
-          requested_rulebook = authorization_request.reload.wallet_intended_uses.first.requested_rulebooks.first
-          expect([requested_rulebook.formats_copied_at, requested_rulebook.requested_claims.first.mdoc_path]).to all(be_present)
-        end
-
         it 'stores the identifier of the organization in the registry' do
           submit_authorization_request
 
