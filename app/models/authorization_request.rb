@@ -424,6 +424,10 @@ class AuthorizationRequest < ApplicationRecord
     %w[draft changes_requested].include?(state)
   end
 
+  def read_only_summary?
+    false
+  end
+
   def editable_by_applicant?
     filling?
   end

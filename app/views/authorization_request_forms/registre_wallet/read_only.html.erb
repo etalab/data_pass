@@ -1,0 +1,30 @@
+<% set_title! t('page_titles.authorization_request_summary', definition_name: @authorization_request.definition.name) %>
+
+<% content_for :skip_links do %>
+  <%= skip_link(t('wallet_registry_request.skip_to_content'), 'wallet-registry-request') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<div class="fr-background-alt--blue-france">
+  <div class="authorization-request-form-header" id="wallet-registry-request-header">
+    <div class="fr-container">
+      <%= render partial: 'shared/alerts' %>
+
+      <h1 class="authorization-request-form-header__name"><%= @authorization_request.form.name %></h1>
+      <p class="authorization-request-form-header__kind fr-text--bold fr-mb-2w"><%= t('wallet_registry_request.subtitle') %></p>
+
+      <div class="authorization-request-form-header__badges">
+        <div class="fr-badge-group">
+          <span class="fr-badge fr-badge--no-icon authorization-request-id-badge"><%= t('authorization_request.badge', formatted_id: @authorization_request.formatted_id) %></span>
+          <%= @authorization_request.status_badge %>
+        </div>
+        <% if @authorization_request.last_submitted_at.present? %>
+          <p class="fr-text--sm fr-mb-0 fr-mt-1w"><%= t('wallet_registry_request.submitted_on', date: l(@authorization_request.last_submitted_at.to_date)) %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%= render partial: 'wallet_registry/requests/tabs', locals: { authorization_request: @authorization_request, events: @authorization_request.recent_events, audience: :applicant, verification_notice: @authorization_request.submitted? } %>
+</div>
