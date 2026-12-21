@@ -1,0 +1,9 @@
+Recette sandbox : recette/2026-12-21-4
+Base : develop @ e7d9d19b9
+
+2026-12-21 19:04 - construction
+  DPP-470    #1946   3efc6942b  feature/dpp-470-recette-mettre-longlet-verification-sur-deux
+  DPP-454    #1957   7f875f2e0  feature/dpp-454-recette-corriger-les-donnees-de-recette-du-verificateur
+  DPP-491    #1956   e68ef3f55  feature/dpp-491-ts-reserver-aux-environnements-de-recette
+  DPP-272    #1955   68045bc5e  feature/dpp-272-us-consulter-sa-demande-denregistrement
+  DPP-487    #1950   f3cc1a46c  feature/dpp-487-ts-preparer-les-donnees-de-la-fiche-ts5-du
