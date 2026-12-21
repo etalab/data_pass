@@ -132,44 +132,8 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
   }
 }
 
-.wallet-identity-point__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
 .wallet-identity-step-title:focus {
   outline: none;
-}
-
-.wallet-identity-facts {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 1rem 1.5rem;
-  margin: 0 0 2rem;
-  padding: 1.5rem 0 0;
-  border-top: 1px solid var(--border-default-grey);
-}
-
-.wallet-identity-facts__row {
-  display: contents;
-}
-
-.wallet-identity-facts__row[hidden] {
-  display: none;
-}
-
-.wallet-identity-facts dt {
-  font-size: 0.875rem;
-  color: var(--text-mention-grey);
-}
-
-.wallet-identity-facts dd {
-  margin: 0;
-  padding: 0;
-  overflow-wrap: anywhere;
 }
 
 .wallet-identity-menu__link.fr-sidemenu__link {
@@ -177,35 +141,4 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-}
-
-.wallet-identity-legend {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0 1rem;
-}
-
-.wallet-identity-legend li {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  color: var(--text-mention-grey);
-}
-
-.wallet-identity-navigation,
-.wallet-identity-declaration {
-  border-top: 1px solid var(--border-default-grey);
-}
-
-@media (max-width: 575px) {
-  .wallet-identity-facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-  }
-
-  .wallet-identity-facts dd {
-    margin-bottom: 0.75rem;
-  }
 }

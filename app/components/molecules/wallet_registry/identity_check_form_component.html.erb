@@ -1,5 +1,5 @@
 <%= form_with model: check, scope: :identity_check, url: form_url, method: :post, namespace: form_namespace, builder: DsfrFormBuilder,
-      data: { controller: 'wallet-identity-check', action: 'turbo:submit-end->wallet-identity-check#finished click@document->wallet-identity-check#leave:capture' } do |f| %>
+      data: { controller: 'wallet-identity-check show-and-hide', show_and_hide_targets_value: "##{form_namespace}-reason", action: 'turbo:submit-end->wallet-identity-check#finished click@document->wallet-identity-check#leave:capture' } do |f| %>
   <%= f.hidden_field :point %>
   <%= f.hidden_field :fingerprint, value: point.fingerprint %>
   <input type="hidden" name="silent" value="1" disabled data-wallet-identity-check-target="silent">
@@ -8,7 +8,7 @@
     <legend class="fr-fieldset__legend" id="<%= form_namespace %>-result-legend"><%= t('.legend') %></legend>
     <% %w[conforming non_conforming].each do |result| %>
       <%= f.dsfr_radio_option :result, result, radio_group_class: 'fr-radio-rich', required: false,
-            input_options: { autofocus: autofocus_result?(result), data: { action: 'wallet-identity-check#choose keydown->wallet-identity-check#navigate', wallet_identity_check_target: 'result' } } do %>
+            input_options: { autofocus: autofocus_result?(result), data: { action: 'wallet-identity-check#choose keydown->wallet-identity-check#navigate click->show-and-hide#trigger', show_and_hide_target_param: (result == 'non_conforming' ? "##{form_namespace}-reason" : '#none'), wallet_identity_check_target: 'result' } } do %>
         <%= t(".#{result}") %>
         <span class="fr-hint-text"><%= t(".#{result}_hint") %></span>
       <% end %>
@@ -22,7 +22,7 @@
     <% end %>
   </fieldset>
 
-  <div data-wallet-identity-check-target="reasonGroup">
+  <div id="<%= form_namespace %>-reason" class="<%= 'fr-hidden' unless reason_shown? %>" aria-hidden="<%= !reason_shown? %>">
     <%= f.dsfr_text_area :reason, required: false, hint_text: t('.reason_hint'), rows: 3, autofocus: autofocus_reason?,
           data: { wallet_identity_check_target: 'reason', action: 'change->wallet-identity-check#saveReason' } %>
     <%= f.button t('.submit'), type: :submit, class: 'fr-btn fr-btn--secondary fr-btn--sm', data: { wallet_identity_check_target: 'submit' } %>

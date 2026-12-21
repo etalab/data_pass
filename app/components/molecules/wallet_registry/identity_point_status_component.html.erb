@@ -2,10 +2,10 @@
 <% when 'badge' %>
   <div id="<%= dom_id %>"><p class="<%= badge_class %>"><%= t("molecules.wallet_registry.identity_point_component.states.#{point.state}") %></p></div>
 <% when 'result' %>
-  <%= tag.div(id: dom_id, class: 'wallet-identity-facts__row', hidden: check.nil?) do %>
+  <%= tag.div(id: dom_id, class: ['fr-grid-row fr-grid-row--gutters', ('fr-hidden' if check.nil?)]) do %>
     <% if check %>
-      <dt><%= t('molecules.wallet_registry.identity_point_component.checked_by_title') %></dt>
-      <dd>
+      <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('molecules.wallet_registry.identity_point_component.checked_by_title') %></dt>
+      <dd class="fr-col-12 fr-col-sm-9 fr-ml-0">
         <p class="fr-mb-0"><%= t('molecules.wallet_registry.identity_point_component.human_rule') %> <strong><%= result_label %></strong></p>
         <p class="fr-text--xs fr-mb-0"><%= author_and_time %></p>
       </dd>
