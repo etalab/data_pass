@@ -8,6 +8,6 @@ class Verification::WalletRegistryPolicy < ApplicationPolicy
   end
 
   def register?
-    user.verifier?
+    user.verifier? && FeatureFlag.enabled?(:wallet_registry_verifier_decisions)
   end
 end
