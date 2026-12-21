@@ -17,9 +17,12 @@ export default class extends Controller {
     const selectedWithArrowKey = this.arrowKeyPressed
     this.arrowKeyPressed = false
 
+    this.conformingUnsaved = false
+
     if (event.target.value === 'conforming') {
       this.reasonGroupTarget.hidden = true
-      if (!selectedWithArrowKey) this.submit()
+      if (selectedWithArrowKey) this.conformingUnsaved = true
+      else this.submit()
     } else {
       this.reasonGroupTarget.hidden = false
       if (this.reasonTarget.value.trim()) this.submit({ silent: true })
@@ -43,7 +46,7 @@ export default class extends Controller {
     const link = event.target.closest('#wallet-identity-verification a[href*="etape="]')
     if (!link) return
 
-    if (!this.saving && this.reasonMissing()) this.submit()
+    if (!this.saving && (this.conformingUnsaved || this.reasonMissing())) this.submit()
     if (!this.saving) return
 
     event.preventDefault()
@@ -60,6 +63,7 @@ export default class extends Controller {
 
   submit ({ silent = false } = {}) {
     this.saving = true
+    this.conformingUnsaved = false
     this.silentTarget.disabled = !silent
     this.element.requestSubmit()
   }
