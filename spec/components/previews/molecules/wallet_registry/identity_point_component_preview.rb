@@ -28,7 +28,7 @@ class Molecules::WalletRegistry::IdentityPointComponentPreview < ApplicationPrev
     verification = verification_for(CLAMART_SIRET, wallet_website_url: 'https://www.clamart.fr')
     check = verifier_check(:website, 'non_conforming', reason: 'Le site ne mentionne pas la commune et imite celui d’une autre mairie.')
 
-    render Molecules::WalletRegistry::IdentityPointComponent.new(point: point_of(verification, :website, check:), verification:)
+    render_component(verification, point_of(verification, :website, check:))
   end
 
   # @label 5. Motif manquant : erreur reliée au champ
@@ -36,19 +36,23 @@ class Molecules::WalletRegistry::IdentityPointComponentPreview < ApplicationPrev
     verification = verification_for(CLAMART_SIRET)
     failed_check = WalletRegistry::IdentityCheck.new(authorization_request: verification.authorization_request, point: 'website', result: 'non_conforming', fingerprint: point_of(verification, :website).fingerprint).tap(&:validate)
 
-    render Molecules::WalletRegistry::IdentityPointComponent.new(point: point_of(verification, :website), verification:, identity_check: failed_check)
+    render_component(verification, point_of(verification, :website), failed_check)
   end
 
   # @label 6. Après l’inscription : lecture seule
   def after_decision
     verification = verification_for(CLAMART_SIRET, state: 'validated')
 
-    render Molecules::WalletRegistry::IdentityPointComponent.new(point: point_of(verification, :legal_name, check: verifier_check(:legal_name, 'conforming')), verification:)
+    render_component(verification, point_of(verification, :legal_name, check: verifier_check(:legal_name, 'conforming')))
   end
 
   private
 
   def render_point(verification, key)
-    render Molecules::WalletRegistry::IdentityPointComponent.new(point: point_of(verification, key), verification:)
+    render_component(verification, point_of(verification, key))
+  end
+
+  def render_component(verification, point, check = point.check || WalletRegistry::IdentityCheck.new(point: point.key))
+    render Molecules::WalletRegistry::IdentityPointComponent.new(point:, verification:, check:)
   end
 end
