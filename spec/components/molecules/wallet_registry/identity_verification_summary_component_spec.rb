@@ -13,8 +13,19 @@ RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, 
     expect(rendered).to have_css('.fr-alert--info', text: '0 conforme, 0 non conforme, 8 à vérifier')
   end
 
+  context 'when the decisions of the verifier are not open' do
+    before { check('website', 'non_conforming', 'Site d’hameçonnage') }
+
+    it 'points to the non conforming step but not to the decision' do
+      expect(rendered).to have_link('Site internet', href: /etape=website/)
+      expect(rendered).to have_no_link('Passez à la décision')
+      expect(rendered.text).not_to include('rejeter')
+    end
+  end
+
   context 'with a non conforming point' do
     before do
+      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
       check('legal_name', 'conforming')
       check('website', 'non_conforming', 'Site d’hameçonnage')
     end
@@ -27,7 +38,10 @@ RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, 
   end
 
   context 'when every point is conforming' do
-    before { WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') } }
+    before do
+      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
+      WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') }
+    end
 
     it { expect(rendered).to have_css('.fr-alert--success', text: '8 conformes, 0 non conforme, 0 à vérifier') }
   end
