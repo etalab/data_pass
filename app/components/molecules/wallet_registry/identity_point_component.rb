@@ -3,10 +3,10 @@ class Molecules::WalletRegistry::IdentityPointComponent < ApplicationComponent
   STATE_BADGES = { to_verify: :info, conforming: :success, non_conforming: :error }.freeze
   ORGANIZATION_LINKED_POINTS = %i[legal_name siren].freeze
 
-  def initialize(point:, verification:, identity_check: nil, focus: false)
+  def initialize(point:, verification:, check: nil, focus: false)
     @point = point
     @verification = verification
-    @identity_check = identity_check
+    @check = check
     @focus = focus
   end
 
@@ -25,13 +25,9 @@ class Molecules::WalletRegistry::IdentityPointComponent < ApplicationComponent
 
   private
 
-  attr_reader :point, :verification, :focus
+  attr_reader :point, :verification, :check, :focus
 
   delegate :authorization_request, :siret, to: :verification
-
-  def identity_check
-    @identity_check || point.check || WalletRegistry::IdentityCheck.new(point: point.key)
-  end
 
   def point_label
     t(".labels.#{point.key}")
@@ -77,33 +73,5 @@ class Molecules::WalletRegistry::IdentityPointComponent < ApplicationComponent
     safety_state = point.proof.malware_scan&.safety_state || 'absent'
 
     tag.p(t("malware_scan.label.#{safety_state}"), class: "fr-badge fr-badge--sm fr-badge--#{t("malware_scan.badge_class.#{safety_state}")} fr-ml-1w")
-  end
-
-  def form_url
-    helpers.verification_wallet_registry_request_identity_checks_path(authorization_request)
-  end
-
-  def result_errors
-    identity_check.errors.full_messages_for(:result)
-  end
-
-  def result_fieldset_class
-    ['fr-fieldset fr-mt-2w', result_errors.any? ? 'fr-fieldset--error' : nil].compact.join(' ')
-  end
-
-  def result_fieldset_labelledby
-    ["#{form_namespace}-result-legend", result_errors.any? ? "#{form_namespace}-result-messages" : nil].compact.join(' ')
-  end
-
-  def autofocus_reason?
-    focus && identity_check.errors.include?(:reason)
-  end
-
-  def autofocus_result?(result)
-    focus && !autofocus_reason? && result == (identity_check.result || 'conforming')
-  end
-
-  def form_namespace
-    self.class.dom_id(point.key)
   end
 end

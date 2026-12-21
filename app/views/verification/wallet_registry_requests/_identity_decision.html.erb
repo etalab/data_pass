@@ -12,7 +12,7 @@
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
       <p>
         <%= t("verification.wallet_registry_requests.identity_verification.decision.done.#{verification.authorization_request.state}", default: :'verification.wallet_registry_requests.identity_verification.decision.done.default') %>
-        <%= link_to t('verification.wallet_registry_requests.identity_verification.decision.back'), verification_wallet_registry_requests_path, class: 'fr-link' %>
+        <%= link_to t('verification.wallet_registry_requests.identity_verification.decision.back'), verification_wallet_registry_path, class: 'fr-link' %>
       </p>
     </div>
   <% end %>

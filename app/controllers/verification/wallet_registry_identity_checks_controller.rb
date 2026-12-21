@@ -10,7 +10,6 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
 
     @authorization_request = AuthorizationRequest::RegistreWallet.submitted_at_least_once.find(params.expect(:wallet_registry_request_id))
     organizer = record_identity_check
-    @steps = WalletRegistry::VerificationSteps.new(@identity_check.point)
 
     respond_to do |format|
       format.turbo_stream { render status: organizer.success? ? :ok : :unprocessable_content }
@@ -23,7 +22,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
   def record_identity_check
     organizer = RecordWalletIdentityCheck.call(authorization_request: @authorization_request, user: current_user, identity_check_params:)
     @identity_check = organizer.wallet_identity_check
-    @verification = WalletRegistry::RequestVerification.new(@authorization_request)
+    @tab = WalletRegistry::VerificationTab.new(@authorization_request, step: @identity_check.point, rejected_check: (@identity_check unless @identity_check.persisted?))
     @history_entries = WalletRegistry::RequestHistory.new(@authorization_request).entries
     organizer
   end
@@ -38,7 +37,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
 
   def render_page_with_errors
     error_message_for(@identity_check, title: t('verification.wallet_registry_identity_checks.create.error.title'))
-    prepare_wallet_registry_request_page(@authorization_request, selected_tab: :verification, step: @identity_check.point, failed_identity_check: @identity_check)
+    prepare_wallet_registry_request_page(@authorization_request, selected_tab: :verification, step: @identity_check.point, rejected_check: @identity_check)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
   end
