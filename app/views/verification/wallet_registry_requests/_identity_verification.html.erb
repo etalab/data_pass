@@ -1,3 +1,5 @@
+<% verification = tab.verification %>
+<% steps = tab.steps %>
 <div id="wallet-identity-verification">
   <% if !verification.editable? && steps.current != :decision %>
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w">
@@ -17,7 +19,7 @@
       <% when :decision %>
         <%= render partial: 'verification/wallet_registry_requests/identity_decision', locals: { verification: } %>
       <% else %>
-        <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point: verification.point_for(steps.current), verification:, identity_check: local_assigns[:failed_identity_check]) %>
+        <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point: tab.current_point, verification:, check: tab.check_in_form(tab.current_point)) %>
       <% end %>
 
       <%= render partial: 'verification/wallet_registry_requests/identity_step_navigation', locals: { verification:, steps: } %>
