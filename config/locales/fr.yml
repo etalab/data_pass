@@ -90,6 +90,7 @@ fr:
     status_by_definition:
       registre_wallet:
         submitted: En cours de vérification
+        validated: Inscrit
     reopening: Mise à jour
     stage:
       sandbox: Bac à sable
@@ -284,11 +285,15 @@ fr:
           title: Les demandes en cours
         habilitations:
           title: Les habilitations délivrées
+        enregistrements:
+          title: Les enregistrements
       empty_states:
         demandes:
           message: "Vous n’avez pas encore de demandes en cours"
         habilitations:
           message: "Vous n’avez pas encore d’habilitations"
+        enregistrements:
+          message: "Vous n’avez pas encore d’enregistrements"
         common:
           request_data_access: "Demander un accès à des données"
           dataservices_url: "https://www.data.gouv.fr/fr/dataservices"
@@ -297,6 +302,8 @@ fr:
           message: "Nous n’avons pas trouvé de demande avec les filtres que vous avez sélectionnés"
         habilitations:
           message: "Nous n’avons pas trouvé d’habilitation avec les filtres que vous avez sélectionnés"
+        enregistrements:
+          message: "Nous n’avons pas trouvé d’enregistrement avec les filtres que vous avez sélectionnés"
       lists:
         refused_title: Demandes refusées
         draft_title: Demandes en brouillon
@@ -306,14 +313,18 @@ fr:
         revoked_title: Habilitations révoquées
         by_definition:
           registre_wallet:
+            active_title: Enregistrements actifs
+            revoked_title: Enregistrements révoqués
             pending_title: Demandes en cours de vérification
             pending_mixed_title: Demandes en cours d’instruction ou de vérification
       search:
         main_input:
           label_demandes: Rechercher dans toutes les demandes
           label_habilitations: Rechercher dans toutes les habilitations
+          label_enregistrements: Rechercher dans tous les enregistrements
           placeholder_demandes: Rechercher par intitulé, numéro de demandes...
           placeholder_habilitations: Rechercher par intitulé, numéro d'habilitation...
+          placeholder_enregistrements: Rechercher par service, numéro d’enregistrement...
         status:
             label: Filtrer par statut
             options:

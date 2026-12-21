@@ -16,6 +16,8 @@ Rails.application.routes.draw do
   get '/tableau-de-bord', to: 'dashboard#index', as: :dashboard
   get '/tableau-de-bord/:id', to: 'dashboard#show', as: :dashboard_show
 
+  get '/enregistrements/:id', to: 'wallet_registrations#show', as: :wallet_registration
+
   get '/compte', to: 'profile#edit', as: :profile
   patch '/compte', to: 'profile#update'
 
@@ -140,6 +142,9 @@ Rails.application.routes.draw do
 
   namespace :verification do
     get 'registre-wallet', to: 'wallet_registry#show', as: :wallet_registry
+    get 'registre-wallet/:id', to: 'wallet_registry_requests#show', as: :wallet_registry_request
+    post 'registre-wallet/:wallet_registry_request_id/controles', to: 'wallet_registry_identity_checks#create', as: :wallet_registry_request_identity_checks
+    post 'registre-wallet/:wallet_registry_request_id/inscription', to: 'wallet_registry_registrations#create', as: :wallet_registry_request_registration
   end
 
   namespace :instruction do

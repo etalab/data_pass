@@ -94,6 +94,10 @@ Quand('ma certification de dirigeant est retirée') do
   current_user!.organizations_users.find_each { |organizations_user| organizations_user.update!(dirigeant_verified_at: nil) }
 end
 
+Quand('ma certification de dirigeant date de la semaine dernière') do
+  current_user!.organizations_users.certified_dirigeant.find_each { |organizations_user| organizations_user.update!(dirigeant_verified_at: 1.week.ago) }
+end
+
 Quand('je reprends mon brouillon du registre wallet') do
   visit authorization_request_form_path(form_uid: 'registre-wallet', id: AuthorizationRequest::RegistreWallet.last.id)
 end

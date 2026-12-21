@@ -17,4 +17,23 @@ class WalletRegistryMailer < ApplicationMailer
       subject: t('.subject', organization_name: @authorization_request.wallet_organization_name)
     )
   end
+
+  def registration
+    prepare_registration
+
+    mail(to: @authorization_request.applicant.email, subject: t('.subject'))
+  end
+
+  def registration_to_data_protection_officer
+    prepare_registration
+
+    mail(to: @authorization_request.delegue_protection_donnees_email, subject: t('.subject'))
+  end
+
+  private
+
+  def prepare_registration
+    @authorization_request = params[:authorization_request].decorate
+    @support_email = @authorization_request.definition.support_email
+  end
 end
