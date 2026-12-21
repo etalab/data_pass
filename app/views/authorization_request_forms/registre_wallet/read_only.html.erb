@@ -26,5 +26,5 @@
     </div>
   </div>
 
-  <%= render partial: 'wallet_registry/requests/tabs', locals: { authorization_request: @authorization_request, events: @events, audience: :applicant } %>
+  <%= render partial: 'wallet_registry/requests/tabs', locals: { authorization_request: @authorization_request, events: @authorization_request.recent_events, audience: :applicant, verification_notice: @authorization_request.submitted? } %>
 </div>
