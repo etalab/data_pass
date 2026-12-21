@@ -18,6 +18,10 @@ class Molecules::WalletRegistry::IdentityCheckFormComponent < ApplicationCompone
     Molecules::WalletRegistry::IdentityPointComponent.dom_id(point.key)
   end
 
+  def reason_shown?
+    check.result == 'non_conforming'
+  end
+
   def result_errors
     check.errors.full_messages_for(:result)
   end
