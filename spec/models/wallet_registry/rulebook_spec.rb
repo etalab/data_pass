@@ -80,4 +80,40 @@ RSpec.describe WalletRegistry::Rulebook do
       expect(described_class.available.search('').count).to eq(2)
     end
   end
+
+  describe 'a version requested by an intended use' do
+    before do
+      use = create(:authorization_request, :registre_wallet, fill_all_attributes: true).wallet_intended_uses.first
+      use.add_rulebook(pid).claim_ids = claims_of(pid, 'family_name').ids
+      use.save!
+    end
+
+    it 'refuses to change its name, and says that a new version must be published' do
+      expect { pid.update!(name: 'Autre nom') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /pid v.*\(name\).*nouvelle version/)
+    end
+
+    it 'refuses to change what identifies it' do
+      expect { pid.update!(version: '2.0') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(version\)/)
+    end
+
+    it 'refuses to change its formats' do
+      expect { pid.update!(format_mdoc_doctype: 'eu.europa.ec.eudi.pid.2') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(format_mdoc_doctype\)/)
+    end
+
+    it 'still lets the catalog retire it, correct its documentation and keywords' do
+      pid.update!(retired_at: Time.current, keywords: 'identité', documentation_url: 'https://example.fr/pid', provisional_note: 'Mise à jour')
+
+      expect(pid.reload.retired_at).to be_present
+    end
+
+    it 'cannot be deleted' do
+      expect { pid.destroy! }.to raise_error(WalletRegistry::RequestedVersionFrozen)
+    end
+  end
+
+  describe 'a version nobody requested' do
+    it 'can still be corrected in place' do
+      expect { pid.update!(name: 'PID corrigé') }.not_to raise_error
+    end
+  end
 end
