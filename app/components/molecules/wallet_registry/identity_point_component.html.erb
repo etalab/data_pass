@@ -1,16 +1,18 @@
 <section id="<%= self.class.dom_id(point.key) %>" class="wallet-identity-point" aria-labelledby="<%= self.class.dom_id(point.key) %>-title">
-  <div class="wallet-identity-point__head fr-mb-3w">
-    <div>
+  <div class="fr-grid-row fr-grid-row--middle fr-mb-3w">
+    <div class="fr-col">
       <h3 class="fr-h4 fr-mb-0 wallet-identity-step-title" id="<%= self.class.dom_id(point.key) %>-title" tabindex="-1" <%= 'autofocus' unless focus || check&.errors&.any? %>><%= point_label %></h3>
       <p class="fr-text--sm fr-mb-0"><%= t('.annex_point', number: point.annex_number) %></p>
     </div>
-    <%= render status(:badge) %>
+    <div class="fr-col-auto fr-ml-2w"><%= render status(:badge) %></div>
   </div>
 
-  <dl class="wallet-identity-facts">
-    <div class="wallet-identity-facts__row">
-      <dt><%= t('.value_title') %></dt>
-      <dd>
+  <hr class="fr-hr fr-mb-3w">
+
+  <dl class="fr-mb-4w">
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('.value_title') %></dt>
+      <dd class="fr-col-12 fr-col-sm-9 fr-ml-0">
         <%= displayed_value %>
         <span class="<%= source_badge_class %>"><%= t(".sources.#{point.source}") %></span>
       </dd>
@@ -19,21 +21,21 @@
     <%= render status(:result) %>
 
     <% if point.check&.non_conforming? && !verification.editable? %>
-      <div class="wallet-identity-facts__row">
-        <dt><%= t('.reason_title') %></dt>
-        <dd><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('.reason_title') %></dt>
+        <dd class="fr-col-12 fr-col-sm-9 fr-ml-0"><%= simple_format(point.check.reason, {}, wrapper_tag: 'span') %></dd>
       </div>
     <% end %>
 
-    <div class="wallet-identity-facts__row">
-      <dt><%= t('.why_title') %></dt>
-      <dd><%= t('.why') %></dd>
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('.why_title') %></dt>
+      <dd class="fr-col-12 fr-col-sm-9 fr-ml-0"><%= t('.why') %></dd>
     </div>
 
     <% if point.proof %>
-      <div class="wallet-identity-facts__row">
-        <dt><%= t('.proof_title') %></dt>
-        <dd>
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('.proof_title') %></dt>
+        <dd class="fr-col-12 fr-col-sm-9 fr-ml-0">
           <% if point.proof.unsafe? %>
             <a aria-disabled="true"><%= point.proof.filename %></a>
           <% else %>
@@ -46,9 +48,9 @@
       </div>
     <% end %>
 
-    <div class="wallet-identity-facts__row">
-      <dt><%= t('.help_title') %></dt>
-      <dd>
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <dt class="fr-col-12 fr-col-sm-3 fr-text--sm fr-text-mention--grey"><%= t('.help_title') %></dt>
+      <dd class="fr-col-12 fr-col-sm-9 fr-ml-0">
         <p class="fr-mb-1v"><%= help_text %></p>
         <% if help_link %>
           <% link_label, link_url = help_link %>
