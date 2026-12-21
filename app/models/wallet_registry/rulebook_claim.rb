@@ -7,14 +7,16 @@ class WalletRegistry::RulebookClaim < ApplicationRecord
 
   belongs_to :rulebook, class_name: 'WalletRegistry::Rulebook', inverse_of: :claims
 
-  delegate :requested_version?, to: :rulebook
-
   validates :identifier, presence: true, uniqueness: { scope: :rulebook_id }
   validates :label, :group_name, :position, presence: true
   validates :requirement, inclusion: { in: REQUIREMENTS }
 
   def may_be_missing?
     requirement != 'mandatory'
+  end
+
+  def requested_version?
+    WalletRegistry::IntendedUseRulebook.exists?(rulebook_id: [rulebook_id, rulebook_id_in_database].compact)
   end
 
   private
