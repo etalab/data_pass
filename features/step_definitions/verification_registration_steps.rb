@@ -2,6 +2,14 @@ def identity_point_key(label)
   I18n.t('molecules.wallet_registry.identity_point_component.labels').key(label).to_s
 end
 
+Sachantque('les décisions du vérificateur du registre wallet sont ouvertes') do
+  Setting.set(:wallet_registry_verifier_decisions_open, 'true')
+end
+
+After('@decisions_ouvertes') do
+  Setting.invalidate_cache!
+end
+
 def registration_decision
   find_by_id('wallet-registration-decision', visible: :all)
 end
