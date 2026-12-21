@@ -5,7 +5,7 @@ class AuthorizationsSearchEngineBuilder < AbstractSearchEngineBuilder
 
     mentions_items = AuthorizationsMentionsQuery
       .new(user)
-      .perform(Authorization.all)
+      .perform(authorization_class.all)
 
     base_items = base_items.or(mentions_items)
     base_items = base_items.where(authorization_request_class: subdomain_types) if subdomain_types.present?
@@ -14,6 +14,10 @@ class AuthorizationsSearchEngineBuilder < AbstractSearchEngineBuilder
   end
 
   private
+
+  def authorization_class
+    params[:authorization_class] || Authorization
+  end
 
   def filter_by_applicant(base_items)
     base_items.joins(:request).where(authorization_requests: { applicant: user, organization: user.current_organization })

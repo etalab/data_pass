@@ -25,7 +25,7 @@ class Instruction::RevokeAuthorizationsController < InstructionController
         key: success_message_key
       )
 
-      redirect_to authorization_path(@authorization),
+      redirect_to authorization_page_path,
         status: :see_other
     else
       render_new
@@ -42,6 +42,12 @@ class Instruction::RevokeAuthorizationsController < InstructionController
       organization: @authorization.request.organization,
       revocation_url: instruction_authorization_revocation_index_path(@authorization),
     }
+  end
+
+  def authorization_page_path
+    return wallet_registration_path(@authorization) if @authorization.is_a?(WalletRegistration)
+
+    authorization_path(@authorization)
   end
 
   def success_message_key
