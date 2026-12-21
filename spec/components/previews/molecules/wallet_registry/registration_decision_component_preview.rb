@@ -9,7 +9,7 @@ class Molecules::WalletRegistry::RegistrationDecisionComponentPreview < Applicat
 
   # @label 1. Des points restent à vérifier
   def points_to_verify
-    render_decision(legal_name: 'conforming', siren: 'conforming')
+    render_decision({ legal_name: 'conforming', siren: 'conforming' })
   end
 
   # @label 2. Un point non conforme
