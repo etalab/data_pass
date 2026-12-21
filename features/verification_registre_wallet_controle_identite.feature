@@ -143,11 +143,19 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que j’ouvre l’onglet « Vérification »
     Et que je passe au choix « Conforme » du point "Code pays" avec la flèche du haut, depuis « Non conforme »
-    Alors le point "Code pays" est « À vérifier »
-    Et le bilan des contrôles indique "0 conforme, 0 non conforme, 8 à vérifier"
+    Alors le point affiché est encore « À vérifier »
     Quand j’appuie sur Espace sur le choix « Conforme » du point "Code pays"
     Alors le point "Code pays" est « Conforme »
     Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+
+  @javascript
+  Scénario: Passer à l’étape suivante après un choix « Conforme » fait aux flèches l’enregistre
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je passe au choix « Conforme » du point "Code pays" avec la flèche du haut, depuis « Non conforme »
+    Et que je clique sur "Suivant : Organisme du secteur public"
+    Alors le seul point affiché est "Organisme du secteur public"
+    Et le point "Code pays" est « Conforme »
 
   @javascript
   Scénario: Sans motif, le champ motif est signalé et relié à son erreur (CA2, CA5)
