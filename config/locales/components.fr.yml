@@ -118,6 +118,14 @@ fr:
       history_event_component:
         approve: "<strong>%{user_full_name}</strong> a inscrit l’organisation au registre."
         approve_for_applicant: "<strong>Registre wallet</strong> a validé la demande."
+      identity_check_form_component:
+        legend: Ce point est-il conforme ?
+        conforming: Conforme
+        conforming_hint: Le point compte pour l’inscription.
+        non_conforming: Non conforme
+        non_conforming_hint: Vous devrez rejeter la demande.
+        reason_hint: À recopier dans le motif du rejet.
+        submit: Enregistrer le contrôle
       identity_point_component:
         annex_point: Annexe I, point %{number}
         labels:
@@ -186,14 +194,6 @@ fr:
             public_sector_list: "La mention est calculée par DataPass à partir de la catégorie juridique Sirene et de la liste du secteur public de ProConnect : classez le point conforme."
           entitlement:
             registry: "L’habilitation Fournisseur de services (Service_Provider) est fixée par le registre pour un service qui demande des données : classez ce point conforme si la demande déclare au moins une utilisation."
-        form:
-          legend: Ce point est-il conforme ?
-          conforming: Conforme
-          conforming_hint: Le point compte pour l’inscription.
-          non_conforming: Non conforme
-          non_conforming_hint: Vous devrez rejeter la demande.
-          reason_hint: À recopier dans le motif du rejet.
-          submit: Enregistrer le contrôle
       organization_summary_component:
         identification: Identification
         for_users: Informations pour les usagers

@@ -16,7 +16,7 @@
           <h1 class="authorization-request-form-header__name"><%= @authorization_request.name %></h1>
           <h2 class="authorization-request-form-header__kind"><%= @authorization_request.organization.name %></h2>
         </div>
-        <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @verification) %>
+        <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
       </div>
 
       <div class="authorization-request-form-header__badges">
@@ -55,7 +55,7 @@
 
     <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :verification %>" id="tab-verification-panel" role="tabpanel" aria-labelledby="tab-verification" tabindex="0">
       <div class="fr-container fr-py-4w">
-        <%= render partial: 'verification/wallet_registry_requests/identity_verification', locals: { verification: @verification, steps: @steps, failed_identity_check: @failed_identity_check } %>
+        <%= render partial: 'verification/wallet_registry_requests/identity_verification', locals: { tab: @tab } %>
       </div>
     </div>
 
