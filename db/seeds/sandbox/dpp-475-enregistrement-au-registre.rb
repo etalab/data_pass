@@ -38,7 +38,7 @@ AuthorizationRequestIdentity.new(request).copy_from_organization
 use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
 use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 
-%i[wallet_application_manager contact_technique delegue_protection_donnees].each_with_index do |contact_type, index|
+%i[responsable_application contact_technique delegue_protection_donnees].each_with_index do |contact_type, index|
   request.public_send(:"#{contact_type}_given_name=", 'Camille')
   request.public_send(:"#{contact_type}_family_name=", 'Recette')
   request.public_send(:"#{contact_type}_email=", "#{contact_type}.ludotheque@yopmail.com")
