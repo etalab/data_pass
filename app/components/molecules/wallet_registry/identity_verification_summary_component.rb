@@ -28,15 +28,19 @@ class Molecules::WalletRegistry::IdentityVerificationSummaryComponent < Applicat
     case outcome
     when :non_conforming then non_conforming_sentences
     when :to_verify then [points_sentence(:remaining, :to_verify)]
-    else [t('.lead.all_conforming'), decision_sentence(:register)]
+    else [t('.lead.all_conforming'), (decision_sentence(:register) if decisions_open?)].compact
     end
+  end
+
+  def decisions_open?
+    FeatureFlag.enabled?(:wallet_registry_verifier_decisions)
   end
 
   def non_conforming_sentences
     [
       points_sentence(:non_conforming, :non_conforming),
       (points_sentence(:still_to_verify, :to_verify) if summary[:to_verify].positive?),
-      decision_sentence(:reject)
+      (decision_sentence(:reject) if decisions_open?)
     ].compact
   end
 
