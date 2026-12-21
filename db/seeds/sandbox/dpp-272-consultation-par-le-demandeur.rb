@@ -1,24 +1,3 @@
-# DPP-272 — consulter sa demande d’enregistrement soumise au registre wallet
-#
-# Une demande « Recette consultation », soumise par dem-wallet-usages@yopmail.com
-# (Noé, Ville de Clamart), en cours de vérification, avec une utilisation
-# prévue et deux événements dans l’historique. Le contact technique déclaré est
-# dem-dirigeant@yopmail.com, qui appartient à une autre organisation (MGDIS).
-#
-# Qui voit quoi, en ouvrant l’adresse de la demande (« Mes demandes » pour
-# l’auteur, lien direct pour les autres) :
-#   - dem-wallet-usages@yopmail.com : l’auteur, il lit la demande en lecture
-#     seule, sans bouton d’action ;
-#   - dem-commune@yopmail.com : collègue de Clamart, rattachement vérifié, il
-#     la lit aussi ;
-#   - dem-clamart-non-verifie@yopmail.com : collègue de Clamart au rattachement
-#     non vérifié, accès refusé ;
-#   - dem-clamart-annexe@yopmail.com : autre établissement de Clamart (même
-#     SIREN, autre SIRET), accès refusé ;
-#   - dem-epic@yopmail.com : autre organisation, pas contact, accès refusé ;
-#   - dem-dirigeant@yopmail.com : contact technique déclaré d’une autre
-#     organisation, il la lit.
-
 noe = User.find_by!(email: 'dem-wallet-usages@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
 submitted_at = 3.days.ago.change(hour: 11, min: 20)

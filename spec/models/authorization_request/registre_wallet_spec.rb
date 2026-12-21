@@ -813,4 +813,28 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
       expect(WalletRegistry::SummaryAlerts.new(authorization_request).incomplete_steps).to include('wallet_organization')
     end
   end
+
+  describe '#read_only_summary?' do
+    it 'is false while the applicant is still filling the request' do
+      expect(build(:authorization_request, :registre_wallet, :draft)).not_to be_read_only_summary
+      expect(build(:authorization_request, :registre_wallet, :changes_requested)).not_to be_read_only_summary
+    end
+
+    it 'is true once the request is submitted' do
+      expect(build(:authorization_request, :registre_wallet, :submitted)).to be_read_only_summary
+    end
+  end
+
+  describe '#recent_events' do
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
+
+    it 'lists the latest event first' do
+      older = create(:authorization_request_event, :submit, authorization_request:, created_at: 2.days.ago)
+      newer = create(:authorization_request_event, :submit, authorization_request:, created_at: 1.day.ago)
+
+      recent_ids = authorization_request.recent_events.map(&:id)
+
+      expect(recent_ids.index(newer.id)).to be < recent_ids.index(older.id)
+    end
+  end
 end
