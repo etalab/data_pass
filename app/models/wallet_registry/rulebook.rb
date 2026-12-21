@@ -3,7 +3,7 @@ class WalletRegistry::Rulebook < ApplicationRecord
 
   SOURCES = %w[eu_catalog national custom].freeze
   FROZEN_SUBJECT = 'version'.freeze
-  FROZEN_ATTRIBUTES = %w[source identifier version name category version_label schema_uri format_sd_jwt_vct format_mdoc_doctype].freeze
+  FROZEN_ATTRIBUTES = %w[source identifier version name category version_label format_sd_jwt_vct format_mdoc_doctype].freeze
   SEARCH_CONDITION = <<~SQL.squish.freeze
     unaccent(concat_ws(' ', wallet_registry_rulebooks.name, wallet_registry_rulebooks.keywords)) ILIKE unaccent(:pattern)
     OR EXISTS (
