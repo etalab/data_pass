@@ -72,7 +72,7 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     @summary_before_submit = @authorization_request.filling?
 
-    return render_read_only_wallet_request if read_only_wallet_request?
+    return render_read_only_summary if @authorization_request.read_only_summary?
 
     render helpers.summary_template(@authorization_request.definition)
   rescue Pundit::NotAuthorizedError
@@ -85,14 +85,8 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
     @authorization_request_form&.authorization_definition
   end
 
-  def read_only_wallet_request?
-    @authorization_request.is_a?(AuthorizationRequest::RegistreWallet) && !@authorization_request.filling?
-  end
-
-  def render_read_only_wallet_request
-    @events = @authorization_request.events.includes(%i[authorization_request user entity]).reorder(created_at: :desc)
-
-    render 'authorization_request_forms/registre_wallet/read_only', layout: 'application'
+  def render_read_only_summary
+    render "authorization_request_forms/#{@authorization_request.definition.id}/read_only", layout: 'application'
   end
 
   def redirect_on_unauthorized_summary
