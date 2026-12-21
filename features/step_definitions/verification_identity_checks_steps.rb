@@ -54,6 +54,10 @@ Quand('j’appuie sur Espace sur le choix « Conforme » du point {string}') do 
   end
 end
 
+Alors('le point affiché est encore « À vérifier »') do
+  expect(page).to have_css('#tab-verification-panel section.wallet-identity-point .wallet-identity-point__head .fr-badge--info', text: 'À vérifier', visible: :all)
+end
+
 Alors('l’onglet « Vérification » liste les points {string}') do |labels|
   expect(identity_point_labels).to eq(labels.split(', '))
 end
@@ -198,6 +202,8 @@ Alors('aucun point n’est affiché') do
 end
 
 Alors('le seul point affiché est {string}') do |label|
+  expect(page).to have_css('#tab-verification-panel section.wallet-identity-point h3', text: label, visible: :all)
+
   sections = all('#tab-verification-panel section.wallet-identity-point', visible: :all)
 
   expect(sections.map { |section| section.find('h3', visible: :all).text(:all).strip }).to eq([label])
