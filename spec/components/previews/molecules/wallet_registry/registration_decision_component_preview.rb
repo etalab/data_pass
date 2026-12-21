@@ -26,9 +26,9 @@ class Molecules::WalletRegistry::RegistrationDecisionComponentPreview < Applicat
 
   def render_decision(results)
     authorization_request = verification_for(CLAMART_SIRET).authorization_request
-    unchecked = WalletRegistry::IdentityVerification.new(authorization_request, latest_checks: {})
+    unchecked = WalletRegistry::RequestVerification.new(authorization_request, latest_checks: {})
     latest_checks = results.to_h { |point, result| [point.to_s, verifier_check(point, result, reason: 'Motif de recette', fingerprint: unchecked.point_for(point).fingerprint)] }
 
-    render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: WalletRegistry::IdentityVerification.new(authorization_request, latest_checks:))
+    render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: WalletRegistry::RequestVerification.new(authorization_request, latest_checks:))
   end
 end

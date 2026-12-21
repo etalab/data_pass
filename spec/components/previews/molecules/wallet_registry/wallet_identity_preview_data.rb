@@ -16,7 +16,7 @@ module Molecules::WalletRegistry::WalletIdentityPreviewData
     )
     AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
 
-    WalletRegistry::IdentityVerification.new(authorization_request)
+    WalletRegistry::RequestVerification.new(authorization_request)
   end
 
   def point_of(verification, key, check: nil)
