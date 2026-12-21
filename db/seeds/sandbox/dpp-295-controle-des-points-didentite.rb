@@ -50,6 +50,8 @@ submitted_request = lambda do |email, contacts:, proof_filename: nil, **attribut
     state: 'submitted',
     last_submitted_at: 1.day.ago.change(hour: 11, min: 20),
     wallet_not_registered_elsewhere: true,
+    wallet_registration_policy_accepted: true,
+    wallet_information_certified: true,
     wallet_privacy_policy_url: 'https://recette-registre.example.fr/confidentialite',
     wallet_support_email: 'assistance@recette-registre.example.fr',
     **attributes
@@ -60,6 +62,7 @@ submitted_request = lambda do |email, contacts:, proof_filename: nil, **attribut
   add_contacts.call(request, *contacts)
   request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: proof_filename, content_type: 'application/pdf') if proof_filename
   request.save!(validate: false)
+  AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
   AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
   request
 end
@@ -99,4 +102,4 @@ annex_request = submitted_request.call(
   proof_filename: 'deliberation-creation-portail-annexe.pdf'
 )
 WalletRegistry::IdentityCheck::POINTS.each { |point| check.call(annex_request, point, 'conforming') }
-annex_request.update_columns(state: 'validated') # rubocop:disable Rails/SkipsModelValidations
+RegisterWalletOrganization.call!(authorization_request: annex_request, user: verifier)
