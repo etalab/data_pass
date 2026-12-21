@@ -142,16 +142,23 @@ service. Le relevé déployé fait donc foi, y compris après le retour à une r
 - **Nouvelle version publiée par la Commission** : remplacer la `version` de l’entrée, puis relire
   chaque tableau d’encodage. L’ancienne version reste en base, retirée du catalogue ; les demandes
   qui la référencent la gardent.
-- **Correction de notre côté** (libellé, description, mots-clés, chemin d’une donnée) : modifier
-  l’entrée existante, sans changer sa `version`. L’import met à jour la même ligne. La correction
-  vaut pour les brouillons ; une demande soumise garde les formats et les chemins copiés à sa
-  soumission jusqu’à la soumission suivante (voir `registre_wallet_fiche_ts5.md`).
+- **Correction de notre côté** : tant qu’aucune utilisation prévue ne demande la version, modifier
+  l’entrée existante, sans changer sa `version` ; l’import met à jour la même ligne. Dès qu’une
+  utilisation (brouillon compris) la demande, la version est figée et il faut publier une nouvelle
+  version.
 
-L’import supprime les données retirées d’une entrée, y compris quand une correction change leur
-`id`. Une donnée qu’une utilisation a sélectionnée ne peut pas être supprimée : l’import lève
-`WalletRegistry::ImportRulebook::RequestedClaimRemoved`, qui nomme le rulebook, sa version et les
-données concernées, et le relevé entier reste tel qu’il était. Il faut alors publier une nouvelle
-version, ou décider quoi faire des demandes concernées avant de rejouer l’import.
+Une version demandée refuse tout changement de ce que l’organisation accepte ou de ce que la fiche
+publie : `name`, `category`, `version_label`, les formats d’un rulebook ; `identifier`, `label`,
+`requirement`, `group_name`, `description`, `position` et les chemins d’une donnée ; et l’ajout ou
+la suppression d’une donnée ou de la version. Restent modifiables `keywords`, `documentation_url`,
+`schema_uri`, `provisional`, `provisional_note`, `source_details` et `retired_at`. La règle est dans
+les modèles : l’import, la console et les seeds la respectent de la même façon. L’import lève
+`WalletRegistry::RequestedVersionFrozen`, qui nomme le rulebook, sa version et ce qui a changé, et
+le relevé entier reste tel qu’il était.
+
+Rejouer le même relevé ne change rien et passe. Un relevé qui modifie une version demandée échoue :
+publier une nouvelle version, et décider ensuite quoi faire des utilisations restées sur l’ancienne
+(le parcours de passage à la nouvelle version relève du ticket sur le cycle de vie).
 
 Ce relevé manuel est une solution de repli, en attendant une adresse publique pour l’API du
 catalogue.
