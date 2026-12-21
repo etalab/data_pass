@@ -107,3 +107,4 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
 }
 
 .wx-summary .summary-block__container { margin-top: 1.5rem; }
+.wallet-registry-verifier-request .summary-block--fixed { background-color: var(--background-default-grey); }

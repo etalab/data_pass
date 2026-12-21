@@ -33,7 +33,7 @@
     </ul>
 
     <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
-      <div class="fr-container fr-py-4w">
+      <div class="fr-container fr-py-4w wallet-registry-verifier-request">
         <%= fields_for :authorization_request, @authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
           <% @authorization_request.blocks.each do |block| %>
             <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: false, audience: :verifier } %>

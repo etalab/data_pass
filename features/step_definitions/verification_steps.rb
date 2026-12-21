@@ -87,7 +87,7 @@ Alors('le panneau affiché contient {string}') do |text|
 end
 
 Quand('je consulte la demande au registre de {string} depuis la liste') do |organization_name|
-  within('table tbody tr', text: organization_name) { find('a').click }
+  within('table tbody tr', text: organization_name) { click_link_or_button 'Consulter' }
 end
 
 Sachantque('la demande au registre de {string} a connu les événements suivants :') do |organization_name, table|

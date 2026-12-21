@@ -7,11 +7,11 @@
 #   - « Billetterie Jeunes de recette », ÉTABLISSEMENT PUBLIC DE RECETTE DU REGISTRE,
 #     demandée par dem-epic@yopmail.com : soumise il y a deux jours, en cours
 #     de vérification, une utilisation prévue (vérifier l’âge avec le permis
-#     de conduire mobile), un seul événement dans l’historique ;
+#     de conduire mobile), deux événements dans l’historique (création, soumission) ;
 #   - « Location de vélos MGDIS », MGDIS, demandée par
 #     dem-dirigeant@yopmail.com : soumise, renvoyée en modification par le
 #     vérificateur, puis soumise de nouveau. Deux utilisations prévues
-#     (identité avec la PID, âge avec le permis). L’historique montre trois
+#     (identité avec la PID, âge avec le permis). L’historique montre quatre
 #     événements, du plus récent au plus ancien, avec l’auteur et l’heure.
 #
 # À vérifier : ouvrir chaque demande depuis la liste, lire l’onglet
@@ -50,12 +50,24 @@ submitted_request = lambda do |email, submitted_at, **attributes, &fill|
     state: 'submitted',
     last_submitted_at: submitted_at,
     wallet_not_registered_elsewhere: true,
+    wallet_registration_policy_accepted: true,
+    wallet_information_certified: true,
     **attributes
   )
   AuthorizationRequestIdentity.new(request).copy_from_organization
   fill.call(request)
   request.save!(validate: false)
   request
+end
+
+record_creation = lambda do |request, at|
+  AuthorizationRequestEvent.create!(
+    name: 'create',
+    user: request.applicant,
+    entity: request,
+    authorization_request: request,
+    created_at: at
+  )
 end
 
 record_submission = lambda do |request, at|
@@ -84,6 +96,7 @@ public_body_request = submitted_request.call(
   )
   add_contacts.call(request, 'recette-registre.example.fr', '019900020')
 end
+record_creation.call(public_body_request, public_body_request.last_submitted_at - 1.day)
 record_submission.call(public_body_request, public_body_request.last_submitted_at)
 
 first_submission_at = 6.days.ago.change(hour: 9, min: 30)
@@ -110,6 +123,7 @@ executive_request = submitted_request.call(
   )
   add_contacts.call(request, 'mgdis.fr', '019900021')
 end
+record_creation.call(executive_request, first_submission_at - 1.day)
 record_submission.call(executive_request, first_submission_at)
 AuthorizationRequestEvent.create!(
   name: 'request_changes',

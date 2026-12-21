@@ -25,6 +25,9 @@ fr:
           organization: Organisation
           service: Service
           submitted_on: Soumise le
+          actions: Actions
+        consult: Consulter
+        consult_request: la demande %{formatted_id}
         delay_policy: Délai de 5 jours ouvrés à partir de la soumission, du lundi au vendredi hors jours fériés.
         empty:
           title: Aucune demande n’attend de vérification.
