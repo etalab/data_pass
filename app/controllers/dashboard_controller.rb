@@ -50,7 +50,8 @@ class DashboardController < AuthenticatedUserController
   end
 
   def registrations?
-    build_unfiltered_facade(DashboardEnregistrementsFacade, WalletRegistration).any?
+    @registrations = build_unfiltered_facade(DashboardEnregistrementsFacade, WalletRegistration).any? if @registrations.nil?
+    @registrations
   end
 
   def query_parameters

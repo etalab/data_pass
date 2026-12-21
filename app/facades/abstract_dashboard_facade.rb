@@ -126,13 +126,14 @@ class AbstractDashboardFacade
   protected
 
   def search_builder
-    @search_builder ||= search_builder_class.new(
-      user,
-      {
-        search_query: search_query,
-        subdomain_types: subdomain_types
-      }
-    )
+    @search_builder ||= search_builder_class.new(user, search_builder_params)
+  end
+
+  def search_builder_params
+    {
+      search_query: search_query,
+      subdomain_types: subdomain_types
+    }
   end
 
   def search_builder_class
