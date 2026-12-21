@@ -101,10 +101,6 @@ class WalletRegistry::IntendedUse < ApplicationRecord
     active_requested_rulebooks.flat_map(&:credentials)
   end
 
-  def copy_formats
-    active_requested_rulebooks.each(&:copy_formats)
-  end
-
   def claim_count
     active_requested_rulebooks.sum(&:claim_count)
   end

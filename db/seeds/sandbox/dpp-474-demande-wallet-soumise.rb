@@ -40,7 +40,6 @@ use = submitted.wallet_intended_uses.build(
 use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 submitted.save!
 AssignWalletOrganizationIdentifier.call(authorization_request: submitted)
-CopyWalletRulebookFormatsToIntendedUses.call(authorization_request: submitted)
 submitted.save!
 
 CreateAuthorizationRequestEventModel.call(

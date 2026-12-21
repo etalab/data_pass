@@ -4,10 +4,6 @@ class WalletRegistry::IntendedUseClaim < ApplicationRecord
 
   validate :claim_of_the_requested_rulebook
 
-  def copy_paths
-    assign_attributes(sd_jwt_path: rulebook_claim.sd_jwt_path, mdoc_path: rulebook_claim.mdoc_path)
-  end
-
   private
 
   def claim_of_the_requested_rulebook
