@@ -360,7 +360,12 @@ def wallet_contact_block(title)
   find('h3', text: title, exact_text: true).ancestor('.wx-panel')
 end
 
+def wait_for_wallet_contacts_controller
+  expect(page).to have_button('C’est moi', minimum: 1) if javascript?
+end
+
 def wallet_contact_field(title, field)
+  wait_for_wallet_contacts_controller
   wallet_contact_block(title).find_field(WALLET_CONTACT_FIELDS.fetch(field))
 end
 
