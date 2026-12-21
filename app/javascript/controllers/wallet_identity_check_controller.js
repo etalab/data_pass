@@ -43,14 +43,14 @@ export default class extends Controller {
   }
 
   leave (event) {
-    const link = event.target.closest('#wallet-identity-verification a[href*="etape="]')
-    if (!link) return
+    const trigger = event.target.closest('a[href]:not([target="_blank"]), [role="tab"]')
+    if (!trigger || this.element.contains(trigger)) return
 
     if (!this.saving && (this.conformingUnsaved || this.reasonMissing())) this.submit()
-    if (!this.saving) return
+    if (!this.saving || !trigger.href) return
 
     event.preventDefault()
-    this.pendingUrl = link.href
+    this.pendingUrl = trigger.href
   }
 
   finished (event) {
