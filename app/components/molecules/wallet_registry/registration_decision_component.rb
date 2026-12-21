@@ -14,6 +14,10 @@ class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComp
 
   private
 
+  def decisions_open?
+    FeatureFlag.enabled?(:wallet_registry_verifier_decisions)
+  end
+
   attr_reader :verification
 
   delegate :authorization_request, :registrable?, :remaining_points, to: :verification
