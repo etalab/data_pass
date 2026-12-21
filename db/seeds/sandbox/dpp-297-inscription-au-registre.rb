@@ -23,7 +23,7 @@ minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</T
 
 add_contacts = lambda do |request, suffix, phone_prefix|
   {
-    wallet_application_manager: %w[Camille Responsable camille.responsable],
+    responsable_application: %w[Camille Responsable camille.responsable],
     contact_technique: %w[Noé Technique noe.technique],
     delegue_protection_donnees: %w[Inès Protection ines.protection],
   }.each_with_index do |(contact_type, (given_name, family_name, email_local_part)), index|
