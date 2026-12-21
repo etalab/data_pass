@@ -64,3 +64,4 @@ Fonctionnalité: Registre wallet, consulter sa demande d’enregistrement soumis
     Quand je consulte ma demande au registre wallet
     Alors les onglets de la demande sont "Demande, Historique"
     Et la page ne contient pas "Soumise le"
+    Et la page ne contient pas "Le registre vérifie votre organisation"

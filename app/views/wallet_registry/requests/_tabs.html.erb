@@ -1,4 +1,4 @@
-<%# locals: (authorization_request:, events:, audience:) -%>
+<%# locals: (authorization_request:, events:, audience:, verification_notice: false) -%>
 <div class="fr-tabs" id="wallet-registry-request">
   <ul class="fr-tabs__list fr-container" role="tablist" aria-label="<%= t('wallet_registry_request.tabs_label') %>">
     <% { request: true, history: false }.each do |id, selected| %>
@@ -10,7 +10,7 @@
 
   <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
     <div class="fr-container fr-py-4w">
-      <% if audience == :applicant && authorization_request.submitted? %>
+      <% if verification_notice %>
         <div class="fr-alert fr-alert--info fr-mb-4w">
           <h2 class="fr-alert__title fr-h6"><%= t('wallet_registry_request.verification_notice.title') %></h2>
           <p><%= t('wallet_registry_request.verification_notice.description') %></p>
