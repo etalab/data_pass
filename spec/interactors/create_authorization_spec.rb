@@ -18,6 +18,16 @@ RSpec.describe CreateAuthorization, type: :interactor do
       end
     end
 
+    context 'with a submitted wallet registry request' do
+      let(:form_uid) { :registre_wallet }
+
+      before { authorization_request.update!(wallet_organization_identifier: 'FR-SIREN.sandbox.219200235') }
+
+      it 'keeps the identifier of the organization in the registry' do
+        expect(create_authorization.authorization.data['wallet_organization_identifier']).to eq('FR-SIREN.sandbox.219200235')
+      end
+    end
+
     context 'when authorization message is provided' do
       let(:form_uid) { :api_particulier }
       let(:authorization_message) { 'Custom approval message' }

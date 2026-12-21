@@ -38,6 +38,38 @@ RSpec.describe WalletRegistry::ImportRulebook do
     expect(rulebook.claims.pluck(:identifier)).to eq(['last_name'])
   end
 
+  context 'when an intended use requests the version' do
+    let(:rulebook) { described_class.call(payload) }
+
+    before do
+      use = create(:authorization_request, :registre_wallet, fill_all_attributes: true).wallet_intended_uses.first
+      use.add_rulebook(rulebook).claim_ids = rulebook.claims.ids
+      use.save!
+    end
+
+    it 'imports the same version again without changing anything' do
+      expect { described_class.call(payload) }.not_to raise_error
+    end
+
+    it 'refuses to delete a data, and keeps the rulebook as it was' do
+      renamed_claim = payload['claims'].first.merge('identifier' => 'last_name')
+
+      expect { described_class.call(payload.merge('name' => 'Carte étudiante', 'claims' => [renamed_claim])) }
+        .to raise_error(WalletRegistry::RequestedVersionFrozen, /carte_etudiant v1/)
+      expect(rulebook.reload).to have_attributes(name: 'Carte d’étudiant', claims: [have_attributes(identifier: 'family_name')])
+    end
+
+    it 'refuses to change a path' do
+      moved_claim = payload['claims'].first.merge('sd_jwt_path' => ['surname'])
+
+      expect { described_class.call(payload.merge('claims' => [moved_claim])) }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(sd_jwt_path\)/)
+    end
+
+    it 'accepts a new version of the same rulebook' do
+      expect { described_class.call(payload.merge('version' => '2', 'name' => 'Carte étudiante')) }.to change(WalletRegistry::Rulebook, :count).by(1)
+    end
+  end
+
   it 'refuses a rulebook without any format' do
     expect { described_class.call(payload.except('format_sd_jwt_vct')) }.to raise_error(ActiveRecord::RecordInvalid, /au moins un format/)
   end
