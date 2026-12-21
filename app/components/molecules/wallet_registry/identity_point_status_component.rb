@@ -2,6 +2,8 @@ class Molecules::WalletRegistry::IdentityPointStatusComponent < ApplicationCompo
   PARTS = %w[badge result saved saved_message].freeze
 
   def initialize(point:, part:)
+    raise ArgumentError, "unknown part: #{part}" unless PARTS.include?(part.to_s)
+
     @point = point
     @part = part.to_s
   end

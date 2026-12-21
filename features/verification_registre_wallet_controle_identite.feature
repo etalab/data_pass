@@ -93,6 +93,14 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Alors l’onglet « Vérification » affiche "Organisation inscrite : les contrôles ne sont plus modifiables."
     Et aucun contrôle n’est modifiable
 
+  @javascript
+  Scénario: Sur une demande déjà décidée, l’étape « Décision » renvoie vers les demandes à vérifier
+    Sachant que la demande au registre de "LOCAVÉLO" est inscrite
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je choisis l’étape "Décision" dans le menu
+    Alors l’étape « Décision » affiche "Revenir aux demandes à vérifier"
+
   Scénario: Un vérificateur qui a perdu son rôle ne classe plus de point (RG7)
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je choisis l’étape "Site internet" dans le menu
@@ -147,6 +155,16 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Quand j’appuie sur Espace sur le choix « Conforme » du point "Code pays"
     Alors le point "Code pays" est « Conforme »
     Et le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
+
+  @javascript
+  Scénario: Changer d’onglet de la page après un choix « Conforme » fait aux flèches l’enregistre
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que j’ouvre l’onglet « Vérification »
+    Et que je passe au choix « Conforme » du point "Code pays" avec la flèche du haut, depuis « Non conforme »
+    Et que j’ouvre l’onglet « Historique »
+    Et que je recharge la page
+    Et que j’ouvre l’onglet « Vérification »
+    Alors le bilan des contrôles indique "1 conforme, 0 non conforme, 7 à vérifier"
 
   @javascript
   Scénario: Passer à l’étape suivante après un choix « Conforme » fait aux flèches l’enregistre
