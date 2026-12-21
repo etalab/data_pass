@@ -92,6 +92,10 @@ RSpec.describe WalletRegistry::Rulebook do
       expect { pid.update!(name: 'Autre nom') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /pid v.*\(name\).*nouvelle version/)
     end
 
+    it 'refuses to change what identifies it' do
+      expect { pid.update!(version: '2.0') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(version\)/)
+    end
+
     it 'refuses to change its formats' do
       expect { pid.update!(format_mdoc_doctype: 'eu.europa.ec.eudi.pid.2') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(format_mdoc_doctype\)/)
     end

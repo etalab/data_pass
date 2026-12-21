@@ -30,6 +30,12 @@ RSpec.describe WalletRegistry::RulebookClaim do
       expect { claim.update!(sd_jwt_path: %w[name]) }.to raise_error(WalletRegistry::RequestedVersionFrozen, /\(sd_jwt_path\)/)
     end
 
+    it 'refuses to move a data to another rulebook' do
+      other_rulebook = WalletRegistry::Rulebook.find_by!(identifier: 'mdl')
+
+      expect { claim.update!(rulebook_id: other_rulebook.id, identifier: 'moved_name') }.to raise_error(WalletRegistry::RequestedVersionFrozen, /rulebook_id/)
+    end
+
     it 'refuses to delete a data, even one nobody requested' do
       other_claim = rulebook.claims.find_by!(identifier: 'birth_date')
 
