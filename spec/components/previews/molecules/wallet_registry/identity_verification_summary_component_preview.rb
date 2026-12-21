@@ -14,7 +14,7 @@ class Molecules::WalletRegistry::IdentityVerificationSummaryComponentPreview < A
 
   # @label 2. Un point non conforme
   def one_non_conforming
-    render_summary(legal_name: 'conforming', siren: 'conforming', website: 'non_conforming')
+    render_summary({ legal_name: 'conforming', siren: 'conforming', website: 'non_conforming' })
   end
 
   # @label 3. Tous les points conformes
