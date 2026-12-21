@@ -1,6 +1,7 @@
 class WalletRegistry::RulebookClaim < ApplicationRecord
   include WalletRegistry::FrozenOnceRequested
 
+  FROZEN_SUBJECT = 'donnée'.freeze
   FROZEN_ATTRIBUTES = %w[identifier label requirement group_name description position sd_jwt_path mdoc_path].freeze
   REQUIREMENTS = %w[mandatory optional_by_country optional_by_issuer].freeze
 

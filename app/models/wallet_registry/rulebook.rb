@@ -2,6 +2,7 @@ class WalletRegistry::Rulebook < ApplicationRecord
   include WalletRegistry::FrozenOnceRequested
 
   SOURCES = %w[eu_catalog national custom].freeze
+  FROZEN_SUBJECT = 'version'.freeze
   FROZEN_ATTRIBUTES = %w[name category version_label format_sd_jwt_vct format_mdoc_doctype].freeze
   SEARCH_CONDITION = <<~SQL.squish.freeze
     unaccent(concat_ws(' ', wallet_registry_rulebooks.name, wallet_registry_rulebooks.keywords)) ILIKE unaccent(:pattern)
@@ -39,7 +40,7 @@ class WalletRegistry::Rulebook < ApplicationRecord
   end
 
   def requested_version?
-    WalletRegistry::IntendedUseRulebook.exists?(rulebook_id: id)
+    persisted? && WalletRegistry::IntendedUseRulebook.exists?(rulebook_id: id)
   end
 
   private
