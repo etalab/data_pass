@@ -70,6 +70,10 @@ figure dans les certificats : le changer imposerait de tous les réémettre.
 Une utilisation révoquée (`revoke!`) garde ses données, comme TS5 le demande. Le parcours de saisie
 ne révoque pas encore : retirer une utilisation la supprime, ce qui ne vaut que pour un brouillon.
 
+À traiter avec le parcours de révocation : `active_wallet_intended_uses` ne distingue pas les
+utilisations révoquées, et `period_valid` refuse à la resoumission une utilisation inscrite dont la
+date de début est passée.
+
 ### Les attestations demandées
 
 Une attestation est déclarée dans **chacun des formats que propose son rulebook** : un `Credential`
@@ -78,20 +82,14 @@ par format, avec les mêmes données sous le chemin propre au format
 `WalletRegistry::RulebookFormat::Mdoc`, `mso_mdoc` et `doctype_value`). Un format où aucune donnée
 cochée n’a de chemin est omis.
 
-L’import du catalogue peut réécrire une version existante d’un rulebook
-(`registre_wallet_referentiel_attestations.md`). Pour que la fiche publiée ne change pas sans action
-de l’organisation, chaque soumission recopie les formats et les chemins
-(`CopyWalletRulebookFormatsToIntendedUses`) :
+Les formats et les chemins sont lus dans le catalogue, sans copie : une version d’un rulebook
+demandée par une utilisation prévue ne change plus (`WalletRegistry::FrozenOnceRequested`,
+`registre_wallet_referentiel_attestations.md`). Ce que l’organisation a coché à l’écran, ce que
+la fiche publie et ce que le catalogue contient sont donc toujours les mêmes. Une correction du
+catalogue passe par une nouvelle version, que l’organisation choisit pour sa propre utilisation.
 
-| Table | Colonnes copiées |
-| -- | -- |
-| `wallet_registry_intended_use_rulebooks` | `sd_jwt_vct`, `mdoc_doctype`, `formats_copied_at` |
-| `wallet_registry_intended_use_claims` | `sd_jwt_path`, `mdoc_path` |
-
-`IntendedUseRulebook#credentials` lit la copie quand elle existe, le catalogue sinon (brouillon).
-Une resoumission recopie le catalogue du moment : si une correction du catalogue est intervenue
-entre-temps, les certificats d’enregistrement concernés sont à réémettre. Les écrans de saisie, eux,
-montrent toujours le catalogue.
+Une utilisation inscrite reste sur sa version, même quand le catalogue la retire du choix des
+nouvelles demandes ; un brouillon aussi.
 
 ## Hors de la fiche
 
