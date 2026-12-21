@@ -286,7 +286,7 @@ fr:
         habilitations:
           title: Les habilitations délivrées
         enregistrements:
-          title: Les enregistrements
+          title: Mes enregistrements
       empty_states:
         demandes:
           message: "Vous n’avez pas encore de demandes en cours"
