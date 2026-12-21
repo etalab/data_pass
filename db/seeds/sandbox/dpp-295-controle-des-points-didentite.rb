@@ -30,7 +30,7 @@ proof_pdf = Rails.root.join('spec/fixtures/dummy.pdf')
 
 add_contacts = lambda do |request, domain, phone_prefix|
   {
-    wallet_application_manager: %w[Camille Responsable camille.responsable],
+    responsable_application: %w[Camille Responsable camille.responsable],
     contact_technique: %w[Noé Technique noe.technique],
     delegue_protection_donnees: %w[Inès Protection ines.protection],
   }.each_with_index do |(contact_type, (given_name, family_name, email_local_part)), index|
