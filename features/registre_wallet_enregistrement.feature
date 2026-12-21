@@ -91,8 +91,8 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Et que je suis le demandeur de la demande au registre de "LOCAVÉLO"
     Et que je me connecte
     Quand je me rends sur le chemin "/tableau-de-bord/enregistrements"
-    Alors les onglets du tableau de bord sont "Les demandes en cours, Les habilitations délivrées, Les enregistrements"
-    Et l’onglet sélectionné est "Les enregistrements"
+    Alors les onglets du tableau de bord sont "Les demandes en cours, Les habilitations délivrées, Mes enregistrements"
+    Et l’onglet sélectionné est "Mes enregistrements"
     Et la page contient "Enregistrements actifs"
     Et la carte de l’enregistrement de "LOCAVÉLO" contient "Vélocité Libre-service"
     Et la carte de l’enregistrement de "LOCAVÉLO" contient "Enregistrement au registre des parties utilisatrices du wallet"
@@ -113,7 +113,7 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Et que je suis le demandeur de la demande au registre de "LOCAVÉLO"
     Et que je me connecte
     Quand je me rends sur le chemin "/tableau-de-bord"
-    Alors l’onglet sélectionné est "Les enregistrements"
+    Alors l’onglet sélectionné est "Mes enregistrements"
 
   Scénario: Sans enregistrement, le tableau de bord garde ses deux onglets
     Sachant que je suis le demandeur de la demande au registre de "LOCAVÉLO"
@@ -163,7 +163,7 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Sachant que je suis le demandeur de la demande au registre de "LOCAVÉLO"
     Et que je me connecte
     Quand je me rends sur le chemin "/tableau-de-bord/enregistrements"
-    Alors l’onglet sélectionné est "Les enregistrements"
+    Alors l’onglet sélectionné est "Mes enregistrements"
     Et la page contient "Vous n’avez pas encore d’enregistrements"
 
   Scénario: L’historique de l’enregistrement montre les contrôles au vérificateur

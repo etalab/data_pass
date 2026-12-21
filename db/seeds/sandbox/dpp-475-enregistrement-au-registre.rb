@@ -2,7 +2,7 @@
 #
 # « Ludothèque inscrite de recette » (COMMUNE DE CLAMART), inscrite par
 # verificateur-wallet@yopmail.com :
-#   - avec dem-clamart-annexe@yopmail.com : onglet « Les enregistrements » du
+#   - avec dem-clamart-annexe@yopmail.com : onglet « Mes enregistrements » du
 #     tableau de bord, page de l’enregistrement, demande sans onglet
 #     « Habilitations », historique « Registre wallet a validé la demande. » ;
 #   - avec verificateur-wallet@yopmail.com : onglet « Vérification » d’une
