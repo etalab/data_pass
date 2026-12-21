@@ -116,6 +116,16 @@ RSpec.describe 'Wallet registry, step « Les utilisations prévues »' do
       expect(stored_uses.first.active_requested_rulebooks.map(&:rulebook)).to eq([mdl, pid])
     end
 
+    it 'keeps the public identifier of a use through its edits, and ignores one sent by the form' do
+      identifier = use.identifier
+
+      post uses_path, params: form_params(use_params({ 'name' => 'Majorité', 'identifier' => SecureRandom.uuid }))
+      patch step_path, params: { param_key => { wallet_intended_uses_attributes: use_params({ 'purpose' => 'Vérifier votre âge avant la location.' }) } }
+
+      expect(stored_uses.first.identifier).to eq(identifier)
+      expect(stored_uses.map(&:identifier).uniq.size).to eq(2)
+    end
+
     it 'records no event' do
       expect { post uses_path, params: form_params }.not_to change(AuthorizationRequestEvent, :count)
     end
