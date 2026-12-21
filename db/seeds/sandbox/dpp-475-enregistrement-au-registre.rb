@@ -24,6 +24,8 @@ request = AuthorizationRequest::RegistreWallet.new(
   state: 'submitted',
   last_submitted_at: 3.days.ago.change(hour: 10, min: 15),
   wallet_not_registered_elsewhere: true,
+  wallet_registration_policy_accepted: true,
+  wallet_information_certified: true,
   wallet_privacy_policy_url: 'https://recette-registre.example.fr/confidentialite',
   wallet_support_email: 'assistance@recette-registre.example.fr',
   wallet_service_name: 'Ludothèque inscrite de recette',
@@ -47,6 +49,7 @@ end
 
 request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: 'deliberation-ludotheque.pdf', content_type: 'application/pdf')
 request.save!(validate: false)
+AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
 AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
 
 WalletRegistry::IdentityCheck::POINTS.each do |point|
