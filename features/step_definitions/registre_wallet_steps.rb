@@ -549,3 +549,62 @@ Quand('la soumission au registre wallet échoue par une coupure du réseau') do
     window.fetch = (resource, options = {}) => (options.method || 'GET').toUpperCase() === 'GET' ? originalFetch(resource, options) : Promise.reject(new TypeError('Failed to fetch'))
   JS
 end
+
+Sachantque('je suis un demandeur de l’établissement {string}') do |siret|
+  login_as_applicant_of_wallet_organization(siret)
+end
+
+Sachantque('ma demande au registre wallet a été soumise le {string}') do |date|
+  user = User.find_by!(email: @current_user_email)
+
+  @wallet_registry_request = FactoryBot.create(:authorization_request, :registre_wallet,
+    applicant: user, organization: user.current_organization, state: 'submitted', last_submitted_at: Time.zone.parse("#{date} 10:00"))
+end
+
+Sachantque('j’ai archivé ma demande au registre wallet avant de l’avoir soumise') do
+  user = User.find_by!(email: @current_user_email)
+
+  @wallet_registry_request = FactoryBot.create(:authorization_request, :registre_wallet,
+    applicant: user, organization: user.current_organization, state: 'archived', last_submitted_at: nil)
+end
+
+Sachantque('dans ma commune un collègue a soumis une demande au registre wallet') do
+  organization = User.find_by!(email: @current_user_email).current_organization
+
+  @wallet_registry_request = submitted_wallet_registry_request_of_colleague(organization)
+end
+
+Sachantque('dans la commune de Clamart un collègue a soumis une demande au registre wallet') do
+  organization = Organization.find_by(siret: '21920023500014') || FactoryBot.create(:organization, siret: '21920023500014')
+
+  @wallet_registry_request = submitted_wallet_registry_request_of_colleague(organization)
+end
+
+Sachantque('mon rattachement à l’organisation n’est pas vérifié') do
+  User.find_by!(email: @current_user_email).current_organization_user.update!(verified: false)
+end
+
+Sachantque('je suis le contact technique de la demande de mon collègue') do
+  @wallet_registry_request.update!(contact_technique_email: @current_user_email)
+end
+
+Quand('je consulte ma demande au registre wallet') do
+  visit authorization_request_path(@wallet_registry_request)
+end
+
+Quand('je consulte la demande au registre de mon collègue') do
+  visit authorization_request_path(@wallet_registry_request)
+end
+
+Alors('la demande au registre de mon collègue m’est refusée') do
+  expect(page).to have_text('pas le droit')
+  expect(page).to have_no_css('#wallet-registry-request')
+end
+
+def submitted_wallet_registry_request_of_colleague(organization)
+  colleague = FactoryBot.create(:user)
+  colleague.add_to_organization(organization, current: true, verified: true)
+
+  FactoryBot.create(:authorization_request, :registre_wallet,
+    applicant: colleague, organization:, state: 'submitted', last_submitted_at: Time.zone.parse('2026-10-12 10:00'))
+end
