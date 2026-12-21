@@ -1,4 +1,8 @@
 class Verification::WalletRegistryPolicy < ApplicationPolicy
+  def self.decisions_open?
+    FeatureFlag.enabled?(:wallet_registry_verifier_decisions)
+  end
+
   def show?
     user.verifier?
   end
@@ -8,6 +12,6 @@ class Verification::WalletRegistryPolicy < ApplicationPolicy
   end
 
   def register?
-    user.verifier? && FeatureFlag.enabled?(:wallet_registry_verifier_decisions)
+    user.verifier? && self.class.decisions_open?
   end
 end

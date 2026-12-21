@@ -1,6 +1,7 @@
 RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, type: :component do
-  subject(:rendered) { render_inline(described_class.new(verification:)) }
+  subject(:rendered) { render_inline(described_class.new(verification:, decisions_open:)) }
 
+  let(:decisions_open) { true }
   let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
   let(:verification) { WalletRegistry::RequestVerification.new(authorization_request) }
   let(:verifier) { create(:user, :wallet_verifier) }
@@ -14,18 +15,26 @@ RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, 
   end
 
   context 'when the decisions of the verifier are not open' do
-    before { check('website', 'non_conforming', 'Site d’hameçonnage') }
+    let(:decisions_open) { false }
 
     it 'points to the non conforming step but not to the decision' do
+      check('website', 'non_conforming', 'Site d’hameçonnage')
+
       expect(rendered).to have_link('Site internet', href: /etape=website/)
       expect(rendered).to have_no_link('Passez à la décision')
       expect(rendered.text).not_to include('rejeter')
+    end
+
+    it 'does not offer to register when every point is conforming' do
+      WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') }
+
+      expect(rendered.text).to include('Tous les points sont conformes.')
+      expect(rendered).to have_no_link('Passez à la décision')
     end
   end
 
   context 'with a non conforming point' do
     before do
-      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
       check('legal_name', 'conforming')
       check('website', 'non_conforming', 'Site d’hameçonnage')
     end
@@ -34,15 +43,15 @@ RSpec.describe Molecules::WalletRegistry::IdentityVerificationSummaryComponent, 
       expect(rendered).to have_css('.fr-alert--warning', text: '1 conforme, 1 non conforme, 6 à vérifier')
       expect(rendered).to have_link('Site internet', href: /etape=website/)
       expect(rendered).to have_link('Passez à la décision', href: /etape=decision/)
+      expect(rendered.text).to include('pour rejeter la demande.')
     end
   end
 
   context 'when every point is conforming' do
-    before do
-      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
-      WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') }
-    end
+    before { WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') } }
 
     it { expect(rendered).to have_css('.fr-alert--success', text: '8 conformes, 0 non conforme, 0 à vérifier') }
+
+    it { expect(rendered).to have_link('Passez à la décision', href: /etape=decision/) }
   end
 end
