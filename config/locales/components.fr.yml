@@ -94,6 +94,7 @@ fr:
           register: pour inscrire l’organisation.
           reject: pour rejeter la demande.
       registration_decision_component:
+        closed: Les décisions du vérificateur ne sont pas encore ouvertes. Vous pouvez consulter la demande et contrôler les points d’identité.
         decide: Décider
         ready: Tous les points d’identité sont conformes. Vous pouvez inscrire l’organisation au registre.
         register: Inscrire l’organisation

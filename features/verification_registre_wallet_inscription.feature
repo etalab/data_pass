@@ -1,11 +1,13 @@
 # language: fr
 
+@decisions_ouvertes
 Fonctionnalité: Inscription d’une organisation au registre wallet
   Le vérificateur inscrit une organisation dont tous les points d’identité sont conformes,
   pour que son enregistrement soit prêt à être publié.
 
   Contexte:
     Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
+    Et que les décisions du vérificateur du registre wallet sont ouvertes
     Et que je suis un vérificateur du registre wallet
     Et que je me connecte
 
