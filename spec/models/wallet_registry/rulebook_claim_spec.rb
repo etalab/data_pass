@@ -33,12 +33,12 @@ RSpec.describe WalletRegistry::RulebookClaim do
     it 'refuses to delete a data, even one nobody requested' do
       other_claim = rulebook.claims.find_by!(identifier: 'birth_date')
 
-      expect { other_claim.destroy! }.to raise_error(WalletRegistry::RequestedVersionFrozen)
+      expect { other_claim.destroy! }.to raise_error(WalletRegistry::RequestedVersionFrozen, /suppression d’une donnée/)
     end
 
     it 'refuses to add a data to the version' do
       expect { rulebook.claims.create!(identifier: 'nickname', label: 'Pseudo', requirement: 'optional_by_issuer', group_name: 'Identité', position: 99) }
-        .to raise_error(WalletRegistry::RequestedVersionFrozen)
+        .to raise_error(WalletRegistry::RequestedVersionFrozen, /ajout d’une donnée/)
     end
 
     it 'accepts a save that changes nothing' do
