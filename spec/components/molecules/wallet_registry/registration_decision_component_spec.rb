@@ -2,7 +2,7 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
   subject(:rendered) { render_inline(described_class.new(verification:)) }
 
   let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted) }
-  let(:verification) { WalletRegistry::IdentityVerification.new(authorization_request) }
+  let(:verification) { WalletRegistry::RequestVerification.new(authorization_request) }
   let(:verifier) { create(:user, :wallet_verifier) }
 
   def check(point, result, reason = nil)

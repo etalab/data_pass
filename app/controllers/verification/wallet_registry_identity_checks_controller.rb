@@ -22,7 +22,7 @@ class Verification::WalletRegistryIdentityChecksController < AuthenticatedUserCo
   def record_identity_check
     organizer = RecordWalletIdentityCheck.call(authorization_request: @authorization_request, user: current_user, identity_check_params:)
     @identity_check = organizer.wallet_identity_check
-    @verification = WalletRegistry::IdentityVerification.new(@authorization_request)
+    @verification = WalletRegistry::RequestVerification.new(@authorization_request)
     @history_entries = WalletRegistry::RequestHistory.new(@authorization_request).entries
     organizer
   end

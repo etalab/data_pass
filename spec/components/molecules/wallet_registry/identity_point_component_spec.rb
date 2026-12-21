@@ -3,7 +3,7 @@ RSpec.describe Molecules::WalletRegistry::IdentityPointComponent, type: :compone
 
   let(:organization) { create(:organization, siret: '21920023500014') }
   let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, organization:, applicant: create(:user, current_organization: organization)) }
-  let(:verification) { WalletRegistry::IdentityVerification.new(authorization_request) }
+  let(:verification) { WalletRegistry::RequestVerification.new(authorization_request) }
   let(:verifier) { create(:user, :wallet_verifier, given_name: 'Vincent', family_name: 'Mazalaigue') }
 
   def point_named(key)
