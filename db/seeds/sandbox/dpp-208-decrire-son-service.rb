@@ -32,7 +32,7 @@ published_by_the_registry = {
 
 name_proof = lambda do
   {
-    io: StringIO.new("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"),
+    io: Rails.root.join('spec/fixtures/dummy.pdf').open,
     filename: 'justificatif-du-nom.pdf',
     content_type: 'application/pdf'
   }

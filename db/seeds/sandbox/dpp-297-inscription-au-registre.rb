@@ -19,8 +19,6 @@
 
 verifier = User.find_by!(email: 'verificateur-wallet@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
-minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
-
 add_contacts = lambda do |request, suffix, phone_prefix|
   {
     responsable_application: %w[Camille Responsable camille.responsable],
@@ -53,7 +51,7 @@ submitted_request = lambda do |email, contacts:, proof_filename:, **attributes|
   use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
   use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
   add_contacts.call(request, *contacts)
-  request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: proof_filename, content_type: 'application/pdf')
+  request.wallet_service_name_proof.attach(io: Rails.root.join('spec/fixtures/dummy.pdf').open, filename: proof_filename, content_type: 'application/pdf')
   request.save!(validate: false)
   AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
   AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)

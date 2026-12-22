@@ -15,8 +15,6 @@
 verifier = User.find_by!(email: 'verificateur-wallet@yopmail.com')
 applicant = User.find_by!(email: 'dem-clamart-annexe@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
-minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
-
 request = AuthorizationRequest::RegistreWallet.new(
   form_uid: 'registre-wallet',
   applicant:,
@@ -47,7 +45,7 @@ use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(ident
   request.public_send(:"#{contact_type}_phone_number=", "01990004#{index}5")
 end
 
-request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: 'deliberation-ludotheque.pdf', content_type: 'application/pdf')
+request.wallet_service_name_proof.attach(io: Rails.root.join('spec/fixtures/dummy.pdf').open, filename: 'deliberation-ludotheque.pdf', content_type: 'application/pdf')
 request.save!(validate: false)
 AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
 AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
