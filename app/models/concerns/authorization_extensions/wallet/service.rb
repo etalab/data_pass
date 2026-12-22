@@ -5,6 +5,7 @@ module AuthorizationExtensions::Wallet::Service
   SERVICE_DESCRIPTION_MIN_LENGTH = 15
   LETTER_OR_DIGIT = /[\p{L}\p{N}]/
   ENTITLEMENT = 'Service_Provider'.freeze
+  ENTITLEMENT_URI = "https://uri.etsi.org/19475/Entitlement/#{ENTITLEMENT}".freeze
   SERVICE_NAME_PROOF_CONTENT_TYPES = %w[application/pdf image/png image/jpeg].freeze
   SERVICE_NAME_PROOF_MAX_SIZE = 10.megabytes
 
@@ -41,6 +42,14 @@ module AuthorizationExtensions::Wallet::Service
 
   def wallet_entitlement
     ENTITLEMENT
+  end
+
+  def wallet_entitlement_uri
+    ENTITLEMENT_URI
+  end
+
+  def wallet_intermediary?
+    false
   end
 
   def wallet_service_name_sirene_kind

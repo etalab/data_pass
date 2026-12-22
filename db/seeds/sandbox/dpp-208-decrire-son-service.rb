@@ -69,6 +69,7 @@ create_wallet_request = lambda do |applicant, service, under_verification:|
   request.wallet_service_name_proof.attach(name_proof.call)
   declare_an_intended_use.call(request)
   AuthorizationRequestIdentity.new(request).copy_from_organization
+  AssignWalletOrganizationIdentifier.call(authorization_request: request)
   request.update!(**applicant_as_every_contact.call(applicant), state: 'submitted', last_submitted_at: Time.zone.now)
   request
 end

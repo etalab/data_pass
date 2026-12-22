@@ -7,6 +7,11 @@
 
 noe = User.find_by!(email: 'dem-wallet-usages@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
+noe_as_every_contact = AuthorizationExtensions::Wallet::Contacts::CONTACT_TYPES.each_with_object({}) do |contact_type, contacts|
+  AuthorizationExtensions::Wallet::Contacts::DISPLAYED_ATTRIBUTES.each do |attribute|
+    contacts[:"#{contact_type}_#{attribute}"] = noe.public_send(attribute)
+  end
+end
 
 submitted = AuthorizationRequest::RegistreWallet.new(
   form_uid: 'registre-wallet',
@@ -33,7 +38,8 @@ submitted = AuthorizationRequest::RegistreWallet.new(
   delegue_protection_donnees_phone_number: '01 41 90 90 02',
   wallet_service_name: 'Recette soumise',
   wallet_service_identifier: 'recette-soumise',
-  wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.'
+  wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.',
+  **noe_as_every_contact
 )
 submitted.wallet_service_name_proof.attach(
   io: Rails.root.join('spec/fixtures/dummy.pdf').open,
@@ -46,6 +52,8 @@ use = submitted.wallet_intended_uses.build(
   start_date: Date.current + 30
 )
 use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
+submitted.save!
+AssignWalletOrganizationIdentifier.call(authorization_request: submitted)
 submitted.save!
 
 AuthorizationRequestEvent.create!(name: 'create', user: noe, entity: submitted, authorization_request: submitted, created_at: 1.day.ago)
