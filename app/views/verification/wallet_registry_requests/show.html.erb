@@ -28,12 +28,6 @@
         </div>
       </div>
 
-      <% unless Verification::WalletRegistryPolicy.decisions_open? %>
-        <div class="fr-mt-2w">
-          <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
-        </div>
-      <% end %>
-
       <% if @registration %>
         <p class="fr-mt-2w fr-mb-0"><%= t('.registration', registration_id: @registration.formatted_id) %></p>
       <% end %>
