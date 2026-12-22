@@ -35,6 +35,14 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     wallet_service_name.presence || super
   end
 
+  def read_only_summary?
+    !filling?
+  end
+
+  def recent_events
+    events.includes(%i[authorization_request user entity]).reorder(created_at: :desc)
+  end
+
   def required_for_step?(step)
     super && step.to_s == current_build_step
   end

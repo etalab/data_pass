@@ -1,0 +1,18 @@
+fr:
+  wallet_registry_request:
+    tabs_label: Rubriques de la demande
+    tabs:
+      request:
+        title: Demande
+        icon: article-line
+      history:
+        title: Historique
+        icon: time-line
+    history_title: Derniers événements liés à cette demande
+    empty_history: Aucun événement n’est enregistré pour cette demande.
+    skip_to_content: Aller au contenu de la demande
+    subtitle: Registre des parties utilisatrices du wallet
+    submitted_on: Soumise le %{date}
+    verification_notice:
+      title: Le registre vérifie votre organisation et vous répond dans les meilleurs délais
+      description: Il contrôle votre identité, votre droit à représenter l’organisation et l’absence d’enregistrement dans un autre État. Votre service et ses utilisations prévues ne sont pas soumis à autorisation. Vous recevrez un courriel à chaque étape.
