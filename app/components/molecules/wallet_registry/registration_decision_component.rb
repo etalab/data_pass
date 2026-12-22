@@ -26,6 +26,10 @@ class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComp
     @email_preview ||= WalletRegistryMailer.with(authorization_request:).registration
   end
 
+  def email_preview_text
+    (email_preview.text_part || email_preview).body.decoded
+  end
+
   def remaining_point_text(point)
     t(
       '.remaining_point',

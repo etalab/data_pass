@@ -30,7 +30,7 @@
         </h4>
         <div class="fr-collapse" id="<%= EMAIL_PREVIEW_ID %>">
           <p class="fr-text--bold"><%= email_preview.subject %></p>
-          <%= simple_format(email_preview.body.encoded) %>
+          <%= simple_format(email_preview_text) %>
         </div>
       </section>
     <% end %>

@@ -49,6 +49,13 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
       expect(rendered.at_css('dialog#wallet-registration-modal .fr-accordion').text.squish).to include('Voir un aperçu de l’email', authorization_request.applicant.full_name)
     end
 
+    it 'shows the email as readable text, without its transfer encoding' do
+      preview = rendered.at_css('dialog#wallet-registration-modal .fr-accordion').text
+
+      expect(preview).to include('est inscrite au registre des parties utilisatrices du portefeuille européen')
+      expect(preview).not_to match(/Content-Type|mimepart|=C3=|=E2=80/)
+    end
+
     it 'posts the registration' do
       expect(rendered).to have_css("dialog form[action='/verification/registre-wallet/#{authorization_request.id}/inscription'][method='post']")
     end
