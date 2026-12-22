@@ -189,6 +189,10 @@ Sachantque('l’organisation {string} a une demande au registre wallet traitée 
   create_processed_wallet_registry_request(name, state, Time.zone.parse("#{date} 10:00"))
 end
 
+Sachantque('l’organisation {string} a une demande au registre wallet traitée au statut {string} le {string} à {string}') do |name, state, date, time|
+  create_processed_wallet_registry_request(name, state, Time.zone.parse("#{date} #{time}"))
+end
+
 Sachantque('l’organisation {string} a, pour deux services, une demande inscrite et une demande rejetée') do |name|
   registered = create_processed_wallet_registry_request(name, 'validated', 2.days.ago)
   rejected = create_processed_wallet_registry_request(name, 'refused', 1.day.ago)

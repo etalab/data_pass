@@ -18,6 +18,15 @@ Fonctionnalité: Demandes inscrites et rejetées au registre wallet
     Et la page ne contient pas "PHARMA’LIEN"
     Et l’onglet sélectionné est "Enregistrements"
 
+  Scénario: Une décision prise juste après minuit est datée du jour à Paris
+    Sachant que l’organisation "LOCAVÉLO" a une demande au registre wallet traitée au statut "validated" le "29/12/2026" à "00:30"
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je me rends sur le chemin "/verification/registre-wallet/enregistrements"
+    Alors la liste des demandes traitées est, dans cet ordre :
+      | Organisation | Décision le |
+      | LOCAVÉLO     | 29/12/2026  |
+
   Scénario: Une organisation inscrite pour un service et rejetée pour un autre a deux lignes
     Sachant que l’organisation "LOCAVÉLO" a, pour deux services, une demande inscrite et une demande rejetée
     Et que je suis un vérificateur du registre wallet
