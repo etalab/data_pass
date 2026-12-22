@@ -16,7 +16,9 @@
           <h1 class="authorization-request-form-header__name"><%= @authorization_request.name %></h1>
           <h2 class="authorization-request-form-header__kind"><%= @authorization_request.organization.name %></h2>
         </div>
-        <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
+        <% if Verification::WalletRegistryPolicy.decisions_open? %>
+          <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
+        <% end %>
       </div>
 
       <div class="authorization-request-form-header__badges">
@@ -25,6 +27,12 @@
           <%= @authorization_request.status_badge %>
         </div>
       </div>
+
+      <% unless Verification::WalletRegistryPolicy.decisions_open? %>
+        <div class="fr-mt-2w">
+          <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
+        </div>
+      <% end %>
 
       <% if @registration %>
         <p class="fr-mt-2w fr-mb-0"><%= t('.registration', registration_id: @registration.formatted_id) %></p>
