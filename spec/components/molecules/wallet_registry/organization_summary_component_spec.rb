@@ -40,6 +40,15 @@ RSpec.describe Molecules::WalletRegistry::OrganizationSummaryComponent, type: :c
     it 'shows the address read in Sirene, saying it is not published' do
       expect(rendered).to have_css('.contact-card__attribute-value', text: /12 rue des Cyclistes, 69003 Lyon 3e Arrondissement\s*Non publiée : votre établissement n’est pas diffusible\./)
     end
+
+    context 'when read by a verifier' do
+      subject(:rendered) { render_inline(described_class.new(authorization_request:, audience: :verifier)) }
+
+      it 'does not address the reader as the owner of the establishment' do
+        expect(rendered).to have_text('Non publiée : l’établissement n’est pas diffusible.')
+        expect(rendered).to have_no_text('votre établissement')
+      end
+    end
   end
 
   describe 'public sector line' do

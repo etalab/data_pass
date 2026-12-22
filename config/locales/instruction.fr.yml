@@ -358,7 +358,7 @@ fr:
       authorization_request_event:
         create:
           message_summary: |
-            <strong>%{user_full_name}</strong> a crée la demande.
+            <strong>%{user_full_name}</strong> a créé la demande.
         update:
           message_summary: |
             <strong>%{user_full_name}</strong> a mis à jour la demande.
