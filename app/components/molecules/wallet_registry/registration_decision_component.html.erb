@@ -19,8 +19,20 @@
       <% modal.with_button do %>
         <li><button type="button" class="fr-btn fr-btn--secondary" aria-controls="<%= MODAL_ID %>"><%= t('.modal.cancel') %></button></li>
       <% end %>
-      <p><%= t('.modal.registered', organization_name: authorization_request.organization.name, service_name: authorization_request.name) %></p>
-      <p class="fr-mb-0"><%= t('.modal.final') %></p>
+      <p><%= t('.modal.registered', organization_name: organization.name, service_name: authorization_request.name) %></p>
+      <p><%= t('.modal.identifiers', siren: organization.siret.first(9), siret: organization.siret) %></p>
+      <p><%= t('.modal.points_conforming', count: points.size) %></p>
+      <p><%= t('.modal.final') %></p>
+
+      <section class="fr-accordion">
+        <h4 class="fr-accordion__title">
+          <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="<%= EMAIL_PREVIEW_ID %>"><%= t('.modal.email_preview') %></button>
+        </h4>
+        <div class="fr-collapse" id="<%= EMAIL_PREVIEW_ID %>">
+          <p class="fr-text--bold"><%= email_preview.subject %></p>
+          <%= simple_format(email_preview.body.encoded) %>
+        </div>
+      </section>
     <% end %>
   <% else %>
     <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" disabled aria-describedby="<%= REMAINING_POINTS_ID %>"><%= t('.register') %></button>
