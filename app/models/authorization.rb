@@ -60,7 +60,7 @@ class Authorization < ApplicationRecord
   end
 
   def formatted_id
-    "H#{id}"
+    "#{self.class::ID_PREFIX}#{id}"
   end
 
   before_create do
@@ -98,8 +98,18 @@ class Authorization < ApplicationRecord
     ]
   end
 
+  def self.class_for(request)
+    request.is_a?(AuthorizationRequest::RegistreWallet) ? WalletRegistration : Habilitation
+  end
+
+  def self.model_name
+    base_class? ? super : base_class.model_name
+  end
+
   def self.find(id)
-    super(id.to_s.sub(/\AH/i, ''))
+    prefixes = Regexp.union(Habilitation::ID_PREFIX, WalletRegistration::ID_PREFIX).source
+
+    super(id.to_s.sub(/\A(?:#{prefixes})/i, ''))
   rescue ActiveRecord::RecordNotFound => e
     find_by(slug: id.to_s) || raise(e)
   end

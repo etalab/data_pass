@@ -25,7 +25,85 @@ fr:
           organization: Organisation
           service: Service
           submitted_on: Soumise le
+          actions: Actions
+        consult: Consulter
+        consult_request: la demande %{formatted_id}
         delay_policy: Délai de 5 jours ouvrés à partir de la soumission, du lundi au vendredi hors jours fériés.
         empty:
           title: Aucune demande n’attend de vérification.
           description: Les nouvelles demandes arrivent ici, et la boîte du registre reçoit un courriel à chaque soumission.
+    wallet_registry_requests:
+      show:
+        skip_to_content: Aller au contenu de la demande
+        tabs_label: Rubriques de la demande
+        tabs:
+          request:
+            title: Demande
+            icon: article-line
+          verification:
+            title: Vérification
+            icon: checkbox-circle-line
+          history:
+            title: Historique
+            icon: time-line
+        history_title: Derniers événements liés à cette demande
+        registration: A donné lieu à l’enregistrement %{registration_id}.
+        empty_history: Aucun événement n’est enregistré pour cette demande.
+      identity_verification:
+        menu:
+          title: Vérification
+          button: Étapes de la vérification
+          legend:
+            verified_at_source: Vérifié à la source
+            conforming: Conforme d’après vous
+            to_verify: À vérifier
+            non_conforming: Non conforme
+        overview:
+          title: Vue d’ensemble
+          check: Vérifier
+          see: Voir
+        navigation:
+          previous: Précédent
+          following: "Suivant : %{step}"
+        declaration:
+          title: Déclaration du demandeur
+          text: "Aucun enregistrement de ce service dans un autre État de l’Union : déclaré sur l’honneur par %{applicant} le %{date}. Pas de contrôle tant que l’API commune des registres n’est pas interrogeable."
+        decision:
+          title: Décision
+          register: Inscrire l’organisation
+          results: Résultat des contrôles
+          back: Revenir aux demandes à vérifier
+          done:
+            validated: Organisation inscrite au registre.
+            refused: Demande rejetée. Les contrôles restent consultables.
+            changes_requested: "Correction demandée : la vérification reprendra quand le demandeur aura soumis sa demande corrigée."
+            default: Une décision a été prise.
+          hint:
+            all_conforming: "Tous les points sont conformes : vous pouvez inscrire l’organisation."
+            to_verify:
+              one: "%{count} point reste à vérifier avant de pouvoir inscrire l’organisation."
+              other: "%{count} points restent à vérifier avant de pouvoir inscrire l’organisation."
+            non_conforming:
+              one: "%{count} point non conforme : rejetez la demande."
+              other: "%{count} points non conformes : rejetez la demande."
+            still_to_verify:
+              one: "%{count} point reste à vérifier."
+              other: "%{count} points restent à vérifier."
+        intro:
+          one: Vérifiez le point. À côté de la valeur, un badge dit d’où elle vient.
+          other: Vérifiez les %{count} points un par un. À côté de chaque valeur, un badge dit d’où elle vient.
+        locked:
+          validated: "Organisation inscrite : les contrôles ne sont plus modifiables."
+          refused: "Demande rejetée : les contrôles ne sont plus modifiables."
+          changes_requested: "Correction demandée : les contrôles ne sont plus modifiables jusqu’à la nouvelle soumission."
+          default: "Une décision a été prise : les contrôles ne sont plus modifiables."
+    wallet_registry_registrations:
+      create:
+        error:
+          title: L’organisation n’a pas été inscrite
+          description: Tous les points d’identité doivent être conformes, et la demande encore en cours de vérification.
+          transition_failed_description: L’inscription n’a pas pu être enregistrée. Rechargez la page, puis inscrivez à nouveau l’organisation.
+    wallet_registry_identity_checks:
+      create:
+        error:
+          title: Le contrôle n’a pas été enregistré

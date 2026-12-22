@@ -1,0 +1,72 @@
+<% set_title! t('page_titles.verification_wallet_registry_request', formatted_id: @authorization_request.formatted_id, organization_name: @authorization_request.organization.name) %>
+
+<% content_for :skip_links do %>
+  <%= skip_link(t('.skip_to_content'), 'wallet-registry-request') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<div class="fr-background-alt--blue-france">
+  <div class="authorization-request-form-header" id="wallet-registry-request-header">
+    <div class="fr-container">
+      <%= render partial: 'shared/alerts' %>
+
+      <div class="fr-grid-row fr-grid-row--top">
+        <div class="fr-col-12 fr-col-md fr-mb-2w fr-pr-md-2w">
+          <h1 class="authorization-request-form-header__name"><%= @authorization_request.name %></h1>
+          <h2 class="authorization-request-form-header__kind"><%= @authorization_request.organization.name %></h2>
+        </div>
+        <%= render Molecules::WalletRegistry::RegistrationDecisionComponent.new(verification: @tab.verification) %>
+      </div>
+
+      <div class="authorization-request-form-header__badges">
+        <div class="fr-badge-group">
+          <span class="fr-badge fr-badge--no-icon authorization-request-id-badge"><%= t('authorization_request.badge', formatted_id: @authorization_request.formatted_id) %></span>
+          <%= @authorization_request.status_badge %>
+        </div>
+      </div>
+
+      <% if @registration %>
+        <p class="fr-mt-2w fr-mb-0"><%= t('.registration', registration_id: @registration.formatted_id) %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="fr-tabs" id="wallet-registry-request">
+    <ul class="fr-tabs__list fr-container" role="tablist" aria-label="<%= t('.tabs_label') %>">
+      <% @tabs.each do |id| %>
+        <% selected = id == @selected_tab %>
+        <li role="presentation">
+          <button type="button" class="fr-tabs__tab fr-icon-<%= t(".tabs.#{id}.icon") %> fr-tabs__tab--icon-left" id="tab-<%= id %>" role="tab" tabindex="<%= selected ? 0 : -1 %>" aria-selected="<%= selected %>" aria-controls="tab-<%= id %>-panel"><%= t(".tabs.#{id}.title") %></button>
+        </li>
+      <% end %>
+    </ul>
+
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :request %>" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
+      <div class="fr-container fr-py-4w wallet-registry-verifier-request">
+        <%= fields_for :authorization_request, @authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
+          <% @authorization_request.blocks.each do |block| %>
+            <%= render partial: summary_block_partial(@authorization_request, block[:name]), locals: { authorization_request: @authorization_request, f:, editable: false, audience: :verifier } %>
+          <% end %>
+          <%= render_accepted_tos_checkboxes(@authorization_request, f:, editable: false) %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :verification %>" id="tab-verification-panel" role="tabpanel" aria-labelledby="tab-verification" tabindex="0">
+      <div class="fr-container fr-py-4w">
+        <%= render partial: 'verification/wallet_registry_requests/identity_verification', locals: { tab: @tab } %>
+      </div>
+    </div>
+
+    <div class="fr-tabs__panel fr-bg-white <%= 'fr-tabs__panel--selected' if @selected_tab == :history %>" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
+      <div class="fr-container fr-py-4w">
+        <h2 class="fr-h3"><%= t('.history_title') %></h2>
+
+        <div id="wallet-registry-history">
+          <%= render partial: 'verification/wallet_registry_requests/history', locals: { entries: @history_entries } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

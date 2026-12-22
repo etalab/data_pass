@@ -1,0 +1,28 @@
+<% verification = tab.verification %>
+<% steps = tab.steps %>
+<div id="wallet-identity-verification">
+  <% if !verification.editable? && steps.current != :decision %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w">
+      <p><%= t("verification.wallet_registry_requests.identity_verification.locked.#{verification.authorization_request.state}", default: :'verification.wallet_registry_requests.identity_verification.locked.default') %></p>
+    </div>
+  <% end %>
+
+  <div class="fr-grid-row fr-grid-row--gutters">
+    <div class="fr-col-12 fr-col-md-4 fr-col-lg-3">
+      <%= render partial: 'verification/wallet_registry_requests/identity_menu', locals: { verification:, steps: } %>
+    </div>
+
+    <div class="fr-col-12 fr-col-md-8 fr-col-lg-9">
+      <% case steps.current %>
+      <% when :overview %>
+        <%= render partial: 'verification/wallet_registry_requests/identity_overview', locals: { verification: } %>
+      <% when :decision %>
+        <%= render partial: 'verification/wallet_registry_requests/identity_decision', locals: { verification: } %>
+      <% else %>
+        <%= render Molecules::WalletRegistry::IdentityPointComponent.new(point: tab.current_point, verification:, check: tab.check_in_form(tab.current_point)) %>
+      <% end %>
+
+      <%= render partial: 'verification/wallet_registry_requests/identity_step_navigation', locals: { verification:, steps: } %>
+    </div>
+  </div>
+</div>
