@@ -47,7 +47,7 @@ Fonctionnalité: Tableau de bord des demandes au registre wallet à vérifier
     Et que je me connecte
     Quand je me rends sur le chemin "/verification/registre-wallet"
     Alors le titre principal de la page contient "Demandes et enregistrements"
-    Et les onglets du tableau de bord sont "Demandes d’enregistrement"
+    Et les onglets du tableau de bord sont "Demandes d’enregistrement, Enregistrements"
 
   Scénario: Un instructeur qui est aussi vérificateur passe d’un tableau de bord à l’autre
     Sachant que je suis un instructeur "API Entreprise"
@@ -55,7 +55,7 @@ Fonctionnalité: Tableau de bord des demandes au registre wallet à vérifier
     Et que je me connecte
     Quand je me rends sur mon tableau de bord instructeur
     Alors le titre principal de la page contient "Demandes, habilitations et enregistrements"
-    Et les onglets du tableau de bord sont "Demandes d’habilitation, Liste des habilitations, Demandes d’enregistrement"
+    Et les onglets du tableau de bord sont "Demandes d’habilitation, Habilitations, Demandes d’enregistrement, Enregistrements"
     Quand je clique sur "Demandes d’enregistrement"
     Alors la page contient "Aucune demande n’attend de vérification."
     Et l’onglet sélectionné est "Demandes d’enregistrement"
@@ -65,7 +65,7 @@ Fonctionnalité: Tableau de bord des demandes au registre wallet à vérifier
     Et que je me connecte
     Quand je me rends sur mon tableau de bord instructeur
     Alors le titre principal de la page contient "Liste des demandes et habilitations"
-    Et les onglets du tableau de bord sont "Demandes d’habilitation, Liste des habilitations"
+    Et les onglets du tableau de bord sont "Demandes d’habilitation, Habilitations"
 
   Scénario: Aucune demande au registre n’apparaît parmi les demandes d’habilitation
     Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
