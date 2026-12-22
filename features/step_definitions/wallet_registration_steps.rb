@@ -124,3 +124,10 @@ Quand('je confirme la révocation de l’enregistrement') do
     click_on 'Révoquer l’enregistrement'
   end
 end
+
+Alors('l’enregistrement se termine par les conditions acceptées :') do |table|
+  block = all('#tab-registration-panel section.summary-block').last
+
+  expect(block).to have_text('Conditions d’utilisation acceptées')
+  table.raw.flatten.each { |condition| expect(block).to have_text(condition) }
+end

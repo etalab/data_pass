@@ -128,6 +128,24 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Quand je consulte l’enregistrement de "LOCAVÉLO"
     Alors la page contient "Vérifier la majorité"
 
+  Scénario: La page de l’enregistrement se termine par les conditions acceptées, côté demandeur
+    Sachant que la demande au registre de "LOCAVÉLO" a été inscrite
+    Et que je suis le demandeur de la demande au registre de "LOCAVÉLO"
+    Et que je me connecte
+    Quand je consulte l’enregistrement de "LOCAVÉLO"
+    Alors l’enregistrement se termine par les conditions acceptées :
+      | J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide. |
+      | Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.                                      |
+
+  Scénario: La page de l’enregistrement se termine par les conditions acceptées, côté vérificateur
+    Sachant que la demande au registre de "LOCAVÉLO" a été inscrite
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je consulte l’enregistrement de "LOCAVÉLO"
+    Alors l’enregistrement se termine par les conditions acceptées :
+      | J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide. |
+      | Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.                                      |
+
   Scénario: L’historique de l’instruction garde l’auteur de l’inscription
     Sachant que la demande au registre de "LOCAVÉLO" a été inscrite
     Et que je suis un agent avec le rôle "instructor" sur le registre wallet

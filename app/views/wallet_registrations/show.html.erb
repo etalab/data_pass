@@ -74,6 +74,7 @@
           <% @snapshot.blocks.each do |block| %>
             <%= render partial: summary_block_partial(@snapshot, block[:name]), locals: { authorization_request: @snapshot, f:, editable: false, audience: current_user.verifier? ? :verifier : nil }.compact %>
           <% end %>
+          <%= render_accepted_tos_checkboxes(@snapshot, f:, editable: false) %>
         <% end %>
       </div>
     </div>
