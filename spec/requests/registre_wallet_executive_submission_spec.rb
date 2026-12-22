@@ -138,6 +138,28 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
       expect(page.at_css('#wallet-submission-refusal').text).to include('La reconnexion a expiré ou a été interrompue')
     end
 
+    it 'gives the reason of the refusal, without blaming the reconnection, when ProConnect certified the executive' do
+      path = return_path
+      payload = organization.insee_payload.deep_dup
+      payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'].nil? }['etatAdministratifEtablissement'] = 'F'
+      organization.update!(insee_payload: payload)
+      come_back_from_pro_connect(path)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(page.at_css('#wallet-incomplete-steps').text).to include('Votre organisation est fermée dans le répertoire Sirene')
+      expect(page.at_css('#wallet-submission-refusal')).to be_nil
+    end
+
+    it 'says that the reconnection expired when the executive, though certified, comes back too late' do
+      path = return_path
+      post '/auth/proconnect_dirigeant', params: { return_to: path, origin: path }
+      follow_redirect!
+      travel(WalletRegistry::PendingRecertification::VALIDITY + 1.minute) { follow_redirect! }
+
+      expect(authorization_request.reload).to be_draft
+      expect(page.at_css('#wallet-submission-refusal').text).to include('La reconnexion a expiré ou a été interrompue')
+    end
+
     it 'says that the ProConnect account is not the one signed in to DataPass' do
       dirigeant_payload.extra.raw_info.sub = 'autre-sub'
       dirigeant_payload.uid = 'autre-sub'

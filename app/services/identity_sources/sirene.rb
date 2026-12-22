@@ -52,7 +52,7 @@ class IdentitySources::Sirene
   end
 
   def legal_name
-    organization.name unless organization.name.include?(Organization::INSEE_WITHHELD_VALUE)
+    organization.name unless organization.name_withheld?
   end
 
   def legal_form
