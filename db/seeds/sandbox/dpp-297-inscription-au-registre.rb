@@ -19,11 +19,9 @@
 
 verifier = User.find_by!(email: 'verificateur-wallet@yopmail.com')
 driving_licence = WalletRegistry::Rulebook.available.find_by!(identifier: 'mdl')
-minimal_pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
-
 add_contacts = lambda do |request, suffix, phone_prefix|
   {
-    wallet_application_manager: %w[Camille Responsable camille.responsable],
+    responsable_application: %w[Camille Responsable camille.responsable],
     contact_technique: %w[Noé Technique noe.technique],
     delegue_protection_donnees: %w[Inès Protection ines.protection],
   }.each_with_index do |(contact_type, (given_name, family_name, email_local_part)), index|
@@ -43,6 +41,8 @@ submitted_request = lambda do |email, contacts:, proof_filename:, **attributes|
     state: 'submitted',
     last_submitted_at: 2.days.ago.change(hour: 9, min: 40),
     wallet_not_registered_elsewhere: true,
+    wallet_registration_policy_accepted: true,
+    wallet_information_certified: true,
     wallet_privacy_policy_url: 'https://recette-registre.example.fr/confidentialite',
     wallet_support_email: 'assistance@recette-registre.example.fr',
     **attributes
@@ -51,8 +51,9 @@ submitted_request = lambda do |email, contacts:, proof_filename:, **attributes|
   use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
   use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
   add_contacts.call(request, *contacts)
-  request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: proof_filename, content_type: 'application/pdf')
+  request.wallet_service_name_proof.attach(io: Rails.root.join('spec/fixtures/dummy.pdf').open, filename: proof_filename, content_type: 'application/pdf')
   request.save!(validate: false)
+  AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
   AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
   request
 end

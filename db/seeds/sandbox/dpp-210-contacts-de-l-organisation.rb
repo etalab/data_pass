@@ -59,7 +59,7 @@ dpp210_draft = lambda do |name, identifier, contacts|
     **contacts
   )
   request.wallet_service_name_proof.attach(
-    io: StringIO.new("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"),
+    io: Rails.root.join('spec/fixtures/dummy.pdf').open,
     filename: 'justificatif-du-nom.pdf',
     content_type: 'application/pdf'
   )

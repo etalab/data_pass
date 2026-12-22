@@ -46,7 +46,7 @@ dpp209_draft = lambda do |name, identifier|
     wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.'
   )
   request.wallet_service_name_proof.attach(
-    io: StringIO.new("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"),
+    io: Rails.root.join('spec/fixtures/dummy.pdf').open,
     filename: 'justificatif-du-nom.pdf',
     content_type: 'application/pdf'
   )
