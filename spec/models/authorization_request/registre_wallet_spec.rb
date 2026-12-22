@@ -344,6 +344,13 @@ RSpec.describe AuthorizationRequest::RegistreWallet do
 
       expect(authorization_request.wallet_organization_name).to eq('votre organisation')
     end
+
+    it 'says « votre organisation » rather than « [ND] » when INSEE withholds the name' do
+      organization.insee_payload['etablissement']['uniteLegale']['denominationUniteLegale'] = '[ND]'
+      authorization_request = build(:authorization_request, :registre_wallet, organization:)
+
+      expect(authorization_request.wallet_organization_name).to eq('votre organisation')
+    end
   end
 
   describe 'capacity of the applicant' do

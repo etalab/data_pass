@@ -14,7 +14,7 @@ class WalletRegistryMailer < ApplicationMailer
 
     mail(
       to: Setting.fetch(:wallet_registry_notification_email),
-      subject: t('.subject', organization_name: @authorization_request.wallet_organization_name)
+      subject: t('.subject', organization_name: @authorization_request.wallet_known_organization_name || "SIREN #{@authorization_request.wallet_siren}")
     )
   end
 end

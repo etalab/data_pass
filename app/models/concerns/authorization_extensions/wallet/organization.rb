@@ -34,9 +34,13 @@ module AuthorizationExtensions::Wallet::Organization
   end
 
   def wallet_organization_name
-    identity_legal_name.presence ||
-      organization.denomination.presence ||
-      I18n.t('authorization_request_forms.registre_wallet.summary.organization_fallback')
+    wallet_known_organization_name || I18n.t('authorization_request_forms.registre_wallet.summary.organization_fallback')
+  end
+
+  def wallet_known_organization_name
+    return identity_legal_name if identity_legal_name.present?
+
+    organization.denomination.presence unless organization.name_withheld?
   end
 
   def wallet_siret
