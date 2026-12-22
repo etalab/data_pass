@@ -8,8 +8,10 @@ Fonctionnalité: Page d’un enregistrement au registre wallet
     Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
     Et que le service de la demande au registre de "LOCAVÉLO" s’appelle "Vélocité Libre-service"
 
+  @decisions_ouvertes
   Scénario: Le vérificateur arrive sur l’enregistrement avec une seule alerte
-    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes
+    Sachant que les décisions du vérificateur du registre wallet sont ouvertes
+    Et que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes
     Et que je suis un vérificateur du registre wallet
     Et que je me connecte
     Quand je consulte la demande au registre de "LOCAVÉLO"
