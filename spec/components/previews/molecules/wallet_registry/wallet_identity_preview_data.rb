@@ -11,6 +11,7 @@ module Molecules::WalletRegistry::WalletIdentityPreviewData
       organization: Organization.find_by!(legal_entity_id: siret),
       form_uid: 'registre-wallet',
       state:,
+      applicant: User.find_by!(email: 'dem-commune@yopmail.com'),
       wallet_service_name: 'Vélocité Libre-service',
       **attributes
     )
