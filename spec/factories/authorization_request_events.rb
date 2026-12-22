@@ -311,5 +311,15 @@ FactoryBot.define do
         authorization_request_event.entity = build(:bulk_authorization_request_update, authorization_definition_uid: evaluator.authorization_request.definition.id) if evaluator.authorization_request.present?
       end
     end
+
+    trait :executive_certification do
+      name { 'executive_certification' }
+
+      entity factory: %i[wallet_registry_executive_certification]
+
+      transient do
+        authorization_request { association(:authorization_request, :registre_wallet) }
+      end
+    end
   end
 end

@@ -14,6 +14,8 @@ class AuthorizationRequestEvent < ApplicationRecord
     copy
     claim
 
+    executive_certification
+
     reopen
     cancel_reopening
 
@@ -41,6 +43,9 @@ class AuthorizationRequestEvent < ApplicationRecord
 
   validates :user, presence: true, unless: -> { name.try(:starts_with?, 'system_') }
   validates :name, inclusion: { in: NAMES }
+  validates :retention_policy, inclusion: { in: RetentionPolicy::NAMES }
+
+  before_validation :inherit_retention_policy, on: :create
 
   validate :entity_type_is_authorized
 
@@ -54,6 +59,7 @@ class AuthorizationRequestEvent < ApplicationRecord
     return if name == 'revoke' && entity_type == 'RevocationOfAuthorization'
     return if name == 'request_changes' && entity_type == 'InstructorModificationRequest'
     return if name == 'transfer' && entity_type == 'AuthorizationRequestTransfer'
+    return if name == 'executive_certification' && entity_type == 'WalletRegistry::ExecutiveCertification'
     return if name == 'cancel_reopening' && entity_type == 'AuthorizationRequestReopeningCancellation'
     return if %w[submit admin_update create_by_api update_by_api].include?(name) && entity_type == 'AuthorizationRequestChangelog'
     return if %w[approve auto_generate reopen].include?(name) && entity_type == 'Authorization'
@@ -64,6 +70,10 @@ class AuthorizationRequestEvent < ApplicationRecord
     return if name == 'claim' && entity_type == 'InstructorDraftRequest'
 
     errors.add(:entity_type, :invalid)
+  end
+
+  def inherit_retention_policy
+    self.retention_policy = authorization_request&.retention_policy || RetentionPolicy::DEFAULT
   end
 
   def authorization

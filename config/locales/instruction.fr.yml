@@ -498,6 +498,10 @@ fr:
           message_summary: |
             <strong>%{user_full_name}</strong> a démarré cette demande via une ébauche d'instructeur.
 
+        executive_certification:
+          message_summary: |
+            ProConnect a certifié que <strong>%{user_full_name}</strong> dirige l’organisation.
+
         reopen:
           message_summary: |
             <strong>%{user_full_name}</strong> a demandé une mise à jour de l’habilitation.
