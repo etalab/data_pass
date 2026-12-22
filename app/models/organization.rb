@@ -78,6 +78,10 @@ class Organization < ApplicationRecord
     denomination || "l'organisation #{legal_entity_id} (nom inconnu)"
   end
 
+  def name_withheld?
+    name.include?(INSEE_WITHHELD_VALUE)
+  end
+
   def denomination
     unite_legale['denominationUniteLegale']
   end

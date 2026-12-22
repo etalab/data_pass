@@ -18,5 +18,5 @@
 <% end %>
 
 <% if block_id.to_s == 'wallet_organization' %>
-  <%= render 'authorization_request_forms/registre_wallet/identity_forms', authorization_request: @authorization_request %>
+  <%= render 'authorization_request_forms/registre_wallet/identity_forms', authorization_request: @authorization_request, return_path: edit_authorization_request_block_path(@authorization_request, params[:id]) %>
 <% end %>

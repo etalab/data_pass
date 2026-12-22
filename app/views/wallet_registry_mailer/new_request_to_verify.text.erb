@@ -1,6 +1,10 @@
 <%= t('.hello') %>
 
-<%= t('.submitted', applicant_name: @authorization_request.applicant.name_in_reading_order, applicant_email: @authorization_request.applicant.email, submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id, organization_name: @authorization_request.wallet_organization_name, siren: @authorization_request.wallet_siren, service_name: @authorization_request.name) %>
+<% if @authorization_request.wallet_known_organization_name %>
+<%= t('.submitted', applicant_name: @authorization_request.applicant.name_in_reading_order, applicant_email: @authorization_request.applicant.email, submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id, organization_name: @authorization_request.wallet_known_organization_name, siren: @authorization_request.wallet_siren, service_name: @authorization_request.name) %>
+<% else %>
+<%= t('.submitted_without_organization_name', applicant_name: @authorization_request.applicant.name_in_reading_order, applicant_email: @authorization_request.applicant.email, submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id, siren: @authorization_request.wallet_siren, service_name: @authorization_request.name) %>
+<% end %>
 
 <%= t('.due_date', due_date: l(@due_date, format: :long).strip) %>
 

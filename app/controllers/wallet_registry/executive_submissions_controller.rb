@@ -48,12 +48,18 @@ class WalletRegistry::ExecutiveSubmissionsController < AuthenticatedUserControll
     if organizer.success?
       redirect_after_submission
     else
-      @wallet_submission_refusal = REFUSALS_BY_OUTCOME.fetch(organizer.pending_recertification&.outcome, :resume)
+      @wallet_submission_refusal = recertification_refusal(organizer.pending_recertification)
       render_submit_failure
     end
   end
 
   private
+
+  def recertification_refusal(pending_recertification)
+    return if @authorization_request.wallet_executive_recertification == :obtained
+
+    REFUSALS_BY_OUTCOME.fetch(pending_recertification&.outcome, :resume)
+  end
 
   def completion_context
     {
