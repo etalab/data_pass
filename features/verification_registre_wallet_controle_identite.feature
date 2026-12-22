@@ -213,15 +213,19 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Quand je clique sur "Précédent : Vue d’ensemble"
     Alors l’étape courante du menu est "Vue d’ensemble"
 
+  @decisions_ouvertes
   Scénario: L’étape « Décision » reprend le résultat des contrôles
-    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Sachant que les décisions du vérificateur du registre wallet sont ouvertes
+    Et que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je choisis l’étape "Décision" dans le menu
     Alors l’étape « Décision » affiche "Résultat des contrôles"
     Et l’étape « Décision » affiche "Déclaration du demandeur"
     Et l’étape « Décision » propose « Inscrire l’organisation », désactivé
 
+  @decisions_ouvertes
   Scénario: Un point non conforme est signalé dans la vue d’ensemble, avec le renvoi vers la décision
+    Sachant que les décisions du vérificateur du registre wallet sont ouvertes
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je classe le point "Site internet" « Non conforme » avec le motif "Site injoignable"
     Et que je choisis l’étape "Vue d’ensemble" dans le menu
@@ -234,8 +238,9 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Alors le bandeau indique "Il vous reste 1 point à vérifier : Code pays"
     Et la vue d’ensemble montre le point "Site internet" « Conforme »
 
-  @javascript
+  @javascript @decisions_ouvertes
   Scénario: Classer le dernier point annonce que la décision est possible
+    Sachant que les décisions du vérificateur du registre wallet sont ouvertes
     Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que j’ouvre l’onglet « Vérification »
