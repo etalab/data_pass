@@ -21,6 +21,11 @@ class Organization < ApplicationRecord
   has_many :authorization_requests,
     dependent: :restrict_with_exception
 
+  has_many :executive_certifications,
+    class_name: 'WalletRegistry::ExecutiveCertification',
+    inverse_of: :organization,
+    dependent: :restrict_with_exception
+
   has_many :authorizations,
     through: :authorization_requests
 

@@ -1,5 +1,9 @@
 class WalletRegistry::Rulebook < ApplicationRecord
+  include WalletRegistry::FrozenOnceRequested
+
   SOURCES = %w[eu_catalog national custom].freeze
+  FROZEN_SUBJECT = 'version'.freeze
+  FROZEN_ATTRIBUTES = %w[source identifier version name category version_label format_sd_jwt_vct format_mdoc_doctype].freeze
   SEARCH_CONDITION = <<~SQL.squish.freeze
     unaccent(concat_ws(' ', wallet_registry_rulebooks.name, wallet_registry_rulebooks.keywords)) ILIKE unaccent(:pattern)
     OR EXISTS (
@@ -35,7 +39,15 @@ class WalletRegistry::Rulebook < ApplicationRecord
     claims.group_by(&:group_name).map { |name, group_claims| { name:, claims: group_claims } }
   end
 
+  def requested_version?
+    persisted? && WalletRegistry::IntendedUseRulebook.exists?(rulebook_id: id)
+  end
+
   private
+
+  def rulebook_of_the_version
+    self
+  end
 
   def offers_at_least_one_format
     errors.add(:base, :without_format) if formats.empty?
