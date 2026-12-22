@@ -8,28 +8,29 @@
 
 <% tabs = @events ? %i[registration history] : %i[registration] %>
 
-<div class="fr-background-alt--blue-france">
-  <div class="authorization-request-form-header" id="wallet-registration-header">
-    <div class="fr-container">
-      <%= render partial: 'shared/alerts' %>
+<% decorated_registration = @registration.decorate %>
+<% header_text_class = decorated_registration.color_class %>
 
+<div class="<%= decorated_registration.background_color_class %>">
+  <div class="fr-pt-8w fr-pb-5w <%= header_text_class %>" id="wallet-registration-header">
+    <div class="fr-container">
       <div class="fr-grid-row fr-grid-row--middle">
         <%= image_tag 'registre_wallet/pictogramme-en-tete.svg', alt: '', size: 48, class: 'fr-mr-2w' %>
-        <h1 class="authorization-request-form-header__name fr-col fr-mb-0"><%= @authorization_request.name %></h1>
+        <h1 class="authorization-request-form-header__name fr-col fr-mb-0 <%= header_text_class %>"><%= @authorization_request.name %></h1>
       </div>
       <p class="fr-mt-1w fr-mb-0"><%= t('.kind') %></p>
 
       <div class="authorization-request-form-header__badges">
         <ul class="fr-badge-group">
           <li><span class="fr-badge fr-badge--no-icon authorization-request-id-badge"><%= t('.badge', formatted_id: @registration.formatted_id) %></span></li>
-          <li><%= @registration.active? ? tag.span(t('.registered_badge'), class: 'fr-badge fr-badge--success') : @registration.decorate.status_badge %></li>
+          <li><%= @registration.active? ? tag.span(t('.registered_badge'), class: 'fr-badge fr-badge--success') : decorated_registration.status_badge %></li>
         </ul>
       </div>
 
       <p class="fr-text--sm fr-mt-2w fr-mb-0">
         <%= t('.origin', formatted_id: @authorization_request.formatted_id, date: l(@registration.created_at, format: '%d/%m/%Y')) %>
         <% if @request_path %>
-          <%= link_to t('.see_request'), @request_path, class: 'fr-link fr-link--sm' %>
+          <%= link_to t('.see_request'), @request_path, class: ['fr-link', 'fr-link--sm', header_text_class] %>
         <% end %>
       </p>
 
@@ -38,10 +39,10 @@
       <% if contact_support || revoke %>
         <div class="fr-btns-group fr-btns-group--inline fr-btns-group--sm fr-btns-group--icon-left fr-mt-2w">
           <% if contact_support %>
-            <%= dsfr_main_modal_button t('authorization_request_forms.form.contact_support'), 'mailto:datapass@api.gouv.fr', subject: t('.contact_support_subject', formatted_id: @registration.formatted_id), class: 'fr-btn fr-icon-mail-line' %>
+            <%= dsfr_main_modal_button t('authorization_request_forms.form.contact_support'), 'mailto:datapass@api.gouv.fr', subject: t('.contact_support_subject', formatted_id: @registration.formatted_id), class: 'fr-btn fr-btn--secondary__custom fr-icon-mail-line' %>
           <% end %>
           <% if revoke %>
-            <%= dsfr_main_modal_button t('.revoke'), new_instruction_authorization_revocation_path(@registration), title: t('.revoke_modal_title'), class: 'fr-btn fr-btn--secondary fr-icon-error-line' %>
+            <%= dsfr_main_modal_button t('.revoke'), new_instruction_authorization_revocation_path(@registration), title: t('.revoke_modal_title'), class: 'fr-btn fr-btn--secondary__custom fr-icon-error-line' %>
           <% end %>
         </div>
       <% end %>
@@ -60,6 +61,8 @@
 
     <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-registration-panel" role="tabpanel" aria-labelledby="tab-registration" tabindex="0">
       <div class="fr-container fr-py-4w">
+        <%= render partial: 'shared/alerts' %>
+
         <% if flash[:wallet_registered] %>
           <div class="fr-alert fr-alert--success fr-mb-4w">
             <h2 class="fr-alert__title"><%= t('.registered.title') %></h2>
