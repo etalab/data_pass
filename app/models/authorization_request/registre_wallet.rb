@@ -13,6 +13,17 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
   scope :submitted_at_least_once, -> { where.not(last_submitted_at: nil) }
   scope :awaiting_verification, -> { where(state: 'submitted').order(:last_submitted_at) }
 
+  DECIDED_AT_SQL = <<~SQL.squish.freeze
+    (SELECT MAX(events.created_at) FROM authorization_request_events events
+    WHERE events.authorization_request_id = authorization_requests.id AND events.name IN ('approve', 'refuse'))
+  SQL
+
+  scope :processed, lambda {
+    where(state: %w[validated refused])
+      .select(arel_table[Arel.star], Arel.sql("#{DECIDED_AT_SQL} AS decided_at"))
+      .order(Arel.sql('decided_at DESC NULLS LAST'))
+  }
+
   add_checkbox :wallet_registration_policy_accepted
   add_checkbox :wallet_information_certified
 

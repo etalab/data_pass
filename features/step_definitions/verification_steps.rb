@@ -184,3 +184,39 @@ Alors('le dossier se termine par les conditions acceptées :') do |table|
   expect(block).to have_text('Conditions d’utilisation acceptées')
   table.raw.flatten.each { |condition| expect(block).to have_text(condition) }
 end
+
+Sachantque('l’organisation {string} a une demande au registre wallet traitée au statut {string} le {string}') do |name, state, date|
+  create_processed_wallet_registry_request(name, state, Time.zone.parse("#{date} 10:00"))
+end
+
+Sachantque('l’organisation {string} a, pour deux services, une demande inscrite et une demande rejetée') do |name|
+  registered = create_processed_wallet_registry_request(name, 'validated', 2.days.ago)
+  rejected = create_processed_wallet_registry_request(name, 'refused', 1.day.ago)
+  rejected.update_columns(organization_id: registered.organization_id) # rubocop:disable Rails/SkipsModelValidations
+end
+
+Alors('la liste des demandes traitées est, dans cet ordre :') do |table|
+  headers = all('table thead th').map { |header| header.text.strip }
+  rows = all('table tbody tr').map do |row|
+    cells = row.all('td').map { |cell| cell.text.strip }
+    table.headers.index_with { |header| cells[headers.index { |title| title.start_with?(header) }] }
+  end
+
+  expect(rows).to eq(table.hashes)
+end
+
+Alors('la page ne contient pas de tableau') do
+  expect(page).to have_no_table
+end
+
+def create_processed_wallet_registry_request(organization_name, state, decided_at)
+  authorization_request = create_wallet_registry_request(organization_name, state:, last_submitted_at: decided_at - 1.day, wallet_service_name: 'Vélocité Libre-service')
+  decision = state == 'refused' ? :refuse : :approve
+  FactoryBot.create(:authorization_request_event, decision, authorization_request:, created_at: decided_at)
+
+  authorization_request
+end
+
+Quand('j’ouvre la demande du service {string}') do |service_name|
+  within('table') { click_link service_name }
+end
