@@ -34,8 +34,8 @@ class WalletRegistry::IdentityVerification
     { conforming: states.count(:conforming), non_conforming: states.count(:non_conforming), to_verify: states.count(:to_verify) }
   end
 
-  def editable?
-    authorization_request.submitted?
+  def remaining_points
+    points.reject { |identity_point| identity_point.state == :conforming }
   end
 
   def siret

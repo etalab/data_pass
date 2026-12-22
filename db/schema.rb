@@ -197,6 +197,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
     t.text "message"
     t.bigint "parent_authorization_id"
     t.string "form_uid"
+    t.string "type", default: "Habilitation", null: false
     t.index "((data -> 'france_connect_authorization_id'::text))", name: "idx_authorizations_fc_auth_id", where: "(data ? 'france_connect_authorization_id'::text)"
     t.index ["applicant_id"], name: "index_authorizations_on_applicant_id"
     t.index ["parent_authorization_id"], name: "index_authorizations_on_parent_authorization_id"
