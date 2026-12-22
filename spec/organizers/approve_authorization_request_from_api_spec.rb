@@ -160,16 +160,20 @@ RSpec.describe ApproveAuthorizationRequestFromAPI do
       context 'when the designated person is a verifier with read access' do
         let(:roles) { %w[dinum:registre_wallet:reporter dinum:registre_wallet:verifier] }
 
-        it 'validates the request in their name' do
-          expect { approve_from_api }.to change { authorization_request.reload.state }.from('submitted').to('validated')
-          expect(authorization_request.events.find_by(name: 'approve').user).to eq(instructor)
+        it 'refuses to register the organization without going through the verification page' do
+          expect { approve_from_api }.not_to(change(Authorization, :count))
+          expect(approve_from_api.error[:key]).to eq(:not_approvable_from_api)
+          expect(authorization_request.reload.state).to eq('submitted')
         end
       end
 
       context 'when the designated person is an admin and a verifier' do
         let(:roles) { %w[admin dinum:registre_wallet:verifier] }
 
-        it { is_expected.to be_success }
+        it 'refuses all the same' do
+          expect(approve_from_api.error[:key]).to eq(:not_approvable_from_api)
+          expect(authorization_request.reload.state).to eq('submitted')
+        end
       end
 
       {

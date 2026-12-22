@@ -30,12 +30,42 @@ RSpec.describe Authorization do
     end
   end
 
+  describe 'subclasses' do
+    let(:habilitation) { create(:authorization) }
+    let(:wallet_registration) { create(:wallet_registration) }
+
+    it 'builds a habilitation by default' do
+      expect(described_class.new).to be_a(Habilitation)
+      expect(described_class.find(habilitation.id)).to be_a(Habilitation)
+    end
+
+    it 'loads a registry authorization as a wallet registration' do
+      expect(described_class.find(wallet_registration.id)).to be_a(WalletRegistration)
+    end
+
+    it 'scopes each subclass to its own records' do
+      expect(Habilitation.all).to contain_exactly(habilitation)
+      expect(WalletRegistration.all).to contain_exactly(wallet_registration)
+    end
+
+    it 'shares routes, policies and translations with the parent class' do
+      expect(WalletRegistration.model_name).to eq(described_class.model_name)
+      expect(Habilitation.model_name).to eq(described_class.model_name)
+    end
+  end
+
   describe '#formatted_id' do
     subject { authorization.formatted_id }
 
     let(:authorization) { create(:authorization) }
 
     it { is_expected.to eq("H#{authorization.id}") }
+
+    context 'when the authorization is a wallet registration' do
+      let(:authorization) { create(:wallet_registration) }
+
+      it { is_expected.to eq("E#{authorization.id}") }
+    end
   end
 
   describe '.find' do
@@ -47,6 +77,12 @@ RSpec.describe Authorization do
 
     it 'finds by prefixed ID (H123)' do
       expect(described_class.find("H#{authorization.id}")).to eq(authorization)
+    end
+
+    it 'finds a wallet registration by its prefixed ID (E123)' do
+      registration = create(:wallet_registration)
+
+      expect(described_class.find("E#{registration.id}")).to eq(registration)
     end
 
     it 'finds by lowercase prefixed ID (h123)' do

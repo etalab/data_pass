@@ -89,13 +89,12 @@ RSpec.describe WalletRegistry::IdentityVerification do
     end
   end
 
-  describe '#editable?' do
-    it { expect(verification).to be_editable }
+  describe '#remaining_points' do
+    it 'lists the points that are not conforming yet, in annex order' do
+      create(:wallet_identity_check, authorization_request:, user: verifier, point: 'legal_name', result: 'conforming')
+      create(:wallet_identity_check, authorization_request:, user: verifier, point: 'website', result: 'non_conforming', reason: 'Site injoignable')
 
-    context 'when a decision was made' do
-      before { authorization_request.update!(state: 'validated') }
-
-      it { expect(verification).not_to be_editable }
+      expect(verification.remaining_points.map(&:key)).to eq(%i[service_name siren address website country_code public_sector entitlement])
     end
   end
 end
