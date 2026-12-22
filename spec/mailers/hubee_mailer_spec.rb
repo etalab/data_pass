@@ -2,36 +2,34 @@ require 'rails_helper'
 
 RSpec.describe HubEEMailer do
   describe '#administrateur_metier' do
-    context 'with cert_dc' do
-      let(:mail) { described_class.with(authorization_request:).administrateur_metier(:cert_dc) }
+    { cert_dc: :hubee_cert_dc, dila: :hubee_dila }.each do |kind, trait|
+      context "with #{kind}" do
+        let(:mail) { described_class.with(authorization_request:).administrateur_metier(kind) }
 
-      let(:authorization_request) { create(:authorization_request, :hubee_cert_dc, :validated) }
+        let(:authorization_request) { create(:authorization_request, trait, :validated) }
 
-      it 'renders the headers' do
-        expect(mail.to).to eq([authorization_request.administrateur_metier_email])
+        it 'renders the headers' do
+          expect(mail.to).to eq([authorization_request.administrateur_metier_email])
+        end
+
+        it 'tells who designated them as local administrator' do
+          expect(decoded_text_body(mail)).to include("en tant qu’administrateur local HubEE par : #{authorization_request.applicant.full_name}")
+        end
+
+        it 'tells that HubEE sends the invitation to access the portal' do
+          expect(decoded_text_body(mail)).to include('Si vous n’avez pas encore accès au portail HubEE, vous recevrez une invitation par e-mail de l’équipe HubEE.')
+        end
+
+        it 'does not give HubEE account instructions' do
+          expect(decoded_text_body(mail)).not_to include(
+            'un compte utilisateur a été créé pour vous',
+            'e-mail d’initialisation de mot de passe',
+            'Guide d’activation des abonnements'
+          )
+        end
+
+        it_behaves_like 'a mail whose html part mirrors its text part'
       end
-
-      it 'renders the body' do
-        expect(decoded_text_body(mail)).to match('HubEE')
-      end
-
-      it_behaves_like 'a mail whose html part mirrors its text part'
-    end
-
-    context 'with dila' do
-      let(:mail) { described_class.with(authorization_request:).administrateur_metier(:dila) }
-
-      let(:authorization_request) { create(:authorization_request, :hubee_dila, :validated) }
-
-      it 'renders the headers' do
-        expect(mail.to).to eq([authorization_request.administrateur_metier_email])
-      end
-
-      it 'renders the body' do
-        expect(decoded_text_body(mail)).to match('HubEE')
-      end
-
-      it_behaves_like 'a mail whose html part mirrors its text part'
     end
   end
 
