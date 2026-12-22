@@ -24,6 +24,7 @@
                 <th scope="col"><%= t('.header.organization') %></th>
                 <th scope="col"><%= t('.header.service') %></th>
                 <th scope="col"><%= t('.header.submitted_on') %></th>
+                <th scope="col"><span class="fr-sr-only"><%= t('.header.actions') %></span></th>
               </tr>
             </thead>
             <tbody>
@@ -35,6 +36,11 @@
                   <td class="fr-cell--multiline"><%= authorization_request.organization.name %></td>
                   <td class="fr-cell--multiline"><%= authorization_request.name %></td>
                   <td><%= l(authorization_request.last_submitted_at.to_date) %></td>
+                  <td>
+                    <%= link_to verification_wallet_registry_request_path(authorization_request), class: 'fr-btn fr-btn--secondary fr-btn--sm', data: { turbo_frame: '_top' } do %>
+                      <%= t('.consult') %><span class="fr-sr-only"> <%= t('.consult_request', formatted_id: authorization_request.formatted_id) %></span>
+                    <% end %>
+                  </td>
                 </tr>
               <% end %>
             </tbody>
