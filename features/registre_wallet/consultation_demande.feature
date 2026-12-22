@@ -16,6 +16,9 @@ Fonctionnalité: Registre wallet, consulter sa demande d’enregistrement soumis
     Et l’onglet sélectionné est "Demande"
     Et la page contient "Le registre vérifie votre organisation et vous répond dans les meilleurs délais"
     Et le dossier présente tous les blocs d’une demande au registre
+    Et le dossier se termine par les conditions acceptées :
+      | J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide. |
+      | Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.                                      |
     Et le dossier ne propose aucune saisie ni modification
     Et la page ne contient pas de lien "Messagerie"
 

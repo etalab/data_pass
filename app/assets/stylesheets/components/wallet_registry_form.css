@@ -143,3 +143,4 @@ html:has(.wx-actions) { scroll-padding-bottom: 6rem; }
   align-items: center;
   gap: 0.5rem;
 }
+.wallet-registry-request-dossier .summary-block--fixed { background-color: var(--background-default-grey); }
