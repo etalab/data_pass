@@ -213,8 +213,10 @@ Fonctionnalité: Contrôle à la main des points d’identité d’une demande a
     Quand je clique sur "Précédent : Vue d’ensemble"
     Alors l’étape courante du menu est "Vue d’ensemble"
 
+  @decisions_ouvertes
   Scénario: L’étape « Décision » reprend le résultat des contrôles
-    Sachant que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
+    Sachant que les décisions du vérificateur du registre wallet sont ouvertes
+    Et que tous les points d’identité de la demande au registre de "LOCAVÉLO" sont conformes sauf "Code pays"
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je choisis l’étape "Décision" dans le menu
     Alors l’étape « Décision » affiche "Résultat des contrôles"

@@ -15,3 +15,10 @@ Fonctionnalité: Décisions du vérificateur fermées au registre wallet
     Alors la page contient "Les décisions du vérificateur ne sont pas encore ouvertes"
     Et la page ne contient pas "Inscrire l’organisation"
     Et la page contient "Tous les points sont conformes."
+
+  Scénario: L’étape « Décision » annonce que les décisions sont fermées, sans bouton ni phrase d’inscription
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Et que je choisis l’étape "Décision" dans le menu
+    Alors la page contient "Les décisions du vérificateur ne sont pas encore ouvertes"
+    Et la page ne contient pas "Inscrire l’organisation"
+    Et la page ne contient pas "vous pouvez inscrire l’organisation"
