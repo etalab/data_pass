@@ -296,4 +296,28 @@ RSpec.describe User do
       expect(Doorkeeper::AccessGrant.where(resource_owner_id: user.id)).to be_empty
     end
   end
+
+  describe '#destroy' do
+    subject(:destroy) { author.destroy }
+
+    let(:author) { create(:user, :instructor) }
+
+    context 'when the user wrote an event of an authorization request journal' do
+      let!(:event) { create(:authorization_request_event, :update, user: author) }
+
+      it 'refuses to destroy the author and keeps the event' do
+        expect { destroy }.to raise_error(ActiveRecord::DeleteRestrictionError)
+
+        expect(event.reload.user).to eq(author)
+      end
+    end
+
+    context 'when the user wrote no event' do
+      it 'destroys the user' do
+        destroy
+
+        expect(described_class.exists?(author.id)).to be(false)
+      end
+    end
+  end
 end

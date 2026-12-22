@@ -20,6 +20,10 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
 
   validate :wallet_submission_rules_respected, on: :submit
 
+  def retention_policy
+    'registre_wallet'
+  end
+
   def name
     wallet_service_name.presence || super
   end
