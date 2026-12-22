@@ -95,3 +95,10 @@ end
 Alors('la demande au registre de {string} est toujours en cours de vérification') do |organization_name|
   expect(wallet_registry_request_of(organization_name).reload.state).to eq('submitted')
 end
+
+Alors('l’annonce des décisions fermées est sous l’en-tête de la demande, sur toute la largeur') do
+  header = find_by_id('wallet-registry-request-header')
+
+  expect(header).to have_css('.authorization-request-form-header__badges ~ div #wallet-registration-decision', text: 'Les décisions du vérificateur ne sont pas encore ouvertes')
+  expect(header).to have_no_css('.fr-grid-row #wallet-registration-decision')
+end

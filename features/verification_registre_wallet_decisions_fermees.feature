@@ -16,6 +16,10 @@ Fonctionnalité: Décisions du vérificateur fermées au registre wallet
     Et la page ne contient pas "Inscrire l’organisation"
     Et la page contient "Tous les points sont conformes."
 
+  Scénario: L’annonce des décisions fermées laisse toute la largeur au titre de la demande
+    Quand je consulte la demande au registre de "LOCAVÉLO"
+    Alors l’annonce des décisions fermées est sous l’en-tête de la demande, sur toute la largeur
+
   Scénario: L’étape « Décision » annonce que les décisions sont fermées, sans bouton ni phrase d’inscription
     Quand je consulte la demande au registre de "LOCAVÉLO"
     Et que je choisis l’étape "Décision" dans le menu
