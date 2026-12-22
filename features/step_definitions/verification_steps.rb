@@ -224,3 +224,7 @@ end
 Quand('j’ouvre la demande du service {string}') do |service_name|
   within('table') { click_link service_name }
 end
+
+Quand('j’ouvre l’enregistrement depuis la demande') do
+  within('#wallet-registry-request-header') { click_link 'enregistrement E' }
+end

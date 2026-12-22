@@ -27,7 +27,7 @@
       </div>
 
       <% if @registration %>
-        <p class="fr-mt-2w fr-mb-0"><%= t('.registration', registration_id: @registration.formatted_id) %></p>
+        <p class="fr-mt-2w fr-mb-0"><%= t('.registration_html', registration_link: link_to(t('.registration_link', registration_id: @registration.formatted_id), wallet_registration_path(@registration), class: 'fr-link')) %></p>
       <% end %>
     </div>
   </div>

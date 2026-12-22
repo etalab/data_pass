@@ -66,7 +66,8 @@ fr:
             title: Historique
             icon: time-line
         history_title: Derniers événements liés à cette demande
-        registration: A donné lieu à l’enregistrement %{registration_id}.
+        registration_html: A donné lieu à l’%{registration_link}.
+        registration_link: enregistrement %{registration_id}
         empty_history: Aucun événement n’est enregistré pour cette demande.
       identity_verification:
         menu:
