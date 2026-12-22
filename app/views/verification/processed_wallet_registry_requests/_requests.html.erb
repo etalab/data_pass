@@ -1,0 +1,48 @@
+<% if authorization_requests.empty? %>
+  <div class="fr-py-6w">
+    <p class="fr-text--lg fr-mb-1w"><%= t('.empty.title') %></p>
+    <p class="fr-text-mention--grey"><%= t('.empty.description') %></p>
+  </div>
+<% else %>
+  <p><%= t('.results_count', count: authorization_requests.size) %></p>
+
+  <div class="fr-table fr-table--bordered fr-table--no-caption">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content">
+          <table>
+            <caption><%= t('.caption') %></caption>
+            <thead>
+              <tr>
+                <th scope="col"><%= t('.header.id') %></th>
+                <th scope="col"><%= t('.header.state') %></th>
+                <th scope="col"><%= t('.header.organization') %></th>
+                <th scope="col"><%= t('.header.service') %></th>
+                <th scope="col"><%= t('.header.certificates') %></th>
+                <th scope="col" aria-sort="descending">
+                  <%= t('.header.decided_on') %>
+                  <span class="fr-icon-arrow-down-line fr-icon--sm" aria-hidden="true"></span>
+                  <span class="fr-sr-only"><%= t('.header.sort_hint') %></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <% authorization_requests.each do |authorization_request| %>
+                <tr id="<%= dom_id(authorization_request) %>">
+                  <td><%= authorization_request.formatted_id %></td>
+                  <td><%= authorization_request.status_badge(extra_css_class: 'fr-badge--sm') %></td>
+                  <td class="fr-cell--multiline"><%= authorization_request.organization.name %></td>
+                  <td class="fr-cell--multiline">
+                    <%= link_to authorization_request.name, verification_wallet_registry_request_path(authorization_request), class: 'fr-link fr-text--sm', data: { turbo_frame: '_top' } %>
+                  </td>
+                  <td></td>
+                  <td><%= l(authorization_request.decided_at.in_time_zone.to_date) if authorization_request.decided_at %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
