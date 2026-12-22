@@ -10,17 +10,21 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     inverse_of: :authorization_request,
     dependent: :delete_all
 
+  has_many :decision_events,
+    -> { where(name: %w[approve refuse]) },
+    class_name: 'AuthorizationRequestEvent',
+    foreign_key: :authorization_request_id,
+    inverse_of: :authorization_request,
+    dependent: nil
+
   scope :submitted_at_least_once, -> { where.not(last_submitted_at: nil) }
   scope :awaiting_verification, -> { where(state: 'submitted').order(:last_submitted_at) }
 
-  DECIDED_AT_SQL = <<~SQL.squish.freeze
-    (SELECT MAX(events.created_at) FROM authorization_request_events events
-    WHERE events.authorization_request_id = authorization_requests.id AND events.name IN ('approve', 'refuse'))
-  SQL
-
   scope :processed, lambda {
     where(state: %w[validated refused])
-      .select(arel_table[Arel.star], Arel.sql("#{DECIDED_AT_SQL} AS decided_at"))
+      .left_joins(:decision_events)
+      .group(:id)
+      .select('authorization_requests.*, MAX(authorization_request_events.created_at) AS decided_at')
       .order(Arel.sql('decided_at DESC NULLS LAST'))
   }
 
