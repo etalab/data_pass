@@ -1,6 +1,6 @@
 <%= t('.hello', applicant_name: @authorization_request.applicant.name_in_reading_order) %>
 
-<%= t('.received', submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id) %> <%= t(@authorization_request.organization.name_withheld? ? '.on_behalf_of_unnamed_organization' : '.on_behalf_of', organization_name: @authorization_request.organization.name, service_name: @authorization_request.name) %>
+<%= t('.received', submitted_at: l(@authorization_request.last_submitted_at.to_date, format: :long).strip, authorization_request_id: @authorization_request.formatted_id) %> <%= @authorization_request.organization.name_withheld? ? t('.on_behalf_of_unnamed_organization', service_name: @authorization_request.name) : t('.on_behalf_of', organization_name: @authorization_request.organization.name, service_name: @authorization_request.name) %>
 
 <%= t('.verification') %> <%= t('.locked') %>
 
