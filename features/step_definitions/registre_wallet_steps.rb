@@ -553,7 +553,8 @@ Sachantque('ma demande au registre wallet a été soumise le {string}') do |date
   user = User.find_by!(email: @current_user_email)
 
   @wallet_registry_request = FactoryBot.create(:authorization_request, :registre_wallet,
-    applicant: user, organization: user.current_organization, state: 'submitted', last_submitted_at: Time.zone.parse("#{date} 10:00"))
+    applicant: user, organization: user.current_organization, state: 'submitted', last_submitted_at: Time.zone.parse("#{date} 10:00"),
+    wallet_registration_policy_accepted: true, wallet_information_certified: true)
 end
 
 Sachantque('j’ai archivé ma demande au registre wallet avant de l’avoir soumise') do
