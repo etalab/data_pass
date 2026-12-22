@@ -72,6 +72,8 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
     @summary_before_submit = @authorization_request.filling?
 
+    return render_read_only_summary if @authorization_request.read_only_summary?
+
     render helpers.summary_template(@authorization_request.definition)
   rescue Pundit::NotAuthorizedError
     redirect_on_unauthorized_summary
@@ -81,6 +83,10 @@ class AuthorizationRequestFormsController < AuthenticatedUserController
 
   def definition
     @authorization_request_form&.authorization_definition
+  end
+
+  def render_read_only_summary
+    render "authorization_request_forms/#{@authorization_request.definition.id}/read_only", layout: 'application'
   end
 
   def redirect_on_unauthorized_summary
