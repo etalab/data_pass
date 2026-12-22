@@ -2,6 +2,14 @@ def identity_point_key(label)
   I18n.t('molecules.wallet_registry.identity_point_component.labels').key(label).to_s
 end
 
+Sachantque('les décisions du vérificateur du registre wallet sont ouvertes') do
+  Setting.set(:wallet_registry_verifier_decisions_open, 'true')
+end
+
+After('@decisions_ouvertes') do
+  Setting.invalidate_cache!
+end
+
 def registration_decision
   find_by_id('wallet-registration-decision', visible: :all)
 end
@@ -86,4 +94,11 @@ end
 
 Alors('la demande au registre de {string} est toujours en cours de vérification') do |organization_name|
   expect(wallet_registry_request_of(organization_name).reload.state).to eq('submitted')
+end
+
+Alors('l’en-tête de la demande ne propose ni n’annonce de décision') do
+  header = find_by_id('wallet-registry-request-header')
+
+  expect(header).to have_no_css('#wallet-registration-decision')
+  expect(header).to have_no_text('Les décisions du vérificateur ne sont pas encore ouvertes')
 end
