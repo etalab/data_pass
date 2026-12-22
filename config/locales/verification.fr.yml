@@ -32,6 +32,25 @@ fr:
         empty:
           title: Aucune demande n’attend de vérification.
           description: Les nouvelles demandes arrivent ici, et la boîte du registre reçoit un courriel à chaque soumission.
+    processed_wallet_registry_requests:
+      show:
+        skip_to_requests: Aller aux demandes traitées
+      requests:
+        caption: Demandes d’enregistrement traitées
+        results_count:
+          one: "%{count} demande traitée"
+          other: "%{count} demandes traitées"
+        header:
+          id: N°
+          state: Statut
+          organization: Organisation
+          service: Service
+          certificates: Certificats
+          decided_on: Décision le
+          sort_hint: (tri par date de décision, la plus récente d’abord)
+        empty:
+          title: Aucune demande n’a été inscrite ou rejetée.
+          description: Les demandes apparaissent ici après la décision d’un vérificateur.
     wallet_registry_requests:
       show:
         skip_to_content: Aller au contenu de la demande

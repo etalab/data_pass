@@ -142,6 +142,7 @@ Rails.application.routes.draw do
 
   namespace :verification do
     get 'registre-wallet', to: 'wallet_registry#show', as: :wallet_registry
+    get 'registre-wallet/enregistrements', to: 'processed_wallet_registry_requests#show', as: :processed_wallet_registry_requests
     get 'registre-wallet/:id', to: 'wallet_registry_requests#show', as: :wallet_registry_request
     post 'registre-wallet/:wallet_registry_request_id/controles', to: 'wallet_registry_identity_checks#create', as: :wallet_registry_request_identity_checks
     post 'registre-wallet/:wallet_registry_request_id/inscription', to: 'wallet_registry_registrations#create', as: :wallet_registry_request_registration

@@ -22,7 +22,10 @@ class InstructionDashboardTabs
   def verification_tabs
     return [] unless user.verifier?
 
-    [Tab.new('demandes-enregistrement', url_helpers.verification_wallet_registry_path)]
+    [
+      Tab.new('demandes-enregistrement', url_helpers.verification_wallet_registry_path),
+      Tab.new('enregistrements', url_helpers.verification_processed_wallet_registry_requests_path),
+    ]
   end
 
   def url_helpers
