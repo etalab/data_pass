@@ -10,6 +10,14 @@ RSpec.describe Verification::WalletRegistryPolicy do
 
     it { expect(policy.check_identity?).to be true }
 
+    it { expect(policy.register?).to be false }
+  end
+
+  context 'with the verifier role when the decisions are open' do
+    let(:user) { create(:user, :wallet_verifier) }
+
+    before { Setting.set(:wallet_registry_verifier_decisions_open, 'true') }
+
     it { expect(policy.register?).to be true }
   end
 
