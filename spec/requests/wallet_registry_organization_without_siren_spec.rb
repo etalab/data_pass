@@ -11,7 +11,7 @@ RSpec.describe 'Wallet registry start for an organization without SIREN' do
       provider: :proconnect_dirigeant,
       uid: user.external_id,
       info: { email: user.email },
-      extra: { acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE, raw_info: { sub: user.external_id, siret: '32816124500027' } }
+      extra: { acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE, sid: 'session-proconnect', raw_info: { sub: user.external_id, siret: '32816124500027' } }
     )
   end
 
