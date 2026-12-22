@@ -100,6 +100,7 @@ fr:
           registered: L’organisation %{organization_name} sera inscrite au registre des parties utilisatrices du portefeuille européen pour son service « %{service_name} ».
           identifiers: "SIREN %{siren}, SIRET %{siret}."
           points_conforming:
+            one: Le point d’identité est conforme.
             other: Les %{count} points d’identité sont conformes.
           final: L’inscription est définitive. La demande passe à l’état « Inscrit ». Le demandeur reçoit un courriel pour l’en informer, et le DPO déclaré dans la demande aussi.
           email_preview: Voir un aperçu de l’email
