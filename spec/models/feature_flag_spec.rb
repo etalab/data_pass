@@ -71,6 +71,26 @@ RSpec.describe FeatureFlag do
       end
     end
 
+    context 'when the flag is wallet_registry_verifier_decisions' do
+      before { Setting.invalidate_cache! }
+
+      it 'is closed by default' do
+        expect(described_class.enabled?(:wallet_registry_verifier_decisions)).to be false
+      end
+
+      it 'opens with its own setting' do
+        Setting.set(:wallet_registry_verifier_decisions_open, 'true')
+
+        expect(described_class.enabled?(:wallet_registry_verifier_decisions)).to be true
+      end
+
+      it 'does not open with the setting of the registry opening' do
+        Setting.set(:european_wallet_registry_open, 'true')
+
+        expect(described_class.enabled?(:wallet_registry_verifier_decisions)).to be false
+      end
+    end
+
     context 'when the flag is given as a string' do
       it 'resolves it as a symbol' do
         allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new('production'))

@@ -1,7 +1,11 @@
 <section id="wallet-identity-decision" aria-labelledby="wallet-identity-decision-title">
   <h2 class="fr-h4 fr-mb-1w wallet-identity-step-title" id="wallet-identity-decision-title" tabindex="-1" autofocus><%= wallet_verification_step_label(:decision) %></h2>
 
-  <% if verification.editable? %>
+  <% if verification.editable? && !Verification::WalletRegistryPolicy.decisions_open? %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
+      <p><%= t('molecules.wallet_registry.registration_decision_component.closed') %></p>
+    </div>
+  <% elsif verification.editable? %>
     <p class="fr-text--sm fr-mb-2w" id="wallet-identity-decision-hint"><%= wallet_verification_decision_hint(verification) %></p>
     <% if verification.registrable? %>
       <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" data-fr-opened="false" aria-controls="<%= Molecules::WalletRegistry::RegistrationDecisionComponent::MODAL_ID %>" aria-describedby="wallet-identity-decision-hint"><%= t('verification.wallet_registry_requests.identity_verification.decision.register') %></button>
