@@ -3,10 +3,17 @@
 Fonctionnalité: Accès à la vérification du registre wallet
   Seules les personnes désignées vérifient les demandes d’enregistrement.
 
+  Scénario: Un vérificateur arrive sur « Demandes et enregistrements » à la connexion, seule entrée de son menu
+    Sachant que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Alors le titre principal de la page contient "Demandes et enregistrements"
+    Et la page ne contient pas de lien "Espace instruction"
+    Et la page ne contient pas de lien "Toutes mes habilitations"
+
   Scénario: Un vérificateur ouvre la page du registre depuis le menu
     Sachant que je suis un vérificateur du registre wallet
     Et que je me connecte
-    Alors la page ne contient pas de lien "Espace instruction"
+    Quand je me rends sur le chemin "/compte"
     Quand je clique sur "Demandes et enregistrements"
     Alors le titre principal de la page contient "Demandes et enregistrements"
 
@@ -16,6 +23,7 @@ Fonctionnalité: Accès à la vérification du registre wallet
     Et que je me connecte
     Alors la page ne contient pas de lien "Espace instruction"
     Et la page ne contient pas de lien "Toutes mes habilitations"
+    Et les onglets du tableau de bord sont "Demandes d’habilitation, Habilitations, Demandes d’enregistrement, Enregistrements"
     Quand je clique sur "Demandes et enregistrements"
     Alors les onglets du tableau de bord sont "Demandes d’habilitation, Habilitations, Demandes d’enregistrement, Enregistrements"
 
