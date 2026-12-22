@@ -1,0 +1,9 @@
+Recette sandbox : recette/2026-12-22-6
+Base : develop @ 2987b9202
+
+2026-12-22 12:48 - construction
+  DPP-272    #1955   de327cc03  feature/dpp-272-us-consulter-sa-demande-denregistrement
+  DPP-491    #1956   b3785459d  feature/dpp-491-ts-reserver-aux-environnements-de-recette
+  DPP-317    #1959   8d6019868  feature/dpp-317-us-voir-les-demandes-inscrites-et-rejetees
+  DPP-454    #1957   9d3147e39  feature/dpp-454-recette-corriger-les-donnees-de-recette-du-verificateur
+             #1960   98b468f4f  fix/registre-wallet-soumission-messages-et-retour-proconnect
