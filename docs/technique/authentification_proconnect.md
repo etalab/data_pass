@@ -120,8 +120,11 @@ sequenceDiagram
    l'`access_token`. Particularité ProConnect : la réponse est un **JWT** (jeton signé), pas
    du JSON brut. Il est décodé dans `@userinfo`. Claims utiles : `sub` (identifiant unique),
    `email`, `given_name`, `usual_name`, `siret`, `idp_id` (quel FI a servi), `phone_number`.
-   Le `sub` de userinfo doit être celui de l'`id_token`. L'`acr` et l'`amr` de l'`id_token`
-   vérifié sont exposés à côté, dans `extra.acr` et `extra.amr` du hash OmniAuth.
+   Le `sub` de userinfo doit être celui de l'`id_token`. L'`acr`, l'`amr`, le `sid` (session
+   ProConnect) et l'`auth_time` de l'`id_token` vérifié sont exposés à côté, dans `extra` du
+   hash OmniAuth, quand ProConnect les envoie. ProConnect n'envoie le `sid` que s'il est
+   demandé, et garantit alors sa présence : la vérification du dirigeant le demande dans ses
+   `claims`, et échoue (`CheckProConnectDirigeantSession`) s'il manque.
 
 Chaque contrôle qui échoue appelle `fail!` avec un motif (`proconnect_error`, `csrf_detected`,
 `token_exchange_failed`, `invalid_id_token`). `OmniAuth::FailureReporter` journalise le motif,
@@ -296,7 +299,7 @@ DataPass l'utilise par une **seconde stratégie OmniAuth**, `proconnect_dirigean
 
 ```mermaid
 flowchart TD
-    A["/verification-dirigeant (flag proconnect_dirigeant)"] --> B["POST /auth/proconnect_dirigeant<br/>siret_hint = SIRET de l'organisation courante<br/>claims : acr dirigeant essentiel + amr"]
+    A["/verification-dirigeant (flag proconnect_dirigeant)"] --> B["POST /auth/proconnect_dirigeant<br/>siret_hint = SIRET de l'organisation courante<br/>claims : acr dirigeant essentiel + amr + sid"]
     B --> C["ProConnect"]
     C --> D["GET /auth/proconnect_dirigeant/callback<br/>mêmes contrôles que la connexion<br/>(error=, state, signature, nonce)"]
     D -- échec --> F["/auth/failure?strategy=proconnect_dirigeant<br/>→ page d'origine (return_to) ou /verification-dirigeant, avec le motif"]
@@ -441,12 +444,17 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   C'est la date de la dernière vérification réussie : elle survit à la déconnexion et ne vaut que
   pour cette organisation. Sa présence suffit pour démarrer, sans durée de validité : la
   certification sera refaite à chaque soumission (DPP-211).
+- **Preuve conservée** : la même étape écrit aussi une ligne `WalletRegistry::ExecutiveCertification`
+  par session ProConnect qui certifie le dirigeant (utilisateur, organisation, SIREN, SIRET, `sub`, `acr`, `amr`, `sid`,
+  `idp_id`, `auth_time`, `certified_at`). Elle ne dépend pas du rattachement
+  `organizations_users`, qui peut disparaître, et l'événement `executive_certification` du journal
+  d'une demande pointe vers elle. Voir [Journal des événements et conservation](./journal_des_evenements.md).
 - **Révocation** : seul un retour négatif de ProConnect (`acr_not_dirigeant`, ou pas d'`acr`) vide
   la colonne, dans `CheckProConnectDirigeantACR`. L'organizer ne lit l'`acr` qu'après avoir vérifié
   le compte ProConnect et le SIRET : une réponse sur un autre compte ou une autre entreprise ne
   révoque rien. Les autres échecs (interruption ou erreur
-  ProConnect, compte ProConnect différent, SIRET hors SIREN, organisation sans SIREN) ne disent
-  rien du statut de dirigeant et la laissent intacte.
+  ProConnect, compte ProConnect différent, SIRET hors SIREN, organisation sans SIREN, session
+  ProConnect absente) ne disent rien du statut de dirigeant et la laissent intacte.
 - **Lecture** : `WalletRegistry::Eligibility` lit le rattachement (scope
   `OrganizationsUser.certified_dirigeant`) ; toutes les policies qui passent par
   `AuthorizationRequestCreationRules` donnent donc la même réponse.
