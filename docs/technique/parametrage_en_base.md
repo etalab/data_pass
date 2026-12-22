@@ -61,6 +61,19 @@ Setting.unset(:european_wallet_registry_open)         # refermer (défaut : fals
 Pour la transition, l’ancienne variable `EUROPEAN_WALLET_REGISTRY_OPEN` est encore lue en repli
 (`env:`), après la base : une valeur en base l’emporte toujours.
 
+`wallet_registry_verifier_decisions_open` (type `:enabled_if_true`, coupé par défaut) ouvre les décisions du
+vérificateur au registre wallet : aujourd’hui l’inscription, et le rejet quand il existera. Il est fermé dans
+tous les environnements, production comprise, tant qu’on ne l’ouvre pas : pour tester l’inscription en
+recette ou en bac à sable, il faut l’ouvrir (réglage en base, ou variable `WALLET_REGISTRY_VERIFIER_DECISIONS_OPEN=true`).
+Tant qu’il est coupé, le bouton « Inscrire l’organisation » est remplacé par une alerte et la route d’inscription
+est refusée (la garde est dans `Verification::WalletRegistryPolicy#register?`, appelée par le contrôleur : `RegisterWalletOrganization` n’en porte pas, un appel hors HTTP n’est donc pas bloqué) ; la page de la demande, l’onglet Vérification et les contrôles à la main restent disponibles. Il est
+indépendant de `european_wallet_registry_open` :
+
+```ruby
+Setting.set(:wallet_registry_verifier_decisions_open, 'true')   # autoriser les décisions
+Setting.unset(:wallet_registry_verifier_decisions_open)         # refermer (défaut : false)
+```
+
 `wallet_registry_notification_email` est l’adresse du bureau d’enregistrement du registre wallet. Elle
 reçoit le courriel « nouvelle demande à vérifier » à chaque soumission, à la place des vérificateurs. Son
 défaut, `datapass@api.gouv.fr`, vaut tant que la boîte commune du registre n’existe pas :
