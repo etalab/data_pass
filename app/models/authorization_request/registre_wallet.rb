@@ -10,8 +10,23 @@ class AuthorizationRequest::RegistreWallet < AuthorizationRequest
     inverse_of: :authorization_request,
     dependent: :delete_all
 
+  has_many :decision_events,
+    -> { where(name: %w[approve refuse]) },
+    class_name: 'AuthorizationRequestEvent',
+    foreign_key: :authorization_request_id,
+    inverse_of: :authorization_request,
+    dependent: nil
+
   scope :submitted_at_least_once, -> { where.not(last_submitted_at: nil) }
   scope :awaiting_verification, -> { where(state: 'submitted').order(:last_submitted_at) }
+
+  scope :processed, lambda {
+    where(state: %w[validated refused])
+      .left_joins(:decision_events)
+      .group(:id)
+      .select('authorization_requests.*, MAX(authorization_request_events.created_at) AS decided_at')
+      .order(Arel.sql('decided_at DESC NULLS LAST'))
+  }
 
   add_checkbox :wallet_registration_policy_accepted
   add_checkbox :wallet_information_certified

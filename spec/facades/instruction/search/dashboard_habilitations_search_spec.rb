@@ -110,4 +110,24 @@ RSpec.describe Instruction::Search::DashboardHabilitationsSearch do
       end
     end
   end
+
+  describe 'wallet registrations' do
+    let!(:registration) { create(:wallet_registration) }
+
+    it 'leaves them out of the list' do
+      search = described_class.new(params: params, scope: scope)
+
+      expect(search.results).to contain_exactly(authorization)
+    end
+
+    context 'when searching by their number' do
+      let(:params) { { search_query: { described_class.key => "E#{registration.id}" } } }
+
+      it 'finds nothing' do
+        search = described_class.new(params: params, scope: scope)
+
+        expect(search.results).to be_empty
+      end
+    end
+  end
 end
