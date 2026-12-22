@@ -24,6 +24,8 @@ request = AuthorizationRequest::RegistreWallet.new(
   state: 'submitted',
   last_submitted_at: 3.days.ago.change(hour: 10, min: 15),
   wallet_not_registered_elsewhere: true,
+  wallet_registration_policy_accepted: true,
+  wallet_information_certified: true,
   wallet_privacy_policy_url: 'https://recette-registre.example.fr/confidentialite',
   wallet_support_email: 'assistance@recette-registre.example.fr',
   wallet_service_name: 'Ludothèque inscrite de recette',
@@ -38,7 +40,7 @@ AuthorizationRequestIdentity.new(request).copy_from_organization
 use = request.wallet_intended_uses.build(start_date: Date.current, name: 'Vérifier la majorité', purpose: 'Vérifier que l’usager a plus de 18 ans avant de lui ouvrir un compte.')
 use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 
-%i[wallet_application_manager contact_technique delegue_protection_donnees].each_with_index do |contact_type, index|
+%i[responsable_application contact_technique delegue_protection_donnees].each_with_index do |contact_type, index|
   request.public_send(:"#{contact_type}_given_name=", 'Camille')
   request.public_send(:"#{contact_type}_family_name=", 'Recette')
   request.public_send(:"#{contact_type}_email=", "#{contact_type}.ludotheque@yopmail.com")
@@ -47,6 +49,7 @@ end
 
 request.wallet_service_name_proof.attach(io: StringIO.new(minimal_pdf), filename: 'deliberation-ludotheque.pdf', content_type: 'application/pdf')
 request.save!(validate: false)
+AuthorizationRequestEvent.create!(name: 'create', user: applicant, entity: request, authorization_request: request, created_at: request.last_submitted_at - 1.day)
 AuthorizationRequestEvent.create!(name: 'submit', user: applicant, entity: request.changelogs.create!(diff: {}), authorization_request: request, created_at: request.last_submitted_at)
 
 WalletRegistry::IdentityCheck::POINTS.each do |point|
