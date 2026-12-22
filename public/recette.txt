@@ -1,0 +1,12 @@
+Recette sandbox : recette/2026-12-22-2
+Base : develop @ e7d9d19b9
+
+2026-12-22 07:53 - construction
+  DPP-296    #1899   cb993c275  feature/dpp-296-us-consulter-une-demande-denregistrement-a
+  DPP-295    #1919   71b3f47f4  feature/dpp-295-us-controler-a-la-main-les-points-didentite
+  DPP-297    #1920   ff7b3cdc6  feature/dpp-297-us-inscrire-une-organisation-au-registre
+  DPP-470    #1946   5bb584929  feature/dpp-470-recette-mettre-longlet-verification-sur-deux
+  DPP-454    #1957   af8d10efa  feature/dpp-454-recette-corriger-les-donnees-de-recette-du-verificateur
+  DPP-491    #1956   7721db522  feature/dpp-491-ts-reserver-aux-environnements-de-recette
+  DPP-272    #1955   86023646a  feature/dpp-272-us-consulter-sa-demande-denregistrement
+  DPP-271            7a6758113  glue/dpp-271-sur-dpp-487
