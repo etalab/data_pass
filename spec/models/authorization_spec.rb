@@ -406,4 +406,23 @@ RSpec.describe Authorization do
       it { is_expected.to be false }
     end
   end
+
+  describe '.search_by_query' do
+    subject { described_class.search_by_query(query) }
+
+    let!(:habilitation) { create(:authorization, request: create(:authorization_request, :api_entreprise, state: :validated)) }
+    let!(:wallet_registration) { create(:wallet_registration) }
+
+    context 'with a prefixed habilitation number' do
+      let(:query) { habilitation.formatted_id }
+
+      it { is_expected.to contain_exactly(habilitation) }
+    end
+
+    context 'with a prefixed registration number' do
+      let(:query) { wallet_registration.formatted_id }
+
+      it { is_expected.to contain_exactly(wallet_registration) }
+    end
+  end
 end

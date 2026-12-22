@@ -23,8 +23,8 @@
       </div>
     <% else %>
       <div class="fr-input-group main-input input">
-        <%= f.label :within_data_or_id_cont, t('dashboard.show.search.main_input.label_habilitations'), class: %w[fr-label] %>
-        <%= f.search_field :within_data_or_id_cont, class: %w[fr-input], placeholder: t('dashboard.show.search.main_input.placeholder_habilitations') %>
+        <%= f.label :within_data_or_id_cont, t("dashboard.show.search.main_input.label_#{params[:id]}"), class: %w[fr-label] %>
+        <%= f.search_field :within_data_or_id_cont, class: %w[fr-input], placeholder: t("dashboard.show.search.main_input.placeholder_#{params[:id]}") %>
       </div>
 
       <div class="fr-select-group input">

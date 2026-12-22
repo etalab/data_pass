@@ -1,4 +1,6 @@
 class AuthorizationsController < AuthenticatedUserController
+  include WalletRegistrationRedirection
+
   helper DemandesHabilitations::CommonHelper
 
   before_action :set_context, only: :index
@@ -8,6 +10,7 @@ class AuthorizationsController < AuthenticatedUserController
 
   def index
     authorize authorization_or_request, :authorizations?
+    return if redirect_to_wallet_registration(@authorization || @authorization_request.latest_authorization)
 
     @authorizations = @authorization_request
       .authorizations
@@ -17,6 +20,8 @@ class AuthorizationsController < AuthenticatedUserController
 
   def show
     authorize @authorization, :show?
+    return if redirect_to_wallet_registration(@authorization)
+
     @authorization_as_request_validated = @authorization.request_as_validated.decorate
   end
 
