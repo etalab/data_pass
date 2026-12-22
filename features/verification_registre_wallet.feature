@@ -10,6 +10,15 @@ Fonctionnalité: Accès à la vérification du registre wallet
     Et la page ne contient pas de lien "Espace instruction"
     Et la page ne contient pas de lien "Toutes mes habilitations"
 
+  Scénario: Un vérificateur qui a ses propres demandes les retrouve depuis le menu
+    Sachant que je suis un vérificateur du registre wallet
+    Et que j'ai 1 demande d'habilitation "API Entreprise" en brouillon
+    Et que je me connecte
+    Alors le titre principal de la page contient "Demandes et enregistrements"
+    Quand je clique sur "Toutes mes habilitations"
+    Alors le titre principal de la page contient "Demandes et habilitations"
+    Et la page contient "API Entreprise"
+
   Scénario: Un vérificateur ouvre la page du registre depuis le menu
     Sachant que je suis un vérificateur du registre wallet
     Et que je me connecte

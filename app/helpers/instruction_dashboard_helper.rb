@@ -13,4 +13,12 @@ module InstructionDashboardHelper
   def instruction_and_registry_dashboard?
     current_user.verifier? && current_user.reporter?
   end
+
+  def own_authorization_requests_link?
+    !current_user.verifier? || current_user.authorization_requests_as_applicant.exists?
+  end
+
+  def own_authorization_requests_path
+    current_user.verifier? ? dashboard_show_path(id: 'demandes') : dashboard_path
+  end
 end
