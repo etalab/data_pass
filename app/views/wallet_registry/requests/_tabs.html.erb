@@ -9,7 +9,7 @@
   </ul>
 
   <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
-    <div class="fr-container fr-py-4w">
+    <div class="fr-container fr-py-4w wallet-registry-request-dossier">
       <% if verification_notice %>
         <div class="fr-alert fr-alert--info fr-mb-4w">
           <h2 class="fr-alert__title fr-h6"><%= t('wallet_registry_request.verification_notice.title') %></h2>
@@ -20,6 +20,7 @@
         <% authorization_request.blocks.each do |block| %>
           <%= render partial: summary_block_partial(authorization_request, block[:name]), locals: { authorization_request:, f:, editable: false, audience: } %>
         <% end %>
+        <%= render_accepted_tos_checkboxes(authorization_request, f:, editable: false) %>
       <% end %>
     </div>
   </div>
