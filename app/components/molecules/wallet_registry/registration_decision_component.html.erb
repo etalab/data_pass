@@ -1,10 +1,27 @@
-<section id="<%= DOM_ID %>" class="fr-mt-6w" aria-labelledby="<%= DOM_ID %>-title">
-  <h3 id="<%= DOM_ID %>-title" class="fr-h4"><%= t('.title') %></h3>
+<div id="<%= DOM_ID %>" class="wallet-registration-decision">
+  <button type="button" class="fr-btn fr-icon-arrow-down-s-line fr-btn--icon-right" aria-expanded="false" aria-controls="<%= OPTIONS_ID %>"><%= t('.decide') %></button>
+
+  <div class="fr-collapse wallet-registration-decision__menu" id="<%= OPTIONS_ID %>">
+    <div class="fr-p-2w">
+      <% if registrable? %>
+        <p><%= t('.ready') %></p>
+        <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" data-fr-opened="false" aria-controls="<%= MODAL_ID %>"><%= t('.register') %></button>
+      <% else %>
+        <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" disabled aria-describedby="<%= REMAINING_POINTS_ID %>"><%= t('.register') %></button>
+
+        <div id="<%= REMAINING_POINTS_ID %>" class="fr-mt-2w">
+          <p class="fr-mb-1w"><%= t('.remaining_points', count: remaining_points.size) %></p>
+          <ul class="fr-mb-0">
+            <% remaining_points.each do |point| %>
+              <li><%= remaining_point_text(point) %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+  </div>
 
   <% if registrable? %>
-    <p><%= t('.ready') %></p>
-    <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" data-fr-opened="false" aria-controls="<%= MODAL_ID %>"><%= t('.register') %></button>
-
     <%= render DsfrComponent::ModalComponent.new(title: t('.modal.title'), html_attributes: { id: MODAL_ID, role: 'alertdialog' }) do |modal| %>
       <% modal.with_header do %>
         <button type="button" class="fr-btn--close fr-btn" aria-controls="<%= MODAL_ID %>"><%= t('.modal.close') %></button>
@@ -34,16 +51,5 @@
         </div>
       </section>
     <% end %>
-  <% else %>
-    <button type="button" class="fr-btn fr-icon-success-line fr-btn--icon-left" disabled aria-describedby="<%= REMAINING_POINTS_ID %>"><%= t('.register') %></button>
-
-    <div id="<%= REMAINING_POINTS_ID %>" class="fr-mt-2w">
-      <p class="fr-mb-1w"><%= t('.remaining_points', count: remaining_points.size) %></p>
-      <ul>
-        <% remaining_points.each do |point| %>
-          <li><%= remaining_point_text(point) %></li>
-        <% end %>
-      </ul>
-    </div>
   <% end %>
-</section>
+</div>
