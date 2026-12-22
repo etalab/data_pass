@@ -9,8 +9,21 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
     create(:wallet_identity_check, authorization_request:, user: verifier, point:, result:, reason:)
   end
 
+  context 'when the decisions of the verifier are not open' do
+    before { WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') } }
+
+    it 'tells that the decisions are not open yet' do
+      expect(rendered.text).to include('Les décisions du vérificateur ne sont pas encore ouvertes')
+    end
+
+    it 'offers no registration button' do
+      expect(rendered).to have_no_button('Inscrire l’organisation')
+    end
+  end
+
   context 'when points remain' do
     before do
+      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
       (WalletRegistry::IdentityCheck::POINTS - %w[website address]).each { |point| check(point, 'conforming') }
       check('website', 'non_conforming', 'Site injoignable')
     end
@@ -31,7 +44,10 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
   end
 
   context 'when every point is conforming' do
-    before { WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') } }
+    before do
+      Setting.set(:wallet_registry_verifier_decisions_open, 'true')
+      WalletRegistry::IdentityCheck::POINTS.each { |point| check(point, 'conforming') }
+    end
 
     it 'opens the confirmation window' do
       expect(rendered).to have_css("button[aria-controls='wallet-registration-modal']:not([disabled])", text: 'Inscrire l’organisation')
