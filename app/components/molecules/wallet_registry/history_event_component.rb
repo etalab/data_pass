@@ -6,4 +6,10 @@ class Molecules::WalletRegistry::HistoryEventComponent < Atoms::HistoricalAuthor
   def external_link?
     false
   end
+
+  def translated_message_summary
+    return super unless event.name == 'approve'
+
+    I18n.t('molecules.wallet_registry.history_event_component.approve', **escaped_author_texts).strip
+  end
 end

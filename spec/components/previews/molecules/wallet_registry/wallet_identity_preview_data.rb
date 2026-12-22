@@ -11,12 +11,13 @@ module Molecules::WalletRegistry::WalletIdentityPreviewData
       organization: Organization.find_by!(legal_entity_id: siret),
       form_uid: 'registre-wallet',
       state:,
+      applicant: User.find_by!(email: 'dem-commune@yopmail.com'),
       wallet_service_name: 'Vélocité Libre-service',
       **attributes
     )
     AuthorizationRequestIdentity.new(authorization_request).copy_from_organization
 
-    WalletRegistry::IdentityVerification.new(authorization_request)
+    WalletRegistry::RequestVerification.new(authorization_request)
   end
 
   def point_of(verification, key, check: nil)

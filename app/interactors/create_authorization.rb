@@ -26,6 +26,7 @@ class CreateAuthorization < ApplicationInteractor
 
   def authorization_params
     {
+      type: Authorization.class_for(authorization_request).name,
       data: authorization_request.data,
       applicant: authorization_request.applicant,
       message: context.authorization_message,

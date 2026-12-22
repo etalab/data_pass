@@ -88,6 +88,11 @@ RSpec.describe Instruction::Search::DashboardSearch do
         expect(described_class.extract_id_from_search_terms(params, expected_prefix: 'D')).to eq 789
       end
 
+      it 'accepts several expected prefixes' do
+        params = { search_query: { described_class.key => 'e17' } }
+        expect(described_class.extract_id_from_search_terms(params, expected_prefix: %w[H E])).to eq 17
+      end
+
       it 'accepts whitespace around the input' do
         params = { search_query: { described_class.key => '  H42  ' } }
         expect(described_class.extract_id_from_search_terms(params, expected_prefix: 'H')).to eq 42

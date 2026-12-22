@@ -83,6 +83,31 @@ fr:
           non_conforming: Un point non conforme suffit pour rejeter la demande. Reprenez les motifs dans le motif du rejet.
           to_verify: Classez chaque point conforme ou non conforme avant de décider.
           all_conforming: Tous les points sont conformes.
+      registration_decision_component:
+        title: Décision
+        ready: Tous les points d’identité sont conformes. Vous pouvez inscrire l’organisation au registre.
+        register: Inscrire l’organisation
+        remaining_points:
+          one: "Pour inscrire l’organisation, ce point doit d’abord être conforme :"
+          other: "Pour inscrire l’organisation, ces %{count} points doivent d’abord être conformes :"
+        remaining_point: "%{label} : %{state}"
+        states:
+          to_verify: à vérifier
+          non_conforming: non conforme
+        modal:
+          title: Inscrire l’organisation au registre ?
+          close: Fermer
+          registered: L’organisation %{organization_name} sera inscrite au registre des parties utilisatrices du portefeuille européen pour son service « %{service_name} ».
+          identifiers: "SIREN %{siren}, SIRET %{siret}."
+          points_conforming:
+            one: Le point d’identité est conforme.
+            other: Les %{count} points d’identité sont conformes.
+          final: L’inscription est définitive. La demande passe à l’état « Inscrit ». Le demandeur reçoit un courriel pour l’en informer, et le DPO déclaré dans la demande aussi.
+          email_preview: Voir un aperçu de l’email
+          confirm: Inscrire l’organisation
+          cancel: Annuler
+      history_event_component:
+        approve: "<strong>%{user_full_name}</strong> a inscrit l’organisation au registre."
       identity_point_component:
         annex_point: Annexe I, point %{number}
         labels:
