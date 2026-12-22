@@ -1,0 +1,41 @@
+<%# locals: (authorization_request:, events:, audience:, verification_notice: false) -%>
+<div class="fr-tabs" id="wallet-registry-request">
+  <ul class="fr-tabs__list fr-container" role="tablist" aria-label="<%= t('wallet_registry_request.tabs_label') %>">
+    <% { request: true, history: false }.each do |id, selected| %>
+      <li role="presentation">
+        <button type="button" class="fr-tabs__tab fr-icon-<%= t("wallet_registry_request.tabs.#{id}.icon") %> fr-tabs__tab--icon-left" id="tab-<%= id %>" role="tab" tabindex="<%= selected ? 0 : -1 %>" aria-selected="<%= selected %>" aria-controls="tab-<%= id %>-panel"><%= t("wallet_registry_request.tabs.#{id}.title") %></button>
+      </li>
+    <% end %>
+  </ul>
+
+  <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-request-panel" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
+    <div class="fr-container fr-py-4w wallet-registry-request-dossier">
+      <% if verification_notice %>
+        <div class="fr-alert fr-alert--info fr-mb-4w">
+          <h2 class="fr-alert__title fr-h6"><%= t('wallet_registry_request.verification_notice.title') %></h2>
+          <p><%= t('wallet_registry_request.verification_notice.description') %></p>
+        </div>
+      <% end %>
+      <%= fields_for :authorization_request, authorization_request, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
+        <% authorization_request.blocks.each do |block| %>
+          <%= render partial: summary_block_partial(authorization_request, block[:name]), locals: { authorization_request:, f:, editable: false, audience: } %>
+        <% end %>
+        <%= render_accepted_tos_checkboxes(authorization_request, f:, editable: false) %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="fr-tabs__panel fr-bg-white" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
+    <div class="fr-container fr-py-4w">
+      <h2 class="fr-h3"><%= t('wallet_registry_request.history_title') %></h2>
+
+      <% if events.empty? %>
+        <p><%= t('wallet_registry_request.empty_history') %></p>
+      <% else %>
+        <ul class="authorization-request-events">
+          <%= render(Molecules::WalletRegistry::HistoryEventComponent.with_collection(events)) %>
+        </ul>
+      <% end %>
+    </div>
+  </div>
+</div>

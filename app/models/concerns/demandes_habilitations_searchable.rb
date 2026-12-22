@@ -45,7 +45,7 @@ module DemandesHabilitationsSearchable
     def self.extract_id_from_query(query)
       return query.to_i if query.match?(/^\d+$/)
 
-      match = query.match(/^[DH](\d+)$/i)
+      match = query.match(/^[DHE](\d+)$/i)
       match[1].to_i if match
     end
   end

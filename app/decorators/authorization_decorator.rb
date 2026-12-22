@@ -6,7 +6,7 @@ class AuthorizationDecorator < ApplicationDecorator
   decorates_association :request
 
   def to_partial_path
-    'authorizations/card'
+    object.is_a?(WalletRegistration) ? 'wallet_registrations/card' : 'authorizations/card'
   end
 
   def background_color_class

@@ -31,19 +31,31 @@ RSpec.describe RegistreWalletNotifier do
     expect(ActionMailer::Base.deliveries.map(&:to)).to contain_exactly([authorization_request.applicant.email], %w[bureau-wallet@yopmail.com])
   end
 
-  describe 'approval' do
+  describe 'on registration' do
     subject(:approve) do
       perform_enqueued_jobs do
-        DeliverAuthorizationRequestNotification.call(authorization_request: approved_request, state_machine_event: :approve)
+        DeliverAuthorizationRequestNotification.call(authorization_request:, state_machine_event: :approve)
       end
     end
 
-    let(:approved_request) { create(:authorization_request, :registre_wallet, :validated, delegue_protection_donnees_email: 'dpo@clamart.fr') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated) }
 
-    it 'sends none of the generic DataPass emails, not even to the DPO (DPP-413 RG7)' do
+    it 'writes to the applicant and to the data protection officer only' do
       approve
 
-      expect(ActionMailer::Base.deliveries).to be_empty
+      expect(ActionMailer::Base.deliveries.map(&:to)).to contain_exactly(
+        [authorization_request.applicant.email],
+        [authorization_request.delegue_protection_donnees_email]
+      )
+    end
+
+    it 'sends no generic DataPass email' do
+      approve
+
+      expect(ActionMailer::Base.deliveries.map(&:subject)).to contain_exactly(
+        'Votre organisation est inscrite au registre des parties utilisatrices du portefeuille européen',
+        'Vous êtes DPO d’un service inscrit au registre des parties utilisatrices du portefeuille européen'
+      )
     end
   end
 end

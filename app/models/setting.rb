@@ -23,6 +23,7 @@ class Setting < ApplicationRecord
     piste_api_name: { type: :string, env: 'PISTE_API_NAME', default: 'CaptchEtat v2' },
     proconnect_id_token_signature_check: { type: :enabled_unless_false, env: 'PROCONNECT_ID_TOKEN_SIGNATURE_CHECK', default: true },
     european_wallet_registry_open: { type: :enabled_if_true, env: 'EUROPEAN_WALLET_REGISTRY_OPEN', default: false },
+    wallet_registry_verifier_decisions_open: { type: :enabled_if_true, env: 'WALLET_REGISTRY_VERIFIER_DECISIONS_OPEN', default: false },
     wallet_registry_notification_email: { type: :string, env: 'WALLET_REGISTRY_NOTIFICATION_EMAIL', default: 'datapass@api.gouv.fr' },
     brevo_api_key: { type: :string, env: 'BREVO_API_KEY', credential: %i[brevo_api_key] },
   }.freeze
