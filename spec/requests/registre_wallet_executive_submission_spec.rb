@@ -13,6 +13,7 @@ RSpec.describe 'Wallet registry, submission by a certified executive' do
       info: { email: user.email },
       extra: {
         acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE,
+        sid: 'session-proconnect',
         raw_info: { sub: user.external_id, siret: organization.siret }
       }
     )

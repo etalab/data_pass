@@ -24,7 +24,7 @@ RSpec.describe 'ProConnect dirigeant verification interrupted by ProConnect' do
       provider: :proconnect_dirigeant,
       uid: user.external_id,
       info: { email: user.email },
-      extra: { acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE, raw_info: { sub: user.external_id, siret: organization.siret } }
+      extra: { acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE, sid: 'session-proconnect', raw_info: { sub: user.external_id, siret: organization.siret } }
     )
     get '/auth/proconnect_dirigeant/callback'
     organization_link = user.organizations_users.find_by(organization:)
