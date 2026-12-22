@@ -60,6 +60,16 @@ Fonctionnalité: Demandes inscrites et rejetées au registre wallet
       | validated | Inscrit |
       | refused   | Rejeté  |
 
+  Scénario: Une demande inscrite mène à son enregistrement
+    Sachant que l’organisation "LOCAVÉLO" a soumis une demande au registre wallet le "12/10/2026"
+    Et que la demande au registre de "LOCAVÉLO" a été inscrite
+    Et que je suis un vérificateur du registre wallet
+    Et que je me connecte
+    Quand je me rends sur le chemin "/verification/registre-wallet/enregistrements"
+    Et que j’ouvre la demande du service "Vélocité Libre-service"
+    Et que j’ouvre l’enregistrement depuis la demande
+    Alors je suis sur la page de l’enregistrement de "LOCAVÉLO"
+
   Scénario: Aucune demande traitée
     Sachant que je suis un vérificateur du registre wallet
     Et que je me connecte
