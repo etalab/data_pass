@@ -232,6 +232,7 @@ fr:
       hello: Bonjour %{applicant_name},
       received: Nous avons reçu le %{submitted_at} votre demande d’enregistrement %{authorization_request_id} au registre des parties utilisatrices du portefeuille européen.
       on_behalf_of: Elle a été soumise pour le compte de l’organisation %{organization_name}, pour son service « %{service_name} ».
+      on_behalf_of_unnamed_organization: Elle a été soumise pour le compte de votre organisation, pour son service « %{service_name} ».
       verification: Le registre la vérifie dans les meilleurs délais, puis vous écrit pour vous donner sa décision.
       locked: Vous ne pouvez plus modifier votre demande pendant la vérification.
       follow: "Suivre votre demande : %{authorization_request_url}"
@@ -241,6 +242,7 @@ fr:
       subject: "Demande d’enregistrement à vérifier : %{organization_name}"
       hello: Bonjour,
       submitted: "%{applicant_name} (%{applicant_email}) a soumis le %{submitted_at} la demande d’enregistrement %{authorization_request_id} pour le compte de l’organisation %{organization_name} (SIREN %{siren}), pour le service « %{service_name} »."
+      submitted_without_organization_name: "%{applicant_name} (%{applicant_email}) a soumis le %{submitted_at} la demande d’enregistrement %{authorization_request_id} pour le compte de l’organisation de SIREN %{siren}, pour le service « %{service_name} »."
       due_date: "Date limite de réponse : %{due_date}."
       verify: "Vérifier la demande : %{verification_url}"
       signature: L’équipe DataPass
