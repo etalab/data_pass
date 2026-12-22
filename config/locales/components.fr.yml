@@ -69,7 +69,9 @@ fr:
         country_code: Code pays
         public_sector: Organisme du secteur public
         address: Adresse d’établissement
-        address_not_published: "Non publiée : votre établissement n’est pas diffusible."
+        address_not_published:
+          applicant: "Non publiée : votre établissement n’est pas diffusible."
+          verifier: "Non publiée : l’établissement n’est pas diffusible."
         not_registered_elsewhere: Non-inscription dans un autre État
         declared: Déclarée
         not_declared: Non déclarée

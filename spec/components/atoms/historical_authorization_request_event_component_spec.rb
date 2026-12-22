@@ -108,7 +108,7 @@ RSpec.describe Atoms::HistoricalAuthorizationRequestEventComponent, type: :compo
     context 'when event_name is create' do
       let(:authorization_request_event) { create(:authorization_request_event, :create) }
 
-      let(:expected_create_text) { 'DUPONT Jean a crée la demande.' }
+      let(:expected_create_text) { 'DUPONT Jean a créé la demande.' }
 
       it 'renders component with message_summary only' do
         page = render_inline(subject)
