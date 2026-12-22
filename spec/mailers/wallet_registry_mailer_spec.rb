@@ -22,6 +22,17 @@ RSpec.describe WalletRegistryMailer do
       )
     end
 
+    context 'when INSEE withholds the name of a sole trader' do
+      before do
+        authorization_request.organization.insee_payload['etablissement']['uniteLegale'].merge!('categorieJuridiqueUniteLegale' => '1000', 'denominationUniteLegale' => nil, 'nomUniteLegale' => '[ND]', 'prenom1UniteLegale' => '[ND]')
+      end
+
+      it 'speaks of « votre organisation »' do
+        expect(body).to include("Elle a été soumise pour le compte de votre organisation, pour son service « #{authorization_request.name} ».")
+        expect(body).not_to include('[ND]')
+      end
+    end
+
     it 'announces the verification without a fixed delay' do
       expect(body).to include('Le registre la vérifie dans les meilleurs délais, puis vous écrit pour vous donner sa décision.')
       expect(body).not_to include('jours ouvrés')
@@ -55,6 +66,21 @@ RSpec.describe WalletRegistryMailer do
         "Maëlle Martin (maelle.martin@clamart.fr) a soumis le 14 octobre 2026 la demande d’enregistrement #{formatted_id} pour le compte de l’organisation #{organization_name} (SIREN 219200235), pour le service « #{authorization_request.name} ».",
         'L’équipe DataPass',
       )
+    end
+
+    context 'when INSEE withholds the name of the organization' do
+      let(:organization) do
+        create(:organization, siret: '21920023500014').tap do |org|
+          org.insee_payload['etablissement']['uniteLegale']['denominationUniteLegale'] = '[ND]'
+          org.save!
+        end
+      end
+
+      it 'identifies it by its SIREN' do
+        expect(mail.subject).to eq('Demande d’enregistrement à vérifier : SIREN 219200235')
+        expect(body).to include('pour le compte de l’organisation de SIREN 219200235, pour le service')
+        expect(body).not_to include('[ND]', 'votre organisation')
+      end
     end
 
     it 'keeps the internal due date of five working days' do

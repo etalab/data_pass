@@ -173,4 +173,26 @@ RSpec.describe 'Wallet registry, step « L’organisation »' do
       expect(response.body).to include('La demande « Enregistrement d’une partie utilisatrice » a été supprimée avec succès')
     end
   end
+
+  describe 'saving the organization from the summary with an error, as an executive to certify' do
+    let(:organization) { create(:organization, siret: '32816124500027') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :draft, applicant: user, organization:, fill_all_attributes: true) }
+    let(:page) { response.parsed_body }
+
+    before do
+      patch authorization_request_block_path(authorization_request, 'organisation'), params: { param_key => { wallet_privacy_policy_url: 'pas-une-url' } }
+    end
+
+    it 'comes back from ProConnect to a page that exists' do
+      expect(response).to have_http_status(:unprocessable_content)
+
+      return_paths = page.css('#wallet-executive-verification-form input[name=return_to], #wallet-executive-verification-form input[name=origin]').pluck('value')
+      expect(return_paths.size).to eq(2)
+
+      return_paths.each do |path|
+        get path
+        expect(response).to have_http_status(:ok)
+      end
+    end
+  end
 end
