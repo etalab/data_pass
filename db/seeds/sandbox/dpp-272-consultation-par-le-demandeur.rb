@@ -11,6 +11,8 @@ request = AuthorizationRequest::RegistreWallet.new(
   wallet_privacy_policy_url: 'https://www.clamart.fr/confidentialite',
   wallet_support_email: 'contact@clamart.fr',
   wallet_not_registered_elsewhere: true,
+  wallet_registration_policy_accepted: true,
+  wallet_information_certified: true,
   wallet_service_name: 'Recette consultation',
   wallet_service_identifier: 'recette-consultation',
   wallet_service_description: 'Réservation des salles municipales par les associations de Clamart.',
@@ -33,6 +35,13 @@ use = request.wallet_intended_uses.build(
 use.add_rulebook(driving_licence).claim_ids = driving_licence.claims.where(identifier: 'age_over_18').ids
 request.save!(validate: false)
 
+AuthorizationRequestEvent.create!(
+  name: 'create',
+  user: noe,
+  entity: request,
+  authorization_request: request,
+  created_at: submitted_at - 1.day
+)
 AuthorizationRequestEvent.create!(
   name: 'submit',
   user: noe,
