@@ -22,13 +22,27 @@ submitted = AuthorizationRequest::RegistreWallet.new(
   wallet_privacy_policy_url: 'https://www.clamart.fr/confidentialite',
   wallet_support_email: 'contact@clamart.fr',
   wallet_not_registered_elsewhere: true,
+  wallet_registration_policy_accepted: true,
+  wallet_information_certified: true,
+  responsable_application_given_name: 'Camille',
+  responsable_application_family_name: 'Martin',
+  responsable_application_email: 'camille.martin@clamart.fr',
+  responsable_application_phone_number: '01 41 90 90 00',
+  contact_technique_given_name: 'Noé',
+  contact_technique_family_name: 'Technique',
+  contact_technique_email: 'noe.technique@clamart.fr',
+  contact_technique_phone_number: '01 41 90 90 01',
+  delegue_protection_donnees_given_name: 'Inès',
+  delegue_protection_donnees_family_name: 'Protection',
+  delegue_protection_donnees_email: 'ines.protection@clamart.fr',
+  delegue_protection_donnees_phone_number: '01 41 90 90 02',
   wallet_service_name: 'Recette soumise',
   wallet_service_identifier: 'recette-soumise',
   wallet_service_description: 'Location de vélos en libre-service dans la ville de Clamart.',
   **noe_as_every_contact
 )
 submitted.wallet_service_name_proof.attach(
-  io: StringIO.new("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"),
+  io: Rails.root.join('spec/fixtures/dummy.pdf').open,
   filename: 'justificatif-du-nom.pdf',
   content_type: 'application/pdf'
 )
@@ -42,6 +56,7 @@ submitted.save!
 AssignWalletOrganizationIdentifier.call(authorization_request: submitted)
 submitted.save!
 
+AuthorizationRequestEvent.create!(name: 'create', user: noe, entity: submitted, authorization_request: submitted, created_at: 1.day.ago)
 CreateAuthorizationRequestEventModel.call(
   authorization_request: submitted,
   user: noe,
