@@ -21,14 +21,14 @@ class Verification::WalletRegistryRegistrationsController < AuthenticatedUserCon
   private
 
   def redirect_after_registration(authorization_request)
-    success_message(title: t('verification.wallet_registry_registrations.create.success.title', organization_name: authorization_request.organization.name, service_name: authorization_request.name))
+    flash[:wallet_registered] = true
 
-    redirect_to verification_wallet_registry_request_path(authorization_request, onglet: 'verification'), status: :see_other
+    redirect_to wallet_registration_path(authorization_request.latest_authorization), status: :see_other
   end
 
   def render_page_with_error(authorization_request, error_key)
     error_message(title: t('verification.wallet_registry_registrations.create.error.title'), description: registration_error_description(error_key))
-    prepare_wallet_registry_request_page(authorization_request.reload, selected_tab: :verification)
+    prepare_wallet_registry_request_page(authorization_request.reload, selected_tab: :verification, step: :decision)
 
     render 'verification/wallet_registry_requests/show', status: :unprocessable_content
   end

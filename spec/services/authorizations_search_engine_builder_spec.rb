@@ -88,6 +88,24 @@ RSpec.describe AuthorizationsSearchEngineBuilder do
       expect(service.search_engine).to be_present
     end
 
+    context 'with an authorization class restricting the relation' do
+      let(:policy_scope) { Habilitation.all }
+      let(:params) { ActionController::Parameters.new(authorization_class: Habilitation) }
+      let(:other_user_request) { create(:authorization_request, :registre_wallet, applicant: other_user, organization:, state: :validated, data: { 'technical_contact_email' => current_user.email }) }
+      let!(:mentioned_wallet_registration) { create(:wallet_registration, request: other_user_request) }
+      let!(:mentioned_habilitation) do
+        request = create(:authorization_request, :api_entreprise, applicant: other_user, organization:, state: :validated, data: { 'contact_metier_email' => current_user.email })
+        create(:authorization, request:)
+      end
+
+      it 'keeps mentioned authorizations of other types out of the relation' do
+        result = service.build_relation(policy_scope)
+
+        expect(result).to include(mentioned_habilitation)
+        expect(result).not_to include(mentioned_wallet_registration)
+      end
+    end
+
     context 'with subdomain_types specified' do
       let(:subdomain_types) { ['AuthorizationRequest::ApiEntreprise'] }
 

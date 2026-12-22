@@ -1,4 +1,6 @@
-<div class="fr-alert fr-alert--<%= alert_type %> fr-alert--sm fr-mb-4w">
-  <p><strong><%= t('.title') %> :</strong> <%= counts %>.</p>
-  <p><%= t(".guidance.#{outcome}") %></p>
-</div>
+<%= tag.div(class: container_classes) do %>
+  <% if verification.editable? %>
+    <p id="wallet-identity-remaining"><%= lead %></p>
+  <% end %>
+  <p class="fr-text--sm fr-mb-0"><strong><%= t('.title') %> :</strong> <%= counts %>.</p>
+<% end %>

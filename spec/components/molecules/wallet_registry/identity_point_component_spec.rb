@@ -1,5 +1,5 @@
 RSpec.describe Molecules::WalletRegistry::IdentityPointComponent, type: :component do
-  subject(:rendered) { render_inline(described_class.new(point:, verification:)) }
+  subject(:rendered) { render_inline(described_class.new(point:, verification:, check: point.check || WalletRegistry::IdentityCheck.new(point: point.key))) }
 
   let(:organization) { create(:organization, siret: '21920023500014') }
   let(:authorization_request) { create(:authorization_request, :registre_wallet, :submitted, organization:, applicant: create(:user, current_organization: organization)) }
@@ -111,17 +111,19 @@ RSpec.describe Molecules::WalletRegistry::IdentityPointComponent, type: :compone
     it 'shows the choice, its author, its time and its reason' do
       expect(rendered).to have_css('.fr-badge--error', exact_text: 'Non conforme')
       expect(rendered).to have_text('Résultat fixé par')
+      expect(rendered).to have_text('Règle 1 : Vérification humaine : non conforme')
       expect(rendered).to have_text('MAZALAIGUE Vincent, le 08/12/2026 à 14:30')
+      expect(rendered).to have_text('Contrôle enregistré à 14:30')
       expect(rendered).to have_css('input[type="radio"][value="non_conforming"][checked]')
       expect(rendered).to have_field('Motif', with: 'Le site imite celui de la mairie.')
     end
   end
 
   context 'with a choice rejected for lack of reason' do
-    subject(:rendered) { render_inline(described_class.new(point:, verification:, identity_check:)) }
+    subject(:rendered) { render_inline(described_class.new(point:, verification:, check:)) }
 
     let(:point) { point_named(:website) }
-    let(:identity_check) { WalletRegistry::IdentityCheck.new(authorization_request:, user: verifier, point: 'website', result: 'non_conforming', fingerprint: point.fingerprint).tap(&:validate) }
+    let(:check) { WalletRegistry::IdentityCheck.new(authorization_request:, user: verifier, point: 'website', result: 'non_conforming', fingerprint: point.fingerprint).tap(&:validate) }
 
     it 'flags the reason field and links the error to it' do
       textarea = rendered.at_css('textarea')
@@ -145,10 +147,10 @@ RSpec.describe Molecules::WalletRegistry::IdentityPointComponent, type: :compone
   end
 
   context 'with a choice submitted without a result' do
-    subject(:rendered) { render_inline(described_class.new(point:, verification:, identity_check:)) }
+    subject(:rendered) { render_inline(described_class.new(point:, verification:, check:)) }
 
     let(:point) { point_named(:website) }
-    let(:identity_check) { WalletRegistry::IdentityCheck.new(authorization_request:, user: verifier, point: 'website', result: nil).tap(&:validate) }
+    let(:check) { WalletRegistry::IdentityCheck.new(authorization_request:, user: verifier, point: 'website', result: nil).tap(&:validate) }
 
     it 'flags the fieldset and links its error to it' do
       fieldset = rendered.at_css('fieldset.fr-fieldset--error')

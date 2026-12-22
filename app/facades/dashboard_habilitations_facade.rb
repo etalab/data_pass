@@ -20,11 +20,21 @@ class DashboardHabilitationsFacade < AbstractDashboardFacade
     Authorization
   end
 
+  def authorization_class
+    Habilitation
+  end
+
   def displayed_states
     %w[active revoked]
   end
 
   def tab_type
     'habilitations'
+  end
+
+  protected
+
+  def search_builder_params
+    super.merge(authorization_class:)
   end
 end
