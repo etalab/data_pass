@@ -1,0 +1,7 @@
+Recette sandbox : recette/2026-12-22-9
+Base : develop @ 330574bcf
+
+2026-12-22 14:39 - construction
+  DPP-491    #1956   f8d591990  feature/dpp-491-ts-reserver-aux-environnements-de-recette
+  DPP-317    #1959   f3505f2ee  feature/dpp-317-us-voir-les-demandes-inscrites-et-rejetees
+  DPP-454    #1957   9d3147e39  feature/dpp-454-recette-corriger-les-donnees-de-recette-du-verificateur
