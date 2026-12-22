@@ -314,5 +314,6 @@ L'événement `bulk_update` a été ajouté dans le commit `9ea2eb25a38e090279aa
 - **Créer le modèle d'entité associé** : Si l'événement nécessite une nouvelle entité (comme `BulkAuthorizationRequestUpdate`), il faut créer le modèle, sa factory et ses tests
 - **Vérifier les associations** : S'assurer que l'association entre `AuthorizationRequest` et la nouvelle entité est bien définie
 - **Tester l'affichage** : Vérifier que l'événement s'affiche correctement dans l'interface d'instruction
+- **Conservation** : la règle de conservation (`retention_policy`) est copiée de la demande à la création de l'événement, rien à faire. Voir [Journal des événements et conservation](./journal_des_evenements.md)
 - **Événements système** : Si l'événement commence par `system_`, il ne nécessite pas d'utilisateur (voir contrainte `user_id_not_null_unless_system_event`)
 

@@ -117,10 +117,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
     t.bigint "user_id"
     t.string "api_application_name"
     t.boolean "notifications_disabled", default: false, null: false
+    t.string "retention_policy", default: "datapass", null: false
+    t.date "keep_until"
     t.index ["authorization_request_id"], name: "index_authorization_request_events_on_authorization_request_id"
     t.index ["entity_type", "entity_id"], name: "index_authorization_request_events_on_entity"
     t.index ["name", "authorization_request_id", "created_at"], name: "idx_auth_req_events_name_request_id_created_at"
     t.index ["name", "created_at"], name: "idx_auth_req_events_name_created_at"
+    t.index ["retention_policy", "keep_until"], name: "idx_auth_req_events_retention"
     t.index ["user_id"], name: "index_authorization_request_events_on_user_id"
     t.check_constraint "name::text !~~ 'system_%'::text AND user_id IS NOT NULL OR name::text ~~ 'system_%'::text", name: "user_id_not_null_unless_system_event"
     t.check_constraint "name::text = 'bulk_update'::text AND authorization_request_id IS NULL OR name::text <> 'bulk_update'::text AND authorization_request_id IS NOT NULL", name: "authorization_request_events_auth_req_id_not_null_except_bulk"
@@ -853,6 +856,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_100001) do
   add_foreign_key "authorization_documents", "authorizations"
   add_foreign_key "authorization_request_changelogs", "authorization_requests"
   add_foreign_key "authorization_request_events", "authorization_requests"
+  add_foreign_key "authorization_request_events", "users"
   add_foreign_key "authorization_request_reopening_cancellations", "authorization_requests", column: "request_id"
   add_foreign_key "authorization_request_reopening_cancellations", "users"
   add_foreign_key "authorization_request_transfers", "authorization_requests"
