@@ -20,6 +20,10 @@
           <%= @authorization_request.status_badge %>
         </div>
       </div>
+
+      <% if @registration %>
+        <p class="fr-mt-2w fr-mb-0"><%= t('.registration', registration_id: @registration.formatted_id) %></p>
+      <% end %>
     </div>
   </div>
 

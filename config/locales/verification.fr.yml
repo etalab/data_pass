@@ -47,6 +47,7 @@ fr:
             title: Historique
             icon: time-line
         history_title: Derniers événements liés à cette demande
+        registration: A donné lieu à l’enregistrement %{registration_id}.
         empty_history: Aucun événement n’est enregistré pour cette demande.
       identity_verification:
         title: Points d’identité à contrôler

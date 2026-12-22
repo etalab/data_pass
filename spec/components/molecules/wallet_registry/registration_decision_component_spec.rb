@@ -41,6 +41,14 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
       expect(rendered.at_css('dialog#wallet-registration-modal').text.squish).to include('L’inscription est définitive', 'Le demandeur reçoit un courriel')
     end
 
+    it 'recalls the SIREN, the SIRET and that the 8 points are conforming' do
+      expect(rendered.at_css('dialog#wallet-registration-modal').text.squish).to include("SIREN #{authorization_request.organization.siret.first(9)}", "SIRET #{authorization_request.organization.siret}", 'Les 8 points d’identité sont conformes')
+    end
+
+    it 'offers a preview of the email sent to the applicant' do
+      expect(rendered.at_css('dialog#wallet-registration-modal .fr-accordion').text.squish).to include('Voir un aperçu de l’email', authorization_request.applicant.full_name)
+    end
+
     it 'posts the registration' do
       expect(rendered).to have_css("dialog form[action='/verification/registre-wallet/#{authorization_request.id}/inscription'][method='post']")
     end

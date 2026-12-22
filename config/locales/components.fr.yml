@@ -98,7 +98,11 @@ fr:
           title: Inscrire l’organisation au registre ?
           close: Fermer
           registered: L’organisation %{organization_name} sera inscrite au registre des parties utilisatrices du portefeuille européen pour son service « %{service_name} ».
-          final: L’inscription est définitive. Le demandeur reçoit un courriel pour l’en informer, et le DPO déclaré dans la demande aussi.
+          identifiers: "SIREN %{siren}, SIRET %{siret}."
+          points_conforming:
+            other: Les %{count} points d’identité sont conformes.
+          final: L’inscription est définitive. La demande passe à l’état « Inscrit ». Le demandeur reçoit un courriel pour l’en informer, et le DPO déclaré dans la demande aussi.
+          email_preview: Voir un aperçu de l’email
           confirm: Inscrire l’organisation
           cancel: Annuler
       history_event_component:

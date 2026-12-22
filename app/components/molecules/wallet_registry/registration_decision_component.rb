@@ -2,6 +2,7 @@ class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComp
   DOM_ID = 'wallet-registration-decision'.freeze
   MODAL_ID = 'wallet-registration-modal'.freeze
   REMAINING_POINTS_ID = 'wallet-registration-remaining-points'.freeze
+  EMAIL_PREVIEW_ID = 'wallet-registration-email-preview'.freeze
 
   def initialize(verification:)
     @verification = verification
@@ -15,7 +16,15 @@ class Molecules::WalletRegistry::RegistrationDecisionComponent < ApplicationComp
 
   attr_reader :verification
 
-  delegate :authorization_request, :registrable?, :remaining_points, to: :verification
+  delegate :authorization_request, :registrable?, :remaining_points, :points, to: :verification
+
+  def organization
+    authorization_request.organization
+  end
+
+  def email_preview
+    @email_preview ||= WalletRegistryMailer.with(authorization_request:).registration
+  end
 
   def remaining_point_text(point)
     t(
