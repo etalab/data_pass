@@ -10,3 +10,6 @@ Base : develop @ e7d9d19b9
   DPP-491    #1956   6cbb2529e  feature/dpp-491-ts-reserver-aux-environnements-de-recette
   DPP-272    #1955   1c2b5e75a  feature/dpp-272-us-consulter-sa-demande-denregistrement
   DPP-271            d66610199  glue/dpp-271-sur-dpp-487
+
+2026-12-22 08:49 - ajout
+  DPP-271            aed7939d1  glue/dpp-271-sur-dpp-487
