@@ -36,7 +36,7 @@
                     <%= link_to authorization_request.name, verification_wallet_registry_request_path(authorization_request), class: 'fr-link fr-text--sm', data: { turbo_frame: '_top' } %>
                   </td>
                   <td></td>
-                  <td><%= l(authorization_request.decided_at.to_date) if authorization_request.decided_at %></td>
+                  <td><%= l(authorization_request.decided_at.in_time_zone.to_date) if authorization_request.decided_at %></td>
                 </tr>
               <% end %>
             </tbody>
