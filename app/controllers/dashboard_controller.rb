@@ -4,6 +4,8 @@ class DashboardController < AuthenticatedUserController
   Tab = Data.define(:id, :path)
 
   def index
+    return redirect_to(verification_wallet_registry_path) if current_user.verifier?
+
     redirect_to dashboard_show_path(id: default_tab)
   end
 

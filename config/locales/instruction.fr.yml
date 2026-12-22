@@ -176,9 +176,11 @@ fr:
           demandes:
             title: Demandes d’habilitation
           habilitations:
-            title: Liste des habilitations
+            title: Habilitations
           demandes-enregistrement:
             title: Demandes d’enregistrement
+          enregistrements:
+            title: Enregistrements
     authorization_requests:
       moderation_buttons:
         title: Instruire la demande
