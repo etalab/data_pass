@@ -1,0 +1,8 @@
+<% authorization_request = verification.authorization_request %>
+<% if authorization_request.wallet_not_registered_elsewhere && authorization_request.last_submitted_at %>
+  <hr class="fr-hr fr-mt-3w fr-mb-2w">
+  <div>
+    <p class="fr-text--bold fr-mb-1v"><%= t('verification.wallet_registry_requests.identity_verification.declaration.title') %></p>
+    <p class="fr-text--sm fr-mb-0"><%= t('verification.wallet_registry_requests.identity_verification.declaration.text', applicant: authorization_request.applicant.full_name, date: l(authorization_request.last_submitted_at.to_date, format: '%d/%m/%Y')) %></p>
+  </div>
+<% end %>

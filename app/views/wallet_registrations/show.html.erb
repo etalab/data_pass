@@ -1,0 +1,97 @@
+<% set_title! t('page_titles.wallet_registration', formatted_id: @registration.formatted_id, service_name: @authorization_request.name) %>
+
+<% content_for :skip_links do %>
+  <%= skip_link(t('.skip_to_content'), 'wallet-registration') %>
+  <%= skip_link('Menu', 'header') %>
+  <%= skip_link('Pied de page', 'footer') %>
+<% end %>
+
+<% tabs = @events ? %i[registration history] : %i[registration] %>
+
+<% decorated_registration = @registration.decorate %>
+<% header_text_class = decorated_registration.color_class %>
+
+<div class="<%= decorated_registration.background_color_class %>">
+  <div class="fr-pt-8w fr-pb-5w <%= header_text_class %>" id="wallet-registration-header">
+    <div class="fr-container">
+      <div class="fr-grid-row fr-grid-row--middle">
+        <%= image_tag 'registre_wallet/pictogramme-en-tete.svg', alt: '', size: 48, class: 'fr-mr-2w' %>
+        <h1 class="authorization-request-form-header__name fr-col fr-mb-0 <%= header_text_class %>"><%= @authorization_request.name %></h1>
+      </div>
+      <p class="fr-mt-1w fr-mb-0"><%= t('.kind') %></p>
+
+      <div class="authorization-request-form-header__badges">
+        <ul class="fr-badge-group">
+          <li><span class="fr-badge fr-badge--no-icon authorization-request-id-badge"><%= t('.badge', formatted_id: @registration.formatted_id) %></span></li>
+          <li><%= @registration.active? ? tag.span(t('.registered_badge'), class: 'fr-badge fr-badge--success') : decorated_registration.status_badge %></li>
+        </ul>
+      </div>
+
+      <p class="fr-text--sm fr-mt-2w fr-mb-0">
+        <%= t('.origin', formatted_id: @authorization_request.formatted_id, date: l(@registration.created_at, format: '%d/%m/%Y')) %>
+        <% if @request_path %>
+          <%= link_to t('.see_request'), @request_path, class: ['fr-link', 'fr-link--sm', header_text_class] %>
+        <% end %>
+      </p>
+
+      <% contact_support = policy(@registration).contact_support? %>
+      <% revoke = policy([:instruction, @registration]).revoke? %>
+      <% if contact_support || revoke %>
+        <div class="fr-btns-group fr-btns-group--inline fr-btns-group--sm fr-btns-group--icon-left fr-mt-2w">
+          <% if contact_support %>
+            <%= dsfr_main_modal_button t('authorization_request_forms.form.contact_support'), 'mailto:datapass@api.gouv.fr', subject: t('.contact_support_subject', formatted_id: @registration.formatted_id), class: 'fr-btn fr-btn--secondary__custom fr-icon-mail-line' %>
+          <% end %>
+          <% if revoke %>
+            <%= dsfr_main_modal_button t('.revoke'), new_instruction_authorization_revocation_path(@registration), title: t('.revoke_modal_title'), class: 'fr-btn fr-btn--secondary__custom fr-icon-error-line' %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="fr-tabs" id="wallet-registration">
+    <ul class="fr-tabs__list fr-container" role="tablist" aria-label="<%= t('.tabs_label') %>">
+      <% tabs.each do |id| %>
+        <% selected = id == :registration %>
+        <li role="presentation">
+          <button type="button" class="fr-tabs__tab fr-icon-<%= t(".tabs.#{id}.icon") %> fr-tabs__tab--icon-left" id="tab-<%= id %>" role="tab" tabindex="<%= selected ? 0 : -1 %>" aria-selected="<%= selected %>" aria-controls="tab-<%= id %>-panel"><%= t(".tabs.#{id}.title") %></button>
+        </li>
+      <% end %>
+    </ul>
+
+    <div class="fr-tabs__panel fr-tabs__panel--selected fr-bg-white" id="tab-registration-panel" role="tabpanel" aria-labelledby="tab-registration" tabindex="0">
+      <div class="fr-container fr-py-4w">
+        <%= render partial: 'shared/alerts' %>
+
+        <% if flash[:wallet_registered] %>
+          <div class="fr-alert fr-alert--success fr-mb-4w">
+            <h2 class="fr-alert__title"><%= t('.registered.title') %></h2>
+            <p><%= link_to t('.registered.back'), verification_wallet_registry_path, class: 'fr-link' %></p>
+          </div>
+        <% end %>
+
+        <%= fields_for :authorization_request, @snapshot, builder: DisabledAuthorizationRequestFormBuilder do |f| %>
+          <% @snapshot.blocks.each do |block| %>
+            <%= render partial: summary_block_partial(@snapshot, block[:name]), locals: { authorization_request: @snapshot, f:, editable: false, audience: current_user.verifier? ? :verifier : nil }.compact %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @events %>
+      <div class="fr-tabs__panel fr-bg-white" id="tab-history-panel" role="tabpanel" aria-labelledby="tab-history" tabindex="0">
+        <div class="fr-container fr-py-4w">
+          <h2 class="fr-h3"><%= t('.history_title') %></h2>
+
+          <% if current_user.verifier? %>
+            <%= render partial: 'verification/wallet_registry_requests/history', locals: { entries: @events } %>
+          <% else %>
+            <ul class="authorization-request-events">
+              <%= render Atoms::HistoricalAuthorizationRequestEventComponent.with_collection(@events, applicant_view: !policy([:instruction, @authorization_request]).show?) %>
+            </ul>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

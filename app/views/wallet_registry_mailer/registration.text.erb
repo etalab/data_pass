@@ -1,0 +1,11 @@
+<%= t('.hello', applicant_name: @authorization_request.applicant.full_name) %>
+
+<%= t('.registered', authorization_request_id: @authorization_request.formatted_id, organization_name: @authorization_request.organization.name, service_name: @authorization_request.name) %>
+
+<%= t('.certificates') %>
+
+<%= t('.link', authorization_request_url: authorization_request_url(@authorization_request)) %>
+
+<%= t('.support', support_email: @support_email) %>
+
+<%= t('.signature') %>

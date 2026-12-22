@@ -24,6 +24,7 @@ class Instruction::AuthorizationRequestPolicy < ApplicationPolicy
   def approve?
     show? &&
       decision_maker_for_record? &&
+      !record.definition.wallet_registry? &&
       record.can_approve?
   end
 

@@ -1,0 +1,14 @@
+module WalletRegistryRequestPage
+  TABS = %i[request verification history].freeze
+
+  private
+
+  def prepare_wallet_registry_request_page(authorization_request, selected_tab:, step:, rejected_check: nil)
+    @authorization_request = authorization_request.decorate
+    @history_entries = WalletRegistry::RequestHistory.new(authorization_request).entries
+    @registration = authorization_request.authorizations.find_by(type: 'WalletRegistration')
+    @tab = WalletRegistry::VerificationTab.new(authorization_request, step:, rejected_check:)
+    @tabs = TABS
+    @selected_tab = TABS.find { |tab| tab.to_s == selected_tab.to_s } || TABS.first
+  end
+end

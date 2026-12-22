@@ -488,7 +488,9 @@ démarrage (`new?` et `create?`, donc adresse directe comprise) :
   (`:sector_pending`), le contrôle se fera à la soumission.
 - **Ouverture** : flag `registre_wallet`, ouvert hors production, et en production quand le
   `Setting` `european_wallet_registry_open` vaut `true` (le même réglage ouvre les pages publiques
-  du wallet ; voir [Paramétrage en base](parametrage_en_base.md)).
+  du wallet ; voir [Paramétrage en base](parametrage_en_base.md)). Les décisions du vérificateur
+  (inscription, et rejet quand il existera) ont leur propre réglage, `wallet_registry_verifier_decisions_open`,
+  coupé par défaut partout : ouvrir le registre ne les ouvre pas.
 - **Soumission** (DPP-211) : `WalletRegistry::Eligibility` peut être rappelé pour revérifier que la
   personne est toujours dirigeante. Les étapes d'un brouillon déjà commencé ne sont pas bloquées.
 

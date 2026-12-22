@@ -30,12 +30,42 @@ RSpec.describe Authorization do
     end
   end
 
+  describe 'subclasses' do
+    let(:habilitation) { create(:authorization) }
+    let(:wallet_registration) { create(:wallet_registration) }
+
+    it 'builds a habilitation by default' do
+      expect(described_class.new).to be_a(Habilitation)
+      expect(described_class.find(habilitation.id)).to be_a(Habilitation)
+    end
+
+    it 'loads a registry authorization as a wallet registration' do
+      expect(described_class.find(wallet_registration.id)).to be_a(WalletRegistration)
+    end
+
+    it 'scopes each subclass to its own records' do
+      expect(Habilitation.all).to contain_exactly(habilitation)
+      expect(WalletRegistration.all).to contain_exactly(wallet_registration)
+    end
+
+    it 'shares routes, policies and translations with the parent class' do
+      expect(WalletRegistration.model_name).to eq(described_class.model_name)
+      expect(Habilitation.model_name).to eq(described_class.model_name)
+    end
+  end
+
   describe '#formatted_id' do
     subject { authorization.formatted_id }
 
     let(:authorization) { create(:authorization) }
 
     it { is_expected.to eq("H#{authorization.id}") }
+
+    context 'when the authorization is a wallet registration' do
+      let(:authorization) { create(:wallet_registration) }
+
+      it { is_expected.to eq("E#{authorization.id}") }
+    end
   end
 
   describe '.find' do
@@ -47,6 +77,12 @@ RSpec.describe Authorization do
 
     it 'finds by prefixed ID (H123)' do
       expect(described_class.find("H#{authorization.id}")).to eq(authorization)
+    end
+
+    it 'finds a wallet registration by its prefixed ID (E123)' do
+      registration = create(:wallet_registration)
+
+      expect(described_class.find("E#{registration.id}")).to eq(registration)
     end
 
     it 'finds by lowercase prefixed ID (h123)' do
@@ -368,6 +404,25 @@ RSpec.describe Authorization do
       let(:authorization_request) { create(:authorization_request, :reopened) }
 
       it { is_expected.to be false }
+    end
+  end
+
+  describe '.search_by_query' do
+    subject { described_class.search_by_query(query) }
+
+    let!(:habilitation) { create(:authorization, request: create(:authorization_request, :api_entreprise, state: :validated)) }
+    let!(:wallet_registration) { create(:wallet_registration) }
+
+    context 'with a prefixed habilitation number' do
+      let(:query) { habilitation.formatted_id }
+
+      it { is_expected.to contain_exactly(habilitation) }
+    end
+
+    context 'with a prefixed registration number' do
+      let(:query) { wallet_registration.formatted_id }
+
+      it { is_expected.to contain_exactly(wallet_registration) }
     end
   end
 end
