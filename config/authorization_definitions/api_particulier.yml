@@ -73,6 +73,9 @@ api_particulier_demarche_numerique:
       - name: "Appelation et code UAI de l'établissement"
         value: 'mesri_admission_etablissement_etudes'
         group: "API Statut étudiant"
+      - name: "Formation (cursus, diplôme, année de formation)"
+        value: 'mesri_admission_formation'
+        group: "API Statut étudiant"
 
       - name: "Statut C2S"
         value: "complementaire_sante_solidaire"
