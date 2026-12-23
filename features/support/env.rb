@@ -6,6 +6,9 @@ require 'simplecov'
 # instead of editing this one. Cucumber will automatically load all features/**/*.rb
 # files.
 
+require 'minitest'
+Minitest.singleton_class.prepend(Module.new { def autorun; end })
+
 require 'cucumber/rails'
 
 # By default, any exception happening in your Rails application will bubble up
