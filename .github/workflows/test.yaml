@@ -23,7 +23,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
 
   security:
     name: "Security: Brakeman"
@@ -37,7 +37,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - run: docker run --rm --entrypoint="" -v ${{ github.workspace }}:/app data_pass:latest bundle exec brakeman
 
@@ -53,7 +53,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - run: docker run --rm --entrypoint="" -v ${{ github.workspace }}:/app data_pass:latest bundle exec rubocop
 
@@ -69,7 +69,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - run: docker run --rm --entrypoint="" -v ${{ github.workspace }}:/app data_pass:latest standard app/javascript
 
@@ -85,7 +85,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - run: docker run --rm --entrypoint="" -v ${{ github.workspace }}:/app data_pass:latest ./bin/lint-yaml
 
@@ -126,7 +126,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - run: |
           docker run \
@@ -166,7 +166,7 @@ jobs:
           path: |
             /tmp/data_pass.tar
             ./.github/workflows/test.env
-          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}
+          key: v1-${{ hashFiles('Gemfile.lock') }}-${{ hashFiles('Dockerfile') }}-${{ hashFiles('.github/workflows/test.env') }}
       - run: docker load --input /tmp/data_pass.tar
       - name: Start Chrome
         run: |

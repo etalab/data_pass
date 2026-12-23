@@ -100,8 +100,8 @@ Fonctionnalité: Vérification de l'éligibilité avant l'habilitation
     Et la page ne contient pas "Déposer une demande Editeur"
 
   Scénario: Sur ordinateur, l’encadré s’affiche à droite des réponses
-    Sachant que la fenêtre fait 1366 pixels de large
-    Quand je démarre une nouvelle demande d'habilitation "API Particulier"
+    Sachant que je démarre une nouvelle demande d'habilitation "API Particulier"
+    Et que la fenêtre fait 1366 pixels de large
     Alors l’illustration est affichée
     Et la page contient "Choisissez votre situation : le résultat s’affichera ici."
     Quand je choisis "Une collectivité ou une administration"
@@ -115,8 +115,8 @@ Fonctionnalité: Vérification de l'éligibilité avant l'habilitation
     Et la page ne contient pas "vous êtes éligible"
 
   Scénario: Sur téléphone, l’encadré s’affiche sous la réponse cochée
-    Sachant que la fenêtre fait 390 pixels de large
-    Quand je démarre une nouvelle demande d'habilitation "API Particulier"
+    Sachant que je démarre une nouvelle demande d'habilitation "API Particulier"
+    Et que la fenêtre fait 390 pixels de large
     Alors l’illustration n’est pas affichée
     Et la page ne contient pas "Choisissez votre situation"
     Quand je choisis "Une collectivité ou une administration"
@@ -126,8 +126,8 @@ Fonctionnalité: Vérification de l'éligibilité avant l'habilitation
     Et la page ne contient pas "vous êtes éligible"
 
   Scénario: L’encadré change de place quand la largeur de l’écran change
-    Sachant que la fenêtre fait 390 pixels de large
-    Quand je démarre une nouvelle demande d'habilitation "API Particulier"
+    Sachant que je démarre une nouvelle demande d'habilitation "API Particulier"
+    Et que la fenêtre fait 390 pixels de large
     Et je choisis "Une collectivité ou une administration"
     Et la fenêtre fait 1366 pixels de large
     Alors l’encadré s’affiche à droite des réponses
