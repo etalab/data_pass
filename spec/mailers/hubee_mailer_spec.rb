@@ -16,8 +16,12 @@ RSpec.describe HubEEMailer do
           expect(decoded_text_body(mail)).to include("en tant qu’administrateur local HubEE par : #{authorization_request.applicant.full_name}")
         end
 
-        it 'tells that HubEE sends the invitation to access the portal' do
-          expect(decoded_text_body(mail)).to include('Si vous n’avez pas encore accès au portail HubEE, vous recevrez une invitation par e-mail de l’équipe HubEE.')
+        it 'tells newcomers that HubEE sends them an invitation' do
+          expect(decoded_text_body(mail)).to include('Vous n’aviez pas encore de compte utilisateur sur le portail ? Vous recevrez une invitation de la part de l’équipe HubEE prochainement par mail (pensez à vérifier vos spams).')
+        end
+
+        it 'tells existing users to sign in with ProConnect' do
+          expect(decoded_text_body(mail)).to include('Vous aviez déjà un compte utilisateur sur le portail HubEE ? Connectez-vous au portail via ProConnect.')
         end
 
         it 'does not give HubEE account instructions' do
