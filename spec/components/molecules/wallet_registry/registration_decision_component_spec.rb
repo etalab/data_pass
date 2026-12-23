@@ -62,7 +62,7 @@ RSpec.describe Molecules::WalletRegistry::RegistrationDecisionComponent, type: :
     end
 
     it 'offers a preview of the email sent to the applicant' do
-      expect(rendered.at_css('dialog#wallet-registration-modal .fr-accordion').text.squish).to include('Voir un aperçu de l’email', authorization_request.applicant.full_name)
+      expect(rendered.at_css('dialog#wallet-registration-modal .fr-accordion').text.squish).to include('Voir un aperçu de l’email', authorization_request.applicant.name_in_reading_order)
     end
 
     it 'shows the email as readable text, without its transfer encoding' do
