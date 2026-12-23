@@ -8,6 +8,6 @@
 
 <%= t('.due_date', due_date: l(@due_date, format: :long).strip) %>
 
-<%= t('.verify', verification_url: verification_wallet_registry_url) %>
+<%= t('.verify', verification_url: verification_wallet_registry_request_url(@authorization_request)) %>
 
 <%= t('.signature') %>
