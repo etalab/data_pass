@@ -11,6 +11,7 @@ Fonctionnalité: Registre wallet, relire et soumettre sa demande d’enregistrem
     Et la page contient "Demandeur"
     Et la page contient "Agent de la commune, connecté par ProConnect avec le compte de son administration"
     Et la page ne contient pas "Se reconnecter et soumettre"
+    Et la case de la politique d’enregistrement renvoie vers la politique publiée, dans une nouvelle fenêtre
     Quand je coche les deux engagements du registre wallet
     Et je clique sur "Soumettre la demande d’enregistrement"
     Alors la page contient "La demande d’enregistrement de Vélocité Libre-service a été soumise avec succès"

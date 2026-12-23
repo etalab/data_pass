@@ -1476,7 +1476,7 @@ fr:
         label: Téléphone
         hint: "Format attendu : 04 72 00 00 00"
       wallet_registration_policy_accepted:
-        label: J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide.
+        label: J’ai pris connaissance de la <a href="https://guides.data.gouv.fr/datapass/enregistrer-votre-organisation-au-registre/politique-d-enregistrement" target="_blank" rel="noopener" title="Politique d’enregistrement du registre - nouvelle fenêtre">politique d’enregistrement</a> et des conditions d’utilisation du registre, et je les valide.
       wallet_information_certified:
         label: Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.
       wallet_not_registered_elsewhere:
