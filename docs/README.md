@@ -16,6 +16,7 @@
 * [Journal des événements et conservation](./technique/journal_des_evenements.md)
 * [Authentification des agents via ProConnect](./technique/authentification_proconnect.md)
 * [Tokens `local-sign-in` (staging & sandbox)](./technique/tokens_local_sign_in.md)
+* [Image Docker de production (OPI Cloud)](./technique/image_docker_production.md)
 * [Design System (installation, explications techniques)](./technique/design.md)
 * [Modal dynamique](./technique/modal.md)
 * [Guide sur les scopes](./technique/modification_scopes.md)

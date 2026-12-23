@@ -24,6 +24,7 @@ RailsPulse.configure do |config|
   config.mount_path = '/rails_pulse'
 
   config.ignored_routes = [
+    '/up',
     %r{^/workers},
     %r{^/lookbook},
     %r{^/rails_pulse}

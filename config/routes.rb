@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   root 'pages#home'
 
+  get 'up', to: 'rails/health#show', as: :rails_health_check
+
   get 'connexion', to: 'pages#connexion', as: :connexion
 
   get 'auth/proconnect_dirigeant/callback', to: 'dirigeant_verifications#create'
