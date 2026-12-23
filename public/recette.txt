@@ -1,0 +1,6 @@
+Recette sandbox : recette/2026-12-23-2
+Base : develop @ f5981b7b1
+
+2026-12-23 14:57 - construction
+  DPP-478    #1962   0cbe44ac6  feature/dpp-478-us-ajouter-le-lien-vers-la-politique
+  DPP-413    #1963   c4bda8180  feature/dpp-413-us-verifier-le-contenu-des-courriels-du
