@@ -489,6 +489,14 @@ Quand('j’arrive au récapitulatif du registre wallet') do
   )
 end
 
+Alors('la case de la politique d’enregistrement renvoie vers la politique publiée, dans une nouvelle fenêtre') do
+  link = find_link('politique d’enregistrement', exact_text: true)
+
+  expect(link[:href]).to eq('https://guides.data.gouv.fr/datapass/enregistrer-votre-organisation-au-registre/politique-d-enregistrement')
+  expect(link[:target]).to eq('_blank')
+  expect(link[:title]).to eq('Politique d’enregistrement du registre - nouvelle fenêtre')
+end
+
 Quand('je coche les deux engagements du registre wallet') do
   check 'J’ai pris connaissance de la politique d’enregistrement', allow_label_click: true
   check 'Je certifie que ces informations sont exactes', allow_label_click: true

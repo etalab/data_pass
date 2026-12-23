@@ -32,6 +32,7 @@ Fonctionnalité: Consultation d’une demande au registre wallet à vérifier
     Alors le dossier se termine par les conditions acceptées :
       | J’ai pris connaissance de la politique d’enregistrement et des conditions d’utilisation du registre, et je les valide. |
       | Je certifie que ces informations sont exactes et je m’engage à les tenir à jour.                                      |
+    Et la case de la politique d’enregistrement renvoie vers la politique publiée, dans une nouvelle fenêtre
 
   Scénario: Un vérificateur qui est aussi le demandeur reste en lecture seule
     Sachant que je suis un vérificateur du registre wallet
