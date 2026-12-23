@@ -1,5 +1,5 @@
 Before do |scenario|
   next unless scenario.source_tag_names.include?('@Pending')
 
-  pending
+  skip_this_scenario
 end
