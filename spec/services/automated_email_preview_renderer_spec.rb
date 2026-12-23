@@ -32,6 +32,18 @@ RSpec.describe AutomatedEmailPreviewRenderer do
       end
     end
 
+    context 'when rendering the email of the HubEE local administrator' do
+      let(:definition) { AuthorizationDefinition.find('hubee_dila') }
+      let(:email) { build_email('HubEEMailer', 'administrateur_metier', { reopening: false }) }
+
+      it 'renders it to the local administrator with every link replaced by a placeholder' do
+        expect(rendered.error).to be_nil
+        expect(rendered.recipients).to eq('[administrateur métier]')
+        expect(rendered.body).to include('[lien vers la demande]')
+        expect(rendered.body).not_to include('http')
+      end
+    end
+
     context 'when the mailer is unknown' do
       let(:email) { build_email('UnknownMailer', 'approve', { reopening: false }) }
 
