@@ -98,10 +98,12 @@ fr:
             - title: "Être vérifié par le registre"
               description: "Le registre vérifie votre organisation. Vos utilisations prévues ne sont pas examinées."
           after: "Ensuite, déclarez sans délai tout changement de vos informations."
-          guide:
-            text_html: "Avant de commencer, lisez le %{link}."
-            link: "guide pour enregistrer votre organisation"
-            link_title: "Guide pour enregistrer votre organisation - nouvelle fenêtre"
+          before_starting:
+            text_html: "Avant de commencer, lisez le %{guide} et la %{policy}."
+            guide_link: "guide pour enregistrer votre organisation"
+            guide_link_title: "Guide pour enregistrer votre organisation - nouvelle fenêtre"
+            policy_link: "politique d’enregistrement du registre"
+            policy_link_title: "Politique d’enregistrement du registre - nouvelle fenêtre"
       intermediaries:
         kicker: "Intermédiaires et éditeurs"
         title: "Vous agissez pour d’autres organisations"
