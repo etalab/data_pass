@@ -59,7 +59,7 @@ gem 'state_machines-activerecord'
 gem 'stimulus-rails'
 gem 'turbo-rails'
 gem 'tzinfo-data', platforms: %i[windows jruby]
-gem 'uri', '1.1.2'
+gem 'uri', '1.1.3'
 gem 'view_component'
 gem 'wicked'
 
