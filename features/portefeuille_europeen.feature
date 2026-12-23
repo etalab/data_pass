@@ -84,19 +84,24 @@ Fonctionnalité: Page publique Portefeuille européen
       | Statut       | Enregistré                       |
     Et l’exemple de fiche publique déclare « Ouvrir un compte client » puis « Livrer un vélo à domicile »
 
-  Scénario: Avant l’ouverture, la page ne renvoie pas vers le guide d’enregistrement
+  Scénario: Avant l’ouverture, la page ne renvoie ni vers le guide ni vers la politique d’enregistrement
     Quand je me rends sur le chemin "/portefeuille-europeen"
     Alors la page ne contient pas "Avant de commencer, lisez le guide pour enregistrer votre organisation"
+    Et la page ne contient pas "politique d’enregistrement du registre"
     Et la page ne contient aucun lien vers "guides.data.gouv.fr"
 
   @registre_ouvert
-  Scénario: À l’ouverture, l’onglet Organisations renvoie vers le guide d’enregistrement
+  Scénario: À l’ouverture, l’onglet Organisations renvoie vers le guide et la politique d’enregistrement
     Sachant que le registre du portefeuille européen est ouvert
     Quand je me rends sur le chemin "/portefeuille-europeen"
     Alors la page contient "Avant de commencer, lisez le guide pour enregistrer votre organisation"
+    Et la page contient "et la politique d’enregistrement du registre"
     Et la page contient un lien "guide pour enregistrer votre organisation" vers "https://guides.data.gouv.fr/datapass/enregistrer-votre-organisation-au-registre/parties-utilisatrices"
     Et le lien "guide pour enregistrer votre organisation" s’ouvre dans une nouvelle fenêtre annoncée
     Et le lien "guide pour enregistrer votre organisation" a pour titre "Guide pour enregistrer votre organisation - nouvelle fenêtre"
+    Et la page contient un lien "politique d’enregistrement du registre" vers "https://guides.data.gouv.fr/datapass/enregistrer-votre-organisation-au-registre/politique-d-enregistrement"
+    Et le lien "politique d’enregistrement du registre" s’ouvre dans une nouvelle fenêtre annoncée
+    Et le lien "politique d’enregistrement du registre" a pour titre "Politique d’enregistrement du registre - nouvelle fenêtre"
 
   Scénario: La page ne renvoie pas vers les pages pas encore livrées
     Quand je me rends sur le chemin "/portefeuille-europeen"
