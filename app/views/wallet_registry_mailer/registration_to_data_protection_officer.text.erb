@@ -2,7 +2,7 @@
 
 <%= t('.registered', organization_name: @authorization_request.organization.name, service_name: @authorization_request.name, authorization_request_id: @authorization_request.formatted_id) %>
 
-<%= t('.declared', applicant_name: @authorization_request.applicant.full_name, applicant_email: @authorization_request.applicant.email) %>
+<%= t('.declared', applicant_name: @authorization_request.applicant.name_in_reading_order, applicant_email: @authorization_request.applicant.email) %>
 
 <%= t('.nothing_to_do', support_email: @support_email) %>
 

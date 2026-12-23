@@ -87,16 +87,16 @@ RSpec.describe WalletRegistryMailer do
       expect(body).to include('Date limite de réponse : 21 octobre 2026.')
     end
 
-    it 'links to the requests to verify' do
-      expect(body).to include('Vérifier la demande : http://localhost:3000/verification/registre-wallet')
+    it 'links to the request to verify' do
+      expect(body).to include("Vérifier la demande : http://localhost:3000/verification/registre-wallet/#{authorization_request.id}\n")
     end
   end
 
   describe '#registration' do
     subject(:mail) { described_class.with(authorization_request:).registration }
 
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated) }
-    let(:applicant) { authorization_request.applicant }
+    let(:applicant) { create(:user, given_name: 'Héloïse', family_name: 'Demandeuse Annexe') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated, applicant:) }
     let(:formatted_id) { authorization_request.decorate.formatted_id }
     let(:body) { mail.text_part&.decoded || mail.body.decoded }
 
@@ -110,7 +110,7 @@ RSpec.describe WalletRegistryMailer do
 
     it 'names the request, the organization and the service' do
       expect(body).to include(
-        "Bonjour #{applicant.full_name},",
+        'Bonjour Héloïse Demandeuse Annexe,',
         "Votre demande d’enregistrement #{formatted_id} est acceptée. L’organisation #{authorization_request.organization.name} est inscrite au registre des parties utilisatrices du portefeuille européen pour son service « Vélocité Libre-service ».",
       )
     end
@@ -130,8 +130,8 @@ RSpec.describe WalletRegistryMailer do
   describe '#registration_to_data_protection_officer' do
     subject(:mail) { described_class.with(authorization_request:).registration_to_data_protection_officer }
 
-    let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated) }
-    let(:applicant) { authorization_request.applicant }
+    let(:applicant) { create(:user, given_name: 'Héloïse', family_name: 'Demandeuse Annexe') }
+    let(:authorization_request) { create(:authorization_request, :registre_wallet, :validated, applicant:) }
     let(:body) { mail.text_part&.decoded || mail.body.decoded }
 
     it 'goes to the data protection officer declared in the request' do
@@ -145,7 +145,7 @@ RSpec.describe WalletRegistryMailer do
     it 'greets the data protection officer and names the applicant' do
       expect(body).to include(
         "Bonjour #{authorization_request.delegue_protection_donnees_given_name} #{authorization_request.delegue_protection_donnees_family_name},",
-        "#{applicant.full_name} (#{applicant.email}) a soumis cette demande",
+        "Héloïse Demandeuse Annexe (#{applicant.email}) a soumis cette demande",
         'Vos coordonnées ne sont pas publiées.',
       )
     end
