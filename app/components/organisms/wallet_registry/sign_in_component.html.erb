@@ -2,7 +2,7 @@
   <h2 class="fr-h6"><%= t('.sign_in_title') %></h2>
 
   <% if refusal.present? %>
-    <div class="fr-alert fr-alert--error fr-mb-3w" role="alert" id="wallet_registry_refusal" tabindex="-1" autofocus>
+    <div class="fr-alert <%= refusal_alert_class %> fr-mb-3w" role="alert" id="wallet_registry_refusal" tabindex="-1" autofocus>
       <h3 class="fr-alert__title"><%= refusal_title %></h3>
       <p><%= refusal_description %></p>
       <% if refusal == :organization_check_pending %>

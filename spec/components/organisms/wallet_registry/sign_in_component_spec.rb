@@ -110,6 +110,11 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
       expect(rendered).to have_css('#wallet_registry_refusal', text: 'registre.portefeuille@data.gouv.fr')
     end
 
+    it 'informs rather than refuses, since a step remains' do
+      expect(rendered).to have_css('#wallet_registry_refusal.fr-alert--info')
+      expect(rendered).to have_no_css('.fr-alert--error')
+    end
+
     it 'keeps the executive certification button and the link to change the answer' do
       expect(pro_connect_form['action']).to eq('/auth/proconnect_dirigeant')
       expect(rendered).to have_link('Changer de réponse')
@@ -131,7 +136,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
     let(:organization) { build(:organization, siret: '32816124500027') }
 
     it 'explains that only the executive can register the company' do
-      expect(rendered).to have_css('#wallet_registry_refusal', text: 'seul son dirigeant peut l’enregistrer')
+      expect(rendered).to have_css('#wallet_registry_refusal.fr-alert--error', text: 'seul son dirigeant peut l’enregistrer')
     end
   end
 

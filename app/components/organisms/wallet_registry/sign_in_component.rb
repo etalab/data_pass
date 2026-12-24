@@ -35,6 +35,10 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
     t(".answers.#{answer}")
   end
 
+  def refusal_alert_class
+    refusal == :executive_not_confirmed_yet ? 'fr-alert--info' : 'fr-alert--error'
+  end
+
   def refusal_title
     t(".refusals.#{refusal}.title", default: t('.refusals.default.title'), organization_name: organization&.name)
   end
