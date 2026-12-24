@@ -59,6 +59,19 @@ class Organisms::WalletRegistry::SignInComponentPreview < ApplicationPreview
     )
   end
 
+  # @label 7. Dirigeant connecté, pas encore certifié par ProConnect
+  #
+  # **Où** : une personne de MGDIS a répondu « Le dirigeant d’une entreprise » et s’est connectée,
+  # sans que la certification dirigeant soit faite ou aboutisse.
+  def executive_not_confirmed_yet
+    render sign_in(
+      answer: 'dirigeant',
+      signed_in: true,
+      violation: :executive_certification_required,
+      eligibility: connected_to(editor)
+    )
+  end
+
   private
 
   def sign_in(answer: nil, violation: nil, verification: nil, eligibility: nil, signed_in: false)

@@ -67,6 +67,16 @@ Fonctionnalité: Démarrer un enregistrement au registre wallet
     Alors la page contient "n’est pas un organisme public : seul son dirigeant peut l’enregistrer"
     Et la page ne contient pas "Débuter ma demande"
 
+  Scénario: Un dirigeant connecté mais pas encore certifié apprend ce qu’il lui reste à faire
+    Sachant que je suis dirigeant d’une entreprise privée
+    Et que je me connecte
+    Quand je me rends sur la page de démarrage du registre wallet en répondant "le dirigeant d’une entreprise"
+    Alors la page contient "ProConnect n’a pas confirmé que vous dirigez"
+    Et la page contient "Identifiez-vous avec ProConnect pour le confirmer"
+    Et la page ne contient pas "Vous ne pouvez pas enregistrer cette organisation"
+    Et la page contient "S’identifier avec ProConnect"
+    Et la page contient "Changer de réponse"
+
   Scénario: Le dirigeant choisit chez ProConnect une autre entreprise que celle de sa connexion
     Sachant que je suis dirigeant d’une entreprise privée
     Et que ProConnect certifie que je suis dirigeant d’une autre entreprise

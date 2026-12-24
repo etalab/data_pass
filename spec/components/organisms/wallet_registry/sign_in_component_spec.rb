@@ -98,6 +98,48 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
     end
   end
 
+  context 'when a signed in member of a company without certification answered dirigeant' do
+    let(:signed_in) { true }
+    let(:answer) { 'dirigeant' }
+    let(:violation) { :executive_certification_required }
+    let(:organization) { build(:organization, siret: '32816124500027') }
+
+    it 'says that ProConnect has not confirmed the executive yet, and how to go on' do
+      expect(rendered).to have_css('#wallet_registry_refusal h3', exact_text: "ProConnect n’a pas confirmé que vous dirigez #{organization.name}")
+      expect(rendered).to have_css('#wallet_registry_refusal', text: 'Identifiez-vous avec ProConnect pour le confirmer')
+      expect(rendered).to have_css('#wallet_registry_refusal', text: 'registre.portefeuille@data.gouv.fr')
+    end
+
+    it 'informs rather than refuses, since a step remains' do
+      expect(rendered).to have_css('#wallet_registry_refusal.fr-alert--info')
+      expect(rendered).to have_no_css('.fr-alert--error')
+    end
+
+    it 'keeps the executive certification button and the link to change the answer' do
+      expect(pro_connect_form['action']).to eq('/auth/proconnect_dirigeant')
+      expect(rendered).to have_link('Changer de réponse')
+    end
+
+    context 'when the executive journey is closed' do
+      let(:executive_journey_open) { false }
+
+      it 'still says the certification is unavailable' do
+        expect(rendered).to have_css('#wallet_registry_refusal', text: 'les entreprises ne peuvent pas encore s’enregistrer en ligne')
+      end
+    end
+  end
+
+  context 'when a signed in member of a company without certification answered agent' do
+    let(:signed_in) { true }
+    let(:answer) { 'agent' }
+    let(:violation) { :executive_certification_required }
+    let(:organization) { build(:organization, siret: '32816124500027') }
+
+    it 'explains that only the executive can register the company' do
+      expect(rendered).to have_css('#wallet_registry_refusal.fr-alert--error', text: 'seul son dirigeant peut l’enregistrer')
+    end
+  end
+
   context 'when a signed in executive is certified for another company' do
     let(:signed_in) { true }
     let(:answer) { 'dirigeant' }

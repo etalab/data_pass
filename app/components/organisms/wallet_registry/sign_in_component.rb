@@ -35,8 +35,12 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
     t(".answers.#{answer}")
   end
 
+  def refusal_alert_class
+    refusal == :executive_not_confirmed_yet ? 'fr-alert--info' : 'fr-alert--error'
+  end
+
   def refusal_title
-    t(".refusals.#{refusal}.title", default: t('.refusals.default.title'))
+    t(".refusals.#{refusal}.title", default: t('.refusals.default.title'), organization_name: organization&.name)
   end
 
   def refusal_description
@@ -80,6 +84,7 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
 
   def access_refusal
     return :executive_certification_unavailable if executive_certification_violation? && !executive_journey_open?
+    return :executive_not_confirmed_yet if answer == 'dirigeant' && violation == :executive_certification_required
     return :organization_check_pending if violation == :organization_closed && organization.insee_refresh_due?
 
     violation
