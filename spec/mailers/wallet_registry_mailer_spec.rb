@@ -22,6 +22,14 @@ RSpec.describe WalletRegistryMailer do
       )
     end
 
+    context 'when ProConnect puts the family name in the given name too' do
+      let(:applicant) { create(:user, given_name: 'Natalia BERTEL', family_name: 'BERTEL') }
+
+      it 'greets the applicant with the family name once' do
+        expect(body).to start_with('Bonjour Natalia Bertel,')
+      end
+    end
+
     context 'when INSEE withholds the name of a sole trader' do
       before do
         authorization_request.organization.insee_payload['etablissement']['uniteLegale'].merge!('categorieJuridiqueUniteLegale' => '1000', 'denominationUniteLegale' => nil, 'nomUniteLegale' => '[ND]', 'prenom1UniteLegale' => '[ND]')

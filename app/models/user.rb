@@ -137,12 +137,12 @@ class User < ApplicationRecord
   def full_name
     return email unless family_name.present? && given_name.present?
 
-    formatted_given_name = given_name.gsub(/\b\w+/) { |word| word.downcase.capitalize }
+    formatted_given_name = given_name_without_family_name.gsub(/\b\w+/) { |word| word.downcase.capitalize }
     "#{family_name.upcase} #{formatted_given_name}"
   end
 
   def name_in_reading_order
-    [given_name, family_name].compact_blank.map { |name| name.gsub(/[[:alpha:]]+/) { |word| word.downcase.capitalize } }.join(' ').presence || email
+    [given_name_without_family_name, family_name].compact_blank.map { |name| name.gsub(/[[:alpha:]]+/) { |word| word.downcase.capitalize } }.join(' ').presence || email
   end
 
   def self.ransackable_attributes(_auth_object = nil)
@@ -213,5 +213,15 @@ class User < ApplicationRecord
       org_user.update!(updates) if updates.any?
       org_user.set_as_current! if opts[:current]
     end
+  end
+
+  private
+
+  def given_name_without_family_name
+    return given_name if given_name.blank? || family_name.blank?
+
+    trailing_family_name = /\s+#{Regexp.escape(family_name.strip)}\z/i
+
+    given_name.strip.sub(trailing_family_name, '')
   end
 end
