@@ -23,8 +23,8 @@ RSpec.describe 'POST /auth/proconnect_dirigeant' do
     )
   end
 
-  it 'sends its own callback as redirect_uri' do
-    expect(authorization_params['redirect_uri']).to end_with('/auth/proconnect_dirigeant/callback')
+  it 'sends the sign in callback as redirect_uri, the only one declared to ProConnect' do
+    expect(authorization_params['redirect_uri']).to end_with('/auth/proconnect/callback')
   end
 
   it 'forwards the SIRET as a hint' do

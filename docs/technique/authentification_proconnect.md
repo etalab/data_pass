@@ -301,7 +301,9 @@ DataPass l'utilise par une **seconde stratégie OmniAuth**, `proconnect_dirigean
 flowchart TD
     A["/verification-dirigeant (flag proconnect_dirigeant)"] --> B["POST /auth/proconnect_dirigeant<br/>siret_hint = SIRET de l'organisation courante<br/>claims : acr dirigeant essentiel + amr + sid"]
     B --> C["ProConnect"]
-    C --> D["GET /auth/proconnect_dirigeant/callback<br/>mêmes contrôles que la connexion<br/>(error=, state, signature, nonce)"]
+    C --> S["GET /auth/proconnect/callback<br/>state = celui de la certification dirigeant ?"]
+    S -- oui --> D["GET /auth/proconnect_dirigeant/callback<br/>mêmes contrôles que la connexion<br/>(error=, state, signature, nonce)"]
+    S -- non --> L["retour de connexion habituel<br/>(stratégie proconnect)"]
     D -- échec --> F["/auth/failure?strategy=proconnect_dirigeant<br/>→ page d'origine (return_to) ou /verification-dirigeant, avec le motif"]
     D --> E["DirigeantVerificationsController#create<br/>VerifyDirigeantThroughProConnect"]
     E --> G["compte ProConnect = usager connecté ?<br/>SIRET renvoyé ∈ SIREN de l'organisation ?<br/>acr = certification-dirigeant ?"]
@@ -315,8 +317,16 @@ flowchart TD
   `omniauth.pc_dirigeant.*` et ne stocke pas ses jetons en session. L'`id_token` de la connexion,
   qui sert à la déconnexion, n'est pas écrasé. Elle n'a pas de chemin `/logout`.
 - **Configuration** : la stratégie utilise l'application ProConnect de la connexion
-  (`ProConnectConfig`). L'URL de retour `<host>/auth/proconnect_dirigeant/callback`
-  (`ProConnectConfig.dirigeant_redirect_uri`) doit être déclarée sur cette application.
+  (`ProConnectConfig`), et annonce la même URL de retour, `<host>/auth/proconnect/callback`
+  (`ProConnectConfig.redirect_uri`), la seule déclarée sur cette application (DPP-506).
+- **Aiguillage du retour** : sur l'URL de retour de la connexion, `ProconnectDirigeant#other_phase`
+  compare le `state` reçu à celui de la certification en session. S'ils sont égaux, elle redirige
+  vers `/auth/proconnect_dirigeant/callback` avec les mêmes paramètres, sans échanger le `code` ;
+  la stratégie y refait tous ses contrôles. Sinon, la connexion suit son cours. La stratégie est
+  déclarée avant `proconnect` dans `config/initializers/omniauth.rb`, et doit le rester : la
+  stratégie de connexion retire `omniauth.params` (donc `return_to`) de la session dès qu'elle
+  traite un retour, et refuserait ce `state`. Une erreur que ProConnect renverrait sans `state` est
+  traitée comme un échec de connexion.
 - **Rapprochement du compte** : les deux parcours passant par la même application, le `sub`
   renvoyé est le même : `CheckProConnectDirigeantIdentity` le compare à `users.external_id`.
 - **Limites connues** : ProConnect ne transmet pas la cause d'un refus (`error=invalid_request`
@@ -336,7 +346,8 @@ flowchart TD
     C -- organisation classée publique --> R["return_to (ou /verification-dirigeant) : refus expliqué, personne connectée"]
     C --> D["302 GET /auth/proconnect_dirigeant?siret_hint=…<br/>autorisé une seule fois par le marqueur de session"]
     D --> E["ProConnect : certification dirigeant"]
-    E --> F["DirigeantVerificationsController#create"]
+    E --> S["GET /auth/proconnect/callback<br/>state de la certification : redirigé vers<br/>/auth/proconnect_dirigeant/callback"]
+    S --> F["DirigeantVerificationsController#create"]
 ```
 
 - Le paramètre `parcours=dirigeant` revient au callback par `env['omniauth.params']`.
@@ -346,11 +357,11 @@ flowchart TD
   `EUROPEAN_WALLET_REGISTRY_OPEN`). Un seul changement ouvre donc le registre aux agents publics
   et aux dirigeants. Il ne demande ni déploiement ni redémarrage :
   `Setting.set(:european_wallet_registry_open, 'true')`, et `Setting.unset` pour refermer.
-- Le flag ne garde que les points d'entrée visibles : la page `/verification-dirigeant`
-  (404 flag fermé) et les boutons qui mènent au parcours. La stratégie OmniAuth
+- Le flag garde la page `/verification-dirigeant` et le retour réussi de ProConnect
+  (`DirigeantVerificationsController`, 404 flag fermé), et les boutons qui mènent au parcours. La stratégie OmniAuth
   `proconnect_dirigeant` et la lecture de `parcours=dirigeant` ne le consultent pas : sans bouton,
-  personne n'y arrive, et l'application ProConnect de production refuse une URL de retour qu'on
-  ne lui a pas déclarée.
+  personne n'y arrive. Une requête forgée ne certifie rien : le retour réussi répond 404, et un échec
+  renvoie, comme toujours, sur `return_to` ou sur `/verification-dirigeant`.
 - Le départ d'OmniAuth n'accepte que le POST avec jeton CSRF (`omniauth-rails_csrf_protection`).
   Pour enchaîner par une redirection, `ProconnectDirigeant#request_call?` accepte aussi un GET, à
   condition que `sessions#create` ait posé le marqueur

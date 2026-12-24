@@ -34,10 +34,6 @@ module ProConnectConfig
     "#{host}/auth/proconnect/callback"
   end
 
-  def dirigeant_redirect_uri
-    "#{host}/auth/proconnect_dirigeant/callback"
-  end
-
   def scope
     'openid given_name usual_name email uid idp_id siret phone'
   end
@@ -47,7 +43,7 @@ module ProConnectConfig
       client_id:,
       client_secret:,
       proconnect_domain: domain,
-      redirect_uri: dirigeant_redirect_uri,
+      redirect_uri:,
       scope:
     }
   end
@@ -100,6 +96,8 @@ setup_proc = lambda do |env|
 end
 
 Rails.application.config.middleware.use OmniAuth::Builder do
+  provider(:proconnect_dirigeant, ProConnectConfig.dirigeant_options)
+
   provider :mon_compte_pro, setup: setup_proc
 
   provider(
@@ -113,8 +111,6 @@ Rails.application.config.middleware.use OmniAuth::Builder do
       scope: ProConnectConfig.scope
     }
   )
-
-  provider(:proconnect_dirigeant, ProConnectConfig.dirigeant_options)
 end
 
 OmniAuth.config.on_failure = OmniAuth::FailureReporter
