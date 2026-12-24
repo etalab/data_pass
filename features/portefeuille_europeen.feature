@@ -27,11 +27,31 @@ Fonctionnalité: Page publique Portefeuille européen
   Scénario: À l’ouverture, le bouton « Enregistrer mon organisation » apparaît
     Sachant que le registre du portefeuille européen est ouvert
     Quand je me rends sur le chemin "/portefeuille-europeen"
-    Alors la page contient un lien "Enregistrer mon organisation" vers "/connexion"
+    Alors 2 liens « Enregistrer mon organisation » mènent à "/demandes/registre-wallet/nouveau"
     Et la page ne contient pas "Le registre ouvre le 24 décembre 2026."
     Et la page ne contient pas "Être prévenu de l’ouverture"
     Et la page ne contient pas de lien "Consulter le registre public"
     Et la page ne contient pas de lien "Lire la politique d’enregistrement"
+
+  @registre_ouvert @javascript
+  Scénario: Un visiteur non connecté va du bouton à l’introduction du formulaire
+    Sachant que le registre du portefeuille européen est ouvert
+    Et que je suis un demandeur de la commune de Clamart
+    Quand je me rends sur le chemin "/portefeuille-europeen"
+    Et que je clique sur le premier "Enregistrer mon organisation"
+    Et que je choisis "Un agent d’une administration ou d’une collectivité"
+    Et que je clique sur "Commencer l’enregistrement"
+    Et que je clique sur "S’identifier avec ProConnect"
+    Alors la page contient "Débuter ma demande"
+
+  @registre_ouvert
+  Scénario: Une personne connectée va directement du bouton à l’introduction du formulaire
+    Sachant que le registre du portefeuille européen est ouvert
+    Et que je suis un demandeur de la commune de Clamart
+    Et que je me connecte
+    Quand je me rends sur le chemin "/portefeuille-europeen"
+    Et que je clique sur le premier "Enregistrer mon organisation"
+    Alors la page contient "Débuter ma demande"
 
   Scénario: Le schéma présente quatre acteurs, et le registre porte les certificats
     Quand je me rends sur le chemin "/portefeuille-europeen"
@@ -73,7 +93,7 @@ Fonctionnalité: Page publique Portefeuille européen
   Scénario: À l’ouverture, l’onglet Organisations garde les mêmes textes
     Sachant que le registre du portefeuille européen est ouvert
     Quand je me rends sur le chemin "/portefeuille-europeen"
-    Alors la page contient un lien "Enregistrer mon organisation" vers "/connexion"
+    Alors la page contient un lien "Enregistrer mon organisation" vers "/demandes/registre-wallet/nouveau"
     Et la page contient "À l’ouverture, vous pourrez demander les données de l’attestation d’identité de la personne. Les autres attestations, comme le permis de conduire, s’ajouteront quand elles seront disponibles."
     Et la page contient "Vous recevez un courriel qui donne le motif du rejet et les voies de recours."
     Et l’exemple de fiche publique « Exemple Vélos Libre-service » présente dans l’ordre :

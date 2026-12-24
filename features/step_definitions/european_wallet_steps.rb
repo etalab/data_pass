@@ -80,3 +80,7 @@ end
 Alors('{int} liens « {} » mènent au bloc de la lettre d’information') do |count, label|
   expect(page).to have_link(label, exact: true, href: '#etre-prevenu', count:)
 end
+
+Alors('{int} liens « {} » mènent à {string}') do |count, label, href|
+  expect(page).to have_link(label, exact: true, href:, count:)
+end

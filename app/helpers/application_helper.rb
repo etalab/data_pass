@@ -34,7 +34,7 @@ module ApplicationHelper
   end
 
   def european_wallet_registration_path
-    connexion_path
+    new_authorization_request_path(definition_id: 'registre-wallet')
   end
 
   def european_wallet_phone_mockup(caption_id:)
