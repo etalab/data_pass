@@ -15,10 +15,14 @@ module OmniAuth
       end
 
       def other_phase
-        call_app!
+        returned_through_sign_in_callback? ? redirect(callback_path + query_string) : call_app!
       end
 
       private
+
+      def returned_through_sign_in_callback?
+        on_path?(URI(options[:redirect_uri]).path) && valid_state?
+      end
 
       def chained_request?
         on_request_path? && request.get? && fresh_chain?(session.delete(CHAINED_REQUEST_SESSION_KEY))

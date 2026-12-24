@@ -52,7 +52,8 @@ RSpec.describe 'Session cookie after the ProConnect dirigeant journey' do
   def return_from_the_dirigeant_certification
     dirigeant_params = sign_in_then_chain_the_dirigeant_certification
     stub_token_endpoint(nonce: dirigeant_params['nonce'], acr: OmniAuth::Strategies::ProconnectDirigeant::DIRIGEANT_ACR_VALUE)
-    get '/auth/proconnect_dirigeant/callback', params: { code: 'dirigeant-code', state: dirigeant_params['state'] }
+    get '/auth/proconnect/callback', params: { code: 'dirigeant-code', state: dirigeant_params['state'] }
+    follow_redirect!
   end
 
   def session_cookie_size
@@ -75,12 +76,14 @@ RSpec.describe 'Session cookie after the ProConnect dirigeant journey' do
   it 'keeps the session cookie below the 4 KB browser limit' do
     return_from_the_dirigeant_certification
 
+    expect(flash[:dirigeant_verification]).to include('status' => 'success')
     expect(session_cookie_size).to be_between(1, browser_cookie_size_limit)
   end
 
   it 'keeps only the id_token among the ProConnect tokens' do
     return_from_the_dirigeant_certification
 
+    expect(flash[:dirigeant_verification]).to include('status' => 'success')
     expect(session['omniauth.pc.id_token']).to be_present
     expect(session.to_hash.keys).not_to include('omniauth.pc.access_token', 'omniauth.pc.refresh_token')
   end
