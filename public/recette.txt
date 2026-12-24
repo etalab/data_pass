@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-24
+Base : develop @ ca440f6ad
+
+2026-12-24 09:31 - construction
+  DPP-503    #1965   d47b54b60  feature/dpp-503-ano-le-bouton-enregistrer-mon-organisation
