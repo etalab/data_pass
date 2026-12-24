@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-24-3
+Base : develop @ e63cc3800
+
+2026-12-24 10:53 - construction
+  DPP-507    #1968   545a01f75  feature/dpp-507-ano-le-nom-de-famille-saffiche-deux-fois
