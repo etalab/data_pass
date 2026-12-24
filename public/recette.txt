@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-24-2
+Base : develop @ b3f927033
+
+2026-12-24 10:04 - construction
+  DPP-505    #1966   772a28831  feature/dpp-505-ano-le-message-affiche-au-dirigeant-connecte
