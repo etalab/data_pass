@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '4.0.10'
+ruby '4.1.0'
 
 gem 'active_hash'
 gem 'active_model_serializers', '~> 0.10.16'
