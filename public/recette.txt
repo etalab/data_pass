@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-28
+Base : develop @ 19658fc0a
+
+2026-12-28 15:13 - construction
+  DPP-486    #1971   79fde58d3  feature/dpp-486-demande-externe-api-particulier-preremplir
