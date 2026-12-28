@@ -664,7 +664,6 @@ Plan du scénario: Je soumets une demande d'habilitation d'un éditeur avec le c
       | Concerto Petite enfance   | Arpège            |
       | Axel petite enfance       | Teamnet           |
       | Manua Petite enfance      | Clartec SAS       |
-      | Hugo                      | JDM Apps          |
 
 Plan du scénario: Je soumets une demande d'habilitation d'un éditeur fc_certified avec le contact technique déjà renseigné et des scopes non modifiables pour un cas d'usage lié à la tarification dans les établissements d'accueil du jeune enfant
     Quand je veux remplir une demande pour "API Particulier" via le formulaire "<Nom du formulaire>" de l'éditeur "<Nom de l'éditeur>"
@@ -723,6 +722,7 @@ Plan du scénario: Je soumets une demande d’habilitation d’un éditeur avec 
       | Nom du formulaire        | Nom de l'éditeur |
       | Gertrude                 | Studio 1247      |
       | Millibase                | APIDEV           |
+      | Hugo                     | JDM Apps         |
       | Hoptis Petite enfance    | Hoptis Software  |
       | Françoise Petite enfance | Respublicia      |
 
