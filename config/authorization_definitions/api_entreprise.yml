@@ -10,6 +10,7 @@ api_entreprise:
   public: true
   features:
     instructor_drafts: true
+    transfer: false
   blocks:
     - name: "basic_infos"
     - name: "personal_data"

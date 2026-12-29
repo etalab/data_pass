@@ -248,7 +248,7 @@ fr:
             support_email: Email de support
           features:
             messaging: Messagerie via DataPass active
-            transfer: Transfert de demandeur possible
+            transfer: Transfert en libre-service possible
             instructor_drafts: Initiable par un instructeur
             reopening: Mise à jour possible
       form:

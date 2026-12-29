@@ -93,9 +93,10 @@ sur les demandes.
 - **Messagerie** : permet à l'instructeur et au demandeur d'échanger des
   messages directement depuis la fiche de la demande. Sans cette fonctionnalité,
   les échanges se font hors DataPass.
-- **Transfert** : autorise le changement d'organisation porteuse d'une
-  habilitation (par exemple en cas de réorganisation administrative). Sans cette
-  option, la demande reste rattachée à l'organisation initiale.
+- **Transfert** : autorise le changement de demandeur en libre-service, au sein
+  de la même organisation, par le demandeur ou par un collègue, sans validation.
+  Sans cette option, le bouton « Transférer » renvoie vers le support ; les
+  instructeurs peuvent toujours transférer.
 - **Réouverture** : permet à un demandeur de reprendre une demande déjà
   approuvée pour la modifier (par exemple ajouter un scope). Sans cette
   fonctionnalité, toute évolution passe par une nouvelle demande.
