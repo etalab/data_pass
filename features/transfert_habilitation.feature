@@ -45,10 +45,11 @@ Fonctionnalité: Transfert de demandes d'habilitations par un utilisateur
     Et il n'y a pas de bouton "Valider le transfert"
 
     Exemples:
-      | type                                   |
-      | API Particulier via Démarche numérique |
-      | API Particulier                        |
-      | API Entreprise                         |
+      | type                                    |
+      | API Particulier via Démarche numérique  |
+      | API Particulier                         |
+      | Formulaire d'accès au Quotient Familial |
+      | API Entreprise                          |
 
   Plan du scénario: Je ne peux pas me transférer une habilitation de mon organisation dont le libre-service est désactivé, une modale d'information s'affiche
     Quand je me rends sur une demande d'habilitation "<type>" de l'organisation "Ville de Clamart" validée
@@ -57,10 +58,11 @@ Fonctionnalité: Transfert de demandes d'habilitations par un utilisateur
     Et il n'y a pas de bouton "Valider le transfert"
 
     Exemples:
-      | type                                   |
-      | API Particulier via Démarche numérique |
-      | API Particulier                        |
-      | API Entreprise                         |
+      | type                                    |
+      | API Particulier via Démarche numérique  |
+      | API Particulier                         |
+      | Formulaire d'accès au Quotient Familial |
+      | API Entreprise                          |
 
   Scénario: Je vois que je transfère une demande tant qu'aucune habilitation n'a été délivrée
     Quand je me rends sur une demande d'habilitation "API scolarité de l’élève" soumise

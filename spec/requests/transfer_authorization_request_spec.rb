@@ -10,7 +10,7 @@ RSpec.describe 'Transfer of an authorization request' do
     { authorization_request_transfer: { to: new_applicant.email } }
   end
 
-  %i[api_particulier_demarche_numerique api_particulier api_entreprise].each do |protected_kind|
+  %i[api_particulier_demarche_numerique api_particulier formulaire_qf api_entreprise].each do |protected_kind|
     context "with #{protected_kind}, whose self-service transfer is disabled" do
       let(:kind) { protected_kind }
 
