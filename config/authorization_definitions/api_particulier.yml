@@ -10,6 +10,7 @@ api_particulier_demarche_numerique:
   support_email: "support@particulier.api.gouv.fr"
   features:
     instructor_drafts: true
+    transfer: false
   blocks:
     - name: "basic_infos"
     - name: "personal_data"
@@ -163,6 +164,7 @@ api_particulier:
   support_email: "support@particulier.api.gouv.fr"
   features:
     instructor_drafts: true
+    transfer: false
   blocks:
     - name: "basic_infos"
     - name: "modalities"

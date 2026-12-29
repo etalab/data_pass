@@ -38,6 +38,30 @@ Fonctionnalité: Transfert de demandes d'habilitations par un utilisateur
     Et que je clique sur "Transférer"
     Alors la page contient "La fonctionnalité de transfert automatique n'est pas disponible"
 
+  Plan du scénario: Je ne peux pas transférer moi-même une de mes habilitations dont le libre-service est désactivé, une modale d'information s'affiche
+    Quand je me rends sur une demande d'habilitation "<type>" validée
+    Et que je clique sur "Transférer"
+    Alors la page contient "La fonctionnalité de transfert automatique n'est pas disponible"
+    Et il n'y a pas de bouton "Valider le transfert"
+
+    Exemples:
+      | type                                   |
+      | API Particulier via Démarche numérique |
+      | API Particulier                        |
+      | API Entreprise                         |
+
+  Plan du scénario: Je ne peux pas me transférer une habilitation de mon organisation dont le libre-service est désactivé, une modale d'information s'affiche
+    Quand je me rends sur une demande d'habilitation "<type>" de l'organisation "Ville de Clamart" validée
+    Et que je clique sur "Transférer"
+    Alors la page contient "La fonctionnalité de transfert automatique n'est pas disponible"
+    Et il n'y a pas de bouton "Valider le transfert"
+
+    Exemples:
+      | type                                   |
+      | API Particulier via Démarche numérique |
+      | API Particulier                        |
+      | API Entreprise                         |
+
   Scénario: Je vois que je transfère une demande tant qu'aucune habilitation n'a été délivrée
     Quand je me rends sur une demande d'habilitation "API scolarité de l’élève" soumise
     Et que je clique sur "Transférer"
