@@ -47,9 +47,10 @@ Fonctionnalité: Demandes d'habilitation ayant des configurations sur les scopes
     Et que je clique sur "Suivant"
 
     Alors les données proposées sont dans les états suivants :
-      | cnous_statut_boursier   | décochée |
-      | cnous_echelon_bourse    | décochée |
-      | cnous_identite          | décochée |
-      | mesri_identite          | décochée |
-      | mesri_admissions        | décochée |
-      | mesri_admission_inscrit | décochée |
+      | cnous_statut_boursier     | décochée |
+      | cnous_echelon_bourse      | décochée |
+      | cnous_identite            | décochée |
+      | mesri_identite            | décochée |
+      | mesri_admissions          | décochée |
+      | mesri_admission_inscrit   | décochée |
+      | mesri_admission_formation | décochée |
