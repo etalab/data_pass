@@ -1,0 +1,6 @@
+Recette sandbox : recette/2026-12-29
+Base : develop @ df3c88abf
+
+2026-12-29 11:34 - construction
+  DPP-451    #1933   defc2e357  feature/dpp-451-api-particulier-proposer-lapi-statut
+  DPP-450            297eecc34  recette-support/dpp-450
