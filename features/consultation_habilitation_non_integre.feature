@@ -16,8 +16,15 @@ Fonctionnalité: Consultation d'une demande d'habilitation ou d'une habilitation
     Et il y a un message d'attention contenant "ancienne version"
 
   Scénario: Je ne peux pas transférer une demande d'habilitation validée non-intègre issue de la v1 m'appartenant
+    Sachant que j'ai 1 demande d'habilitation "API scolarité de l’élève" validée
+    Et que cette demande est issue de la v1 et non intègre
+    Et que je me rends sur cette demande d'habilitation
     Alors il y a un formulaire en une seule page
     Et il n'y a pas de bouton "Transférer"
+
+  Scénario: Je suis orienté vers le support pour transférer une demande non-intègre issue de la v1 dont le libre-service est désactivé
+    Quand je clique sur "Transférer"
+    Alors la page contient "La fonctionnalité de transfert automatique n'est pas disponible"
 
   Scénario: Je ne peux pas réouvrir une demande d'habilitation validée non-intègre issue de la v1 m'appartenant
     Alors il y a un formulaire en une seule page

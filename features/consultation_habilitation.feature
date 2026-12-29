@@ -12,7 +12,7 @@ Fonctionnalité: Consultation d'une habilitation
     Et que je me connecte
 
   Scénario: Je consulte une habilitation active m'appartenant
-    Quand j'ai 1 habilitation "API Entreprise" active
+    Quand j'ai 1 habilitation "API scolarité de l’élève" active
     Et je visite la page de mon habilitation
     Alors il n'y a pas de bouton "Sauvegarder"
     Alors il y a un bouton "Mettre à jour"

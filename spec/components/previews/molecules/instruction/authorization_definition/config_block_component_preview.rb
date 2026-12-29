@@ -16,8 +16,9 @@
 class Molecules::Instruction::AuthorizationDefinition::ConfigBlockComponentPreview < ApplicationPreview
   # @label 1. API Entreprise
   #
-  # Le bloc le plus complet : type « API », les quatre fonctionnalités activées, un email de support
-  # et un lien d’accès contenant un gabarit `%{external_provider_id}`, affiché tel quel en `code`.
+  # Le bloc le plus complet : type « API », toutes les fonctionnalités activées sauf le transfert en
+  # libre-service, un email de support et un lien d’accès contenant un gabarit
+  # `%{external_provider_id}`, affiché tel quel en `code`.
   #
   # **Où** : espace instruction, fiche d’un formulaire
   # (`instruction/authorization_definitions/show`), juste sous l’en-tête.
