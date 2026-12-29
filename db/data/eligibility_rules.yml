@@ -408,7 +408,7 @@
     request_access_params:
       parcours: dirigeant
     body: |-
-      <p>Vous dirigez une entreprise privée immatriculée au RCS ou au RNE (SARL, SAS, SA, entreprise individuelle…), vous y figurez comme dirigeant en votre nom propre (gérant, président…) et vous avez un compte FranceConnect. ProConnect vous demandera de vous identifier avec FranceConnect pour confirmer que vous dirigez l’entreprise.</p>
+      <p>Vous dirigez une entreprise privée immatriculée au RCS ou au RNE (SARL, SAS, SA, entreprise individuelle…), vous y figurez comme dirigeant en votre nom propre (gérant, président…) et vous avez un compte FranceConnect. ProConnect vous demandera de vous identifier avec FranceConnect pour vérifier votre identité et confirmer que vous dirigez l’entreprise.</p>
       <br />
       <p>Votre entreprise est dirigée par une autre société, ou vous n’en êtes pas le dirigeant ? Écrivez au <a href="mailto:datapass@api.gouv.fr">support du registre</a> (datapass@api.gouv.fr).</p>
   - type: agent_public
@@ -417,7 +417,7 @@
     request_access_params:
       parcours: agent
     body: |-
-      <p>Vous travaillez pour une administration, une collectivité ou un établissement public. Connectez-vous avec ProConnect, avec le compte de votre administration.</p>
+      <p>Vous travaillez pour une administration, une collectivité ou un établissement public. Connectez-vous avec ProConnect, avec le compte de votre administration. ProConnect peut vous demander de vérifier votre identité avec FranceConnect.</p>
   - type: association
     eligible: 'no'
     description: L’enregistrement en ligne n’est pas encore possible.

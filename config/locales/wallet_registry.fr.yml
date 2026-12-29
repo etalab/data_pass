@@ -36,9 +36,9 @@ fr:
       sign_in_component:
         sign_in_title: Pour enregistrer votre organisation
         answers:
-          dirigeant: "Vous avez répondu : le dirigeant d’une entreprise. ProConnect vous demandera ensuite de vous identifier avec FranceConnect pour confirmer que vous dirigez l’entreprise."
+          dirigeant: "Vous avez répondu : le dirigeant d’une entreprise. ProConnect vous demandera de vous identifier avec FranceConnect pour vérifier votre identité, puis s’en servira pour confirmer que vous dirigez l’entreprise."
           dirigeant_without_certification: "Vous avez répondu : le dirigeant d’une entreprise."
-          agent: "Vous avez répondu : un agent d’une administration ou d’une collectivité. Connectez-vous avec le compte de votre administration."
+          agent: "Vous avez répondu : un agent d’une administration ou d’une collectivité. Connectez-vous avec le compte de votre administration. ProConnect peut vous demander de vérifier votre identité avec FranceConnect."
         change_answer: Changer de réponse
         refusals:
           default:

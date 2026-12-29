@@ -57,7 +57,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
     it 'opens the executive journey from the usual ProConnect button' do
       expect(pro_connect_form['action']).to eq('/auth/proconnect')
       expect(hidden_field('parcours')).to eq('dirigeant')
-      expect(rendered).to have_css('#wallet_registry_answer', text: 'ProConnect vous demandera ensuite de vous identifier avec FranceConnect')
+      expect(rendered).to have_css('#wallet_registry_answer', text: 'ProConnect vous demandera de vous identifier avec FranceConnect')
     end
 
     context 'when the executive journey is closed' do
