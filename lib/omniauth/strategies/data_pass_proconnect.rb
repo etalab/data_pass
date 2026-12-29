@@ -3,8 +3,7 @@ require 'omniauth/proconnect'
 module OmniAuth
   module Strategies
     class DataPassProconnect < Proconnect
-      MFA_ACR_VALUES = %w[
-        eidas0-mfa
+      REQUIRED_ACR_VALUES = %w[
         eidas1-mfa
         eidas2
         eidas3
@@ -211,7 +210,7 @@ module OmniAuth
       def requested_claims
         {
           id_token: {
-            acr: { essential: true, values: MFA_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES }
           }
         }
       end

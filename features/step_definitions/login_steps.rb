@@ -230,13 +230,13 @@ Sachantque("je me connecte via ProConnect avec l'identité {string}") do |identi
   )
 end
 
-Sachantque("je me connecte via ProConnect avec l'identité {string} sans double authentification") do |identity_provider_name|
+Sachantque("je me connecte via ProConnect avec l'identité {string} au niveau {string}") do |identity_provider_name, acr|
   @current_user_email = 'demandeur@gouv.fr'
 
   user = User.find_by(email: @current_user_email) || FactoryBot.create(:user, email: @current_user_email)
   identity_provider = IdentityProvider.where(name: identity_provider_name).first
 
-  mock_proconnect(user, identity_provider_uid: identity_provider.id, acr: 'eidas1')
+  mock_proconnect(user, identity_provider_uid: identity_provider.id, acr:)
 
   steps %(
     Quand je me rends sur la page de connexion

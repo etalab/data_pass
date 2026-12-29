@@ -29,11 +29,11 @@ Fonctionnalité: Connexion à DataPass
     Quand je clique sur "S’identifier avec ProConnect"
     Alors le titre de la page est "Demander une habilitation - DataPass"
 
-  Scénario: Une connexion refusée sans double authentification s’affiche sur la page de connexion
+  Scénario: Une connexion refusée faute d’identité vérifiée s’affiche sur la page de connexion
     Sachant que je suis un demandeur
-    Quand je me connecte via ProConnect avec l'identité "Renater" sans double authentification
+    Quand je me connecte via ProConnect avec l'identité "Renater" au niveau "eidas0-mfa"
     Alors je suis sur la page de connexion
-    Et il y a un message d'erreur contenant "sans avoir une double authentification installée"
+    Et il y a un message d'erreur contenant "La connexion avec ProConnect n’a pas abouti"
 
   Scénario: Un utilisateur banni est renvoyé sur la page de connexion
     Sachant que je suis un demandeur

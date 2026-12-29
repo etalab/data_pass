@@ -236,8 +236,9 @@ fr:
   sessions:
     failure:
       title: La connexion a échoué. Veuillez réessayer.
-    mfa_required:
-      title: Vous ne pouvez pas accéder au service sans avoir une double authentification installée. Veuillez installer une application d’authentification et vous connecter à nouveau.
+    proconnect_level_required:
+      title: La connexion avec ProConnect n’a pas abouti
+      description: "Pour vous connecter à DataPass, ProConnect doit avoir vérifié votre identité, votre double authentification et votre rattachement à votre organisation. Connectez-vous à nouveau et suivez toutes les étapes, y compris l’identification avec FranceConnect si elle vous est demandée : vous retrouverez vos demandes et vos habilitations. Si la connexion échoue encore, écrivez à notre support : %{support_email}"
     authenticate_user:
       success:
         title: Vous êtes connecté

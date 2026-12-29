@@ -109,7 +109,7 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       callback
       follow_redirect!
 
-      expect(response.body).to include('double authentification')
+      expect(response.body).to include('double authentification', 'FranceConnect', 'datapass@api.gouv.fr')
       expect(session[:user_id]).to be_nil
     end
 
@@ -117,10 +117,34 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       callback
 
       expect(Sentry).to have_received(:capture_message).with(
-        'ProConnect sign in rejected: acr is not MFA',
+        'ProConnect sign in rejected: acr is below the required level',
         level: :error,
         extra: { acr: 'eidas1', identity_provider_uid: IdentityProvider::PRO_CONNECT_IDENTITY_PROVIDER_UID }
       )
+    end
+  end
+
+  context 'when ProConnect performed MFA on a self-declared identity' do
+    let(:acr) { 'eidas0-mfa' }
+
+    it 'redirects to the sign-in page without signing the user in' do
+      callback
+
+      expect(response).to redirect_to(connexion_path)
+      expect(session[:user_id]).to be_nil
+    end
+  end
+
+  %w[eidas2 eidas3].each do |stronger_acr|
+    context "when ProConnect returns the stronger #{stronger_acr}" do
+      let(:acr) { stronger_acr }
+
+      it 'signs the user in' do
+        callback
+
+        expect(response).to redirect_to(dashboard_path)
+        expect(session[:user_id]).to be_present
+      end
     end
   end
 
@@ -145,6 +169,14 @@ RSpec.describe 'GET /auth/proconnect/callback' do
     end
 
     it_behaves_like 'a rejected ProConnect callback', :proconnect_error
+
+    it 'tells the user what ProConnect must verify and whom to contact' do
+      callback
+      follow_redirect!
+      follow_redirect!
+
+      expect(response.body).to include('FranceConnect', 'datapass@api.gouv.fr')
+    end
 
     it 'does not try to exchange a code' do
       callback

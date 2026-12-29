@@ -79,8 +79,8 @@ module Authentication
     redirect_to sign_in_path
   end
 
-  def redirect_to_sign_in_with_error(title)
-    flash[:error] = { 'title' => title }
+  def redirect_to_sign_in_with_error(title, description: nil)
+    flash[:error] = { 'title' => title, 'description' => description }.compact
     redirect_to sign_in_path
   end
 
