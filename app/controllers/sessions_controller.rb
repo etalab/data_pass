@@ -156,15 +156,8 @@ class SessionsController < ApplicationController
   end
 
   def reject_failed_authentication(error)
-    redirect_to_sign_in_with_error(
-      t("sessions.authenticate_user.errors.#{error.message}.title"),
-      description: t("sessions.authenticate_user.errors.#{error.message}.description", support_email: t('mailer.shared.support.email')),
-      link: proconnect_logout_link
-    )
-  end
-
-  def proconnect_logout_link
-    { 'label' => t('sessions.authenticate_user.proconnect_logout'), 'url' => proconnect_signout_url, 'same_tab' => true }
+    flash[:proconnect_account_refusal] = error.message
+    redirect_to sign_in_path
   end
 
   def post_sign_in

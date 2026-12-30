@@ -307,7 +307,9 @@ e-mail différente de celle du compte portant le même `sub`, SIRET introuvable�
 reste ouverte : un nouveau clic sur le bouton ramènerait le même compte, donc le même refus. Le message
 propose donc « Se déconnecter de ProConnect » (`/auth/proconnect/logout`, avec l'`id_token` gardé en
 session) pour choisir un autre compte. Si l'adresse e-mail de l'agent a changé, se déconnecter ne suffit
-pas : le support doit mettre à jour le compte DataPass.
+pas : le support doit mettre à jour le compte DataPass. Seul le motif voyage dans le flash
+(`proconnect_account_refusal`), le texte est composé à l'affichage : la session tient dans un cookie de
+4 Ko, déjà bien rempli par l'`id_token`.
 
 **La durée de session courte — réduire la fenêtre d'exposition.**
 L'ordre des contrôles dans `authenticate_user!` est volontaire : validité de session, puis

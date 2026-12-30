@@ -26,7 +26,8 @@ RSpec.describe 'ProConnect sign-in' do
     get '/auth/proconnect/callback'
 
     expect(response).to redirect_to(connexion_path)
-    expect(flash[:error]['title']).to include('déjà associé à une autre adresse e-mail')
+    follow_redirect!
+    expect(response.body).to include('déjà associé à une autre adresse e-mail')
   end
 
   it 'redirects to the sign-in page with a generic error for any other failure' do
@@ -36,8 +37,9 @@ RSpec.describe 'ProConnect sign-in' do
     get '/auth/proconnect/callback'
 
     expect(response).to redirect_to(connexion_path)
-    expect(flash[:error]['title']).to eq('La connexion a échoué. Veuillez réessayer.')
-    expect(flash[:error]['link']).to include('label' => 'Se déconnecter de ProConnect')
+    follow_redirect!
+    expect(response.body).to include('La connexion a échoué. Veuillez réessayer.')
+    expect(response.body).to include('Se déconnecter de ProConnect')
   end
 
   it 'redirects to the sign-in page with a generic error when the error is a bare symbol, as with an unknown SIRET' do
@@ -46,7 +48,8 @@ RSpec.describe 'ProConnect sign-in' do
     get '/auth/proconnect/callback'
 
     expect(response).to redirect_to(connexion_path)
-    expect(flash[:error]['title']).to eq('La connexion a échoué. Veuillez réessayer.')
+    follow_redirect!
+    expect(response.body).to include('La connexion a échoué. Veuillez réessayer.')
   end
 
   it 'reports the failure to Sentry with the error key' do

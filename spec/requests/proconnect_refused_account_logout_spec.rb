@@ -1,5 +1,6 @@
 RSpec.describe 'ProConnect logout after a refused account' do
   let(:sub) { 'sub-already-known' }
+  let(:page_opened_before_signing_in) { '/demandes' }
   let(:browser_cookie_size_limit) { 4_096 }
   let(:claims_bringing_the_jwt_to_about_1_2_kb) { { padding: SecureRandom.alphanumeric(300) } }
   let(:userinfo) do
@@ -24,7 +25,7 @@ RSpec.describe 'ProConnect logout after a refused account' do
     create(:user, email: 'old-address@example.com', external_id: sub)
     stub_proconnect_oidc_endpoints(id_token: nil, userinfo:)
 
-    get '/demandes'
+    get page_opened_before_signing_in
     sign_in_with_the_refused_account
   end
 
@@ -42,8 +43,6 @@ RSpec.describe 'ProConnect logout after a refused account' do
   end
 
   it 'offers to log out of ProConnect, and still gives the support address' do
-    expect(session_cookie_size).to be_between(1, browser_cookie_size_limit)
-
     follow_redirect!
 
     alert = Capybara.string(response.body).find('.fr-alert--error')
@@ -59,5 +58,15 @@ RSpec.describe 'ProConnect logout after a refused account' do
     logout_params = Rack::Utils.parse_query(URI(response.location).query)
     expect(refused_account_id_token).to be_present
     expect(logout_params['id_token_hint']).to eq(refused_account_id_token)
+  end
+
+  context 'when the user arrived through a prefilled form link' do
+    let(:page_opened_before_signing_in) do
+      "/formulaires/api-entreprise-socle-de-base/demande/nouveau?#{{ intitule: 'Mon projet', cadre_juridique_url: 'https://legifrance.gouv.fr/foo' }.to_query}"
+    end
+
+    it 'keeps the session cookie below the 4 KB browser limit' do
+      expect(session_cookie_size).to be_between(1, browser_cookie_size_limit)
+    end
   end
 end
