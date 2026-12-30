@@ -92,7 +92,7 @@ fr:
           title: "Les étapes"
           items:
             - title: "S’identifier avec ProConnect"
-              description: "Votre organisation est retrouvée à partir de votre connexion."
+              description: "ProConnect vérifie votre identité, avec FranceConnect si besoin. Votre organisation est retrouvée à partir de votre connexion."
             - title: "Déclarer votre service et ses utilisations prévues"
               description: "Un aperçu vous montre ce que lira l’usager dans son portefeuille."
             - title: "Être vérifié par le registre"

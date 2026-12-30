@@ -41,7 +41,13 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       expect(session[:user_id]).to be_nil
     end
 
-    if OmniAuth::FailureReporter::SENTRY_REPORTED_TYPES.include?(failure_type)
+    if failure_type == :csrf_detected
+      it 'does not report the failure to Sentry' do
+        callback
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    else
       it 'reports the failure to Sentry' do
         callback
 
@@ -50,12 +56,6 @@ RSpec.describe 'GET /auth/proconnect/callback' do
           level: :warning,
           extra: hash_including(strategy: 'proconnect', type: failure_type)
         )
-      end
-    else
-      it 'does not report the failure to Sentry' do
-        callback
-
-        expect(Sentry).not_to have_received(:capture_message)
       end
     end
   end
@@ -109,7 +109,7 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       callback
       follow_redirect!
 
-      expect(response.body).to include('double authentification')
+      expect(response.body).to include('double authentification', 'FranceConnect', 'datapass@api.gouv.fr')
       expect(session[:user_id]).to be_nil
     end
 
@@ -117,10 +117,34 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       callback
 
       expect(Sentry).to have_received(:capture_message).with(
-        'ProConnect sign in rejected: acr is not MFA',
+        'ProConnect sign in rejected: acr is below the required level',
         level: :error,
         extra: { acr: 'eidas1', identity_provider_uid: IdentityProvider::PRO_CONNECT_IDENTITY_PROVIDER_UID }
       )
+    end
+  end
+
+  context 'when ProConnect performed MFA on a self-declared identity' do
+    let(:acr) { 'eidas0-mfa' }
+
+    it 'redirects to the sign-in page without signing the user in' do
+      callback
+
+      expect(response).to redirect_to(connexion_path)
+      expect(session[:user_id]).to be_nil
+    end
+  end
+
+  %w[eidas2 eidas3].each do |stronger_acr|
+    context "when ProConnect returns the stronger #{stronger_acr}" do
+      let(:acr) { stronger_acr }
+
+      it 'signs the user in' do
+        callback
+
+        expect(response).to redirect_to(dashboard_path)
+        expect(session[:user_id]).to be_present
+      end
     end
   end
 
@@ -144,7 +168,15 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       }
     end
 
-    it_behaves_like 'a rejected ProConnect callback', :proconnect_error
+    it_behaves_like 'a rejected ProConnect callback', :proconnect_refusal
+
+    it 'tells the user what ProConnect must verify and whom to contact' do
+      callback
+      follow_redirect!
+      follow_redirect!
+
+      expect(response.body).to include('FranceConnect', 'datapass@api.gouv.fr')
+    end
 
     it 'does not try to exchange a code' do
       callback
@@ -156,12 +188,23 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       let(:callback_params) { { error: "<script>\nforged", error_description: 'x' * 1000, state: authorization_params['state'] } }
 
       it 'logs a filtered code and a truncated description' do
-        allow(Rails.logger).to receive(:info).and_call_original
+        allow(Rails.logger).to receive(:warn).and_call_original
 
         callback
 
-        expect(Rails.logger).to have_received(:info).with(/"error":"unknown: x{197}\.\.\."/)
+        expect(Rails.logger).to have_received(:warn).with(/"error":"unknown: x{197}\.\.\."/)
       end
+    end
+  end
+
+  {
+    'without a state' => {},
+    'with a forged state' => { state: 'forged-state' }
+  }.each do |description, state_params|
+    context "when a visitor who did not start a sign in calls the callback with an error #{description}" do
+      let(:callback_params) { { error: 'access_denied', **state_params } }
+
+      it_behaves_like 'a rejected ProConnect callback', :csrf_detected
     end
   end
 
@@ -303,6 +346,32 @@ RSpec.describe 'GET /auth/proconnect/callback' do
     let(:id_token_claims) { { sub: 'another-sub', acr:, nonce: authorization_params['nonce'] } }
 
     it_behaves_like 'a rejected ProConnect callback', :invalid_id_token
+  end
+
+  context 'when a sign in below the required level follows a valid sign in' do
+    before do
+      callback
+      second_authorization_params = proconnect_authorization_params('/auth/proconnect')
+      insufficient_id_token = proconnect_signed_id_token(id_token_claims.merge(acr: 'eidas0-mfa', nonce: second_authorization_params['nonce']))
+      stub_proconnect_json(:post, '/token', { access_token: 'access-token', id_token: insufficient_id_token })
+      get '/auth/proconnect/callback', params: { code: 'second-code', state: second_authorization_params['state'] }
+    end
+
+    it 'refuses the second sign in and keeps the id_token of the signed in session' do
+      expect(response).to redirect_to(connexion_path)
+      expect(session[:user_id]).to be_present
+      expect(session['omniauth.pc.id_token']).to eq(id_token)
+    end
+
+    it 'tells the user that the previous account is still signed in' do
+      3.times { follow_redirect! }
+
+      expect(request.path).to eq(dashboard_show_path('demandes'))
+      expect(response.body).to include(
+        I18n.t('sessions.proconnect_level_required.title'),
+        "Vous êtes toujours connecté avec le compte #{user.email}"
+      )
+    end
   end
 
   context 'when a rejected callback follows a valid sign in' do

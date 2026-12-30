@@ -52,7 +52,7 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def pro_connect_locals
-    locals = { return_to: return_path, title: nil, wrapper_class: nil }
+    locals = { return_to: return_path, title: nil, wrapper_class: nil, identity_check_notice: false }
 
     return locals unless executive_sign_in?
     return locals.merge(hidden_fields: { parcours: 'dirigeant' }) unless signed_in?
@@ -61,7 +61,7 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def return_path
-    new_authorization_request_path(definition_id: definition.id, parcours: answer)
+    new_authorization_request_path(definition_id: definition.id, eligibility_confirmed: (true unless signed_in?), parcours: answer)
   end
 
   def change_answer_path

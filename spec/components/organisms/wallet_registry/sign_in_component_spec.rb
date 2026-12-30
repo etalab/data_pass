@@ -32,13 +32,18 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
     it 'gives the usual ProConnect button, back to the registry with the answer' do
       expect(pro_connect_form['action']).to eq('/auth/proconnect')
-      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?parcours=agent')
+      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?eligibility_confirmed=true&parcours=agent')
       expect(hidden_field('parcours')).to be_nil
     end
 
     it 'recalls the answer and refuses nothing before the sign in' do
       expect(rendered).to have_css('#wallet_registry_answer', text: 'un agent d’une administration ou d’une collectivité')
       expect(rendered).to have_no_css('#wallet_registry_refusal')
+    end
+
+    it 'announces the identity check only once, in the answer' do
+      expect(rendered).to have_css('#wallet_registry_answer', text: 'FranceConnect')
+      expect(rendered).to have_no_css('#identity_check_notice')
     end
   end
 
@@ -47,7 +52,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
     it 'forgets the answer' do
       expect(rendered).to have_no_css('#wallet_registry_answer')
-      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau')
+      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?eligibility_confirmed=true')
     end
   end
 
@@ -57,7 +62,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
     it 'opens the executive journey from the usual ProConnect button' do
       expect(pro_connect_form['action']).to eq('/auth/proconnect')
       expect(hidden_field('parcours')).to eq('dirigeant')
-      expect(rendered).to have_css('#wallet_registry_answer', text: 'ProConnect vous demandera ensuite de vous identifier avec FranceConnect')
+      expect(rendered).to have_css('#wallet_registry_answer', text: 'ProConnect vous demandera de vous identifier avec FranceConnect')
     end
 
     context 'when the executive journey is closed' do
@@ -65,7 +70,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
       it 'gives the usual button and does not promise the certification' do
         expect(hidden_field('parcours')).to be_nil
-        expect(rendered).to have_css('#wallet_registry_answer', exact_text: 'Vous avez répondu : le dirigeant d’une entreprise.')
+        expect(rendered).to have_css('#wallet_registry_answer', exact_text: 'Vous avez répondu : le dirigeant d’une entreprise. ProConnect peut vous demander de vérifier votre identité avec FranceConnect.')
       end
     end
   end

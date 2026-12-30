@@ -37,6 +37,16 @@
       </div>
     <% end %>
 
+    <%= dsfr_accordion "Pourquoi dois-je vérifier mon identité pour me connecter ?", id: 'verification-identite' do %>
+      Les habilitations donnent accès à des données protégées. Pour vous connecter, ProConnect doit donc avoir vérifié votre identité, votre double authentification et votre rattachement à votre organisation.
+      <br>
+      <br>
+      Selon votre compte, ProConnect vous demande de vous identifier avec FranceConnect. Cette vérification est à refaire tous les 3 mois. Votre compte DataPass ne change pas : vous retrouvez vos demandes et vos habilitations.
+      <br>
+      <br>
+      Vous n’avez pas FranceConnect, ou la connexion n’aboutit pas ? <a href="mailto:<%= t("mailer.shared.support.email") %>?subject=Connexion à DataPass">Écrivez à notre support</a>.
+    <% end %>
+
     <%= dsfr_accordion "Comment puis-je modifier les coordonnées de mon compte ?", id: 'changement-contact' do %>
       Si vous souhaitez modifier les coordonnées de votre compte (par exemple si cela vous a été demandé dans le cadre d’une demande d’habilitation), <%= link_to " rendez‑vous ici", profile_path %>.
       <br>
