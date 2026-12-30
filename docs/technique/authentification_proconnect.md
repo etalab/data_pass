@@ -301,6 +301,14 @@ ne donne aucun accès après. Les clés strictement nécessaires sont préservé
 ProConnect (`omniauth.pc.id_token`, indispensable au logout global) et `return_to_after_sign_in`. Le plafond absolu de 12 h complète ce durcissement en
 réduisant la fenêtre d'exploitation d'un cookie volé.
 
+**Un compte refusé après ProConnect — en sortir.**
+Quand ProConnect réussit mais que DataPass refuse le compte (`reject_failed_authentication` : adresse
+e-mail différente de celle du compte portant le même `sub`, SIRET introuvable…), la session ProConnect
+reste ouverte : un nouveau clic sur le bouton ramènerait le même compte, donc le même refus. Le message
+propose donc « Se déconnecter de ProConnect » (`/auth/proconnect/logout`, avec l'`id_token` gardé en
+session) pour choisir un autre compte. Si l'adresse e-mail de l'agent a changé, se déconnecter ne suffit
+pas : le support doit mettre à jour le compte DataPass.
+
 **La durée de session courte — réduire la fenêtre d'exposition.**
 L'ordre des contrôles dans `authenticate_user!` est volontaire : validité de session, puis
 bannissement (`BannedUserError`), puis `return` — pour ne jamais autoriser l'accès d'un agent

@@ -37,6 +37,7 @@ RSpec.describe 'ProConnect sign-in' do
 
     expect(response).to redirect_to(connexion_path)
     expect(flash[:error]['title']).to eq('La connexion a échoué. Veuillez réessayer.')
+    expect(flash[:error]['link']).to include('label' => 'Se déconnecter de ProConnect')
   end
 
   it 'redirects to the sign-in page with a generic error when the error is a bare symbol, as with an unknown SIRET' do

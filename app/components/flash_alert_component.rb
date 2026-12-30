@@ -43,7 +43,13 @@ class FlashAlertComponent < ApplicationComponent
   def link_content
     return if data['link'].blank?
 
-    link_to(data['link']['label'], data['link']['url'], target: '_blank', rel: 'noopener noreferrer', title: "#{data['link']['label']} - #{t('shared.new_window')}")
+    link_to(data['link']['label'], data['link']['url'], **link_attributes)
+  end
+
+  def link_attributes
+    return { data: { turbo: false } } if data['link']['same_tab']
+
+    { target: '_blank', rel: 'noopener noreferrer', title: "#{data['link']['label']} - #{t('shared.new_window')}" }
   end
 
   def errors_content
