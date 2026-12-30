@@ -7,3 +7,6 @@ Base : develop @ df3c88abf
 
 2026-12-29 14:33 - ajout
   DPP-511    #1972   2dc912cf4  feature/dpp-511-ts-desactiver-le-transfert-en-libre-service
+
+2026-12-30 10:29 - ajout
+  DPP-512    #1973   d7dcf64bc  feature/dpp-512-ts-exiger-le-niveau-eidas1-mfa-a-la-connexion-datapass
