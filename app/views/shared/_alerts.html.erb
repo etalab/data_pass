@@ -3,7 +3,11 @@
     type: :error,
     data: {
       'title' => t('sessions.proconnect_level_required.title'),
-      'description' => t('sessions.proconnect_level_required.description', support_email: t('mailer.shared.support.email'))
+      'description' => t(
+        user_signed_in? ? 'sessions.proconnect_level_required.description_when_signed_in' : 'sessions.proconnect_level_required.description',
+        email: current_user&.email,
+        support_email: t('mailer.shared.support.email')
+      )
     },
     close_button: local_assigns.fetch(:close_button, true)
   ) %>

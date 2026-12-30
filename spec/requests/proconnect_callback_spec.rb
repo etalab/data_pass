@@ -362,6 +362,16 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       expect(session[:user_id]).to be_present
       expect(session['omniauth.pc.id_token']).to eq(id_token)
     end
+
+    it 'tells the user that the previous account is still signed in' do
+      3.times { follow_redirect! }
+
+      expect(request.path).to eq(dashboard_show_path('demandes'))
+      expect(response.body).to include(
+        I18n.t('sessions.proconnect_level_required.title'),
+        "Vous êtes toujours connecté avec le compte #{user.email}"
+      )
+    end
   end
 
   context 'when a rejected callback follows a valid sign in' do

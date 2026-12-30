@@ -90,7 +90,7 @@ class SessionsController < ApplicationController
   end
 
   def redirect_with_proconnect_level_error(origin)
-    flash[:proconnect_level_required] = true unless user_signed_in?
+    flash[:proconnect_level_required] = true
     redirect_to local_return_path(origin) || sign_in_path
   end
 
