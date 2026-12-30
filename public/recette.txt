@@ -1,0 +1,5 @@
+Recette sandbox : recette/2026-12-30
+Base : develop @ 5fc9f4760
+
+2026-12-30 18:28 - construction
+  DPP-514    #1974   fac486c18  feature/dpp-514-ts-proposer-de-se-deconnecter-de-proconnect
