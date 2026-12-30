@@ -43,8 +43,8 @@ module OmniAuth
       end
 
       def callback_failure
-        return provider_error if request.params['error'].present?
         return CallbackError.new(:csrf_detected) unless valid_state?
+        return provider_error if request.params['error'].present?
 
         fetch_verified_identity!
         nil

@@ -71,7 +71,7 @@ sequenceDiagram
     FI-->>N: L'agent s'authentifie avec double authentification<br/>(MFA du FI, TOTP ProConnect Identité ou code par email)<br/>+ FranceConnect pour ProConnect Identité
     PC-->>N: Redirige vers /auth/proconnect/callback?code=XXX&state=…
     N->>DP: GET /auth/proconnect/callback
-    Note over DP: error= ? → échec. Vérifie le state
+    Note over DP: Vérifie le state. error= ? → échec
     DP->>PC: Échange code → tokens (back-channel, client_secret)
     PC-->>DP: access_token + id_token + refresh_token
     DP->>PC: GET jwks_uri (clés publiques)
@@ -95,10 +95,11 @@ sequenceDiagram
 3. **Authentification chez ProConnect.** L'agent choisit son organisation, s'authentifie, puis
    valide sa double authentification. DataPass ne voit rien de cette étape.
 4. **Retour avec un code.** ProConnect renvoie le navigateur vers
-   `/auth/proconnect/callback` avec un `code` à usage unique et le `state`. Si ProConnect
-   renvoie un paramètre `error` à la place du `code` (usager qui abandonne, erreur côté
-   ProConnect), DataPass s'arrête là, sans tenter d'échange. Sinon, il vérifie que le `state`
-   correspond à celui qu'il avait émis (`valid_state?`).
+   `/auth/proconnect/callback` avec un `code` à usage unique et le `state`. DataPass vérifie
+   d'abord que le `state` correspond à celui qu'il avait émis (`valid_state?`), même pour une
+   erreur : sans cela, un simple appel de l'URL créerait une alerte Sentry. Si ProConnect renvoie
+   un paramètre `error` à la place du `code` (usager qui abandonne, erreur côté ProConnect),
+   DataPass s'arrête là, sans tenter d'échange.
 5. **Échange code → tokens (back-channel).** Le `code` seul est inutile. DataPass rappelle
    ProConnect **de serveur à serveur** (le navigateur n'est pas dans la boucle), avec son
    `client_secret`, pour échanger le code contre des tokens (`access_token`, `id_token`,

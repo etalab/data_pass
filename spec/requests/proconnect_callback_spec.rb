@@ -197,6 +197,17 @@ RSpec.describe 'GET /auth/proconnect/callback' do
     end
   end
 
+  {
+    'without a state' => {},
+    'with a forged state' => { state: 'forged-state' }
+  }.each do |description, state_params|
+    context "when a visitor who did not start a sign in calls the callback with an error #{description}" do
+      let(:callback_params) { { error: 'access_denied', **state_params } }
+
+      it_behaves_like 'a rejected ProConnect callback', :csrf_detected
+    end
+  end
+
   context 'when the state does not match' do
     let(:callback_params) { { code: 'authorization-code', state: 'forged-state' } }
 
