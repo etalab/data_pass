@@ -52,7 +52,7 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def pro_connect_locals
-    locals = { return_to: return_path, title: nil, wrapper_class: nil }
+    locals = { return_to: return_path, title: nil, wrapper_class: nil, identity_check_notice: false }
 
     return locals unless executive_sign_in?
     return locals.merge(hidden_fields: { parcours: 'dirigeant' }) unless signed_in?

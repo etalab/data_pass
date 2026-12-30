@@ -68,7 +68,7 @@ RSpec.describe 'Sign in block of the unauthenticated starting page' do
       get executive_start_path
 
       expect(hidden_value(sign_in_forms.first, 'parcours')).to be_nil
-      expect(response.parsed_body.at_css('#wallet_registry_answer').text).to eq('Vous avez répondu : le dirigeant d’une entreprise.')
+      expect(response.parsed_body.at_css('#wallet_registry_answer').text).to eq('Vous avez répondu : le dirigeant d’une entreprise. ProConnect peut vous demander de vérifier votre identité avec FranceConnect.')
     end
 
     it 'tells a private company that it cannot register online yet' do

@@ -40,6 +40,11 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
       expect(rendered).to have_css('#wallet_registry_answer', text: 'un agent d’une administration ou d’une collectivité')
       expect(rendered).to have_no_css('#wallet_registry_refusal')
     end
+
+    it 'announces the identity check only once, in the answer' do
+      expect(rendered).to have_css('#wallet_registry_answer', text: 'FranceConnect')
+      expect(rendered).to have_no_css('#identity_check_notice')
+    end
   end
 
   context 'when a signed out visitor gives an answer that the tree does not offer' do
@@ -65,7 +70,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
       it 'gives the usual button and does not promise the certification' do
         expect(hidden_field('parcours')).to be_nil
-        expect(rendered).to have_css('#wallet_registry_answer', exact_text: 'Vous avez répondu : le dirigeant d’une entreprise.')
+        expect(rendered).to have_css('#wallet_registry_answer', exact_text: 'Vous avez répondu : le dirigeant d’une entreprise. ProConnect peut vous demander de vérifier votre identité avec FranceConnect.')
       end
     end
   end

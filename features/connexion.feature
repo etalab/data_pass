@@ -16,6 +16,12 @@ Fonctionnalité: Connexion à DataPass
     Alors le titre de la page est "Connexion - DataPass"
     Et la page contient "S’identifier avec ProConnect"
 
+  Scénario: La page de connexion annonce la vérification d’identité avant le départ vers ProConnect
+    Quand je me rends sur la page de connexion
+    Alors la page contient "ProConnect peut vous demander de vérifier votre identité avec FranceConnect"
+    Quand je clique sur "Pourquoi vérifier mon identité ?"
+    Alors la page contient "Pourquoi dois-je vérifier mon identité pour me connecter ?"
+
   Scénario: Un demandeur se connecte depuis la page de connexion
     Sachant que je suis un demandeur
     Quand je me rends sur la page de connexion
