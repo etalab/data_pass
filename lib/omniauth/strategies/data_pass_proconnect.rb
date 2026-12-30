@@ -80,7 +80,7 @@ module OmniAuth
       end
 
       def keeps_id_token_for_logout?
-        true
+        REQUIRED_ACR_VALUES.include?(id_token_claims['acr'])
       end
 
       def remember_id_token_for_logout!

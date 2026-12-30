@@ -337,6 +337,22 @@ RSpec.describe 'GET /auth/proconnect/callback' do
     it_behaves_like 'a rejected ProConnect callback', :invalid_id_token
   end
 
+  context 'when a sign in below the required level follows a valid sign in' do
+    before do
+      callback
+      second_authorization_params = proconnect_authorization_params('/auth/proconnect')
+      insufficient_id_token = proconnect_signed_id_token(id_token_claims.merge(acr: 'eidas0-mfa', nonce: second_authorization_params['nonce']))
+      stub_proconnect_json(:post, '/token', { access_token: 'access-token', id_token: insufficient_id_token })
+      get '/auth/proconnect/callback', params: { code: 'second-code', state: second_authorization_params['state'] }
+    end
+
+    it 'refuses the second sign in and keeps the id_token of the signed in session' do
+      expect(response).to redirect_to(connexion_path)
+      expect(session[:user_id]).to be_present
+      expect(session['omniauth.pc.id_token']).to eq(id_token)
+    end
+  end
+
   context 'when a rejected callback follows a valid sign in' do
     let(:rejected_id_token) { proconnect_signed_id_token(id_token_claims.merge(nonce: 'replayed-nonce')) }
 
