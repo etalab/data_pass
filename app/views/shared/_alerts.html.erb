@@ -1,3 +1,13 @@
+<% if flash[:proconnect_level_required] %>
+  <%= render FlashAlertComponent.new(
+    type: :error,
+    data: {
+      'title' => t('sessions.proconnect_level_required.title'),
+      'description' => t('sessions.proconnect_level_required.description', support_email: t('mailer.shared.support.email'))
+    },
+    close_button: local_assigns.fetch(:close_button, true)
+  ) %>
+<% end %>
 <% local_assigns.fetch(:kinds, %i[error info success warning]).each do |kind| %>
   <% if flash[kind].present? %>
     <%= render FlashAlertComponent.new(

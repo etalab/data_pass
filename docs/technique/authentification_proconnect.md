@@ -126,15 +126,18 @@ sequenceDiagram
    demandé, et garantit alors sa présence : la vérification du dirigeant le demande dans ses
    `claims`, et échoue (`CheckProConnectDirigeantSession`) s'il manque.
 
-Chaque contrôle qui échoue appelle `fail!` avec un motif (`proconnect_error`, `csrf_detected`,
+Chaque contrôle qui échoue appelle `fail!` avec un motif (`proconnect_refusal` pour une connexion
+refusée en `access_denied` ou `invalid_request`, `proconnect_error` pour les autres erreurs de
+ProConnect et toutes celles de la certification dirigeant, `csrf_detected`,
 `token_exchange_failed`, `invalid_id_token`). `OmniAuth::FailureReporter` journalise le motif,
-puis redirige vers `/auth/failure` (`sessions#failure`). Seuls `invalid_id_token` et
-`token_exchange_failed`, qui signalent un problème chez nous ou chez ProConnect, partent aussi
-dans Sentry en `warning`. `csrf_detected` (qu'un visiteur anonyme peut provoquer) et
-`proconnect_error` (dont le refus attendu de la certification dirigeant) ne sont que
-journalisés, en `info`. Pour `proconnect_error`, le code `error` venu de la requête n'est gardé
-que s'il a la forme d'un code OAuth (`unknown` sinon), et `error_description` est tronqué à
-200 caractères.
+puis redirige vers `/auth/failure` (`sessions#failure`). `invalid_id_token` et
+`token_exchange_failed`, qui signalent un problème chez nous ou chez ProConnect, partent
+dans Sentry en `warning`, avec les erreurs renvoyées par ProConnect à la connexion
+(`proconnect_refusal`, `proconnect_error`), pour voir si des agents sont bloqués par le niveau exigé.
+`csrf_detected` (qu'un visiteur anonyme peut provoquer) et les erreurs de la certification dirigeant
+(dont le refus attendu) ne sont que journalisés, en `info`. Pour une erreur de ProConnect, le code
+`error` venu de la requête n'est gardé que s'il a la forme d'un code OAuth (`unknown` sinon), et
+`error_description` est tronqué à 200 caractères.
 7. **Construction côté DataPass.** Voir la section suivante.
 
 ## Traitement côté DataPass (étape 7)
@@ -273,14 +276,16 @@ Ce que ProConnect demande à l'agent dépend de son fournisseur d'identité :
 
 Au retour, comme l'exige la documentation ProConnect, DataPass vérifie l'`acr` de l'`id_token`
 (`extra.acr`, `required_level_reached?`). S'il est insuffisant ou absent, la connexion est refusée
-(`reject_sign_in_below_required_level`) : aucune session n'est ouverte, l'agent revient sur la page
-de connexion avec la marche à suivre, et l'événement remonte dans Sentry en `error`.
+(`reject_sign_in_below_required_level`) : aucune session n'est ouverte, l'agent revient sur sa page
+de départ ou de connexion avec la marche à suivre, et l'événement remonte dans Sentry en `error`.
 
 En pratique, un refus arrive plutôt sous forme d'erreur (`access_denied` ou `invalid_request`, motif
-`proconnect_error`). DataPass ne peut pas le distinguer d'un abandon ou d'une panne : il affiche le
-même message, qui n'affirme pas de cause (`proconnect_refusal?`). Ces erreurs sont journalisées en
-`info`, sans Sentry. Un agent qui ferme la page d'erreur de ProConnect ne revient pas sur DataPass.
-Le relais par email n'existe pas pour les services sur le RIE.
+`proconnect_refusal`). DataPass ne peut pas le distinguer d'un abandon : il affiche le même message,
+qui n'affirme pas de cause (`proconnect_refusal?`). Les autres codes (`server_error`,
+`temporarily_unavailable`…) gardent le message d'échec générique. Toutes ces erreurs remontent dans
+Sentry en `warning`. La personne refusée revient sur sa page de départ (`return_to`, ou
+`/verification-dirigeant` pour un dirigeant), sinon sur la page de connexion. Un agent qui ferme la page d'erreur
+de ProConnect ne revient pas sur DataPass. Le relais par email n'existe pas pour les services sur le RIE.
 
 Référence : https://partenaires.proconnect.gouv.fr/docs/fournisseur-service/double_authentification et
 https://partenaires.proconnect.gouv.fr/docs/ressources/norme_eidas
@@ -356,8 +361,8 @@ une page DataPass :
 
 ```mermaid
 flowchart TD
-    A["POST /auth/proconnect<br/>parcours=dirigeant"] --> B["ProConnect : connexion MFA"]
-    B --> C["sessions#create<br/>MFA, ouverture de session"]
+    A["POST /auth/proconnect<br/>parcours=dirigeant"] --> B["ProConnect : connexion eidas1-mfa ou plus"]
+    B --> C["sessions#create<br/>niveau vérifié, ouverture de session"]
     C -- organisation classée publique --> R["return_to (ou /verification-dirigeant) : refus expliqué, personne connectée"]
     C --> D["302 GET /auth/proconnect_dirigeant?siret_hint=…<br/>autorisé une seule fois par le marqueur de session"]
     D --> E["ProConnect : certification dirigeant"]
@@ -579,7 +584,7 @@ depuis la connexion, sans prolongation par l'activité).
 | Rôle | Fichier |
 |---|---|
 | Config des providers, scopes | `config/initializers/omniauth.rb` |
-| Contrôles du retour ProConnect, MFA demandée | `lib/omniauth/strategies/data_pass_proconnect.rb` |
+| Contrôles du retour ProConnect, niveau `acr` demandé | `lib/omniauth/strategies/data_pass_proconnect.rb` |
 | Signalement des échecs OmniAuth | `lib/omniauth/failure_reporter.rb` |
 | Stratégie de vérification du dirigeant | `lib/omniauth/strategies/proconnect_dirigeant.rb` |
 | Contrôles du statut de dirigeant | `app/organizers/verify_dirigeant_through_pro_connect.rb` |
@@ -590,7 +595,7 @@ depuis la connexion, sans prolongation par l'activité).
 | Gem du flux OIDC ProConnect | `omniauth-proconnect` (`lib/omniauth/proconnect.rb`) |
 | Routes auth | `config/routes.rb` (`auth/:provider/callback`, `compte/deconnexion`) |
 | Bouton de connexion | `app/views/pages/shared/unauthenticated_pages/_pro_connect.html.erb` |
-| Aiguillage du callback, MFA, logout | `app/controllers/sessions_controller.rb` |
+| Aiguillage du callback, niveau `acr` exigé, logout | `app/controllers/sessions_controller.rb` |
 | Session applicative (sign_in/out) | `app/controllers/concerns/authentication.rb` |
 | Cycle de vie de session (durée, validation, rotation) | `app/controllers/concerns/authentication/session_lifecycle.rb` |
 | Organizer ProConnect | `app/organizers/authenticate_user_through_pro_connect.rb` |

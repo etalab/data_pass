@@ -61,7 +61,7 @@ class Organisms::WalletRegistry::SignInComponent < ApplicationComponent
   end
 
   def return_path
-    new_authorization_request_path(definition_id: definition.id, parcours: answer)
+    new_authorization_request_path(definition_id: definition.id, eligibility_confirmed: (true unless signed_in?), parcours: answer)
   end
 
   def change_answer_path

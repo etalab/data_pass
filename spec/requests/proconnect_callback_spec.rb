@@ -41,7 +41,13 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       expect(session[:user_id]).to be_nil
     end
 
-    if OmniAuth::FailureReporter::SENTRY_REPORTED_TYPES.include?(failure_type)
+    if failure_type == :csrf_detected
+      it 'does not report the failure to Sentry' do
+        callback
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    else
       it 'reports the failure to Sentry' do
         callback
 
@@ -50,12 +56,6 @@ RSpec.describe 'GET /auth/proconnect/callback' do
           level: :warning,
           extra: hash_including(strategy: 'proconnect', type: failure_type)
         )
-      end
-    else
-      it 'does not report the failure to Sentry' do
-        callback
-
-        expect(Sentry).not_to have_received(:capture_message)
       end
     end
   end
@@ -168,7 +168,7 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       }
     end
 
-    it_behaves_like 'a rejected ProConnect callback', :proconnect_error
+    it_behaves_like 'a rejected ProConnect callback', :proconnect_refusal
 
     it 'tells the user what ProConnect must verify and whom to contact' do
       callback
@@ -188,11 +188,11 @@ RSpec.describe 'GET /auth/proconnect/callback' do
       let(:callback_params) { { error: "<script>\nforged", error_description: 'x' * 1000, state: authorization_params['state'] } }
 
       it 'logs a filtered code and a truncated description' do
-        allow(Rails.logger).to receive(:info).and_call_original
+        allow(Rails.logger).to receive(:warn).and_call_original
 
         callback
 
-        expect(Rails.logger).to have_received(:info).with(/"error":"unknown: x{197}\.\.\."/)
+        expect(Rails.logger).to have_received(:warn).with(/"error":"unknown: x{197}\.\.\."/)
       end
     end
   end

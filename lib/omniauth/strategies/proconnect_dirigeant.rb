@@ -48,6 +48,10 @@ module OmniAuth
         }
       end
 
+      def provider_error_key
+        :proconnect_error
+      end
+
       def keeps_id_token_for_logout?
         false
       end

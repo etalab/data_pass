@@ -11,6 +11,7 @@ module OmniAuth
 
       ID_TOKEN_SIGNING_ALGORITHMS = %w[RS256 HS256].freeze
       ID_TOKEN_EXPIRY_LEEWAY = 10.seconds
+      REFUSAL_ERROR_CODES = %w[access_denied invalid_request].freeze
       OAUTH_ERROR_CODE_FORMAT = /\A[a-z_]{1,64}\z/
       PROVIDER_ERROR_DESCRIPTION_LIMIT = 200
 
@@ -56,7 +57,11 @@ module OmniAuth
       def provider_error
         description = request.params['error_description']&.to_s&.truncate(PROVIDER_ERROR_DESCRIPTION_LIMIT)
 
-        CallbackError.new(:proconnect_error, [provider_error_code, description].compact.join(': '))
+        CallbackError.new(provider_error_key, [provider_error_code, description].compact.join(': '))
+      end
+
+      def provider_error_key
+        REFUSAL_ERROR_CODES.include?(provider_error_code) ? :proconnect_refusal : :proconnect_error
       end
 
       def provider_error_code

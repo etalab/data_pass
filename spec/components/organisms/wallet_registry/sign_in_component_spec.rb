@@ -32,7 +32,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
     it 'gives the usual ProConnect button, back to the registry with the answer' do
       expect(pro_connect_form['action']).to eq('/auth/proconnect')
-      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?parcours=agent')
+      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?eligibility_confirmed=true&parcours=agent')
       expect(hidden_field('parcours')).to be_nil
     end
 
@@ -47,7 +47,7 @@ RSpec.describe Organisms::WalletRegistry::SignInComponent, type: :component do
 
     it 'forgets the answer' do
       expect(rendered).to have_no_css('#wallet_registry_answer')
-      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau')
+      expect(hidden_field('return_to')).to eq('/demandes/registre_wallet/nouveau?eligibility_confirmed=true')
     end
   end
 

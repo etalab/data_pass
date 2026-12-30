@@ -19,7 +19,7 @@ class SessionsController < ApplicationController
   def failure
     return redirect_dirigeant_verification_failure if params[:strategy] == 'proconnect_dirigeant'
 
-    return redirect_to_sign_in_with_proconnect_level_error if proconnect_refusal?
+    return redirect_with_proconnect_level_error(params[:origin]) if proconnect_refusal?
 
     redirect_to_sign_in_with_error(t('sessions.failure.title'))
   end
@@ -86,14 +86,12 @@ class SessionsController < ApplicationController
   end
 
   def proconnect_refusal?
-    params[:strategy] == 'proconnect' && params[:message] == 'proconnect_error'
+    params[:strategy] == 'proconnect' && params[:message] == 'proconnect_refusal'
   end
 
-  def redirect_to_sign_in_with_proconnect_level_error
-    redirect_to_sign_in_with_error(
-      t('sessions.proconnect_level_required.title'),
-      description: t('sessions.proconnect_level_required.description', support_email: t('mailer.shared.support.email'))
-    )
+  def redirect_with_proconnect_level_error(origin)
+    flash[:proconnect_level_required] = true unless user_signed_in?
+    redirect_to local_return_path(origin) || sign_in_path
   end
 
   def required_level_reached?
@@ -107,7 +105,7 @@ class SessionsController < ApplicationController
   def reject_sign_in_below_required_level
     report_sign_in_below_required_level
 
-    redirect_to_sign_in_with_proconnect_level_error
+    redirect_with_proconnect_level_error(sign_in_origin)
   end
 
   def report_sign_in_below_required_level

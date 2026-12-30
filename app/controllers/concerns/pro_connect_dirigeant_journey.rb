@@ -29,6 +29,10 @@ module ProConnectDirigeantJourney
     OrganizationPolicy.new(user_context, organization).start_dirigeant_verification?
   end
 
+  def sign_in_origin
+    local_return_path(dirigeant_return_to) || (dirigeant_verification_path if dirigeant_journey?)
+  end
+
   def dirigeant_return_to
     request.env.dig('omniauth.params', 'return_to').presence
   end
