@@ -7,6 +7,9 @@
       </h2>
     </div>
   <% end %>
+  <% if local_assigns.fetch(:identity_check_notice, true) %>
+    <%= render partial: 'pages/shared/unauthenticated_pages/identity_check_notice' %>
+  <% end %>
   <%= form_with(url: "/auth/#{local_assigns.fetch(:identity_federator, 'proconnect')}", method: :post, data: { turbo: false }) do |f| %>
     <%= hidden_field_tag :return_to, local_assigns[:return_to], id: nil if local_assigns[:return_to] %>
     <% local_assigns.fetch(:hidden_fields, {}).each do |name, value| %>

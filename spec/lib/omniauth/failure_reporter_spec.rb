@@ -44,8 +44,27 @@ RSpec.describe OmniAuth::FailureReporter do
     expect(Sentry).to have_received(:capture_message)
   end
 
-  %i[csrf_detected proconnect_error invalid_credentials].each do |failure_type|
-    context "with a #{failure_type} failure, that a visitor or an expected refusal can cause" do
+  %i[proconnect_error proconnect_refusal].each do |failure_type|
+    it "reports a #{failure_type} of the sign in to Sentry" do
+      env['omniauth.error.type'] = failure_type
+
+      response
+
+      expect(Sentry).to have_received(:capture_message).with(anything, hash_including(level: :warning))
+    end
+  end
+
+  it 'only logs an error of the dirigeant certification, that an expected refusal can cause' do
+    env['omniauth.error.type'] = :proconnect_error
+    env['omniauth.error.strategy'] = instance_double(OmniAuth::Strategies::ProconnectDirigeant, name: 'proconnect_dirigeant', path_prefix: '/auth')
+
+    response
+
+    expect(Sentry).not_to have_received(:capture_message)
+  end
+
+  %i[csrf_detected invalid_credentials].each do |failure_type|
+    context "with a #{failure_type} failure, that a visitor can cause" do
       before do
         env['omniauth.error.type'] = failure_type
         allow(Rails.logger).to receive(:info).and_call_original

@@ -236,8 +236,10 @@ fr:
   sessions:
     failure:
       title: La connexion a échoué. Veuillez réessayer.
-    mfa_required:
-      title: Vous ne pouvez pas accéder au service sans avoir une double authentification installée. Veuillez installer une application d’authentification et vous connecter à nouveau.
+    proconnect_level_required:
+      title: La connexion avec ProConnect n’a pas abouti
+      description: "Pour vous connecter à DataPass, ProConnect doit avoir vérifié votre identité, votre double authentification et votre rattachement à votre organisation. Connectez-vous à nouveau et suivez toutes les étapes, y compris l’identification avec FranceConnect si elle vous est demandée : vous retrouverez vos demandes et vos habilitations. Si la connexion échoue encore, écrivez à notre support : %{support_email}"
+      description_when_signed_in: "Vous êtes toujours connecté avec le compte %{email}. Pour utiliser un autre compte, déconnectez-vous, puis connectez-vous à nouveau et suivez toutes les étapes, y compris l’identification avec FranceConnect si elle vous est demandée. Si la connexion échoue encore, écrivez à notre support : %{support_email}"
     authenticate_user:
       success:
         title: Vous êtes connecté
@@ -263,6 +265,8 @@ fr:
       pro_connect_login: S’identifier avec
       pro_connect_brand: ProConnect
       pro_connect_subtitle: Qu’est-ce que ProConnect ?
+      identity_check_notice: ProConnect peut vous demander de vérifier votre identité avec FranceConnect.
+      identity_check_link: Pourquoi vérifier mon identité ?
       api_gouv_title: Pour découvrir les APIs du service public
       api_gouv: data.gouv.fr
 

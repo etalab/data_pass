@@ -20,9 +20,9 @@ son email.
 Le déroulé est le suivant :
 
 - L'agent demande à se connecter à DataPass, qui le redirige vers ProConnect.
-- ProConnect vérifie son identité auprès du bon fournisseur. Lorsque ce fournisseur impose une
-  double authentification, DataPass s'assure qu'elle a bien eu lieu et la réclame activement si
-  ProConnect ne l'a pas déjà appliquée. DataPass ne voit jamais le mot de passe de l'agent.
+- ProConnect vérifie son identité auprès du bon fournisseur. DataPass exige une identité vérifiée
+  (niveau `eidas1-mfa` au moins) et une double authentification, et contrôle au retour que ce niveau
+  est atteint. DataPass ne voit jamais le mot de passe de l'agent.
 - Une fois l'agent authentifié, ProConnect renvoie à DataPass une preuve d'identité, que
   DataPass échange en arrière-plan contre les informations de l'agent : nom, email, et surtout
   le SIRET de l'organisation où il travaille.
@@ -65,20 +65,20 @@ sequenceDiagram
 
     N->>DP: POST /auth/proconnect (clic sur le bouton)
     Note over DP: Découvre les endpoints ProConnect<br/>Génère state + nonce
-    DP-->>N: Redirige vers ProConnect<br/>client_id, redirect_uri, scope, state, nonce,<br/>claims (acr MFA essentiel)
+    DP-->>N: Redirige vers ProConnect<br/>client_id, redirect_uri, scope, state, nonce,<br/>claims (acr eidas1-mfa ou plus, essentiel)
     N->>PC: authorization_endpoint
     PC->>FI: Demande d'authentifier l'agent
-    FI-->>N: L'agent s'authentifie avec double authentification<br/>(MFA du FI, TOTP ProConnect Identité ou code par email)
+    FI-->>N: L'agent s'authentifie avec double authentification<br/>(MFA du FI, TOTP ProConnect Identité ou code par email)<br/>+ FranceConnect pour ProConnect Identité
     PC-->>N: Redirige vers /auth/proconnect/callback?code=XXX&state=…
     N->>DP: GET /auth/proconnect/callback
-    Note over DP: error= ? → échec. Vérifie le state
+    Note over DP: Vérifie le state. error= ? → échec
     DP->>PC: Échange code → tokens (back-channel, client_secret)
     PC-->>DP: access_token + id_token + refresh_token
     DP->>PC: GET jwks_uri (clés publiques)
     Note over DP: Vérifie l'id_token : signature,<br/>iss, aud, exp, nonce
     DP->>PC: GET userinfo (Bearer access_token)
     PC-->>DP: Infos de l'agent (un JWT)
-    Note over DP: Vérifie l'acr de l'id_token (MFA ?)<br/>Crée user + organisation<br/>+ session DataPass
+    Note over DP: Vérifie l'acr de l'id_token (eidas1-mfa ou plus ?)<br/>Crée user + organisation<br/>+ session DataPass
     DP-->>N: Redirige vers le dashboard (connecté)
 ```
 
@@ -90,15 +90,16 @@ sequenceDiagram
    `.well-known/openid-configuration`), génère un `state` et un `nonce` stockés en session.
 2. **Redirection.** La gem renvoie le navigateur vers l'`authorization_endpoint` de
    ProConnect avec `client_id`, `redirect_uri`, `scope`, `state`, `nonce`, et un paramètre
-   `claims` qui exige une double authentification (voir « La double authentification
-   obligatoire » plus bas).
+   `claims` qui exige une identité vérifiée et une double authentification (voir « L'identité
+   vérifiée et la double authentification obligatoires » plus bas).
 3. **Authentification chez ProConnect.** L'agent choisit son organisation, s'authentifie, puis
    valide sa double authentification. DataPass ne voit rien de cette étape.
 4. **Retour avec un code.** ProConnect renvoie le navigateur vers
-   `/auth/proconnect/callback` avec un `code` à usage unique et le `state`. Si ProConnect
-   renvoie un paramètre `error` à la place du `code` (usager qui abandonne, erreur côté
-   ProConnect), DataPass s'arrête là, sans tenter d'échange. Sinon, il vérifie que le `state`
-   correspond à celui qu'il avait émis (`valid_state?`).
+   `/auth/proconnect/callback` avec un `code` à usage unique et le `state`. DataPass vérifie
+   d'abord que le `state` correspond à celui qu'il avait émis (`valid_state?`), même pour une
+   erreur : sans cela, un simple appel de l'URL créerait une alerte Sentry. Si ProConnect renvoie
+   un paramètre `error` à la place du `code` (usager qui abandonne, erreur côté ProConnect),
+   DataPass s'arrête là, sans tenter d'échange.
 5. **Échange code → tokens (back-channel).** Le `code` seul est inutile. DataPass rappelle
    ProConnect **de serveur à serveur** (le navigateur n'est pas dans la boucle), avec son
    `client_secret`, pour échanger le code contre des tokens (`access_token`, `id_token`,
@@ -126,21 +127,24 @@ sequenceDiagram
    demandé, et garantit alors sa présence : la vérification du dirigeant le demande dans ses
    `claims`, et échoue (`CheckProConnectDirigeantSession`) s'il manque.
 
-Chaque contrôle qui échoue appelle `fail!` avec un motif (`proconnect_error`, `csrf_detected`,
+Chaque contrôle qui échoue appelle `fail!` avec un motif (`proconnect_refusal` pour une connexion
+refusée en `access_denied` ou `invalid_request`, `proconnect_error` pour les autres erreurs de
+ProConnect et toutes celles de la certification dirigeant, `csrf_detected`,
 `token_exchange_failed`, `invalid_id_token`). `OmniAuth::FailureReporter` journalise le motif,
-puis redirige vers `/auth/failure` (`sessions#failure`). Seuls `invalid_id_token` et
-`token_exchange_failed`, qui signalent un problème chez nous ou chez ProConnect, partent aussi
-dans Sentry en `warning`. `csrf_detected` (qu'un visiteur anonyme peut provoquer) et
-`proconnect_error` (dont le refus attendu de la certification dirigeant) ne sont que
-journalisés, en `info`. Pour `proconnect_error`, le code `error` venu de la requête n'est gardé
-que s'il a la forme d'un code OAuth (`unknown` sinon), et `error_description` est tronqué à
-200 caractères.
+puis redirige vers `/auth/failure` (`sessions#failure`). `invalid_id_token` et
+`token_exchange_failed`, qui signalent un problème chez nous ou chez ProConnect, partent
+dans Sentry en `warning`, avec les erreurs renvoyées par ProConnect à la connexion
+(`proconnect_refusal`, `proconnect_error`), pour voir si des agents sont bloqués par le niveau exigé.
+`csrf_detected` (qu'un visiteur anonyme peut provoquer) et les erreurs de la certification dirigeant
+(dont le refus attendu) ne sont que journalisés, en `info`. Pour une erreur de ProConnect, le code
+`error` venu de la requête n'est gardé que s'il a la forme d'un code OAuth (`unknown` sinon), et
+`error_description` est tronqué à 200 caractères.
 7. **Construction côté DataPass.** Voir la section suivante.
 
 ## Traitement côté DataPass (étape 7)
 
 Le `SessionsController#create` reçoit le callback OmniAuth, aiguille vers
-`create_from_proconnect`, vérifie la double authentification (voir plus bas), puis appelle l'organizer
+`create_from_proconnect`, vérifie le niveau `acr` (voir plus bas), puis appelle l'organizer
 `AuthenticateUserThroughProConnect` :
 
 ```mermaid
@@ -251,24 +255,41 @@ Coupé, l'`id_token` est décodé sans vérifier la signature, comme avant DPP-2
 `aud`, `exp`, `nonce`, le `state` et la cohérence du `sub` restent contrôlés. C'est une
 roue de secours : le remettre à `true` dès que la cause est corrigée.
 
-**La double authentification obligatoire — pour tous les agents.**
-(Janvier 2026 : réservée aux agents MonComptePro via un aller-retour de réauthentification ;
-octobre 2026 : étendue à tous, DPP-166.) Dès la requête d'autorisation, DataPass réclame à
-ProConnect un `acr` MFA comme claim essentiel de l'`id_token` :
-`claims={"id_token":{"acr":{"essential":true,"values":["eidas0-mfa","eidas1-mfa","eidas2","eidas3"]}}}`
-(`MFA_ACR_VALUES`, `requested_claims`). ProConnect fait alors faire le second facteur à l'agent : le
-MFA de son fournisseur d'identité s'il en a un, le TOTP pour ProConnect Identité, sinon un code
-à usage unique envoyé par email (`eidas1-mfa`).
+**L'identité vérifiée et la double authentification obligatoires — pour tous les agents.**
+(Octobre 2026, DPP-166 : double authentification pour tous ; décembre 2026, DPP-512 : `eidas0-mfa`
+n'est plus accepté.) Dès la requête d'autorisation, DataPass réclame à ProConnect un niveau minimal
+comme claim essentiel de l'`id_token` :
+`claims={"id_token":{"acr":{"essential":true,"values":["eidas1-mfa","eidas2","eidas3"]}}}`
+(`REQUIRED_ACR_VALUES`, `requested_claims`). Le niveau rendu est celui du plus faible de trois
+critères : l'identité, l'authentification et le lien avec l'organisation. `eidas0-mfa` atteste d'un
+second facteur, mais l'identité ou le lien avec l'organisation y est seulement déclaré.
+
+Ce que ProConnect demande à l'agent dépend de son fournisseur d'identité :
+
+- **ProConnect Identité** : le second facteur, puis FranceConnect si l'identité n'a pas été vérifiée
+  depuis moins de 3 mois. Un compte existant n'est pas recréé : l'agent retrouve ses demandes. Si
+  ProConnect Identité n'a pas pu vérifier son lien avec l'organisation (surtout de petites
+  structures), `eidas1-mfa` est hors d'atteinte, même avec FranceConnect : la connexion est refusée.
+- **Autre fournisseur avec double authentification** : la sienne, et le niveau qu'il déclare.
+- **Autre fournisseur sans double authentification** : ProConnect envoie un code par email et rend
+  `eidas1-mfa`, sans FranceConnect : l'identité repose sur l'annuaire de ce fournisseur. Ce relais
+  s'arrête le 28/02/2027.
 
 Au retour, comme l'exige la documentation ProConnect, DataPass vérifie l'`acr` de l'`id_token`
-(`extra.acr`, `mfa_performed?`). S'il ne fait pas partie des valeurs MFA — ou s'il est absent —
-la connexion est refusée (`reject_sign_in_without_mfa`) : aucune session n'est ouverte, l'agent
-revient sur la page d'accueil avec le message recommandé par ProConnect, et l'événement remonte
-dans Sentry en `error` (un vrai agent est bloqué, quelqu'un doit regarder). Ce cas se produira
-là où ProConnect ne peut pas relayer de code par email : services sur le RIE, et tout le monde
-après la fin du relais email, le 28/02/2027.
+(`extra.acr`, `required_level_reached?`). S'il est insuffisant ou absent, la connexion est refusée
+(`reject_sign_in_below_required_level`) : aucune session n'est ouverte, l'agent revient sur sa page
+de départ ou de connexion avec la marche à suivre, et l'événement remonte dans Sentry en `error`.
 
-Référence : https://partenaires.proconnect.gouv.fr/docs/fournisseur-service/double_authentification
+En pratique, un refus arrive plutôt sous forme d'erreur (`access_denied` ou `invalid_request`, motif
+`proconnect_refusal`). DataPass ne peut pas le distinguer d'un abandon : il affiche le même message,
+qui n'affirme pas de cause (`proconnect_refusal?`). Les autres codes (`server_error`,
+`temporarily_unavailable`…) gardent le message d'échec générique. Toutes ces erreurs remontent dans
+Sentry en `warning`. La personne refusée revient sur sa page de départ (`return_to`, ou
+`/verification-dirigeant` pour un dirigeant), sinon sur la page de connexion. Un agent qui ferme la page d'erreur
+de ProConnect ne revient pas sur DataPass. Le relais par email n'existe pas pour les services sur le RIE.
+
+Référence : https://partenaires.proconnect.gouv.fr/docs/fournisseur-service/double_authentification et
+https://partenaires.proconnect.gouv.fr/docs/ressources/norme_eidas
 
 > Repère : `acr` (*Authentication Context Class Reference*) = le niveau de garantie atteint ;
 > les valeurs suffixées `-mfa`, `eidas2` et `eidas3` attestent d'un second facteur.
@@ -335,14 +356,14 @@ flowchart TD
 
 ### Connexion par le bouton « ProConnect dirigeant »
 
-ProConnect ne sait demander qu'un `acr` à la fois : soit la double authentification, soit la
+ProConnect ne sait demander qu'un `acr` à la fois : soit le niveau de connexion, soit la
 certification dirigeant. Le parcours dirigeant enchaîne donc deux cinématiques sans repasser par
 une page DataPass :
 
 ```mermaid
 flowchart TD
-    A["POST /auth/proconnect<br/>parcours=dirigeant"] --> B["ProConnect : connexion MFA"]
-    B --> C["sessions#create<br/>MFA, ouverture de session"]
+    A["POST /auth/proconnect<br/>parcours=dirigeant"] --> B["ProConnect : connexion eidas1-mfa ou plus"]
+    B --> C["sessions#create<br/>niveau vérifié, ouverture de session"]
     C -- organisation classée publique --> R["return_to (ou /verification-dirigeant) : refus expliqué, personne connectée"]
     C --> D["302 GET /auth/proconnect_dirigeant?siret_hint=…<br/>autorisé une seule fois par le marqueur de session"]
     D --> E["ProConnect : certification dirigeant"]
@@ -351,6 +372,12 @@ flowchart TD
 ```
 
 - Le paramètre `parcours=dirigeant` revient au callback par `env['omniauth.params']`.
+- **Un seul passage par FranceConnect** : la connexion le demande, et la certification réutilise
+  cette identité tant qu'elle a moins de 3 mois.
+- **Limite connue (DPP-512)** : un dirigeant dont ProConnect Identité n'a pas vérifié le lien avec
+  l'entreprise est refusé dès la connexion, alors que la certification aurait vérifié ce lien. On
+  n'accepte pas `eidas0-mfa` pour ce seul parcours : `parcours=dirigeant` vient du navigateur, et
+  n'importe qui pourrait l'ajouter pour contourner le niveau exigé.
 - Le flag `proconnect_dirigeant` est ouvert partout sauf en production, où il s'ouvre avec le
   registre wallet : il suit le même Setting que le flag `registre_wallet`,
   `european_wallet_registry_open` (type `:enabled_if_true`, coupé par défaut, repli sur la variable
@@ -558,7 +585,7 @@ depuis la connexion, sans prolongation par l'activité).
 | Rôle | Fichier |
 |---|---|
 | Config des providers, scopes | `config/initializers/omniauth.rb` |
-| Contrôles du retour ProConnect, MFA demandée | `lib/omniauth/strategies/data_pass_proconnect.rb` |
+| Contrôles du retour ProConnect, niveau `acr` demandé | `lib/omniauth/strategies/data_pass_proconnect.rb` |
 | Signalement des échecs OmniAuth | `lib/omniauth/failure_reporter.rb` |
 | Stratégie de vérification du dirigeant | `lib/omniauth/strategies/proconnect_dirigeant.rb` |
 | Contrôles du statut de dirigeant | `app/organizers/verify_dirigeant_through_pro_connect.rb` |
@@ -569,7 +596,7 @@ depuis la connexion, sans prolongation par l'activité).
 | Gem du flux OIDC ProConnect | `omniauth-proconnect` (`lib/omniauth/proconnect.rb`) |
 | Routes auth | `config/routes.rb` (`auth/:provider/callback`, `compte/deconnexion`) |
 | Bouton de connexion | `app/views/pages/shared/unauthenticated_pages/_pro_connect.html.erb` |
-| Aiguillage du callback, MFA, logout | `app/controllers/sessions_controller.rb` |
+| Aiguillage du callback, niveau `acr` exigé, logout | `app/controllers/sessions_controller.rb` |
 | Session applicative (sign_in/out) | `app/controllers/concerns/authentication.rb` |
 | Cycle de vie de session (durée, validation, rotation) | `app/controllers/concerns/authentication/session_lifecycle.rb` |
 | Organizer ProConnect | `app/organizers/authenticate_user_through_pro_connect.rb` |

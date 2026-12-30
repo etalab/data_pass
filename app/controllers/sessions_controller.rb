@@ -19,6 +19,8 @@ class SessionsController < ApplicationController
   def failure
     return redirect_dirigeant_verification_failure if params[:strategy] == 'proconnect_dirigeant'
 
+    return redirect_with_proconnect_level_error(params[:origin]) if proconnect_refusal?
+
     redirect_to_sign_in_with_error(t('sessions.failure.title'))
   end
 
@@ -68,7 +70,7 @@ class SessionsController < ApplicationController
   end
 
   def create_from_proconnect
-    return reject_sign_in_without_mfa unless mfa_performed?
+    return reject_sign_in_below_required_level unless required_level_reached?
 
     organizer = authenticate_user
 
@@ -83,23 +85,32 @@ class SessionsController < ApplicationController
     end
   end
 
-  def mfa_performed?
-    OmniAuth::Strategies::DataPassProconnect::MFA_ACR_VALUES.include?(proconnect_acr)
+  def proconnect_refusal?
+    params[:strategy] == 'proconnect' && params[:message] == 'proconnect_refusal'
+  end
+
+  def redirect_with_proconnect_level_error(origin)
+    flash[:proconnect_level_required] = true
+    redirect_to local_return_path(origin) || sign_in_path
+  end
+
+  def required_level_reached?
+    OmniAuth::Strategies::DataPassProconnect::REQUIRED_ACR_VALUES.include?(proconnect_acr)
   end
 
   def proconnect_acr
     request.env['omniauth.auth'].dig('extra', 'acr')
   end
 
-  def reject_sign_in_without_mfa
-    report_sign_in_without_mfa
+  def reject_sign_in_below_required_level
+    report_sign_in_below_required_level
 
-    redirect_to_sign_in_with_error(t('sessions.mfa_required.title'))
+    redirect_with_proconnect_level_error(sign_in_origin)
   end
 
-  def report_sign_in_without_mfa
+  def report_sign_in_below_required_level
     Sentry.capture_message(
-      'ProConnect sign in rejected: acr is not MFA',
+      'ProConnect sign in rejected: acr is below the required level',
       level: :error,
       extra: {
         acr: proconnect_acr,

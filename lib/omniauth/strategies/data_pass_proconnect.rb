@@ -3,8 +3,7 @@ require 'omniauth/proconnect'
 module OmniAuth
   module Strategies
     class DataPassProconnect < Proconnect
-      MFA_ACR_VALUES = %w[
-        eidas0-mfa
+      REQUIRED_ACR_VALUES = %w[
         eidas1-mfa
         eidas2
         eidas3
@@ -12,6 +11,7 @@ module OmniAuth
 
       ID_TOKEN_SIGNING_ALGORITHMS = %w[RS256 HS256].freeze
       ID_TOKEN_EXPIRY_LEEWAY = 10.seconds
+      REFUSAL_ERROR_CODES = %w[access_denied invalid_request].freeze
       OAUTH_ERROR_CODE_FORMAT = /\A[a-z_]{1,64}\z/
       PROVIDER_ERROR_DESCRIPTION_LIMIT = 200
 
@@ -43,8 +43,8 @@ module OmniAuth
       end
 
       def callback_failure
-        return provider_error if request.params['error'].present?
         return CallbackError.new(:csrf_detected) unless valid_state?
+        return provider_error if request.params['error'].present?
 
         fetch_verified_identity!
         nil
@@ -57,7 +57,11 @@ module OmniAuth
       def provider_error
         description = request.params['error_description']&.to_s&.truncate(PROVIDER_ERROR_DESCRIPTION_LIMIT)
 
-        CallbackError.new(:proconnect_error, [provider_error_code, description].compact.join(': '))
+        CallbackError.new(provider_error_key, [provider_error_code, description].compact.join(': '))
+      end
+
+      def provider_error_key
+        REFUSAL_ERROR_CODES.include?(provider_error_code) ? :proconnect_refusal : :proconnect_error
       end
 
       def provider_error_code
@@ -81,7 +85,7 @@ module OmniAuth
       end
 
       def keeps_id_token_for_logout?
-        true
+        REQUIRED_ACR_VALUES.include?(id_token_claims['acr'])
       end
 
       def remember_id_token_for_logout!
@@ -211,7 +215,7 @@ module OmniAuth
       def requested_claims
         {
           id_token: {
-            acr: { essential: true, values: MFA_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES }
           }
         }
       end
