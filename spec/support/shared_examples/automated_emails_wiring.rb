@@ -1,15 +1,8 @@
-RSpec.describe 'Automated emails wiring per definition', type: :notifier do
+RSpec.shared_examples 'automated emails wiring per definition' do |event_name|
   include ActiveJob::TestHelper
 
   # Needed so DGFiP-provider definitions resolve their provider and enqueue DGFIP::APIMMailer#approve
   before { create(:data_provider, :dgfip) }
-
-  STARTING_STATE_TRAIT = {
-    'approve' => :submitted,
-    'request_changes' => :submitted,
-    'refuse' => :submitted,
-    'revoke' => :validated,
-  }.freeze
 
   def self.states_for(event_config)
     if event_config['authorization_request_states']
@@ -22,30 +15,27 @@ RSpec.describe 'Automated emails wiring per definition', type: :notifier do
   end
 
   config = YAML.load_file(Rails.root.join('spec/notifiers/definition_automated_emails.yaml'), aliases: true)
-  events = config['authorization_request_events']
 
   config['authorization_definitions'].each do |definition_config|
     definition_id = definition_config['definition_id'] # rubocop:disable RSpec/LeakyLocalVariable
 
     describe "definition #{definition_id}" do
-      events.each do |event_name|
-        event_config = definition_config['events'].find { |event| event['event_name'] == event_name } || { 'emails' => [] }
+      event_config = definition_config['events'].find { |event| event['event_name'] == event_name } || { 'emails' => [] }
 
-        states_for(event_config).each do |state, expected_emails|
-          context "when #{event_name} event happens with state #{state}" do
-            let(:instructor) { create_instructor_for(definition_id) }
-            let(:authorization_request) { build_authorization_request(definition_id, state, event_name) }
+      states_for(event_config).each do |state, expected_emails|
+        context "when #{event_name} event happens with state #{state}" do
+          let(:instructor) { create_instructor_for(definition_id) }
+          let(:authorization_request) { build_authorization_request(definition_id, state, event_name) }
 
-            it "triggers exactly the #{expected_emails.count} expected emails" do
-              instructor
-              authorization_request
+          it "triggers exactly the #{expected_emails.count} expected emails" do
+            instructor
+            authorization_request
 
-              triggered = capture_enqueued_mails do
-                trigger_event(authorization_request, event_name, instructor)
-              end
-
-              expect(triggered).to match_array(expected_emails)
+            triggered = capture_enqueued_mails do
+              trigger_event(authorization_request, event_name, instructor)
             end
+
+            expect(triggered).to match_array(expected_emails)
           end
         end
       end
@@ -62,18 +52,16 @@ RSpec.describe 'Automated emails wiring per definition', type: :notifier do
 
     before { create_instructor_for(habilitation_type.uid) }
 
-    events.each do |event_name|
-      event_config = config['shared_event_lists']['basic'].find { |event| event['event_name'] == event_name } || { 'emails' => [] }
+    event_config = config['shared_event_lists']['basic'].find { |event| event['event_name'] == event_name } || { 'emails' => [] }
 
-      states_for(event_config).each do |state, expected_emails|
-        context "when #{event_name} event happens with state #{state}" do
-          it "triggers exactly the #{expected_emails.count} basic emails" do
-            triggered = capture_enqueued_mails do
-              trigger_notifier_event(authorization_request, event_name, state)
-            end
-
-            expect(triggered).to match_array(expected_emails)
+    states_for(event_config).each do |state, expected_emails|
+      context "when #{event_name} event happens with state #{state}" do
+        it "triggers exactly the #{expected_emails.count} basic emails" do
+          triggered = capture_enqueued_mails do
+            trigger_notifier_event(authorization_request, event_name, state)
           end
+
+          expect(triggered).to match_array(expected_emails)
         end
       end
     end
@@ -81,7 +69,7 @@ RSpec.describe 'Automated emails wiring per definition', type: :notifier do
 
   def build_authorization_request(definition_id, state, event_name)
     extra_traits = Array(state['factory_traits']).map(&:to_sym)
-    extra_traits << STARTING_STATE_TRAIT[event_name] if STARTING_STATE_TRAIT[event_name]
+    extra_traits << starting_state_trait(event_name) if starting_state_trait(event_name)
     attributes = { fill_all_attributes: true }
 
     if state['with_france_connect']
@@ -94,6 +82,15 @@ RSpec.describe 'Automated emails wiring per definition', type: :notifier do
     authorization_request = create_with_definition_trait(definition_id, extra_traits, attributes)
     fake_reopening(authorization_request) if state['reopening']
     authorization_request
+  end
+
+  def starting_state_trait(event_name)
+    {
+      'approve' => :submitted,
+      'request_changes' => :submitted,
+      'refuse' => :submitted,
+      'revoke' => :validated,
+    }[event_name]
   end
 
   def modalities_supported?(definition_id)
