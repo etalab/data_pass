@@ -12,6 +12,8 @@ Rails.application.configure do
 
   config.middleware.use RackSessionAccess::Middleware
 
+  config.secret_key_base = 'test'
+
   config.logstasher.enabled = true
   config.logstasher.logger = ActiveSupport::Logger.new(File::NULL)
 
