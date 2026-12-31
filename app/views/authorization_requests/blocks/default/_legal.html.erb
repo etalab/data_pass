@@ -27,4 +27,14 @@
       </div>
     </div>
   <% end %>
+
+  <% if f.wording_for('legal.access_duration_summary.label') %>
+    <p>
+      <strong>
+        <%= f.wording_for('legal.access_duration_summary.label') %>
+      </strong>
+      <br>
+      <%= f.wording_for('legal.access_duration_summary.value') %>
+    </p>
+  <% end %>
 <% end %>

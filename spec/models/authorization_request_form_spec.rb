@@ -3,6 +3,24 @@ RSpec.describe AuthorizationRequestForm do
     it 'writes the support email of the definition' do
       expect(described_class.find('registre-wallet').introduction).to include('href="mailto:registre.portefeuille@data.gouv.fr"')
     end
+
+    it 'writes the link of the definition' do
+      form = described_class.find('api-indicateurs-sociaux')
+
+      expect(form.introduction).to include(%(href="#{form.authorization_definition.link}"))
+    end
+
+    it 'highlights the aggregated indicators and the 24 months duration of the access' do
+      introduction = described_class.find('api-indicateurs-sociaux').introduction
+
+      expect(introduction).to include('<strong>indicateurs sociaux agrégés</strong>', '<strong>L’accès est accordé pour 24 mois.</strong>')
+    end
+
+    it 'links the documentation as written in the mockup' do
+      introduction = described_class.find('api-indicateurs-sociaux').introduction
+
+      expect(introduction).to include('Consultez la <a', 'documentation de l’API sur data.gouv.fr')
+    end
   end
 
   describe '.all' do

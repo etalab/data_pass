@@ -1,0 +1,9 @@
+<% if authorization_request.sans_filtre_scopes_selected? && authorization_request.indicateurs_sans_filtre_justification.present? %>
+  <div class="fr-mt-3w">
+    <strong>
+      <%= f.label_value(:indicateurs_sans_filtre_justification) %>
+    </strong>
+
+    <%= simple_format_without_html_tags(authorization_request.indicateurs_sans_filtre_justification) %>
+  </div>
+<% end %>

@@ -25,6 +25,10 @@
     </ul>
   <% end %>
 
+  <% if authorization_request.respond_to?(:indicateurs_sans_filtre_justification) %>
+    <%= render partial: 'authorization_requests/shared/blocks/indicateurs_sans_filtre_justification', locals: { authorization_request:, f: } %>
+  <% end %>
+
   <% if authorization_request.respond_to?(:specific_requirements) %>
     <%= render partial: 'authorization_requests/shared/blocks/specific_requirements', locals: { authorization_request:, f: } %>
   <% end %>

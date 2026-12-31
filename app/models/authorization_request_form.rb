@@ -146,7 +146,13 @@ class AuthorizationRequestForm < StaticApplicationRecord
   def introduction
     return nil if @introduction.blank?
 
-    format(@introduction, service_provider_name: service_provider.try(:name), form_name: name, support_email: authorization_definition.support_email)
+    format(
+      @introduction,
+      service_provider_name: service_provider.try(:name),
+      form_name: name,
+      support_email: authorization_definition.support_email,
+      definition_link: authorization_definition.link
+    )
   end
 
   def authorization_definition
