@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# Met à jour les durées qui servent à répartir les tests entre les jobs de CI,
+# à partir d’un run vert. Voir docs/technique/tests_paralleles.md
+#
+# Usage: bin/update-test-durations RUN_ID
+
+set -euo pipefail
+
+run_id=${1:?Usage: $0 RUN_ID}
+
+if [ "$(gh run view "$run_id" --json conclusion --jq .conclusion)" != "success" ]; then
+  echo "Le run $run_id n’est pas vert : ses durées seraient incomplètes."
+  exit 1
+fi
+
+downloads=$(mktemp -d)
+trap 'rm -rf "$downloads"' EXIT
+
+for kind in rspec cucumber; do
+  gh run download "$run_id" --pattern "durees-$kind-*" --dir "$downloads/$kind"
+  find "$downloads/$kind" -name '*.log' -exec cat {} + |
+    awk -F: '/^(spec|features)\// { printf "%s:%.1f\n", $1, $NF + 0.05 }' |
+    LC_ALL=C sort > "$downloads/$kind.log"
+  test -s "$downloads/$kind.log"
+  mv "$downloads/$kind.log" ".github/tests/durees_$kind.log"
+done
+
+wc -l .github/tests/durees_*.log

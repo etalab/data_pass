@@ -44,7 +44,7 @@ Capybara.register_driver(:cuprite) do |app|
     inspector:,
     flatten: false,
     pending_connection_errors: false,
-    process_timeout: 12,
+    process_timeout: 30,
     timeout: 15,
     headless: !inspector && ENV['HEADLESS'] != 'false', **remote_options
   )

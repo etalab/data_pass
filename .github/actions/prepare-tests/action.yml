@@ -1,0 +1,36 @@
+name: Prepare tests
+description: Démarre les services, installe Ruby et crée une base de test par processus
+
+inputs:
+  processes:
+    description: Nombre de processus de test sur ce runner
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Start PostgreSQL and Redis
+      shell: bash
+      run: |
+        docker run -d -p 6379:6379 redis:7 > /dev/null &
+        sudo systemctl start postgresql
+        sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'dummy'"
+        psql --version
+        cat .github/workflows/test.env >> "$GITHUB_ENV"
+        wait
+    # Le premier démarrage de Chrome sur un runner neuf peut dépasser 12 s.
+    - name: Warm up Chrome
+      shell: bash
+      run: |
+        google-chrome --version
+        timeout 60 google-chrome --headless --no-sandbox --disable-gpu --dump-dom about:blank > /dev/null 2>&1
+    - uses: ruby/setup-ruby@v1.353.0
+      with:
+        bundler-cache: true
+    - name: Create databases
+      shell: bash
+      run: |
+        bin/rails db:create db:schema:load
+        for n in $(seq 2 ${{ inputs.processes }}); do
+          createdb --template "$DATABASE_TEST_NAME" "$DATABASE_TEST_NAME$n"
+        done
