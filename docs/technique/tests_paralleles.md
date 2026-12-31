@@ -1,6 +1,6 @@
 # Tests en parallèle
 
-La CI exécute la suite en parallèle via le gem [`parallel_tests`](https://github.com/grosser/parallel_tests) — voir [`.github/workflows/test.yaml`](../../.github/workflows/test.yaml) : RSpec sur 4 groupes, Cucumber sur 6 groupes.
+La CI exécute la suite en parallèle via le gem [`parallel_tests`](https://github.com/grosser/parallel_tests) — voir [`.github/workflows/test.yaml`](../../.github/workflows/test.yaml) : RSpec sur 4 runners de 4 processus chacun, Cucumber sur 6 runners d'un seul processus.
 
 Le wrapper `bin/test-parallel` permet de lancer la même chose en local, en s'appuyant sur les mêmes binstubs (`parallel_rspec` / `parallel_cucumber`) et la même variable d'environnement `TEST_ENV_NUMBER` que la CI.
 
@@ -14,6 +14,10 @@ test:
 ```
 
 Résultat : à partir de `DATABASE_TEST_NAME` (défini dans `.env.local`), le suffixe `TEST_ENV_NUMBER` produit `data_pass_test`, `data_pass_test2`, `data_pass_test3`, … Chaque processus a donc sa propre base, ce qui supprime la contention DB qui rend les tests non-déterministes en exécution concurrente sans Docker (voir le warning dans le README). Sans cette interpolation, les N processus taperaient tous sur la même base et provoqueraient des deadlocks au TRUNCATE de fin de test.
+
+`DATABASE_URL` l'emporte sur `config/database.yml` : si elle est définie, le suffixe est ignoré et tous les processus partagent la même base. La CI passe donc par `PGHOST`, `PGUSER`, `PGPASSWORD` et `DATABASE_TEST_NAME`.
+
+Redis suit la même règle : `config/redis/shared.yml` donne à chaque processus sa propre base (1 pour le premier, 2 pour `TEST_ENV_NUMBER=2`, etc.), car Cucumber vide Redis avant chaque scénario et les compteurs de messages utilisent des identifiants identiques d'un processus à l'autre. Redis ayant 16 bases par défaut, dont la 0 pour le développement, on ne peut pas dépasser 15 processus.
 
 ## Setup initial (une fois par worktree)
 
@@ -40,7 +44,7 @@ bin/test-parallel cucumber     # cucumber seul
 bin/test-parallel -n 4         # force 4 process (rspec + cucumber)
 ```
 
-Sans `-n`, le nombre de processus est déterminé par `parallel_tests` à partir des cœurs CPU disponibles.
+Sans `-n`, le nombre de processus est déterminé par `parallel_tests` à partir des cœurs CPU disponibles, avec un maximum de 15 (une base Redis chacun).
 
 Le wrapper exécute toujours toute la suite (`spec/` ou `features/`). Pour cibler un fichier précis, repasser sur les commandes classiques (`bundle exec rspec spec/path/to/file_spec.rb`) — le parallèle n'apporte rien à ce niveau-là.
 
@@ -69,9 +73,13 @@ bin/test-parallel rerun
 
 | Aspect           | CI                                    | Local                                 |
 |------------------|---------------------------------------|---------------------------------------|
-| Binstub RSpec    | `parallel_rspec -n 4 --only-group N`  | `parallel_rspec -n COUNT`             |
+| Binstub RSpec    | `parallel_rspec -n 16 --only-group N,N+1,N+2,N+3` | `parallel_rspec -n COUNT` |
 | Binstub Cucumber | `parallel_cucumber -n 6 --only-group N` | `parallel_cucumber -n COUNT`        |
 | Variable d'env   | `TEST_ENV_NUMBER`                     | `TEST_ENV_NUMBER`                     |
 | Retry            | non                                   | opt-in via `-r N`                     |
 
 La différence principale : la CI shard la suite en `--only-group` sur plusieurs runners GitHub Actions, le local lance tous les groupes sur la même machine.
+
+## Specs isolées en CI
+
+`parallel_tests` répartit les fichiers selon leur taille. Les specs de `spec/notifiers/definition_automated_emails/` tiennent en trois lignes mais génèrent des centaines d'exemples : sans précaution, elles finiraient toutes dans le même groupe. `--single` et `--isolate-n 5` leur réservent un processus par évènement. Si un fichier s'y ajoute, augmenter `--isolate-n` d'autant.

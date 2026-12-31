@@ -49,10 +49,11 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-count_arg=""
-if [ -n "$count" ]; then
-  count_arg="-n $count"
+# Redis a 16 bases : la 0 sert au développement, les 15 autres aux processus.
+if [ -z "$count" ]; then
+  count=$(bundle exec ruby -rparallel_tests -e 'puts [ParallelTests.determine_number_of_processes(nil), 15].min' 2>/dev/null)
 fi
+count_arg="-n $count"
 
 run_setup() {
   echo "=== Creating parallel test databases ==="
