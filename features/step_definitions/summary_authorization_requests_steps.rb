@@ -4,7 +4,7 @@ def summary_block_testing(block_title, &)
   begin
     attempts += 1
     summary_title = find('.summary-block__title', text: block_title, wait: 10)
-    summary_block = find(".summary-block[aria-labelledby='#{summary_title[:id]}']", wait: 10)
+    summary_block = summary_title.ancestor('.summary-block')
 
     within(summary_block, &)
   rescue Capybara::Cuprite::ObsoleteNode, Ferrum::BrowserError
