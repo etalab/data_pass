@@ -136,6 +136,10 @@ def error_messages_under_field(label)
   field.find(:xpath, 'ancestor::div[contains(@class, "fr-input-group")][1]').all('.fr-message--error').map(&:text)
 end
 
+Alors('le serveur refuse le champ {string} avec le message {string}') do |label, message|
+  expect(page).to have_css("##{find_field(label)[:id]}-messages", text: message)
+end
+
 Alors('le champ {string} n’a plus de message d’erreur') do |label|
   expect(page).to have_no_css("##{find_field(label)[:id]}-messages")
   expect(error_messages_under_field(label)).to be_empty

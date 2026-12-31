@@ -55,8 +55,8 @@ end
 
 Quand('j’ouvre la fenêtre « Inscrire l’organisation »') do
   within(registration_decision) do
-    click_on 'Décider'
-    click_on 'Inscrire l’organisation'
+    step 'je clique sur "Décider"'
+    find('button[data-fr-js-modal-button]', text: 'Inscrire l’organisation').click
   end
 end
 
