@@ -12,6 +12,17 @@
     close_button: local_assigns.fetch(:close_button, true)
   ) %>
 <% end %>
+<% if flash[:proconnect_account_refusal] %>
+  <%= render FlashAlertComponent.new(
+    type: :error,
+    data: {
+      'title' => t("sessions.authenticate_user.errors.#{flash[:proconnect_account_refusal]}.title"),
+      'description' => t("sessions.authenticate_user.errors.#{flash[:proconnect_account_refusal]}.description", support_email: t('mailer.shared.support.email')),
+      'link' => { 'label' => t('sessions.authenticate_user.proconnect_logout'), 'url' => '/auth/proconnect/logout', 'same_tab' => true }
+    },
+    close_button: local_assigns.fetch(:close_button, true)
+  ) %>
+<% end %>
 <% local_assigns.fetch(:kinds, %i[error info success warning]).each do |kind| %>
   <% if flash[kind].present? %>
     <%= render FlashAlertComponent.new(

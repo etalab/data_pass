@@ -108,4 +108,22 @@ class FlashAlertComponentPreview < ApplicationPreview
       }
     )
   end
+
+  # @label 7. Erreur avec lien dans le même onglet
+  #
+  # Variante de la clé `link` déclenchée par `same_tab` : le lien s’ouvre dans l’onglet courant, sans
+  # Turbo, qui ne sait pas suivre une redirection vers un autre site.
+  #
+  # **Où** : sur la page de connexion, quand DataPass refuse un compte ProConnect déjà associé à une
+  # autre adresse e-mail (`SessionsController#reject_failed_authentication`).
+  def error_with_same_tab_link
+    render FlashAlertComponent.new(
+      type: :error,
+      data: {
+        'title' => 'Votre compte ProConnect est déjà associé à une autre adresse e-mail sur DataPass',
+        'description' => 'Pour utiliser un autre compte, déconnectez-vous d’abord de ProConnect.',
+        'link' => { 'label' => 'Se déconnecter de ProConnect', 'url' => '/auth/proconnect/logout', 'same_tab' => true }
+      }
+    )
+  end
 end

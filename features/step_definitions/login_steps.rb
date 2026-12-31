@@ -209,6 +209,10 @@ Sachantque('ma session a expiré') do
   })
 end
 
+Sachantque('mon adresse e-mail a changé côté ProConnect') do
+  OmniAuth.config.mock_auth[:proconnect]['extra']['raw_info']['email'] = 'nouvelle-adresse@gouv.fr'
+end
+
 Sachantque('je me connecte') do
   steps %(
     Quand je me rends sur la page de connexion

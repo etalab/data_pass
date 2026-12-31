@@ -156,7 +156,8 @@ class SessionsController < ApplicationController
   end
 
   def reject_failed_authentication(error)
-    redirect_to_sign_in_with_error(I18n.t("sessions.authenticate_user.errors.#{error.message}"))
+    flash[:proconnect_account_refusal] = error.message
+    redirect_to sign_in_path
   end
 
   def post_sign_in

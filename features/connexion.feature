@@ -41,6 +41,15 @@ Fonctionnalité: Connexion à DataPass
     Alors je suis sur la page de connexion
     Et il y a un message d'erreur contenant "La connexion avec ProConnect n’a pas abouti"
 
+  Scénario: Un compte ProConnect associé à une autre adresse e-mail peut être déconnecté pour en choisir un autre
+    Sachant que je suis un demandeur
+    Et que mon adresse e-mail a changé côté ProConnect
+    Quand je me connecte
+    Alors je suis sur la page de connexion
+    Et il y a un message d'erreur contenant "déjà associé à une autre adresse e-mail"
+    Et il y a un message d'erreur contenant "datapass@api.gouv.fr"
+    Et la page contient un lien vers "/auth/proconnect/logout"
+
   Scénario: Un utilisateur banni est renvoyé sur la page de connexion
     Sachant que je suis un demandeur
     Et que je me connecte
