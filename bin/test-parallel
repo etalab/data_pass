@@ -50,8 +50,12 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Redis a 16 bases : la 0 sert au développement, les 15 autres aux processus.
+max_count=15
 if [ -z "$count" ]; then
-  count=$(bundle exec ruby -rparallel_tests -e 'puts [ParallelTests.determine_number_of_processes(nil), 15].min' 2>/dev/null)
+  count=$(bundle exec ruby -rparallel_tests -e "puts [ParallelTests.determine_number_of_processes(nil), $max_count].min" 2>/dev/null)
+elif [ "$count" -gt "$max_count" ]; then
+  echo "Maximum $max_count processus : chacun a sa base Redis, et Redis en a 16."
+  exit 1
 fi
 count_arg="-n $count"
 
