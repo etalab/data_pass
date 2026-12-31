@@ -1,6 +1,8 @@
 # Tests en parallèle
 
-La CI exécute la suite en parallèle via le gem [`parallel_tests`](https://github.com/grosser/parallel_tests) — voir [`.github/workflows/test.yaml`](../../.github/workflows/test.yaml) : RSpec sur 4 runners de 4 processus chacun, Cucumber sur 6 runners d'un seul processus.
+La CI exécute la suite en parallèle via le gem [`parallel_tests`](https://github.com/grosser/parallel_tests) — voir [`.github/workflows/test.yaml`](../../.github/workflows/test.yaml) : RSpec sur 4 runners de 4 processus chacun, Cucumber sur 6 runners de 2 processus.
+
+La CI n’utilise pas l’image Docker : la construire puis la charger dans chaque job prenait plus de temps que les tests. Ruby et les gems viennent d’un cache, PostgreSQL et Chrome sont ceux des runners GitHub (voir [`prepare-tests`](../../.github/actions/prepare-tests/action.yml)). Le job `build` vérifie seulement que l’image de développement se construit encore. GitHub définit `CI=true`, donc l’application y est chargée en entier au démarrage (`eager_load`).
 
 Le wrapper `bin/test-parallel` permet de lancer la même chose en local, en s'appuyant sur les mêmes binstubs (`parallel_rspec` / `parallel_cucumber`) et la même variable d'environnement `TEST_ENV_NUMBER` que la CI.
 
@@ -74,12 +76,20 @@ bin/test-parallel rerun
 | Aspect           | CI                                    | Local                                 |
 |------------------|---------------------------------------|---------------------------------------|
 | Binstub RSpec    | `parallel_rspec -n 16 --only-group N,N+1,N+2,N+3` | `parallel_rspec -n COUNT` |
-| Binstub Cucumber | `parallel_cucumber -n 6 --only-group N` | `parallel_cucumber -n COUNT`        |
+| Binstub Cucumber | `parallel_cucumber -n 12 --only-group N,N+1` | `parallel_cucumber -n COUNT`        |
 | Variable d'env   | `TEST_ENV_NUMBER`                     | `TEST_ENV_NUMBER`                     |
 | Retry            | non                                   | opt-in via `-r N`                     |
 
 La différence principale : la CI shard la suite en `--only-group` sur plusieurs runners GitHub Actions, le local lance tous les groupes sur la même machine.
 
-## Specs isolées en CI
+## Répartition par durée en CI
 
-`parallel_tests` répartit les fichiers selon leur taille. Les specs de `spec/notifiers/definition_automated_emails/` tiennent en trois lignes mais génèrent des centaines d'exemples : sans précaution, elles finiraient toutes dans le même groupe. `--single` et `--isolate-n 5` leur réservent un processus par évènement. Si un fichier s'y ajoute, augmenter `--isolate-n` d'autant.
+La taille d’un fichier ne dit pas combien de temps il prend : certaines specs de trois lignes génèrent des centaines d’exemples. La CI répartit donc les fichiers selon leur durée, lue dans `.github/tests/durees_rspec.log` et `.github/tests/durees_cucumber.log`.
+
+Un fichier absent de ces listes est quand même exécuté : il compte pour une durée moyenne. Les listes sont versionnées, et non mises en cache, car tous les jobs doivent lire la même : sinon, un fichier pourrait n’être pris par aucun d’eux.
+
+Quand les jobs redeviennent inégaux, mettre les listes à jour depuis un run vert de moins de 14 jours, puis les commiter :
+
+```sh
+bin/update-test-durations RUN_ID
+```

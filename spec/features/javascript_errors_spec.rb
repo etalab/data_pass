@@ -18,6 +18,7 @@ RSpec.describe 'JavaScript errors', :js do
 
     visit dashboard_path
 
+    expect(page).to have_selector(:link_or_button, 'Se déconnecter')
     expect(errors).to be_empty, "JS errors found: #{errors.join(', ')}"
   end
 end

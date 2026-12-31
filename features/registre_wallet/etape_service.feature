@@ -123,7 +123,7 @@ Fonctionnalité: Registre wallet, étape « Le service »
   Scénario: Le message d’erreur du serveur disparaît dès que le demandeur corrige le champ (RG6)
     Quand je décris le service "Vélocité Libre-service de la métropole de Lyon 2026" avec l’identifiant "libre-service"
     Et je clique sur "Suivant"
-    Alors la page contient "Le nom du service compte 51 caractères"
+    Alors le serveur refuse le champ "Nom du service" avec le message "Le nom du service compte 51 caractères"
     Quand je saisis "Vélocité Libre-service" dans "Nom du service"
     Et je quitte le champ "Nom du service"
     Alors le champ "Nom du service" n’a plus de message d’erreur
