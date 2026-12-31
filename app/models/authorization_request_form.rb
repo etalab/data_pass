@@ -22,8 +22,10 @@ class AuthorizationRequestForm < StaticApplicationRecord
   end
 
   def self.yaml_records
+    service_providers = ServiceProvider.all.index_by(&:id)
+
     AuthorizationRequestFormConfigurations.instance.all.map do |uid, hash|
-      build(uid, hash.deep_symbolize_keys)
+      build(uid, hash.deep_symbolize_keys, service_providers)
     end
   end
 
@@ -80,7 +82,7 @@ class AuthorizationRequestForm < StaticApplicationRecord
   private_class_method :yaml_records, :db_records, :build_form_from_template, :cascaded, :cascaded_steps, :authorization_request_class_for
 
   # rubocop:disable-next Metrics/AbcSize
-  def self.build(uid, hash)
+  def self.build(uid, hash, service_providers)
     new(
       hash.slice(
         :name,
@@ -93,7 +95,7 @@ class AuthorizationRequestForm < StaticApplicationRecord
         :scopes_config,
       ).merge(
         uid: uid.to_s,
-        service_provider: hash[:service_provider_id].present? ? ServiceProvider.find(hash[:service_provider_id]) : nil,
+        service_provider: hash[:service_provider_id].presence && service_providers.fetch(hash[:service_provider_id]),
         default: hash[:default] || false,
         initialize_with: clean_data(hash[:initialize_with]),
         authorization_request_class: AuthorizationRequest.const_get(hash[:authorization_request]),

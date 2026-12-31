@@ -1,5 +1,5 @@
 RSpec.shared_context 'with generator', type: :generator do
-  destination Rails.root.join('tmp/generator_specs')
+  destination GeneratorHelpers::ROOT_PATH
 
   before(:all) do
     prepare_destination

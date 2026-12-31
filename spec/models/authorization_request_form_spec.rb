@@ -1,4 +1,13 @@
 RSpec.describe AuthorizationRequestForm do
+  it 'looks up the service providers once when building all forms' do
+    described_class.reset!
+    allow(ServiceProvider).to receive(:all).and_call_original
+
+    described_class.all
+
+    expect(ServiceProvider).to have_received(:all).once
+  end
+
   describe '#introduction' do
     it 'writes the support email of the definition' do
       expect(described_class.find('registre-wallet').introduction).to include('href="mailto:registre.portefeuille@data.gouv.fr"')

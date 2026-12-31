@@ -1,5 +1,5 @@
 module GeneratorHelpers
-  ROOT_PATH = Rails.root.join('tmp/generator_specs')
+  ROOT_PATH = Rails.root.join("tmp/generator_specs#{ENV.fetch('TEST_ENV_NUMBER', nil)}")
 
   def generator_file(path)
     File.new(File.join(ROOT_PATH, path))

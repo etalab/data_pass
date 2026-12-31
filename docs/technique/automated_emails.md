@@ -55,7 +55,7 @@ Setting.unset(:hubee_formulaire_qf_notification_emails)
 
 ## Tests automatiques par définition
 
-Chaque définition a sa liste d'emails automatiques testés par [spec/notifiers/definition_automated_emails_spec.rb](/spec/notifiers/definition_automated_emails_spec.rb). 
+Chaque définition a sa liste d'emails automatiques testés par les specs de [spec/notifiers/definition_automated_emails/](/spec/notifiers/definition_automated_emails/), un fichier par évènement pour que la CI les répartisse sur plusieurs processus. Un nouvel évènement demande donc un nouveau fichier : [definition_automated_emails_events_spec.rb](/spec/notifiers/definition_automated_emails_events_spec.rb) échoue s’il manque.
 
 La liste complète de chaque email automatique à tester pour chaque définition est présente ici : [spec/notifiers/definition_automated_emails.yaml](/spec/notifiers/definition_automated_emails.yaml)
 

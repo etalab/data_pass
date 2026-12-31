@@ -4,4 +4,5 @@ development: &development
 
 test:
   url: <%= ENV.fetch('REDIS_URL', 'redis://127.0.0.1:6379/1') %>
+  db: <%= [ENV['TEST_ENV_NUMBER'].to_i, 1].max %>
   <<: *development
