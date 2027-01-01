@@ -240,6 +240,54 @@ RSpec.describe AuthorizationRequestMailer do
     it_behaves_like 'a mail whose html part mirrors its text part'
   end
 
+  describe 'HubEE validation templates' do
+    let(:hubee_account_instructions) do
+      [
+        'Un compte de type administrateur a été créé pour vous',
+        'e-mail d’initialisation de mot de passe',
+        'Guide d’activation des abonnements'
+      ]
+    end
+
+    %i[hubee_cert_dc hubee_dila].product(%i[approve reopening_approve]).each do |kind, event|
+      context "with #{kind} on #{event}" do
+        subject(:text) { decoded_text_body(described_class.with(authorization_request:).public_send(event)) }
+
+        let(:authorization_request) { create(:authorization_request, kind, :validated) }
+
+        it 'names the local administrator designated by the applicant' do
+          expect(text).to include('vous avez désigné Dupont Administrateur metier Jean Administrateur metier en tant qu’administrateur local HubEE')
+        end
+
+        it 'tells the local administrator was notified, without promising them instructions' do
+          expect(text).to include('Un e-mail lui a été envoyé pour l’en informer.')
+          expect(text).to include('Nous vous recommandons de vous assurer qu’il procède rapidement à l’activation de l’abonnement.')
+          expect(text).not_to include('instructions détaillées')
+        end
+
+        it 'signs off on behalf of the team of the authorization definition' do
+          expect(text).to include("L'équipe #{authorization_request.definition.name}")
+        end
+
+        it 'does not give HubEE account instructions' do
+          expect(text).not_to include(*hubee_account_instructions)
+        end
+
+        context 'when the applicant designated themselves as local administrator' do
+          before { authorization_request.administrateur_metier_email = authorization_request.applicant.email }
+
+          it 'does not give HubEE account instructions' do
+            expect(text).not_to include(*hubee_account_instructions)
+          end
+
+          it 'does not mention any designated local administrator' do
+            expect(text).not_to include('vous avez désigné')
+          end
+        end
+      end
+    end
+  end
+
   describe '#reopening_approve' do
     subject(:mail) do
       described_class.with(
