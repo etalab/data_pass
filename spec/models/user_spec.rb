@@ -172,6 +172,31 @@ RSpec.describe User do
 
       it { is_expected.to eq('DOE Jean Michel') }
     end
+
+    context 'when given_name already ends with family_name' do
+      let(:given_name) { 'Natalia BERTEL' }
+      let(:family_name) { 'BERTEL' }
+
+      it { is_expected.to eq('BERTEL Natalia') }
+
+      it 'leaves the recorded names untouched' do
+        expect { user.full_name }.not_to change(user, :attributes)
+      end
+    end
+
+    context 'when given_name is the same as family_name' do
+      let(:given_name) { 'Martin' }
+      let(:family_name) { 'Martin' }
+
+      it { is_expected.to eq('MARTIN Martin') }
+    end
+
+    context 'when family_name only ends a compound given_name' do
+      let(:given_name) { 'Jean-Martin' }
+      let(:family_name) { 'Martin' }
+
+      it { is_expected.to eq('MARTIN Jean-Martin') }
+    end
   end
 
   describe '#name_in_reading_order' do
@@ -181,6 +206,18 @@ RSpec.describe User do
       let(:user) { build(:user, given_name: 'JEAN-MICHEL', family_name: 'de la fontaine') }
 
       it { is_expected.to eq('Jean-Michel De La Fontaine') }
+    end
+
+    context 'when the given name already ends with the family name' do
+      let(:user) { build(:user, given_name: 'Natalia BERTEL', family_name: 'BERTEL') }
+
+      it { is_expected.to eq('Natalia Bertel') }
+    end
+
+    context 'when the given name is the same as the family name' do
+      let(:user) { build(:user, given_name: 'Martin', family_name: 'Martin') }
+
+      it { is_expected.to eq('Martin Martin') }
     end
 
     context 'when no name is known' do
